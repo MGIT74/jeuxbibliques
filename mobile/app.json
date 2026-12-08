@@ -17,7 +17,8 @@
       "bundleIdentifier": "org.jeuxbibliques.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "requireFullScreen": true
     },
     "android": {
       "package": "org.jeuxbibliques.app",

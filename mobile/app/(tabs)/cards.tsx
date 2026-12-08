@@ -9,12 +9,14 @@ import { useAuth } from '../../src/contexts/AuthContext';
 import { Button, Loading } from '../../src/components/ui';
 import { Icon } from '../../src/components/Icon';
 import { FadeIn } from '../../src/components/PressableScale';
+import { useLayout } from '../../src/lib/layout';
 import { colors, fonts, radius } from '../../src/theme';
 
 export default function CardsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
+  const { columns } = useLayout();
   const [all, setAll] = useState<CardT[]>([]);
   const [mine, setMine] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
@@ -38,7 +40,8 @@ export default function CardsScreen() {
     <FlatList
       data={all}
       keyExtractor={(c) => c.id}
-      numColumns={2}
+      key={`grid-${columns + 1}`}
+      numColumns={columns + 1}
       columnWrapperStyle={{ gap: 12, paddingHorizontal: 16 }}
       contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 24, gap: 12 }}
       ListHeaderComponent={

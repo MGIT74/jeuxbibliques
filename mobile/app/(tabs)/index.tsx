@@ -8,6 +8,7 @@ import type { Game } from '../../src/lib/types';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { BannerSlider } from '../../src/components/BannerSlider';
 import { useUnreadNotifications } from '../../src/lib/notifications';
+import { useLayout } from '../../src/lib/layout';
 import { Loading } from '../../src/components/ui';
 import { PressableScale, FadeIn } from '../../src/components/PressableScale';
 import { Icon, GAME_ICONS, GAME_COLORS } from '../../src/components/Icon';
@@ -18,6 +19,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
   const unread = useUnreadNotifications(!!user);
+  const { columns } = useLayout();
   const [games, setGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -48,7 +50,8 @@ export default function HomeScreen() {
     <FlatList
       data={games}
       keyExtractor={(g) => g.id}
-      numColumns={2}
+      key={`grid-${columns}`}
+      numColumns={columns}
       columnWrapperStyle={{ gap: 12, paddingHorizontal: 16 }}
       contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 24, gap: 12 }}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} tintColor={colors.gold} />}

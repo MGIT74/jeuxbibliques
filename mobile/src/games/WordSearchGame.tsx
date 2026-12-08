@@ -43,7 +43,7 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
   const size = difficulty === 'easy' ? 8 : difficulty === 'medium' ? 10 : 12;
   const wordCount = difficulty === 'easy' ? 4 : difficulty === 'medium' ? 6 : 8;
   const { width } = useWindowDimensions();
-  const gridPx = Math.min(width - 32, 480);
+  const gridPx = Math.min(width - 32, 600);
   const cell = Math.floor(gridPx / size);
   const boardPx = cell * size;
 

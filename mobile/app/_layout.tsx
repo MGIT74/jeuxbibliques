@@ -9,6 +9,8 @@ import { useFonts, Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-f
 import { Manrope_500Medium, Manrope_700Bold } from '@expo-google-fonts/manrope';
 import { AuthProvider, useAuth } from '../src/contexts/AuthContext';
 import { colors } from '../src/theme';
+import { CONTENT_MAX, GRID_MAX } from '../src/lib/layout';
+import { View } from 'react-native';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -52,7 +54,15 @@ export default function RootLayout() {
       <AuthProvider>
         <StatusBar style="dark" />
         <PushManager />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.parchment }, animation: 'slide_from_right' }}>
+        <Stack
+          screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.parchment }, animation: 'slide_from_right' }}
+          screenLayout={({ children, route }) => (
+            // iPad : contenu centré, plus large pour les onglets (grilles)
+            <View style={{ flex: 1, backgroundColor: colors.parchment, alignItems: 'center' }}>
+              <View style={{ flex: 1, width: '100%', maxWidth: route.name === '(tabs)' ? GRID_MAX : CONTENT_MAX }}>{children}</View>
+            </View>
+          )}
+        >
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="auth" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
           <Stack.Screen name="game/[slug]" />

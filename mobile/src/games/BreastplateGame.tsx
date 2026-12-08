@@ -136,7 +136,7 @@ const s = StyleSheet.create({
   stats: { flexDirection: 'row', justifyContent: 'space-between' },
   stat: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
   statRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  board: { backgroundColor: colors.ink, borderRadius: radius.tile, padding: 12, gap: 10, borderWidth: 2, borderColor: colors.gold },
+  board: { width: '100%', maxWidth: 520, alignSelf: 'center', backgroundColor: colors.ink, borderRadius: radius.tile, padding: 12, gap: 10, borderWidth: 2, borderColor: colors.gold },
   row: { flexDirection: 'row', gap: 10 },
   cell: { flex: 1, aspectRatio: 1, borderRadius: 16, padding: 2, borderWidth: 3, borderColor: 'transparent' },
   cellSel: { borderColor: colors.goldBright, transform: [{ scale: 0.94 }] },

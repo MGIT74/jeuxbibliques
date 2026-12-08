@@ -80,7 +80,7 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
 const s = StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  card: { width: '31%', flexGrow: 1, minHeight: 92, borderRadius: 14, padding: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
+  card: { width: '31%', maxWidth: 170, flexGrow: 1, minHeight: 92, borderRadius: 14, padding: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
   closed: { backgroundColor: colors.ink, borderColor: colors.gold },
   open: { backgroundColor: '#fff', borderColor: colors.gold },
   matched: { backgroundColor: 'rgba(63,155,110,0.18)', borderColor: colors.green },

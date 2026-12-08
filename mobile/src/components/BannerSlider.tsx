@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Linking, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
 import { api } from '../lib/api';
 import type { Banner } from '../lib/types';
@@ -8,8 +8,7 @@ import { colors } from '../theme';
 export function BannerSlider() {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [index, setIndex] = useState(0);
-  const { width } = useWindowDimensions();
-  const w = width - 32;
+  const [w, setW] = useState(0); // largeur réelle disponible (téléphone ou iPad)
   const h = Math.round(w / 3);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -33,9 +32,9 @@ export function BannerSlider() {
   }
 
   return (
-    <View style={{ marginHorizontal: 16, marginBottom: 16 }}>
+    <View style={{ marginHorizontal: 16, marginBottom: 16 }} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
       <Pressable onPress={onPress} disabled={!banner.link_url}>
-        <Image source={{ uri: banner.image_url }} style={{ width: w, height: h, borderRadius: 14 }} contentFit="cover" transition={250} />
+        <Image source={{ uri: banner.image_url }} style={{ width: '100%', height: h || 120, borderRadius: 14 }} contentFit="cover" transition={250} />
       </Pressable>
       {banners.length > 1 && (
         <View style={s.dots}>
