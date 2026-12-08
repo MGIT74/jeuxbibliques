@@ -58,7 +58,11 @@
       "typedRoutes": true
     },
     "extra": {
-      "apiUrl": "https://app.jeuxbibliques.org/api"
-    }
+      "apiUrl": "https://app.jeuxbibliques.org/api",
+      "eas": {
+        "projectId": "d1bd67cb-8975-4c21-9de4-b82c44486657"
+      }
+    },
+    "owner": "eric74"
   }
 }
