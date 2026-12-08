@@ -1,5 +1,5 @@
 // Coordonnees affichees dans la politique de confidentialite.
-// A ADAPTER : adresse email de contact reelle pour les demandes RGPD.
-export const CONTACT_EMAIL = 'contact@jeuxbibliques.org';
+// Adresse email de contact pour les demandes RGPD et le support.
+export const CONTACT_EMAIL = 'support@jeuxbibliques.org';
 export const APP_NAME = 'Jeux Bibliques';
 export const PRIVACY_UPDATED = '8 décembre 2026';
