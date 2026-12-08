@@ -2,6 +2,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { QuestionGame, QUESTION_GAME_SLUGS } from '../../src/games/QuestionGame';
+import { GameShell } from '../../src/components/GameShell';
+import { MemoryGame } from '../../src/games/MemoryGame';
+import { CharacterMatchGame } from '../../src/games/CharacterMatchGame';
+import { CompleteVerseGame } from '../../src/games/CompleteVerseGame';
+import { VerseOrderGame } from '../../src/games/VerseOrderGame';
+import { GuessWordGame } from '../../src/games/GuessWordGame';
+import { WordSearchGame } from '../../src/games/WordSearchGame';
+import { BreastplateGame } from '../../src/games/BreastplateGame';
 import { Button } from '../../src/components/ui';
 import { colors, fonts } from '../../src/theme';
 
@@ -9,6 +17,13 @@ const TITLES: Record<string, string> = {
   quiz: 'Quiz Biblique',
   'true-false': 'Vrai ou Faux',
   'who-said': 'Qui a dit ça ?',
+  memory: 'Mémoire Biblique',
+  'character-match': 'Associe le personnage',
+  'complete-verse': 'Complète le verset',
+  'verse-order': 'Remets le verset en ordre',
+  'guess-word': 'Devine le mot',
+  'word-search': 'Mots mêlés',
+  pectoral: 'Le Pectoral du Grand Prêtre',
 };
 
 export default function GameScreen() {
@@ -16,7 +31,34 @@ export default function GameScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const exit = () => router.back();
-  const supported = QUESTION_GAME_SLUGS.includes(slug);
+
+  function content() {
+    if (QUESTION_GAME_SLUGS.includes(slug)) return <QuestionGame slug={slug} onExit={exit} />;
+    switch (slug) {
+      case 'memory':
+        return <GameShell slug={slug} onExit={exit} render={(p) => <MemoryGame {...p} onExit={exit} />} />;
+      case 'character-match':
+        return <GameShell slug={slug} onExit={exit} render={(p) => <CharacterMatchGame {...p} onExit={exit} />} />;
+      case 'complete-verse':
+        return <GameShell slug={slug} onExit={exit} render={(p) => <CompleteVerseGame {...p} onExit={exit} />} />;
+      case 'verse-order':
+        return <GameShell slug={slug} onExit={exit} render={(p) => <VerseOrderGame {...p} onExit={exit} />} />;
+      case 'guess-word':
+        return <GameShell slug={slug} onExit={exit} render={(p) => <GuessWordGame {...p} onExit={exit} />} />;
+      case 'word-search':
+        return <GameShell slug={slug} onExit={exit} render={(p) => <WordSearchGame {...p} onExit={exit} />} />;
+      case 'pectoral':
+        return <GameShell slug={slug} onExit={exit} render={(p) => <BreastplateGame {...p} />} />;
+      default:
+        return (
+          <View style={s.soon}>
+            <Text style={{ fontSize: 48 }}>🚧</Text>
+            <Text style={s.soonTitle}>Jeu introuvable</Text>
+            <Button title="Retour aux jeux" onPress={exit} />
+          </View>
+        );
+    }
+  }
 
   return (
     <View style={{ flex: 1, paddingTop: insets.top }}>
@@ -25,16 +67,7 @@ export default function GameScreen() {
         <Text style={s.title} numberOfLines={1}>{TITLES[slug] ?? 'Jeu'}</Text>
         <View style={{ width: 70 }} />
       </View>
-      {supported ? (
-        <QuestionGame slug={slug} onExit={exit} />
-      ) : (
-        <View style={s.soon}>
-          <Text style={{ fontSize: 48 }}>🚧</Text>
-          <Text style={s.soonTitle}>Bientôt disponible sur mobile</Text>
-          <Text style={s.soonText}>Ce jeu arrive dans une prochaine version de l'application. En attendant, tu peux y jouer sur app.jeuxbibliques.org.</Text>
-          <Button title="Retour aux jeux" onPress={exit} />
-        </View>
-      )}
+      {content()}
     </View>
   );
 }
@@ -45,5 +78,4 @@ const s = StyleSheet.create({
   title: { fontFamily: fonts.display, fontSize: 18, color: colors.ink, flex: 1, textAlign: 'center' },
   soon: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 },
   soonTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.ink, textAlign: 'center' },
-  soonText: { fontFamily: fonts.body, fontSize: 15, color: 'rgba(26,35,51,0.7)', textAlign: 'center', lineHeight: 22 },
 });
