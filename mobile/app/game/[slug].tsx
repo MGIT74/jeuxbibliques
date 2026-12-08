@@ -11,6 +11,7 @@ import { GuessWordGame } from '../../src/games/GuessWordGame';
 import { WordSearchGame } from '../../src/games/WordSearchGame';
 import { BreastplateGame } from '../../src/games/BreastplateGame';
 import { Button } from '../../src/components/ui';
+import { Icon } from '../../src/components/Icon';
 import { colors, fonts } from '../../src/theme';
 
 const TITLES: Record<string, string> = {
@@ -52,7 +53,7 @@ export default function GameScreen() {
       default:
         return (
           <View style={s.soon}>
-            <Text style={{ fontSize: 48 }}>🚧</Text>
+            <Icon name="alert-circle-outline" size={52} color={colors.goldDim} />
             <Text style={s.soonTitle}>Jeu introuvable</Text>
             <Button title="Retour aux jeux" onPress={exit} />
           </View>
@@ -63,9 +64,9 @@ export default function GameScreen() {
   return (
     <View style={{ flex: 1, paddingTop: insets.top }}>
       <View style={s.bar}>
-        <Pressable onPress={exit} hitSlop={12}><Text style={s.back}>‹ Retour</Text></Pressable>
+        <Pressable onPress={exit} hitSlop={12} style={s.backBtn}><Icon name="chevron-back" size={22} color={colors.goldDim} /><Text style={s.back}>Retour</Text></Pressable>
         <Text style={s.title} numberOfLines={1}>{TITLES[slug] ?? 'Jeu'}</Text>
-        <View style={{ width: 70 }} />
+        <View style={{ width: 80 }} />
       </View>
       {content()}
     </View>
@@ -74,7 +75,8 @@ export default function GameScreen() {
 
 const s = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10 },
-  back: { fontFamily: fonts.bodyBold, color: colors.goldDim, fontSize: 16, width: 70 },
+  backBtn: { flexDirection: 'row', alignItems: 'center', width: 80 },
+  back: { fontFamily: fonts.bodyBold, color: colors.goldDim, fontSize: 16 },
   title: { fontFamily: fonts.display, fontSize: 18, color: colors.ink, flex: 1, textAlign: 'center' },
   soon: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 },
   soonTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.ink, textAlign: 'center' },

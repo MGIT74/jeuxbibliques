@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import type { Card, Difficulty } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from './ui';
+import { Icon } from './Icon';
 import { colors, fonts } from '../theme';
 
 const LEVELS: { key: Difficulty; label: string }[] = [
@@ -71,11 +72,13 @@ export function GameShell({
     const pct = Math.round((result.score / result.max) * 100);
     return (
       <View style={s.center}>
-        <Text style={{ fontSize: 56 }}>{pct >= 70 ? '🏆' : pct >= 40 ? '👏' : '📖'}</Text>
+        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
+          <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
+        </View>
         <Text style={s.h2}>{result.score} / {result.max}</Text>
         <Text style={s.body}>{pct}% de réussite</Text>
         {unlocked.map((c) => (
-          <Text key={c.id} style={s.unlock}>🃏 Nouvelle carte débloquée : {c.name}</Text>
+          <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
         ))}
         <Button title="Rejouer" onPress={() => { setResult(null); setUnlocked([]); setRunKey((k) => k + 1); }} style={{ alignSelf: 'stretch' }} />
         {!skipDifficulty && <Button title="Changer de niveau" variant="ghost" onPress={() => { setResult(null); setUnlocked([]); setDifficulty(null); }} style={{ alignSelf: 'stretch' }} />}

@@ -8,6 +8,7 @@ import type { Game } from '../../src/lib/types';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { BannerSlider } from '../../src/components/BannerSlider';
 import { Loading } from '../../src/components/ui';
+import { Icon, GAME_ICONS, GAME_COLORS } from '../../src/components/Icon';
 import { colors, fonts, radius } from '../../src/theme';
 
 export default function HomeScreen() {
@@ -53,19 +54,20 @@ export default function HomeScreen() {
           <View style={s.header}>
             <View style={{ flex: 1 }}>
               <Text style={s.title}>Jeux Bibliques</Text>
-              <Text style={s.subtitle}>{user ? `Shalom, ${user.username ?? ''} 👋` : 'Étudie la Bible en jouant'}</Text>
+              <Text style={s.subtitle}>{user ? `Shalom, ${user.username ?? ''}` : 'Étudie la Bible en jouant'}</Text>
             </View>
             {user && (
               <View style={s.stats}>
-                <Text style={s.stat}>🏆 {user.total_points}</Text>
-                <Text style={s.stat}>❤️ {user.hearts}</Text>
+                <View style={s.statRow}><Icon name="trophy" size={15} color={colors.goldDim} /><Text style={s.stat}>{user.total_points}</Text></View>
+                <View style={s.statRow}><Icon name="heart" size={15} color={colors.coral} /><Text style={s.stat}>{user.hearts}</Text></View>
               </View>
             )}
           </View>
           <BannerSlider />
           {!user && (
             <Pressable onPress={() => router.push('/auth')} style={s.invite}>
-              <Text style={s.inviteText}>Crée ton compte pour jouer gratuitement à vie ✨</Text>
+              <Icon name="sparkles" size={18} color={colors.goldBright} />
+              <Text style={s.inviteText}>Crée ton compte pour jouer gratuitement à vie</Text>
             </Pressable>
           )}
           {error && <Text style={s.error}>{error} Tire vers le bas pour réessayer.</Text>}
@@ -76,7 +78,11 @@ export default function HomeScreen() {
           {item.cover_image_url ? (
             <Image source={{ uri: item.cover_image_url }} style={s.cover} contentFit="cover" />
           ) : (
-            <View style={[s.cover, s.coverFallback]}><Text style={{ fontSize: 40 }}>📖</Text></View>
+            <View style={[s.cover, s.coverFallback, { backgroundColor: (GAME_COLORS[item.color ?? ''] ?? colors.lapis) + '22' }]}>
+              <View style={[s.seal, { backgroundColor: GAME_COLORS[item.color ?? ''] ?? colors.lapis }]}>
+                <Icon name={GAME_ICONS[item.icon ?? ''] ?? 'book'} size={34} color="#fff" />
+              </View>
+            </View>
           )}
           <Text style={s.tileName} numberOfLines={2}>{item.name}</Text>
         </Pressable>
@@ -89,9 +95,11 @@ const s = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 12 },
   title: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink },
   subtitle: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.65)', marginTop: 2 },
-  stats: { alignItems: 'flex-end', gap: 2 },
+  stats: { alignItems: 'flex-end', gap: 4 },
+  statRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  seal: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(212,165,55,0.6)' },
   stat: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.goldDim },
-  invite: { marginHorizontal: 16, marginBottom: 16, backgroundColor: colors.ink, borderRadius: 14, padding: 14 },
+  invite: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginHorizontal: 16, marginBottom: 16, backgroundColor: colors.ink, borderRadius: 14, padding: 14 },
   inviteText: { color: colors.goldBright, fontFamily: fonts.bodyBold, textAlign: 'center' },
   error: { color: colors.red, fontFamily: fonts.body, marginHorizontal: 16, marginBottom: 12 },
   tile: {

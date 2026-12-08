@@ -7,6 +7,7 @@ import { api } from '../../src/lib/api';
 import type { Card as CardT } from '../../src/lib/types';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { Button, Loading } from '../../src/components/ui';
+import { Icon } from '../../src/components/Icon';
 import { colors, fonts, radius } from '../../src/theme';
 
 export default function CardsScreen() {
@@ -61,7 +62,7 @@ export default function CardsScreen() {
             ) : (
               <View style={[s.img, { backgroundColor: colors.parchmentDim }]} />
             )}
-            {!owned && <Text style={s.lock}>🔒</Text>}
+            {!owned && <View style={s.lock}><Icon name="lock-closed" size={30} color={colors.goldDim} /></View>}
             <Text style={s.name} numberOfLines={2}>{owned ? item.name : '???'}</Text>
             <Text style={s.threshold}>{owned ? 'Débloquée' : `${item.points_threshold} points`}</Text>
           </View>
@@ -76,7 +77,7 @@ const s = StyleSheet.create({
   sub: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.65)', marginTop: 2 },
   card: { flex: 1, backgroundColor: '#fff', borderRadius: radius.tile, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(212,165,55,0.25)' },
   img: { width: '100%', aspectRatio: 0.75 },
-  lock: { position: 'absolute', top: '30%', alignSelf: 'center', fontSize: 36 },
+  lock: { position: 'absolute', top: '30%', alignSelf: 'center' },
   name: { fontFamily: fonts.display, fontSize: 14, color: colors.ink, paddingHorizontal: 10, paddingTop: 8 },
   threshold: { fontFamily: fonts.body, fontSize: 12, color: colors.goldDim, paddingHorizontal: 10, paddingBottom: 10, paddingTop: 2 },
 });

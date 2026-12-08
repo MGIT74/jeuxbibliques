@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { shuffle } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { Button } from '../components/ui';
+import { Icon } from '../components/Icon';
 import { colors, fonts, radius } from '../theme';
 
 interface Stone { id: string; name: string; tribe: string; description: string; from: string; to: string }
@@ -78,11 +79,11 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
         </Text>
       </View>
       <View style={s.stats}>
-        <Text style={s.stat}>⏱ {fmt(seconds)}</Text>
-        <Text style={s.stat}>🔄 {moves} déplacements</Text>
-        <Text style={s.stat}>✨ {correct}/12</Text>
+        <View style={s.statRow}><Icon name="time-outline" size={15} color={colors.goldDim} /><Text style={s.stat}>{fmt(seconds)}</Text></View>
+        <View style={s.statRow}><Icon name="swap-horizontal" size={15} color={colors.goldDim} /><Text style={s.stat}>{moves} déplacements</Text></View>
+        <View style={s.statRow}><Icon name="sparkles" size={15} color={colors.goldDim} /><Text style={s.stat}>{correct}/12</Text></View>
       </View>
-      <Button title={discovery ? 'Quitter le mode découverte' : '📖 Mode découverte (fiches des pierres)'} variant="ghost" onPress={() => { setDiscovery((d) => !d); setSelected(null); }} />
+      <Button title={discovery ? 'Quitter le mode découverte' : 'Mode découverte (fiches des pierres)'} variant="ghost" onPress={() => { setDiscovery((d) => !d); setSelected(null); }} />
       <View style={s.board}>
         {rows.map((r) => (
           <View key={r} style={s.row}>
@@ -95,7 +96,7 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
                   <LinearGradient colors={[st.from, st.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.stone}>
                     <View style={s.shine} />
                     {(difficulty === 'easy' || discovery) && <Text style={s.tribe}>{st.tribe}</Text>}
-                    {ok && <Text style={s.spark}>✨</Text>}
+                    {ok && <View style={s.spark}><Icon name="sparkles" size={14} color="#fff" /></View>}
                   </LinearGradient>
                 </Pressable>
               );
@@ -103,7 +104,7 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
           </View>
         ))}
       </View>
-      {won && <Text style={s.win}>🎉 Pectoral reconstitué en {moves} déplacements, {fmt(seconds)} !</Text>}
+      {won && <Text style={s.win}>Pectoral reconstitué en {moves} déplacements, {fmt(seconds)} !</Text>}
       {!discovery && !won && (
         <Button title="Recommencer" variant="ghost" onPress={() => { setBoard(newBoard()); setSelected(null); setMoves(0); setSeconds(0); startedAt.current = Date.now(); }} />
       )}
@@ -127,6 +128,7 @@ const s = StyleSheet.create({
   introText: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.75)', lineHeight: 20 },
   stats: { flexDirection: 'row', justifyContent: 'space-between' },
   stat: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
+  statRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   board: { backgroundColor: colors.ink, borderRadius: radius.tile, padding: 12, gap: 10, borderWidth: 2, borderColor: colors.gold },
   row: { flexDirection: 'row', gap: 10 },
   cell: { flex: 1, aspectRatio: 1, borderRadius: 16, padding: 2, borderWidth: 3, borderColor: 'transparent' },
@@ -135,7 +137,7 @@ const s = StyleSheet.create({
   stone: { flex: 1, borderRadius: 13, alignItems: 'center', justifyContent: 'flex-end', padding: 4 },
   shine: { position: 'absolute', top: 6, left: 6, width: '35%', height: '22%', borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.45)' },
   tribe: { fontFamily: fonts.bodyBold, fontSize: 11, color: '#fff', textShadowColor: 'rgba(0,0,0,0.7)', textShadowRadius: 3 },
-  spark: { position: 'absolute', top: 4, right: 6, fontSize: 14 },
+  spark: { position: 'absolute', top: 4, right: 6 },
   win: { fontFamily: fonts.displayBold, fontSize: 18, color: colors.green, textAlign: 'center' },
   modalBg: { flex: 1, backgroundColor: 'rgba(16,23,37,0.7)', alignItems: 'center', justifyContent: 'center', padding: 24 },
   modal: { backgroundColor: colors.parchment, borderRadius: radius.tile, padding: 20, width: '100%' },

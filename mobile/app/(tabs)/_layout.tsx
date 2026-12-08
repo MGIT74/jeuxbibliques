@@ -1,9 +1,10 @@
 import { Tabs } from 'expo-router';
-import { Text } from 'react-native';
+import type { ColorValue } from 'react-native';
+import { Icon, IconName } from '../../src/components/Icon';
 import { colors, fonts } from '../../src/theme';
 
-const icon = (emoji: string) => ({ focused }: { focused: boolean }) => (
-  <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.5 }}>{emoji}</Text>
+const icon = (name: IconName, outline: IconName) => ({ focused, color }: { focused: boolean; color: ColorValue }) => (
+  <Icon name={focused ? name : outline} size={24} color={String(color)} />
 );
 
 export default function TabsLayout() {
@@ -17,9 +18,9 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: colors.parchment, borderTopColor: 'rgba(212,165,55,0.3)' },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Jeux', tabBarIcon: icon('🎮') }} />
-      <Tabs.Screen name="cards" options={{ title: 'Cartes', tabBarIcon: icon('🃏') }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profil', tabBarIcon: icon('👤') }} />
+      <Tabs.Screen name="index" options={{ title: 'Jeux', tabBarIcon: icon('game-controller', 'game-controller-outline') }} />
+      <Tabs.Screen name="cards" options={{ title: 'Cartes', tabBarIcon: icon('albums', 'albums-outline') }} />
+      <Tabs.Screen name="profile" options={{ title: 'Profil', tabBarIcon: icon('person-circle', 'person-circle-outline') }} />
     </Tabs>
   );
 }

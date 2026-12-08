@@ -5,6 +5,7 @@ import { useFetch, shuffle, stripAccents } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { Button, Loading } from '../components/ui';
+import { Icon } from '../components/Icon';
 import { GameMessage } from '../components/GameShell';
 import { colors, fonts, radius } from '../theme';
 
@@ -90,13 +91,13 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
             );
           })}
         </View>
-        {showHint && current.hint ? <Text style={s.hint}>💡 {current.hint}</Text> : null}
+        {showHint && current.hint ? <Text style={s.hint}><Icon name="bulb" size={14} color={colors.goldBright} /> {current.hint}</Text> : null}
       </View>
       <View style={s.actions}>
         {!showHint && current.hint ? <Button title="Indice" variant="ghost" onPress={() => setShowHint(true)} style={{ flex: 1 }} /> : null}
-        {user ? <Button title={`❤️ Révéler (${user.hearts})`} variant="ghost" onPress={useHeart} disabled={user.hearts <= 0 || !!over} loading={usingHeart} style={{ flex: 1 }} /> : null}
+        {user ? <Button title={`Révéler une lettre (${user.hearts} ♥)`} variant="ghost" onPress={useHeart} disabled={user.hearts <= 0 || !!over} loading={usingHeart} style={{ flex: 1 }} /> : null}
       </View>
-      {over && <Text style={[s.result, { color: over === 'won' ? colors.green : colors.red }]}>{over === 'won' ? 'Bravo ! 🎉' : `Perdu… c'était « ${current.word} »`}</Text>}
+      {over && <Text style={[s.result, { color: over === 'won' ? colors.green : colors.red }]}>{over === 'won' ? 'Bravo !' : `Perdu… c'était « ${current.word} »`}</Text>}
       <View style={s.keys}>
         {ALPHABET.map((l) => {
           const used = guessed.has(l);

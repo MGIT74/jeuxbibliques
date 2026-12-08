@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { Button, Card } from '../../src/components/ui';
+import { Icon } from '../../src/components/Icon';
 import { colors, fonts } from '../../src/theme';
 
 export default function ProfileScreen() {
@@ -22,8 +23,8 @@ export default function ProfileScreen() {
             <Text style={s.name}>{user.username}</Text>
             <Text style={s.email}>{user.email}</Text>
             <View style={s.row}>
-              <View style={s.stat}><Text style={s.statValue}>🏆 {user.total_points}</Text><Text style={s.statLabel}>Points</Text></View>
-              <View style={s.stat}><Text style={s.statValue}>❤️ {user.hearts}</Text><Text style={s.statLabel}>Cœurs</Text></View>
+              <View style={s.stat}><Icon name="trophy" size={22} color={colors.goldDim} /><Text style={s.statValue}>{user.total_points}</Text><Text style={s.statLabel}>Points</Text></View>
+              <View style={s.stat}><Icon name="heart" size={22} color={colors.coral} /><Text style={s.statValue}>{user.hearts}</Text><Text style={s.statLabel}>Cœurs</Text></View>
             </View>
           </Card>
           <Button
@@ -37,7 +38,7 @@ export default function ProfileScreen() {
         </>
       ) : (
         <Card>
-          <Text style={s.name}>Bienvenue 👋</Text>
+          <Text style={s.name}>Bienvenue</Text>
           <Text style={s.email}>Crée ton compte pour jouer gratuitement à vie, sauvegarder ta progression et débloquer des cartes.</Text>
           <Button title="Se connecter / S'inscrire" onPress={() => router.push('/auth')} style={{ marginTop: 16 }} />
         </Card>

@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import type { Card, Difficulty, QuizQuestion } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { Button, Loading } from '../components/ui';
+import { Icon } from '../components/Icon';
 import { colors, fonts, radius } from '../theme';
 
 const GAME_TYPE: Record<string, string> = {
@@ -125,11 +126,13 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     const pct = Math.round((score / questions.length) * 100);
     return (
       <View style={s.center}>
-        <Text style={{ fontSize: 56 }}>{pct >= 70 ? '🏆' : pct >= 40 ? '👏' : '📖'}</Text>
+        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
+          <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
+        </View>
         <Text style={s.h2}>{score} / {questions.length}</Text>
         <Text style={s.body}>{pct}% de réussite</Text>
         {unlocked.map((c) => (
-          <Text key={c.id} style={s.unlock}>🃏 Nouvelle carte débloquée : {c.name}</Text>
+          <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
         ))}
         <Button title="Rejouer" onPress={() => start(difficulty)} style={{ alignSelf: 'stretch' }} />
         <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
@@ -156,7 +159,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
           </Pressable>
         );
       })}
-      {selected !== null && current.explanation ? <Text style={s.explanation}>💡 {current.explanation}</Text> : null}
+      {selected !== null && current.explanation ? <Text style={s.explanation}><Icon name="bulb" size={14} color={colors.goldDim} /> {current.explanation}</Text> : null}
     </ScrollView>
   );
 }
