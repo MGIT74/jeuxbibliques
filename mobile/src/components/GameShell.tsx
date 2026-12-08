@@ -1,10 +1,12 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
+import { Confetti } from './Confetti';
 import { StyleSheet, Text, View } from 'react-native';
 import { api } from '../lib/api';
 import type { Card, Difficulty } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from './ui';
 import { Icon } from './Icon';
+import { tap } from '../lib/feedback';
 import { colors, fonts } from '../theme';
 
 const LEVELS: { key: Difficulty; label: string }[] = [
@@ -44,6 +46,7 @@ export function GameShell({
     if (saved.current) return;
     saved.current = true;
     setResult({ score, max });
+    if (score / max >= 0.5) tap('success');
     try {
       const res = await api.post<{ newly_unlocked_cards?: Card[] }>('/scores', {
         game_slug: slug,
@@ -70,12 +73,15 @@ export function GameShell({
 
   if (result) {
     const pct = Math.round((result.score / result.max) * 100);
+    const victory = pct >= 50;
     return (
+      <View style={{ flex: 1 }}>
       <View style={s.center}>
         <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
           <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
         </View>
         <Text style={s.h2}>{result.score} / {result.max}</Text>
+        {victory && <Text style={s.victory}>Victoire !</Text>}
         <Text style={s.body}>{pct}% de réussite</Text>
         {unlocked.map((c) => (
           <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
@@ -83,6 +89,8 @@ export function GameShell({
         <Button title="Rejouer" onPress={() => { setResult(null); setUnlocked([]); setRunKey((k) => k + 1); }} style={{ alignSelf: 'stretch' }} />
         {!skipDifficulty && <Button title="Changer de niveau" variant="ghost" onPress={() => { setResult(null); setUnlocked([]); setDifficulty(null); }} style={{ alignSelf: 'stretch' }} />}
         <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
+      </View>
+      {victory && <Confetti />}
       </View>
     );
   }
@@ -103,5 +111,6 @@ const s = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 14 },
   h2: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink, textAlign: 'center' },
   body: { fontFamily: fonts.body, fontSize: 16, color: 'rgba(26,35,51,0.7)', textAlign: 'center' },
+  victory: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.goldDim, textAlign: 'center' },
   unlock: { fontFamily: fonts.bodyBold, color: colors.goldDim, textAlign: 'center' },
 });

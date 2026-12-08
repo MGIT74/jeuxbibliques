@@ -6,6 +6,8 @@ import { shuffle } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { Button } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { Confetti } from '../components/Confetti';
+import { tap } from '../lib/feedback';
 import { colors, fonts, radius } from '../theme';
 
 interface Stone { id: string; name: string; tribe: string; description: string; from: string; to: string }
@@ -67,12 +69,14 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
     setMoves((m) => m + 1);
     if (next.every((id, k) => id === SOLVED[k])) {
       setWon(true);
-      setTimeout(() => onFinish(12, 12), 1200);
+      tap('success');
+      setTimeout(() => onFinish(12, 12), 2600);
     }
   }
 
   const rows = [0, 1, 2, 3];
   return (
+    <View style={{ flex: 1 }}>
     <ScrollView contentContainerStyle={{ padding: 16, gap: 14 }}>
       <View style={s.intro}>
         <Text style={s.introText}>
@@ -121,6 +125,8 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
         </PressableScale>
       </Modal>
     </ScrollView>
+    {won && <Confetti />}
+    </View>
   );
 }
 

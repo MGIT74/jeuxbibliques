@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Confetti } from '../components/Confetti';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { api } from '../lib/api';
@@ -68,6 +69,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
 
   async function finish(finalScore: number) {
     setDone(true);
+    if (finalScore / questions.length >= 0.5) setTimeout(() => tap('success'), 300);
     try {
       const res = await api.post<{ newly_unlocked_cards?: Card[] }>('/scores', {
         game_slug: slug,
@@ -127,18 +129,23 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   // 3) fin de partie
   if (done) {
     const pct = Math.round((score / questions.length) * 100);
+    const victory = pct >= 50;
     return (
+      <View style={{ flex: 1 }}>
       <View style={s.center}>
         <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
           <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
         </View>
         <Text style={s.h2}>{score} / {questions.length}</Text>
+        {victory && <Text style={s.victory}>Victoire !</Text>}
         <Text style={s.body}>{pct}% de réussite</Text>
         {unlocked.map((c) => (
           <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
         ))}
         <Button title="Rejouer" onPress={() => start(difficulty)} style={{ alignSelf: 'stretch' }} />
         <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
+      </View>
+      {victory && <Confetti />}
       </View>
     );
   }
@@ -171,6 +178,7 @@ const s = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 14 },
   h2: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink, textAlign: 'center' },
   body: { fontFamily: fonts.body, fontSize: 16, color: 'rgba(26,35,51,0.7)', textAlign: 'center' },
+  victory: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.goldDim, textAlign: 'center' },
   unlock: { fontFamily: fonts.bodyBold, color: colors.goldDim, textAlign: 'center' },
   progress: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
   questionBox: { backgroundColor: colors.ink, borderRadius: radius.tile, padding: 20 },
