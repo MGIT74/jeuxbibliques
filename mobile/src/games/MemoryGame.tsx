@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PressableScale } from '../components/PressableScale';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFetch, shuffle } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { Loading } from '../components/ui';
 import { GameMessage } from '../components/GameShell';
+import { tap } from '../lib/feedback';
 import { colors, fonts } from '../theme';
 
 interface Word { id: string; word: string; hint: string | null; category: string | null }
@@ -47,6 +49,7 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
       setLocked(true);
       const [a, b] = next.map((id) => cards.find((c) => c.id === id)!);
       if (a.pairId === b.pairId) {
+        tap('success');
         setTimeout(() => { setMatched((m) => new Set(m).add(a.pairId)); setFlipped([]); setLocked(false); }, 400);
       } else {
         setTimeout(() => { setFlipped([]); setLocked(false); }, 1000);
@@ -61,12 +64,12 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
         {cards.map((c) => {
           const open = flipped.includes(c.id) || matched.has(c.pairId);
           return (
-            <Pressable key={c.id} onPress={() => press(c)} style={[s.card, open ? (matched.has(c.pairId) ? s.matched : s.open) : s.closed]}>
+            <PressableScale key={c.id} onPress={() => press(c)} style={[s.card, open ? (matched.has(c.pairId) ? s.matched : s.open) : s.closed]}>
               <Text style={[s.cardText, open ? { color: colors.ink } : { color: colors.goldBright, fontSize: 28 }]} numberOfLines={5}>
                 {open ? c.content : '✦'}
               </Text>
               {open && <Text style={s.tag}>{c.type === 'word' ? 'MOT' : 'INDICE'}</Text>}
-            </Pressable>
+            </PressableScale>
           );
         })}
       </View>

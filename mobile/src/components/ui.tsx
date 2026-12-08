@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { PressableScale } from './PressableScale';
 import { colors, fonts, radius } from '../theme';
 
 export function Button({
@@ -10,14 +11,13 @@ export function Button({
 }) {
   const isPrimary = variant === 'primary';
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={disabled || loading}
-      style={({ pressed }) => [
+      style={[
         s.button,
         isPrimary ? s.primary : s.ghost,
         (disabled || loading) && { opacity: 0.55 },
-        pressed && { transform: [{ scale: 0.98 }] },
         style,
       ]}
     >
@@ -26,7 +26,7 @@ export function Button({
       ) : (
         <Text style={[s.buttonText, { color: isPrimary ? colors.ink : colors.goldDim }]}>{title}</Text>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 

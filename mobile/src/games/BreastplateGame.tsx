@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PressableScale } from '../components/PressableScale';
+import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { shuffle } from '../lib/game';
 import type { Difficulty } from '../lib/types';
@@ -92,13 +93,13 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
               const st = byId(board[i]);
               const ok = board[i] === SOLVED[i];
               return (
-                <Pressable key={i} onPress={() => press(i)} style={[s.cell, selected === i && s.cellSel, ok && s.cellOk]}>
+                <PressableScale key={i} onPress={() => press(i)} style={[s.cell, selected === i && s.cellSel, ok && s.cellOk]}>
                   <LinearGradient colors={[st.from, st.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.stone}>
                     <View style={s.shine} />
                     {(difficulty === 'easy' || discovery) && <Text style={s.tribe}>{st.tribe}</Text>}
                     {ok && <View style={s.spark}><Icon name="sparkles" size={14} color="#fff" /></View>}
                   </LinearGradient>
-                </Pressable>
+                </PressableScale>
               );
             })}
           </View>
@@ -109,7 +110,7 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
         <Button title="Recommencer" variant="ghost" onPress={() => { setBoard(newBoard()); setSelected(null); setMoves(0); setSeconds(0); startedAt.current = Date.now(); }} />
       )}
       <Modal visible={!!info} transparent animationType="fade" onRequestClose={() => setInfo(null)}>
-        <Pressable style={s.modalBg} onPress={() => setInfo(null)}>
+        <PressableScale style={s.modalBg} onPress={() => setInfo(null)} scaleTo={1} haptic={false}>
           {info && (
             <View style={s.modal}>
               <Text style={s.modalTitle}>{info.name} — {info.tribe}</Text>
@@ -117,7 +118,7 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
               <Button title="Fermer" onPress={() => setInfo(null)} style={{ marginTop: 14 }} />
             </View>
           )}
-        </Pressable>
+        </PressableScale>
       </Modal>
     </ScrollView>
   );

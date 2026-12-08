@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { PressableScale } from '../../src/components/PressableScale';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { QuestionGame, QUESTION_GAME_SLUGS } from '../../src/games/QuestionGame';
@@ -64,7 +65,7 @@ export default function GameScreen() {
   return (
     <View style={{ flex: 1, paddingTop: insets.top }}>
       <View style={s.bar}>
-        <Pressable onPress={exit} hitSlop={12} style={s.backBtn}><Icon name="chevron-back" size={22} color={colors.goldDim} /><Text style={s.back}>Retour</Text></Pressable>
+        <PressableScale onPress={exit} hitSlop={12} style={s.backBtn}><Icon name="chevron-back" size={22} color={colors.goldDim} /><Text style={s.back}>Retour</Text></PressableScale>
         <Text style={s.title} numberOfLines={1}>{TITLES[slug] ?? 'Jeu'}</Text>
         <View style={{ width: 80 }} />
       </View>

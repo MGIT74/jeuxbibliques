@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PressableScale } from '../components/PressableScale';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { api } from '../lib/api';
 import { useFetch, shuffle, stripAccents } from '../lib/game';
 import type { Difficulty } from '../lib/types';
@@ -103,10 +104,10 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
           const used = guessed.has(l);
           const good = used && target.includes(l);
           return (
-            <Pressable key={l} onPress={() => guess(l)} disabled={used || !!over}
+            <PressableScale key={l} onPress={() => guess(l)} disabled={used || !!over}
               style={[s.key, used && (good ? s.keyGood : s.keyBad)]}>
               <Text style={s.keyText}>{l}</Text>
-            </Pressable>
+            </PressableScale>
           );
         })}
       </View>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { PressableScale } from '../src/components/PressableScale';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../src/contexts/AuthContext';
 import { Button } from '../src/components/ui';
@@ -51,11 +52,11 @@ export default function AuthScreen() {
 
         <Button title={mode === 'login' ? 'Se connecter' : "S'inscrire"} onPress={submit} loading={loading} style={{ marginTop: 8 }} />
 
-        <Pressable onPress={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null); }} style={{ marginTop: 20 }}>
+        <PressableScale onPress={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null); }} style={{ marginTop: 20 }}>
           <Text style={s.switch}>
             {mode === 'login' ? "Pas encore de compte ? S'inscrire" : 'Déjà un compte ? Se connecter'}
           </Text>
-        </Pressable>
+        </PressableScale>
       </ScrollView>
     </KeyboardAvoidingView>
   );

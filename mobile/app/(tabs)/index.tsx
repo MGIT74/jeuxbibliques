@@ -8,6 +8,7 @@ import type { Game } from '../../src/lib/types';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { BannerSlider } from '../../src/components/BannerSlider';
 import { Loading } from '../../src/components/ui';
+import { PressableScale, FadeIn } from '../../src/components/PressableScale';
 import { Icon, GAME_ICONS, GAME_COLORS } from '../../src/components/Icon';
 import { colors, fonts, radius } from '../../src/theme';
 
@@ -65,16 +66,17 @@ export default function HomeScreen() {
           </View>
           <BannerSlider />
           {!user && (
-            <Pressable onPress={() => router.push('/auth')} style={s.invite}>
+            <PressableScale onPress={() => router.push('/auth')} style={s.invite}>
               <Icon name="sparkles" size={18} color={colors.goldBright} />
               <Text style={s.inviteText}>Crée ton compte pour jouer gratuitement à vie</Text>
-            </Pressable>
+            </PressableScale>
           )}
           {error && <Text style={s.error}>{error} Tire vers le bas pour réessayer.</Text>}
         </View>
       }
-      renderItem={({ item }) => (
-        <Pressable onPress={() => openGame(item)} style={({ pressed }) => [s.tile, pressed && { transform: [{ scale: 0.97 }] }]}>
+      renderItem={({ item, index }) => (
+        <FadeIn delay={index * 60} style={{ flex: 1 }}>
+        <PressableScale onPress={() => openGame(item)} style={s.tile} scaleTo={0.93}>
           {item.cover_image_url ? (
             <Image source={{ uri: item.cover_image_url }} style={s.cover} contentFit="cover" />
           ) : (
@@ -85,7 +87,8 @@ export default function HomeScreen() {
             </View>
           )}
           <Text style={s.tileName} numberOfLines={2}>{item.name}</Text>
-        </Pressable>
+        </PressableScale>
+        </FadeIn>
       )}
     />
   );

@@ -8,6 +8,7 @@ import type { Card as CardT } from '../../src/lib/types';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { Button, Loading } from '../../src/components/ui';
 import { Icon } from '../../src/components/Icon';
+import { FadeIn } from '../../src/components/PressableScale';
 import { colors, fonts, radius } from '../../src/theme';
 
 export default function CardsScreen() {
@@ -53,9 +54,10 @@ export default function CardsScreen() {
           )}
         </View>
       }
-      renderItem={({ item }) => {
+      renderItem={({ item, index }) => {
         const owned = mine.has(item.id);
         return (
+          <FadeIn delay={index * 50} style={{ flex: 1 }}>
           <View style={s.card}>
             {item.image_url ? (
               <Image source={{ uri: item.image_url }} style={[s.img, !owned && { opacity: 0.15 }]} contentFit="cover" />
@@ -66,6 +68,7 @@ export default function CardsScreen() {
             <Text style={s.name} numberOfLines={2}>{owned ? item.name : '???'}</Text>
             <Text style={s.threshold}>{owned ? 'Débloquée' : `${item.points_threshold} points`}</Text>
           </View>
+          </FadeIn>
         );
       }}
     />

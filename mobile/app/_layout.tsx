@@ -23,9 +23,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AuthProvider>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.parchment } }}>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.parchment }, animation: 'slide_from_right' }}>
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="auth" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="auth" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
           <Stack.Screen name="game/[slug]" />
         </Stack>
       </AuthProvider>

@@ -1,17 +1,50 @@
+import { useEffect, useRef } from 'react';
+import { Animated, ColorValue } from 'react-native';
 import { Tabs } from 'expo-router';
-import type { ColorValue } from 'react-native';
 import { Icon, IconName } from '../../src/components/Icon';
+import { tap } from '../../src/lib/feedback';
 import { colors, fonts } from '../../src/theme';
 
+// Icône du menu qui rebondit et grossit quand l'onglet devient actif
+function TabIcon({ focused, color, name, outline }: { focused: boolean; color: ColorValue; name: IconName; outline: IconName }) {
+  const scale = useRef(new Animated.Value(focused ? 1.15 : 1)).current;
+  const lift = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (focused) {
+      Animated.parallel([
+        Animated.sequence([
+          Animated.spring(scale, { toValue: 1.35, useNativeDriver: true, speed: 30, bounciness: 0 }),
+          Animated.spring(scale, { toValue: 1.15, useNativeDriver: true, speed: 14, bounciness: 14 }),
+        ]),
+        Animated.sequence([
+          Animated.timing(lift, { toValue: -6, duration: 120, useNativeDriver: true }),
+          Animated.spring(lift, { toValue: 0, useNativeDriver: true, speed: 12, bounciness: 12 }),
+        ]),
+      ]).start();
+    } else {
+      Animated.spring(scale, { toValue: 1, useNativeDriver: true }).start();
+    }
+  }, [focused, scale, lift]);
+
+  return (
+    <Animated.View style={{ transform: [{ scale }, { translateY: lift }] }}>
+      <Icon name={focused ? name : outline} size={24} color={String(color)} />
+    </Animated.View>
+  );
+}
+
 const icon = (name: IconName, outline: IconName) => ({ focused, color }: { focused: boolean; color: ColorValue }) => (
-  <Icon name={focused ? name : outline} size={24} color={String(color)} />
+  <TabIcon focused={focused} color={color} name={name} outline={outline} />
 );
 
 export default function TabsLayout() {
   return (
     <Tabs
+      screenListeners={{ tabPress: () => tap('light') }}
       screenOptions={{
         headerShown: false,
+        animation: 'shift',
         tabBarActiveTintColor: colors.goldDim,
         tabBarInactiveTintColor: 'rgba(26,35,51,0.55)',
         tabBarLabelStyle: { fontFamily: fonts.bodyBold, fontSize: 11 },

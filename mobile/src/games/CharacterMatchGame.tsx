@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PressableScale } from '../components/PressableScale';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFetch, shuffle } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { Button, Loading } from '../components/ui';
@@ -44,7 +45,7 @@ export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficult
         const story = chosen[i.id];
         const correct = checked ? story === i.story_title : null;
         return (
-          <Pressable
+          <PressableScale
             key={i.id}
             onPress={() => { if (checked) return; if (story) setChosen((c) => { const n = { ...c }; delete n[i.id]; return n; }); else setActive(i.id); }}
             style={[s.row, active === i.id && s.active, correct === true && s.ok, correct === false && s.ko]}
@@ -52,15 +53,15 @@ export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficult
             <Text style={s.name}>{i.name}{i.book ? ` (${i.book})` : ''}</Text>
             <Text style={s.story}>{story ?? (active === i.id ? 'Choisis une histoire…' : '—')}</Text>
             {correct === false && <Text style={s.answer}>✔ {i.story_title}</Text>}
-          </Pressable>
+          </PressableScale>
         );
       })}
       <Text style={[s.info, { marginTop: 8 }]}>Histoires</Text>
       <View style={{ gap: 8 }}>
         {available.map((st) => (
-          <Pressable key={st} onPress={() => pickStory(st)} style={[s.story2, !active && { opacity: 0.6 }]}>
+          <PressableScale key={st} onPress={() => pickStory(st)} style={[s.story2, !active && { opacity: 0.6 }]}>
             <Text style={s.story2Text}>{st}</Text>
-          </Pressable>
+          </PressableScale>
         ))}
       </View>
       {allChosen && !checked && <Button title="Vérifier mes réponses" onPress={check} style={{ marginTop: 8 }} />}

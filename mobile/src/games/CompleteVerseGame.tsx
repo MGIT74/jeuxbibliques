@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PressableScale } from '../components/PressableScale';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFetch, shuffle } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { Button, Loading } from '../components/ui';
@@ -71,11 +72,11 @@ export function CompleteVerseGame({ difficulty, onFinish, onExit }: { difficulty
             const val = filled[k];
             const ok = checked ? val?.toLowerCase() === round.answers[k].toLowerCase() : null;
             return (
-              <Pressable key={i} onPress={() => { if (!checked && val) setFilled((f) => f.map((x, j) => (j === k ? null : x))); }}
+              <PressableScale key={i} onPress={() => { if (!checked && val) setFilled((f) => f.map((x, j) => (j === k ? null : x))); }}
                 style={[s.blank, ok === true && s.ok, ok === false && s.ko]}>
                 <Text style={s.blankText}>{val ?? '＿＿＿'}</Text>
                 {ok === false && <Text style={s.correction}>{round.answers[k]}</Text>}
-              </Pressable>
+              </PressableScale>
             );
           })}
         </View>
@@ -83,7 +84,7 @@ export function CompleteVerseGame({ difficulty, onFinish, onExit }: { difficulty
       </View>
       <View style={s.options}>
         {remaining.map((o, i) => (
-          <Pressable key={`${o}-${i}`} onPress={() => pick(o)} style={s.option}><Text style={s.optionText}>{o}</Text></Pressable>
+          <PressableScale key={`${o}-${i}`} onPress={() => pick(o)} style={s.option}><Text style={s.optionText}>{o}</Text></PressableScale>
         ))}
       </View>
       {allFilled && !checked && <Button title="Vérifier" onPress={check} />}

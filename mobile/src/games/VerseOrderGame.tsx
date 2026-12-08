@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PressableScale } from '../components/PressableScale';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFetch, shuffle } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { Button, Loading } from '../components/ui';
@@ -53,17 +54,17 @@ export function VerseOrderGame({ difficulty, onFinish, onExit }: { difficulty: D
       <View style={[s.zone, result === true && s.ok, result === false && s.ko]}>
         {ordered.length === 0 && <Text style={s.placeholder}>Touche les mots ci-dessous…</Text>}
         {ordered.map((w) => (
-          <Pressable key={w.id} disabled={result !== null} onPress={() => { setOrdered((o) => o.filter((x) => x.id !== w.id)); setPool((p) => [...p, w]); }} style={s.chipOrdered}>
+          <PressableScale key={w.id} disabled={result !== null} onPress={() => { setOrdered((o) => o.filter((x) => x.id !== w.id)); setPool((p) => [...p, w]); }} style={s.chipOrdered}>
             <Text style={s.chipText}>{w.word}</Text>
-          </Pressable>
+          </PressableScale>
         ))}
       </View>
       {result === false && <Text style={s.answer}>✔ {original.join(' ')}</Text>}
       <View style={s.zoneFree}>
         {pool.map((w) => (
-          <Pressable key={w.id} disabled={result !== null} onPress={() => { setPool((p) => p.filter((x) => x.id !== w.id)); setOrdered((o) => [...o, w]); }} style={s.chip}>
+          <PressableScale key={w.id} disabled={result !== null} onPress={() => { setPool((p) => p.filter((x) => x.id !== w.id)); setOrdered((o) => [...o, w]); }} style={s.chip}>
             <Text style={s.chipText}>{w.word}</Text>
-          </Pressable>
+          </PressableScale>
         ))}
       </View>
       {pool.length === 0 && result === null && <Button title="Vérifier" onPress={check} />}

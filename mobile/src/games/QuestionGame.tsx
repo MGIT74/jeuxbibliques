@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, Pressable, View } from 'react-native';
+import { PressableScale } from '../components/PressableScale';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { api } from '../lib/api';
 import type { Card, Difficulty, QuizQuestion } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { Button, Loading } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { tap } from '../lib/feedback';
 import { colors, fonts, radius } from '../theme';
 
 const GAME_TYPE: Record<string, string> = {
@@ -83,6 +85,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     if (selected !== null) return;
     setSelected(a);
     const correct = a === current.correct_answer;
+    tap(correct ? 'success' : 'error');
     const newScore = correct ? score + 1 : score;
     if (correct) setScore(newScore);
     setTimeout(() => {
@@ -154,9 +157,9 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
         const bg = !showState ? '#fff' : isCorrect ? 'rgba(63,155,110,0.15)' : a === selected ? 'rgba(200,80,61,0.15)' : '#fff';
         const border = !showState ? 'rgba(212,165,55,0.4)' : isCorrect ? colors.green : a === selected ? colors.red : 'rgba(212,165,55,0.25)';
         return (
-          <Pressable key={a} onPress={() => answer(a)} style={[s.answer, { backgroundColor: bg, borderColor: border }]}>
+          <PressableScale key={a} onPress={() => answer(a)} style={[s.answer, { backgroundColor: bg, borderColor: border }]}>
             <Text style={s.answerText}>{a}</Text>
-          </Pressable>
+          </PressableScale>
         );
       })}
       {selected !== null && current.explanation ? <Text style={s.explanation}><Icon name="bulb" size={14} color={colors.goldDim} /> {current.explanation}</Text> : null}
