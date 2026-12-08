@@ -1,0 +1,176 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, Text, Pressable, View } from 'react-native';
+import { api } from '../lib/api';
+import type { Card, Difficulty, QuizQuestion } from '../lib/types';
+import { useAuth } from '../contexts/AuthContext';
+import { Button, Loading } from '../components/ui';
+import { colors, fonts, radius } from '../theme';
+
+const GAME_TYPE: Record<string, string> = {
+  quiz: 'quiz',
+  'true-false': 'true_false',
+  'who-said': 'who_said',
+};
+
+export const QUESTION_GAME_SLUGS = Object.keys(GAME_TYPE);
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const LEVELS: { key: Difficulty; label: string }[] = [
+  { key: 'easy', label: 'Facile' },
+  { key: 'medium', label: 'Moyen' },
+  { key: 'hard', label: 'Difficile' },
+];
+
+export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => void }) {
+  const { refreshProfile } = useAuth();
+  const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
+  const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [index, setIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const [unlocked, setUnlocked] = useState<Card[]>([]);
+  const startedAt = useRef(Date.now());
+
+  const start = useCallback(async (level: Difficulty) => {
+    setDifficulty(level);
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await api.get<QuizQuestion[]>(`/quiz-questions?game_type=${GAME_TYPE[slug]}&difficulty=${level}`);
+      setQuestions(shuffle(data).slice(0, 10));
+      setIndex(0); setScore(0); setSelected(null); setDone(false); setUnlocked([]);
+      startedAt.current = Date.now();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+    setLoading(false);
+  }, [slug]);
+
+  const current = questions[index];
+  const answers = useMemo(
+    () => (current ? shuffle([current.correct_answer, ...current.wrong_answers]) : []),
+    [current],
+  );
+
+  async function finish(finalScore: number) {
+    setDone(true);
+    try {
+      const res = await api.post<{ newly_unlocked_cards?: Card[] }>('/scores', {
+        game_slug: slug,
+        score: finalScore,
+        max_score: questions.length,
+        difficulty,
+        time_spent: Math.floor((Date.now() - startedAt.current) / 1000),
+      });
+      if (res.newly_unlocked_cards?.length) setUnlocked(res.newly_unlocked_cards);
+      refreshProfile();
+    } catch { /* le score n'a pas pu être envoyé : on n'interrompt pas la fin de partie */ }
+  }
+
+  function answer(a: string) {
+    if (selected !== null) return;
+    setSelected(a);
+    const correct = a === current.correct_answer;
+    const newScore = correct ? score + 1 : score;
+    if (correct) setScore(newScore);
+    setTimeout(() => {
+      if (index < questions.length - 1) {
+        setIndex((i) => i + 1);
+        setSelected(null);
+      } else {
+        finish(newScore);
+      }
+    }, 1400);
+  }
+
+  useEffect(() => { /* réinitialise si on change de jeu */ setDifficulty(null); }, [slug]);
+
+  // 1) choix de la difficulté
+  if (!difficulty) {
+    return (
+      <View style={s.center}>
+        <Text style={s.h2}>Choisis ton niveau</Text>
+        {LEVELS.map((l) => (
+          <Button key={l.key} title={l.label} onPress={() => start(l.key)} style={{ alignSelf: 'stretch' }} />
+        ))}
+      </View>
+    );
+  }
+
+  if (loading) return <Loading />;
+
+  if (error || questions.length === 0) {
+    return (
+      <View style={s.center}>
+        <Text style={s.body}>{error ?? 'Aucune question disponible pour ce niveau.'}</Text>
+        <Button title="Changer de niveau" onPress={() => setDifficulty(null)} />
+        <Button title="Retour" variant="ghost" onPress={onExit} />
+      </View>
+    );
+  }
+
+  // 3) fin de partie
+  if (done) {
+    const pct = Math.round((score / questions.length) * 100);
+    return (
+      <View style={s.center}>
+        <Text style={{ fontSize: 56 }}>{pct >= 70 ? '🏆' : pct >= 40 ? '👏' : '📖'}</Text>
+        <Text style={s.h2}>{score} / {questions.length}</Text>
+        <Text style={s.body}>{pct}% de réussite</Text>
+        {unlocked.map((c) => (
+          <Text key={c.id} style={s.unlock}>🃏 Nouvelle carte débloquée : {c.name}</Text>
+        ))}
+        <Button title="Rejouer" onPress={() => start(difficulty)} style={{ alignSelf: 'stretch' }} />
+        <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
+      </View>
+    );
+  }
+
+  // 2) question en cours
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
+      <Text style={s.progress}>Question {index + 1} / {questions.length} · Score {score}</Text>
+      <View style={s.questionBox}>
+        <Text style={s.question}>{current.question}</Text>
+        {current.verse_reference ? <Text style={s.ref}>{current.verse_reference}</Text> : null}
+      </View>
+      {answers.map((a) => {
+        const isCorrect = a === current.correct_answer;
+        const showState = selected !== null;
+        const bg = !showState ? '#fff' : isCorrect ? 'rgba(63,155,110,0.15)' : a === selected ? 'rgba(200,80,61,0.15)' : '#fff';
+        const border = !showState ? 'rgba(212,165,55,0.4)' : isCorrect ? colors.green : a === selected ? colors.red : 'rgba(212,165,55,0.25)';
+        return (
+          <Pressable key={a} onPress={() => answer(a)} style={[s.answer, { backgroundColor: bg, borderColor: border }]}>
+            <Text style={s.answerText}>{a}</Text>
+          </Pressable>
+        );
+      })}
+      {selected !== null && current.explanation ? <Text style={s.explanation}>💡 {current.explanation}</Text> : null}
+    </ScrollView>
+  );
+}
+
+const s = StyleSheet.create({
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 14 },
+  h2: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink, textAlign: 'center' },
+  body: { fontFamily: fonts.body, fontSize: 16, color: 'rgba(26,35,51,0.7)', textAlign: 'center' },
+  unlock: { fontFamily: fonts.bodyBold, color: colors.goldDim, textAlign: 'center' },
+  progress: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
+  questionBox: { backgroundColor: colors.ink, borderRadius: radius.tile, padding: 20 },
+  question: { fontFamily: fonts.display, fontSize: 20, color: colors.parchment, lineHeight: 28 },
+  ref: { fontFamily: fonts.body, fontSize: 13, color: colors.goldBright, marginTop: 10 },
+  answer: { borderWidth: 1.5, borderRadius: radius.button, padding: 16 },
+  answerText: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.ink },
+  explanation: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.8)', lineHeight: 20, marginTop: 4 },
+});

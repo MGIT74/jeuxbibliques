@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Jeux Bibliques",
+    "slug": "jeux-bibliques",
+    "scheme": "jeuxbibliques",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1A2333"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.jeuxbibliques.app"
+    },
+    "android": {
+      "package": "org.jeuxbibliques.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#1A2333"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiUrl": "https://app.jeuxbibliques.org/api"
+    }
+  }
+}
