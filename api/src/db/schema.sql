@@ -235,3 +235,15 @@ CREATE TABLE IF NOT EXISTS push_tokens (
   UNIQUE KEY uq_push_token (token),
   INDEX idx_push_tokens_user (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Historique des notifications push envoyees depuis l'admin
+CREATE TABLE IF NOT EXISTS push_campaigns (
+  id CHAR(36) PRIMARY KEY,
+  title VARCHAR(120) NOT NULL,
+  body VARCHAR(500) NOT NULL,
+  audience VARCHAR(20) NOT NULL DEFAULT 'all',
+  device_count INT NOT NULL DEFAULT 0,
+  sent_count INT NOT NULL DEFAULT 0,
+  created_by CHAR(36) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

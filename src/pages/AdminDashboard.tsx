@@ -5,7 +5,7 @@ import {
   Bell, Megaphone, Check, X, Ban, Unlock, Trash2, AlertTriangle,
   Image, Plus, Pencil, Eye, EyeOff, GripVertical, Code, Send,
   ChevronLeft, ChevronRight, List, CalendarDays, Info, CheckCircle2, AlertOctagon, Menu,
-  Sparkles, Heart, Bug, MousePointerClick
+  Sparkles, Heart, Bug, MousePointerClick, Smartphone, User
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useAdminStats, useAdminUsers, useAdminScores, useGameStats, useMarketingUsers } from '../hooks/useAdmin';
@@ -20,7 +20,7 @@ interface AdminDashboardProps {
   darkMode: boolean;
 }
 
-type Tab = 'overview' | 'users' | 'scores' | 'games' | 'marketing' | 'banners' | 'integration' | 'email' | 'notifications' | 'cards' | 'reports';
+type Tab = 'overview' | 'users' | 'scores' | 'games' | 'marketing' | 'banners' | 'integration' | 'email' | 'notifications' | 'push' | 'cards' | 'reports';
 
 export function AdminDashboard({ onBack, darkMode }: AdminDashboardProps) {
   const { profile } = useAuth();
@@ -48,6 +48,7 @@ export function AdminDashboard({ onBack, darkMode }: AdminDashboardProps) {
     { id: 'integration', label: 'Integration', icon: <Code size={18} /> },
     { id: 'email', label: 'Email (SMTP)', icon: <Send size={18} /> },
     { id: 'notifications', label: 'Notifications', icon: <Bell size={18} /> },
+    { id: 'push', label: 'Notifications push', icon: <Smartphone size={18} /> },
     { id: 'cards', label: 'Cartes', icon: <Sparkles size={18} /> },
     { id: 'reports', label: 'Signalement', icon: <Bug size={18} /> },
   ];
@@ -162,6 +163,7 @@ export function AdminDashboard({ onBack, darkMode }: AdminDashboardProps) {
         {activeTab === 'integration' && <IntegrationTab darkMode={darkMode} />}
         {activeTab === 'email' && <EmailSettingsTab darkMode={darkMode} />}
         {activeTab === 'notifications' && <NotificationsTab darkMode={darkMode} />}
+        {activeTab === 'push' && <PushTab darkMode={darkMode} />}
         {activeTab === 'cards' && <CardsAdminTab darkMode={darkMode} />}
         {activeTab === 'reports' && <BugReportsTab darkMode={darkMode} />}
       </div>
@@ -2342,7 +2344,6 @@ function NotificationsTab({ darkMode }: { darkMode: boolean }) {
     message: '',
     type: 'info' as AppNotification['type'],
     is_active: true,
-    send_push: true,
   });
 
   useEffect(() => {
@@ -2360,13 +2361,13 @@ function NotificationsTab({ darkMode }: { darkMode: boolean }) {
   }
 
   function resetForm() {
-    setFormData({ title: '', message: '', type: 'info', is_active: true, send_push: true });
+    setFormData({ title: '', message: '', type: 'info', is_active: true });
     setEditing(null);
     setShowForm(false);
   }
 
   function handleEdit(n: AppNotification) {
-    setFormData({ title: n.title, message: n.message, type: n.type, is_active: !!n.is_active, send_push: false });
+    setFormData({ title: n.title, message: n.message, type: n.type, is_active: !!n.is_active });
     setEditing(n);
     setShowForm(true);
   }
@@ -2521,20 +2522,6 @@ function NotificationsTab({ darkMode }: { darkMode: boolean }) {
               </label>
             </div>
 
-            {!editing && (
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="notif_send_push"
-                  checked={formData.send_push}
-                  onChange={(e) => setFormData({ ...formData, send_push: e.target.checked })}
-                  className="w-4 h-4 rounded text-gold focus:ring-gold"
-                />
-                <label htmlFor="notif_send_push" className={`text-sm ${darkMode ? 'text-parchment/80' : 'text-ink/80'}`}>
-                  Envoyer aussi en notification push sur les téléphones (app mobile)
-                </label>
-              </div>
-            )}
 
             <div className="flex gap-3 pt-2">
               <button
@@ -3081,6 +3068,237 @@ function BugReportsTab({ darkMode }: { darkMode: boolean }) {
           <img src={zoomedImage} alt="Capture d'écran agrandie" className="max-w-full max-h-full rounded-xl" />
         </div>
       )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Notifications push : envoyer un message sur les téléphones (app mobile)
+// ---------------------------------------------------------------------------
+
+interface PushStats { total: number; ios: number; android: number; members: number; mine: number }
+interface PushCampaign { id: string; title: string; body: string; audience: 'all' | 'members' | 'me'; device_count: number; sent_count: number; created_at: string }
+
+const AUDIENCE_LABELS: Record<PushCampaign['audience'], string> = {
+  me: 'Moi seulement (test)',
+  members: 'Membres connectés',
+  all: 'Tout le monde',
+};
+
+function PushTab({ darkMode }: { darkMode: boolean }) {
+  const [stats, setStats] = useState<PushStats | null>(null);
+  const [history, setHistory] = useState<PushCampaign[]>([]);
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const [audience, setAudience] = useState<PushCampaign['audience']>('me');
+  const [alsoNotification, setAlsoNotification] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [result, setResult] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
+
+  const card = `${darkMode ? 'bg-ink-light' : 'bg-white'} rounded-2xl p-6 shadow-lg`;
+  const label = `block text-sm font-medium mb-1 ${darkMode ? 'text-parchment/80' : 'text-ink/80'}`;
+  const muted = darkMode ? 'text-parchment/60' : 'text-ink/50';
+  const strong = darkMode ? 'text-parchment' : 'text-ink';
+  const inputClass = `w-full px-4 py-3 rounded-xl border transition-all ${
+    darkMode ? 'bg-ink border-gold/20 text-parchment placeholder-parchment/40' : 'bg-white border-gold-dim/25 text-ink placeholder-ink/40'
+  } focus:ring-2 focus:ring-gold focus:border-gold`;
+
+  async function load() {
+    try {
+      const [s, h] = await Promise.all([
+        api.get<PushStats>('/admin/push/stats'),
+        api.get<PushCampaign[]>('/admin/push/history'),
+      ]);
+      setStats(s);
+      setHistory(h);
+    } catch (err) {
+      console.error('Erreur chargement push:', err);
+    }
+  }
+
+  useEffect(() => { load(); }, []);
+
+  const targetCount = !stats ? 0 : audience === 'me' ? stats.mine : audience === 'members' ? stats.members : stats.total;
+
+  async function handleSend(e: React.FormEvent) {
+    e.preventDefault();
+    setResult(null);
+    if (!title.trim() || !body.trim()) return;
+    if (targetCount === 0) {
+      setResult({
+        kind: 'error',
+        text: audience === 'me'
+          ? "Aucun téléphone n'est relié à ton compte : installe l'app mobile, connecte-toi avec ce compte et accepte les notifications."
+          : "Aucun téléphone ne peut recevoir ce message pour l'instant.",
+      });
+      return;
+    }
+    if (audience !== 'me' && !confirm(`Envoyer cette notification à ${targetCount} téléphone(s) ? Elle ne pourra pas être annulée.`)) return;
+
+    setSending(true);
+    try {
+      const res = await api.post<PushCampaign>('/admin/push/send', {
+        title: title.trim(), body: body.trim(), audience, also_notification: alsoNotification,
+      });
+      setResult({ kind: 'success', text: `Notification envoyée à ${res.sent_count} téléphone(s) sur ${res.device_count}.` });
+      if (audience !== 'me') { setTitle(''); setBody(''); }
+      load();
+    } catch (err) {
+      setResult({ kind: 'error', text: err instanceof Error ? err.message : "Erreur lors de l'envoi." });
+    }
+    setSending(false);
+  }
+
+  const audiences: { id: PushCampaign['audience']; title: string; desc: string; count: number; icon: React.ReactNode }[] = [
+    { id: 'me', title: 'Moi seulement', desc: 'Pour tester sur ton téléphone avant d\'envoyer à tous', count: stats?.mine ?? 0, icon: <User size={18} /> },
+    { id: 'members', title: 'Membres connectés', desc: 'Téléphones avec un compte connecté', count: stats?.members ?? 0, icon: <Users size={18} /> },
+    { id: 'all', title: 'Tout le monde', desc: 'Tous les téléphones, même sans compte', count: stats?.total ?? 0, icon: <Megaphone size={18} /> },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h3 className={`text-lg font-semibold ${strong}`}>Notifications push</h3>
+        <p className={`text-sm ${muted}`}>
+          Envoie un message qui s'affiche directement sur l'écran des téléphones où l'application Jeux Bibliques est installée.
+        </p>
+      </div>
+
+      {/* Statistiques */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {[
+          { label: 'Téléphones joignables', value: stats?.total, icon: <Smartphone size={20} />, color: 'bg-lapis' },
+          { label: 'iPhone', value: stats?.ios, icon: <Smartphone size={20} />, color: 'bg-ink' },
+          { label: 'Android', value: stats?.android, icon: <Smartphone size={20} />, color: 'bg-emerald-500' },
+        ].map((c) => (
+          <div key={c.label} className={card}>
+            <div className="flex items-center gap-3 mb-2">
+              <div className={`${c.color} text-white w-10 h-10 rounded-xl flex items-center justify-center`}>{c.icon}</div>
+              <span className={`text-sm ${muted}`}>{c.label}</span>
+            </div>
+            <div className={`text-3xl font-bold ${strong}`}>{c.value ?? '—'}</div>
+          </div>
+        ))}
+      </div>
+
+      {stats && stats.total === 0 && (
+        <div className="flex gap-3 p-4 rounded-2xl bg-lapis/10 text-lapis text-sm">
+          <Info size={20} className="shrink-0" />
+          <p>
+            Aucun téléphone pour l'instant. Un téléphone apparaît ici dès que quelqu'un installe l'application mobile
+            et accepte de recevoir les notifications. Les notifications push ne s'affichent pas sur le site web.
+          </p>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        {/* Formulaire */}
+        <form onSubmit={handleSend} className={`${card} lg:col-span-3 space-y-5`}>
+          <div>
+            <label className={label}>Titre <span className={muted}>({title.length}/65)</span></label>
+            <input value={title} onChange={(e) => setTitle(e.target.value.slice(0, 65))} className={inputClass} placeholder="Ex : Nouveau jeu disponible 🎉" required />
+          </div>
+          <div>
+            <label className={label}>Message <span className={muted}>({body.length}/240)</span></label>
+            <textarea value={body} onChange={(e) => setBody(e.target.value.slice(0, 240))} className={inputClass} rows={3} placeholder="Ex : Découvre « Le Pectoral du Grand Prêtre » dès maintenant dans l'app !" required />
+          </div>
+
+          <div>
+            <span className={label}>Destinataires</span>
+            <div className="grid gap-2">
+              {audiences.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => setAudience(a.id)}
+                  className={`flex items-center gap-3 text-left px-4 py-3 rounded-xl border-2 transition-all ${
+                    audience === a.id
+                      ? 'border-gold bg-gold/10'
+                      : darkMode ? 'border-gold/10 hover:border-gold/30' : 'border-gold-dim/15 hover:border-gold-dim/40'
+                  }`}
+                >
+                  <span className={audience === a.id ? 'text-gold-dim' : muted}>{a.icon}</span>
+                  <span className="flex-1">
+                    <span className={`block text-sm font-semibold ${strong}`}>{a.title}</span>
+                    <span className={`block text-xs ${muted}`}>{a.desc}</span>
+                  </span>
+                  <span className={`text-sm font-semibold ${strong}`}>{a.count} 📱</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <label className={`flex items-start gap-2 text-sm ${audience === 'me' ? 'opacity-50' : ''} ${darkMode ? 'text-parchment/80' : 'text-ink/80'}`}>
+            <input type="checkbox" checked={alsoNotification && audience !== 'me'} disabled={audience === 'me'} onChange={(e) => setAlsoNotification(e.target.checked)} className="w-4 h-4 mt-0.5 rounded text-gold focus:ring-gold" />
+            Ajouter aussi ce message dans la cloche 🔔 (app et site), pour ceux qui ont raté la notification
+          </label>
+
+          {result && (
+            <div className={`flex items-center gap-2 p-3 rounded-xl text-sm ${result.kind === 'success' ? 'bg-emerald-500/10 text-emerald-600' : 'bg-coral/10 text-coral'}`}>
+              {result.kind === 'success' ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}
+              {result.text}
+            </div>
+          )}
+
+          <button type="submit" disabled={sending || !title.trim() || !body.trim()} className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50">
+            {sending ? <Loader2 className="animate-spin" size={18} /> : <Send size={18} />}
+            {audience === 'me' ? 'Envoyer un test sur mon téléphone' : `Envoyer à ${targetCount} téléphone(s)`}
+          </button>
+        </form>
+
+        {/* Aperçu */}
+        <div className="lg:col-span-2">
+          <p className={`text-sm font-medium mb-2 ${muted}`}>Aperçu sur le téléphone</p>
+          <div className="rounded-[2.5rem] bg-gradient-to-b from-lapis to-ink p-4 pt-10 min-h-[320px] shadow-lg">
+            <p className="text-center text-white/80 text-4xl font-light mb-6">9:41</p>
+            <div className="bg-white/85 backdrop-blur rounded-2xl p-3 flex gap-3 shadow">
+              <img src="/icon-192.png" alt="" className="w-9 h-9 rounded-lg shrink-0" />
+              <div className="min-w-0 flex-1">
+                <div className="flex justify-between text-[11px] text-ink/50 mb-0.5">
+                  <span className="uppercase tracking-wide">Jeux Bibliques</span>
+                  <span>maintenant</span>
+                </div>
+                <p className="text-sm font-semibold text-ink truncate">{title || 'Titre de la notification'}</p>
+                <p className="text-sm text-ink/80 line-clamp-3">{body || 'Ton message apparaîtra ici.'}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Historique */}
+      <div className={card}>
+        <h4 className={`font-semibold mb-4 ${strong}`}>Historique des envois</h4>
+        {history.length === 0 ? (
+          <p className={`text-sm ${muted}`}>Aucun envoi pour le moment.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className={`text-left ${muted}`}>
+                  <th className="py-2 pr-4 font-medium">Date</th>
+                  <th className="py-2 pr-4 font-medium">Message</th>
+                  <th className="py-2 pr-4 font-medium">Destinataires</th>
+                  <th className="py-2 font-medium text-right">Reçus</th>
+                </tr>
+              </thead>
+              <tbody>
+                {history.map((h) => (
+                  <tr key={h.id} className={`border-t ${darkMode ? 'border-gold/10' : 'border-gold-dim/10'}`}>
+                    <td className={`py-3 pr-4 whitespace-nowrap ${muted}`}>{new Date(h.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                    <td className="py-3 pr-4">
+                      <p className={`font-semibold ${strong}`}>{h.title}</p>
+                      <p className={`${muted} line-clamp-2`}>{h.body}</p>
+                    </td>
+                    <td className={`py-3 pr-4 whitespace-nowrap ${strong}`}>{AUDIENCE_LABELS[h.audience] ?? h.audience}</td>
+                    <td className={`py-3 text-right whitespace-nowrap font-semibold ${strong}`}>{h.sent_count} / {h.device_count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

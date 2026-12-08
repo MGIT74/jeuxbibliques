@@ -10,16 +10,27 @@ function isValidToken(token) {
   return typeof token === 'string' && token.length <= 255 && TOKEN_RE.test(token);
 }
 
+// Destinataires : 'all' = tous les telephones, 'members' = telephones rattaches
+// a un compte, 'me' = uniquement les telephones de l'utilisateur donne (test).
+async function getTokens(audience = 'all', userId = null) {
+  let rows;
+  if (audience === 'me') [rows] = await pool.query('SELECT token FROM push_tokens WHERE user_id = ?', [userId]);
+  else if (audience === 'members') [rows] = await pool.query('SELECT token FROM push_tokens WHERE user_id IS NOT NULL');
+  else [rows] = await pool.query('SELECT token FROM push_tokens');
+  return rows.map((r) => r.token).filter(isValidToken);
+}
+
 /**
- * Envoie une notification a tous les telephones enregistres.
+ * Envoie une notification push aux telephones choisis.
  * Les jetons refuses par Apple/Google (app desinstallee) sont supprimes.
- * Ne lance jamais d'exception : renvoie le nombre de messages acceptes.
+ * Ne lance jamais d'exception : renvoie { devices, sent }.
  */
-async function sendPushToAll({ title, body, data = {} }) {
+async function sendPush({ title, body, data = {}, audience = 'all', userId = null }) {
   let sent = 0;
+  let devices = 0;
   try {
-    const [rows] = await pool.query('SELECT token FROM push_tokens');
-    const tokens = rows.map((r) => r.token).filter(isValidToken);
+    const tokens = await getTokens(audience, userId);
+    devices = tokens.length;
 
     for (let i = 0; i < tokens.length; i += 100) {
       const chunk = tokens.slice(i, i + 100);
@@ -45,7 +56,11 @@ async function sendPushToAll({ title, body, data = {} }) {
   } catch (err) {
     console.error('Erreur envoi push:', err.message);
   }
-  return sent;
+  return { devices, sent };
 }
 
-module.exports = { sendPushToAll, isValidToken };
+async function sendPushToAll({ title, body, data = {} }) {
+  return (await sendPush({ title, body, data, audience: 'all' })).sent;
+}
+
+module.exports = { sendPush, sendPushToAll, isValidToken };

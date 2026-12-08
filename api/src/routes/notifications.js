@@ -4,7 +4,7 @@ const pool = require('../db/pool');
 const jwt = require('jsonwebtoken');
 const rateLimit = require('express-rate-limit');
 const { requireAuth, requireAdmin, JWT_SECRET } = require('../middleware/auth');
-const { sendPushToAll, isValidToken } = require('../lib/push');
+const { sendPush, sendPushToAll, isValidToken } = require('../lib/push');
 
 const router = express.Router();
 
@@ -67,6 +67,68 @@ router.post('/push-tokens', pushTokenLimiter, async (req, res) => {
 
 // --- Admin ---
 
+// --- Admin : notifications push (menu « Notifications push ») ---
+
+router.get('/admin/push/stats', requireAuth, requireAdmin, async (req, res) => {
+  const [[row]] = await pool.query(
+    `SELECT COUNT(*) AS total,
+            SUM(platform = 'ios') AS ios,
+            SUM(platform = 'android') AS android,
+            SUM(user_id IS NOT NULL) AS members,
+            SUM(user_id = ?) AS mine
+     FROM push_tokens`,
+    [req.user.id]
+  );
+  res.json({
+    total: Number(row.total) || 0,
+    ios: Number(row.ios) || 0,
+    android: Number(row.android) || 0,
+    members: Number(row.members) || 0,
+    mine: Number(row.mine) || 0,
+  });
+});
+
+router.get('/admin/push/history', requireAuth, requireAdmin, async (req, res) => {
+  const [rows] = await pool.query('SELECT * FROM push_campaigns ORDER BY created_at DESC LIMIT 50');
+  res.json(rows.map(withIsoDates));
+});
+
+router.post('/admin/push/send', requireAuth, requireAdmin, async (req, res) => {
+  const title = String(req.body?.title || '').trim();
+  const body = String(req.body?.body || '').trim();
+  const audience = ['all', 'members', 'me'].includes(req.body?.audience) ? req.body.audience : 'all';
+  const alsoNotification = !!req.body?.also_notification;
+
+  if (!title || !body) return res.status(422).json({ message: 'Le titre et le message sont obligatoires.' });
+  if (title.length > 65) return res.status(422).json({ message: 'Le titre est trop long (65 caractères max).' });
+  if (body.length > 240) return res.status(422).json({ message: 'Le message est trop long (240 caractères max).' });
+
+  // Aussi visible dans la cloche de l'app et du site (sauf envoi test)
+  let notificationId = null;
+  if (alsoNotification && audience !== 'me') {
+    notificationId = uuidv4();
+    await pool.query(
+      `INSERT INTO notifications (id, title, message, type, is_active, created_by, created_at)
+       VALUES (?, ?, ?, 'info', 1, ?, UTC_TIMESTAMP())`,
+      [notificationId, title, body, req.user.id]
+    );
+  }
+
+  const { devices, sent } = await sendPush({
+    title, body, audience, userId: req.user.id,
+    data: { screen: 'notifications', id: notificationId },
+  });
+
+  const id = uuidv4();
+  await pool.query(
+    `INSERT INTO push_campaigns (id, title, body, audience, device_count, sent_count, created_by, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
+    [id, title, body, audience, devices, sent, req.user.id]
+  );
+  const [rows] = await pool.query('SELECT * FROM push_campaigns WHERE id = ?', [id]);
+  res.status(201).json(withIsoDates(rows[0]));
+});
+
 router.get('/admin/notifications', requireAuth, requireAdmin, async (req, res) => {
   const [rows] = await pool.query('SELECT * FROM notifications ORDER BY created_at DESC');
   res.json(rows.map(withIsoDates));
@@ -89,7 +151,7 @@ router.post('/admin/notifications', requireAuth, requireAdmin, async (req, res) 
   const [rows] = await pool.query('SELECT * FROM notifications WHERE id = ?', [id]);
   const active = is_active === undefined ? true : !!is_active;
   // Envoi push en arriere-plan (ne retarde pas la reponse a l'admin)
-  if (active && send_push !== false) {
+  if (active && send_push === true) {
     sendPushToAll({ title, body: message, data: { screen: 'notifications', id } })
       .then((n) => console.log(`Notification push envoyee a ${n} telephone(s).`));
   }

@@ -421,7 +421,7 @@ async function deleteAccount(user) {
       }
     }
     // Contenus d'administration : on garde le contenu, on retire juste l'auteur
-    for (const [table, col] of [['banners', 'created_by'], ['notifications', 'created_by'], ['smtp_settings', 'updated_by'], ['donation_settings', 'updated_by']]) {
+    for (const [table, col] of [['banners', 'created_by'], ['notifications', 'created_by'], ['smtp_settings', 'updated_by'], ['donation_settings', 'updated_by'], ['push_campaigns', 'created_by']]) {
       try {
         await conn.query(`UPDATE ${table} SET ${col} = NULL WHERE ${col} = ?`, [user.id]);
       } catch (err) {
