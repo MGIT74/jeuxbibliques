@@ -9,6 +9,7 @@ interface AuthValue {
   signUp: (email: string, password: string, username: string) => Promise<string | null>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
+  setUser: (u: Profile) => void;
 }
 
 const AuthContext = createContext<AuthValue | undefined>(undefined);
@@ -72,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, refreshProfile }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, refreshProfile, setUser }}>
       {children}
     </AuthContext.Provider>
   );

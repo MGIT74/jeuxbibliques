@@ -53,3 +53,57 @@ const s = StyleSheet.create({
     shadowColor: colors.ink, shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 3,
   },
 });
+
+// ---- Formulaires et en-têtes d'écran ----
+import { TextInput, TextInputProps, Pressable as RNPressable } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Icon } from './Icon';
+
+export function Field({ label, ...props }: TextInputProps & { label: string }) {
+  return (
+    <View style={{ gap: 6 }}>
+      <Text style={f.label}>{label}</Text>
+      <TextInput placeholderTextColor="#8a8f9a" {...props} style={[f.input, props.multiline && { minHeight: 120, textAlignVertical: 'top' }, props.style]} />
+    </View>
+  );
+}
+
+export function Notice({ text, kind }: { text: string; kind: 'error' | 'success' | 'info' }) {
+  const color = kind === 'error' ? colors.red : kind === 'success' ? colors.green : colors.lapis;
+  return (
+    <View style={[f.notice, { borderColor: color, backgroundColor: color + '18' }]}>
+      <Icon name={kind === 'error' ? 'alert-circle' : kind === 'success' ? 'checkmark-circle' : 'information-circle'} size={18} color={color} />
+      <Text style={[f.noticeText, { color }]}>{text}</Text>
+    </View>
+  );
+}
+
+export function ScreenHeader({ title }: { title: string }) {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[f.header, { paddingTop: insets.top + 6 }]}>
+      <RNPressable onPress={() => router.back()} hitSlop={12} style={f.back}>
+        <Icon name="chevron-back" size={22} color={colors.goldDim} />
+        <Text style={f.backText}>Retour</Text>
+      </RNPressable>
+      <Text style={f.title} numberOfLines={1}>{title}</Text>
+      <View style={{ width: 80 }} />
+    </View>
+  );
+}
+
+const f = StyleSheet.create({
+  label: { fontFamily: fonts.bodyBold, fontSize: 14, color: 'rgba(26,35,51,0.8)' },
+  input: {
+    backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(212,165,55,0.4)',
+    paddingHorizontal: 16, paddingVertical: 14, fontFamily: fonts.body, fontSize: 16, color: colors.ink,
+  },
+  notice: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 12, padding: 12 },
+  noticeText: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 14 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingBottom: 10 },
+  back: { flexDirection: 'row', alignItems: 'center', width: 80 },
+  backText: { fontFamily: fonts.bodyBold, color: colors.goldDim, fontSize: 16 },
+  title: { fontFamily: fonts.display, fontSize: 18, color: colors.ink, flex: 1, textAlign: 'center' },
+});

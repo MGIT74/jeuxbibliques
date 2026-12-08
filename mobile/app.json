@@ -30,7 +30,13 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Jeux Bibliques a besoin d'accéder à tes photos pour joindre une capture d'écran à un signalement de bug."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

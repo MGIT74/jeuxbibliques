@@ -7,6 +7,7 @@ import { api } from '../../src/lib/api';
 import type { Game } from '../../src/lib/types';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { BannerSlider } from '../../src/components/BannerSlider';
+import { useUnreadNotifications } from '../../src/lib/notifications';
 import { Loading } from '../../src/components/ui';
 import { PressableScale, FadeIn } from '../../src/components/PressableScale';
 import { Icon, GAME_ICONS, GAME_COLORS } from '../../src/components/Icon';
@@ -16,6 +17,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
+  const unread = useUnreadNotifications(!!user);
   const [games, setGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -58,6 +60,12 @@ export default function HomeScreen() {
               <Text style={s.subtitle}>{user ? `Shalom, ${user.username ?? ''}` : 'Étudie la Bible en jouant'}</Text>
             </View>
             {user && (
+              <PressableScale onPress={() => router.push('/notifications')} style={s.bell} hitSlop={8}>
+                <Icon name="notifications-outline" size={24} color={colors.ink} />
+                {unread > 0 && <View style={s.bellBadge}><Text style={s.bellBadgeText}>{unread > 9 ? '9+' : unread}</Text></View>}
+              </PressableScale>
+            )}
+            {user && (
               <View style={s.stats}>
                 <View style={s.statRow}><Icon name="trophy" size={15} color={colors.goldDim} /><Text style={s.stat}>{user.total_points}</Text></View>
                 <View style={s.statRow}><Icon name="heart" size={15} color={colors.coral} /><Text style={s.stat}>{user.hearts}</Text></View>
@@ -99,6 +107,9 @@ const s = StyleSheet.create({
   title: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink },
   subtitle: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.65)', marginTop: 2 },
   stats: { alignItems: 'flex-end', gap: 4 },
+  bell: { marginRight: 14, padding: 4 },
+  bellBadge: { position: 'absolute', top: -2, right: -4, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: colors.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  bellBadgeText: { color: '#fff', fontFamily: fonts.bodyBold, fontSize: 10 },
   statRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   seal: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(212,165,55,0.6)' },
   stat: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.goldDim },

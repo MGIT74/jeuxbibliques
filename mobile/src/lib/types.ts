@@ -6,8 +6,22 @@ export interface Profile {
   email: string | null;
   total_points: number;
   hearts: number;
-  is_admin: boolean;
-  email_verified?: boolean;
+  is_admin: boolean | number;
+  email_verified?: boolean | number;
+  full_name?: string | null;
+  age_group?: 'child' | 'teen' | 'adult' | null;
+  country?: string | null;
+  church_name?: string | null;
+  newsletter_consent?: boolean | number;
+  marketing_consent?: boolean | number;
+}
+
+export interface AppNotification {
+  id: string;
+  title: string;
+  message: string;
+  type: 'info' | 'success' | 'warning' | 'urgent';
+  created_at: string;
 }
 
 export interface Game {

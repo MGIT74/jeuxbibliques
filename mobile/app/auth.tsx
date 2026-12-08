@@ -3,13 +3,15 @@ import { PressableScale } from '../src/components/PressableScale';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../src/contexts/AuthContext';
+import { api } from '../src/lib/api';
 import { Button } from '../src/components/ui';
 import { colors, fonts } from '../src/theme';
 
 export default function AuthScreen() {
   const router = useRouter();
   const { signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
+  const [info, setInfo] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
@@ -18,6 +20,19 @@ export default function AuthScreen() {
 
   async function submit() {
     setError(null);
+    setInfo(null);
+    if (mode === 'forgot') {
+      if (!email.trim()) { setError('Entre ton adresse email.'); return; }
+      setLoading(true);
+      try {
+        const res = await api.post<{ message: string }>('/forgot-password', { email: email.trim() });
+        setInfo(res.message);
+      } catch (e) {
+        setError((e as Error).message);
+      }
+      setLoading(false);
+      return;
+    }
     if (!email.trim() || !password || (mode === 'register' && !username.trim())) {
       setError('Merci de remplir tous les champs.');
       return;
@@ -34,9 +49,9 @@ export default function AuthScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={s.container} keyboardShouldPersistTaps="handled">
-        <Text style={s.title}>{mode === 'login' ? 'Content de te revoir' : 'Crée ton compte'}</Text>
+        <Text style={s.title}>{mode === 'login' ? 'Content de te revoir' : mode === 'register' ? 'Crée ton compte' : 'Mot de passe oublié'}</Text>
         <Text style={s.sub}>
-          {mode === 'login' ? 'Connecte-toi pour retrouver ta progression.' : 'Gratuit à vie, accès aux 10 jeux.'}
+          {mode === 'login' ? 'Connecte-toi pour retrouver ta progression.' : mode === 'register' ? 'Gratuit à vie, accès aux 10 jeux.' : 'Entre ton email : tu recevras un lien pour choisir un nouveau mot de passe.'}
         </Text>
 
         {mode === 'register' && (
@@ -45,16 +60,24 @@ export default function AuthScreen() {
         )}
         <TextInput style={s.input} placeholder="Email" placeholderTextColor="#8a8f9a"
           value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-        <TextInput style={s.input} placeholder="Mot de passe" placeholderTextColor="#8a8f9a"
-          value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" />
+        {mode !== 'forgot' && (
+          <TextInput style={s.input} placeholder="Mot de passe" placeholderTextColor="#8a8f9a"
+            value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" />
+        )}
+        {mode === 'login' && (
+          <PressableScale onPress={() => { setMode('forgot'); setError(null); setInfo(null); }} style={{ alignSelf: 'flex-end' }} scaleTo={0.97}>
+            <Text style={s.forgot}>Mot de passe oublié ?</Text>
+          </PressableScale>
+        )}
 
         {error && <Text style={s.error}>{error}</Text>}
+        {info && <Text style={s.info}>{info}</Text>}
 
-        <Button title={mode === 'login' ? 'Se connecter' : "S'inscrire"} onPress={submit} loading={loading} style={{ marginTop: 8 }} />
+        <Button title={mode === 'login' ? 'Se connecter' : mode === 'register' ? "S'inscrire" : 'Envoyer le lien'} onPress={submit} loading={loading} style={{ marginTop: 8 }} />
 
-        <PressableScale onPress={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null); }} style={{ marginTop: 20 }}>
+        <PressableScale onPress={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null); setInfo(null); }} style={{ marginTop: 20 }}>
           <Text style={s.switch}>
-            {mode === 'login' ? "Pas encore de compte ? S'inscrire" : 'Déjà un compte ? Se connecter'}
+            {mode === 'login' ? "Pas encore de compte ? S'inscrire" : mode === 'register' ? 'Déjà un compte ? Se connecter' : 'Retour à la connexion'}
           </Text>
         </PressableScale>
       </ScrollView>
@@ -71,5 +94,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 16, paddingVertical: 14, fontFamily: fonts.body, fontSize: 16, color: colors.ink,
   },
   error: { color: colors.red, fontFamily: fonts.bodyBold, fontSize: 14 },
+  info: { color: colors.green, fontFamily: fonts.bodyBold, fontSize: 14 },
+  forgot: { color: colors.goldDim, fontFamily: fonts.bodyBold, fontSize: 14 },
   switch: { textAlign: 'center', color: colors.goldDim, fontFamily: fonts.bodyBold, fontSize: 15 },
 });
