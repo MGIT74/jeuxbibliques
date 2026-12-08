@@ -7,24 +7,25 @@ export function Button({
   title, onPress, loading, disabled, variant = 'primary', style,
 }: {
   title: string; onPress: () => void; loading?: boolean; disabled?: boolean;
-  variant?: 'primary' | 'ghost'; style?: ViewStyle;
+  variant?: 'primary' | 'ghost' | 'danger'; style?: ViewStyle;
 }) {
-  const isPrimary = variant === 'primary';
+  const isPrimary = variant !== 'ghost';
+  const textColor = variant === 'danger' ? '#fff' : isPrimary ? colors.ink : colors.goldDim;
   return (
     <PressableScale
       onPress={onPress}
       disabled={disabled || loading}
       style={[
         s.button,
-        isPrimary ? s.primary : s.ghost,
+        variant === 'danger' ? s.danger : isPrimary ? s.primary : s.ghost,
         (disabled || loading) && { opacity: 0.55 },
         style,
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={isPrimary ? colors.ink : colors.gold} />
+        <ActivityIndicator color={textColor} />
       ) : (
-        <Text style={[s.buttonText, { color: isPrimary ? colors.ink : colors.goldDim }]}>{title}</Text>
+        <Text style={[s.buttonText, { color: textColor }]}>{title}</Text>
       )}
     </PressableScale>
   );
@@ -45,6 +46,7 @@ export function Loading() {
 const s = StyleSheet.create({
   button: { paddingVertical: 14, paddingHorizontal: 20, borderRadius: radius.button, alignItems: 'center', justifyContent: 'center', minHeight: 48 },
   primary: { backgroundColor: colors.gold },
+  danger: { backgroundColor: colors.red },
   ghost: { borderWidth: 1.5, borderColor: colors.gold, backgroundColor: 'transparent' },
   buttonText: { fontFamily: fonts.bodyBold, fontSize: 16 },
   card: {

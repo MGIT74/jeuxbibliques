@@ -403,4 +403,104 @@ router.post('/reset-password', authLimiter, async (req, res) => {
   res.json({ message: 'Mot de passe réinitialisé avec succès. Tu peux maintenant te connecter.' });
 });
 
+// ---------------------------------------------------------------------------
+// Suppression de compte (exigence Google Play et Apple App Store)
+// Supprime le compte et toutes les donnees personnelles liees. Les tables
+// scores / progress / user_cards ont un ON DELETE CASCADE, mais on les vide
+// aussi explicitement au cas ou une base ancienne n'aurait pas ces contraintes.
+// ---------------------------------------------------------------------------
+async function deleteAccount(user) {
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    for (const table of ['scores', 'progress', 'user_cards', 'bug_reports']) {
+      try {
+        await conn.query(`DELETE FROM ${table} WHERE user_id = ?`, [user.id]);
+      } catch (err) {
+        if (err.code !== 'ER_NO_SUCH_TABLE' && err.code !== 'ER_BAD_FIELD_ERROR') throw err;
+      }
+    }
+    // Contenus d'administration : on garde le contenu, on retire juste l'auteur
+    for (const [table, col] of [['banners', 'created_by'], ['notifications', 'created_by'], ['smtp_settings', 'updated_by'], ['donation_settings', 'updated_by']]) {
+      try {
+        await conn.query(`UPDATE ${table} SET ${col} = NULL WHERE ${col} = ?`, [user.id]);
+      } catch (err) {
+        if (err.code !== 'ER_NO_SUCH_TABLE' && err.code !== 'ER_BAD_FIELD_ERROR') throw err;
+      }
+    }
+    await conn.query('DELETE FROM users WHERE id = ?', [user.id]);
+    await conn.commit();
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
+  }
+
+  const smtp = await getSmtpSettings();
+  if (smtp && smtp.is_active) {
+    if (user.email) {
+      sendMail({
+        to: user.email,
+        subject: 'Ton compte a été supprimé — Jeux Bibliques',
+        html: `
+          <p>Bonjour ${user.username || ''},</p>
+          <p>Ton compte Jeux Bibliques et toutes les données associées (profil, scores, progression, cartes, signalements) ont été supprimés définitivement.</p>
+          <p>Merci d'avoir joué avec nous. Tu peux recréer un compte à tout moment.</p>
+        `,
+      }).catch((err) => console.error('Erreur envoi email suppression:', err));
+    }
+    notifyAdmins({
+      subject: 'Suppression de compte — Jeux Bibliques',
+      html: `<p>Un utilisateur a supprimé son compte : <strong>${user.username || ''}</strong> (${user.email || 'sans email'}).</p>`,
+    });
+  }
+}
+
+async function adminGuard(user) {
+  if (!user.is_admin) return null;
+  const [rows] = await pool.query('SELECT COUNT(*) AS n FROM users WHERE is_admin = 1');
+  if (rows[0].n <= 1) {
+    return "Tu es le seul administrateur : nomme un autre administrateur avant de supprimer ton compte.";
+  }
+  return null;
+}
+
+// DELETE /me — utilisateur connecte, confirme avec son mot de passe
+router.delete('/me', requireAuth, authLimiter, async (req, res) => {
+  const { current_password } = req.body || {};
+  if (!current_password) {
+    return res.status(422).json({ message: 'Entre ton mot de passe pour confirmer la suppression.' });
+  }
+  const valid = await bcrypt.compare(current_password, req.user.password);
+  if (!valid) return res.status(401).json({ message: 'Mot de passe incorrect.' });
+
+  const blocked = await adminGuard(req.user);
+  if (blocked) return res.status(403).json({ message: blocked });
+
+  await deleteAccount(req.user);
+  res.json({ message: 'Ton compte a été supprimé définitivement.' });
+});
+
+// POST /delete-account — page web publique (sans etre connecte) : email + mot de passe.
+// Exigee par Google Play : un lien web permettant de demander la suppression du compte.
+router.post('/delete-account', authLimiter, async (req, res) => {
+  const { email, password } = req.body || {};
+  if (!email || !password) {
+    return res.status(422).json({ message: 'Email et mot de passe sont requis.' });
+  }
+  const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [String(email).toLowerCase().trim()]);
+  const user = rows[0];
+  // Meme message que le login pour ne pas reveler quels emails existent
+  if (!user || !(await bcrypt.compare(password, user.password))) {
+    return res.status(401).json({ message: 'Email ou mot de passe incorrect.' });
+  }
+
+  const blocked = await adminGuard(user);
+  if (blocked) return res.status(403).json({ message: blocked });
+
+  await deleteAccount(user);
+  res.json({ message: 'Ton compte a été supprimé définitivement.' });
+});
+
 module.exports = router;

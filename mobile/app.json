@@ -14,14 +14,21 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "org.jeuxbibliques.app"
+      "bundleIdentifier": "org.jeuxbibliques.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "org.jeuxbibliques.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundColor": "#1A2333"
-      }
+      },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -34,7 +41,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Jeux Bibliques a besoin d'accéder à tes photos pour joindre une capture d'écran à un signalement de bug."
+          "photosPermission": "Jeux Bibliques a besoin d'accéder à tes photos pour joindre une capture d'écran à un signalement de bug.",
+          "cameraPermission": false,
+          "microphonePermission": false
         }
       ]
     ],

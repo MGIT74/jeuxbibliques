@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { X, User, Mail, Save, Loader2, Bell, Megaphone, MapPin, Lock, ShieldCheck, ChevronRight } from 'lucide-react';
+import { X, User, Mail, Save, Loader2, Bell, Megaphone, MapPin, Lock, ShieldCheck, ChevronRight, Trash2, FileText } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../lib/api';
 
@@ -10,6 +11,7 @@ interface ProfileSettingsProps {
 }
 
 export function ProfileSettings({ isOpen, onClose, darkMode }: ProfileSettingsProps) {
+  const navigate = useNavigate();
   const { profile, user, updateProfile } = useAuth();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -462,6 +464,32 @@ export function ProfileSettings({ isOpen, onClose, darkMode }: ProfileSettingsPr
               Mot de passe
             </span>
             <ChevronRight size={16} className={darkMode ? 'text-parchment/40' : 'text-ink/30'} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => { onClose(); navigate('/confidentialite'); }}
+            className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl mt-2 transition-colors ${
+              darkMode ? 'bg-ink/40 hover:bg-ink/60 text-parchment' : 'bg-parchment-dim hover:bg-parchment-dim/70 text-ink'
+            }`}
+          >
+            <span className="flex items-center gap-2 text-sm">
+              <FileText size={16} />
+              Politique de confidentialité
+            </span>
+            <ChevronRight size={16} className={darkMode ? 'text-parchment/40' : 'text-ink/30'} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => { onClose(); navigate('/supprimer-compte'); }}
+            className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl mt-2 transition-colors bg-coral/10 hover:bg-coral/20 text-coral"
+          >
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <Trash2 size={16} />
+              Supprimer mon compte
+            </span>
+            <ChevronRight size={16} />
           </button>
         </div>
       </div>

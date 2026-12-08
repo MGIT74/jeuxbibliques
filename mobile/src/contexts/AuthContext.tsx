@@ -10,6 +10,7 @@ interface AuthValue {
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   setUser: (u: Profile) => void;
+  clearSession: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthValue | undefined>(undefined);
@@ -64,6 +65,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }, []);
 
+  // Après suppression du compte : on efface la session sans appeler le serveur
+  const clearSession = useCallback(async () => {
+    await setToken(null);
+    setUser(null);
+  }, []);
+
   const refreshProfile = useCallback(async () => {
     try {
       setUser(await api.get<Profile>('/me'));
@@ -73,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, refreshProfile, setUser }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, refreshProfile, setUser, clearSession }}>
       {children}
     </AuthContext.Provider>
   );

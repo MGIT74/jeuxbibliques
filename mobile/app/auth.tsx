@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PressableScale } from '../src/components/PressableScale';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Linking } from 'react-native';
 import { useAuth } from '../src/contexts/AuthContext';
 import { api } from '../src/lib/api';
 import { Button } from '../src/components/ui';
@@ -70,6 +71,12 @@ export default function AuthScreen() {
           </PressableScale>
         )}
 
+        {mode === 'register' && (
+          <Text style={s.legal}>
+            En créant un compte, tu acceptes notre{' '}
+            <Text style={s.legalLink} onPress={() => Linking.openURL('https://app.jeuxbibliques.org/confidentialite')}>politique de confidentialité</Text>.
+          </Text>
+        )}
         {error && <Text style={s.error}>{error}</Text>}
         {info && <Text style={s.info}>{info}</Text>}
 
@@ -95,6 +102,8 @@ const s = StyleSheet.create({
   },
   error: { color: colors.red, fontFamily: fonts.bodyBold, fontSize: 14 },
   info: { color: colors.green, fontFamily: fonts.bodyBold, fontSize: 14 },
+  legal: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(26,35,51,0.6)', lineHeight: 19 },
+  legalLink: { fontFamily: fonts.bodyBold, color: colors.lapis, textDecorationLine: 'underline' },
   forgot: { color: colors.goldDim, fontFamily: fonts.bodyBold, fontSize: 14 },
   switch: { textAlign: 'center', color: colors.goldDim, fontFamily: fonts.bodyBold, fontSize: 15 },
 });

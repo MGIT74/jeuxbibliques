@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Alert, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useRouter, Href } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../../src/contexts/AuthContext';
@@ -11,6 +11,8 @@ import { PressableScale } from '../../src/components/PressableScale';
 import { colors, fonts } from '../../src/theme';
 
 const WEB_URL = 'https://app.jeuxbibliques.org';
+// Apple refuse les dons via l'app pour une organisation non agréée : on masque ce lien sur iPhone
+const SHOW_DONATION = Platform.OS !== 'ios';
 
 function Row({ icon, label, detail, onPress, badge, danger }: { icon: IconName; label: string; detail?: string; onPress: () => void; badge?: number; danger?: boolean }) {
   return (
@@ -61,7 +63,8 @@ export default function ProfileScreen() {
           <Button title="Se connecter / S'inscrire" onPress={() => go('/auth')} style={{ marginTop: 16 }} />
         </Card>
         <View style={s.group}>
-          <Row icon="heart-outline" label="Faire un don" onPress={() => Linking.openURL(`${WEB_URL}/don`)} />
+          {SHOW_DONATION && <Row icon="heart-outline" label="Faire un don" onPress={() => Linking.openURL(`${WEB_URL}/don`)} />}
+          <Row icon="document-text-outline" label="Politique de confidentialité" onPress={() => Linking.openURL(`${WEB_URL}/confidentialite`)} />
         </View>
       </ScrollView>
     );
@@ -104,11 +107,13 @@ export default function ProfileScreen() {
         <Row icon="notifications-outline" label="Notifications" onPress={() => go('/notifications')} badge={unread} />
         <Row icon="albums-outline" label="Ma collection" onPress={() => go('/cards')} />
         <Row icon="bug-outline" label="Signaler un bug" onPress={() => go('/report-bug')} />
-        <Row icon="heart-outline" label="Faire un don" onPress={() => Linking.openURL(`${WEB_URL}/don`)} />
+        {SHOW_DONATION && <Row icon="heart-outline" label="Faire un don" onPress={() => Linking.openURL(`${WEB_URL}/don`)} />}
+        <Row icon="document-text-outline" label="Politique de confidentialité" onPress={() => Linking.openURL(`${WEB_URL}/confidentialite`)} />
         {!!user.is_admin && <Row icon="settings-outline" label="Administration" detail="S'ouvre sur le site web" onPress={() => Linking.openURL(`${WEB_URL}/admin`)} />}
       </View>
 
       <View style={s.group}>
+        <Row icon="trash-outline" label="Supprimer mon compte" danger onPress={() => go('/profile/delete')} />
         <Row icon="log-out-outline" label="Se déconnecter" danger onPress={() => Alert.alert('Déconnexion', 'Veux-tu vraiment te déconnecter ?', [
           { text: 'Annuler', style: 'cancel' },
           { text: 'Se déconnecter', style: 'destructive', onPress: () => signOut() },
