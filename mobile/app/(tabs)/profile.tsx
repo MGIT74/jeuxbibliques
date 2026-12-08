@@ -109,7 +109,7 @@ export default function ProfileScreen() {
         <Row icon="bug-outline" label="Signaler un bug" onPress={() => go('/report-bug')} />
         {SHOW_DONATION && <Row icon="heart-outline" label="Faire un don" onPress={() => Linking.openURL(`${WEB_URL}/don`)} />}
         <Row icon="document-text-outline" label="Politique de confidentialité" onPress={() => Linking.openURL(`${WEB_URL}/confidentialite`)} />
-        {!!user.is_admin && <Row icon="settings-outline" label="Administration" detail="S'ouvre sur le site web" onPress={() => Linking.openURL(`${WEB_URL}/admin`)} />}
+        {!!user.is_admin && <Row icon="shield-checkmark-outline" label="Administration" detail="Gérer l'app : utilisateurs, jeux, bannières, push…" onPress={() => go('/admin')} />}
       </View>
 
       <View style={s.group}>
