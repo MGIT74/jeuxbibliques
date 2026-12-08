@@ -13,18 +13,26 @@ interface AdminStats {
 }
 interface OnlineUser { user_id: string; username: string | null; country: string | null; online_at: string }
 
-const MENU: { href: Href; label: string; icon: IconName; color: string }[] = [
-  { href: '/admin/users', label: 'Utilisateurs', icon: 'people', color: '#3b82f6' },
-  { href: '/admin/scores', label: 'Scores récents', icon: 'trophy', color: '#f59e0b' },
-  { href: '/admin/games', label: 'Jeux', icon: 'game-controller', color: '#f97316' },
-  { href: '/admin/marketing', label: 'Marketing', icon: 'mail', color: '#10b981' },
-  { href: '/admin/banners', label: 'Bannières', icon: 'images', color: '#8b5cf6' },
-  { href: '/admin/integration', label: 'Intégration (dons)', icon: 'code-slash', color: '#0ea5e9' },
-  { href: '/admin/email', label: 'Email (SMTP)', icon: 'paper-plane', color: '#14b8a6' },
-  { href: '/admin/notifications', label: 'Notifications', icon: 'notifications', color: '#e11d48' },
-  { href: '/admin/push', label: 'Notifications push', icon: 'phone-portrait', color: '#3B5BA5' },
-  { href: '/admin/cards', label: 'Cartes', icon: 'sparkles', color: '#D4A537' },
-  { href: '/admin/reports', label: 'Signalements', icon: 'bug', color: '#C8503D' },
+const MENU: { section: string; items: { href: Href; label: string; desc: string; icon: IconName; color: string }[] }[] = [
+  { section: 'Joueurs', items: [
+    { href: '/admin/users', label: 'Utilisateurs', desc: 'Bloquer, débloquer, supprimer', icon: 'people', color: '#3b82f6' },
+    { href: '/admin/scores', label: 'Scores récents', desc: 'Dernières parties et stats par jeu', icon: 'trophy', color: '#f59e0b' },
+    { href: '/admin/marketing', label: 'Marketing', desc: 'Contacts et export CSV', icon: 'mail', color: '#10b981' },
+    { href: '/admin/reports', label: 'Signalements', desc: 'Bugs envoyés par les joueurs', icon: 'bug', color: '#C8503D' },
+  ] },
+  { section: 'Contenu', items: [
+    { href: '/admin/games', label: 'Jeux', desc: 'Nom, couverture, masquer un jeu', icon: 'game-controller', color: '#f97316' },
+    { href: '/admin/banners', label: 'Bannières', desc: 'Publicités, dates et clics', icon: 'images', color: '#8b5cf6' },
+    { href: '/admin/cards', label: 'Cartes', desc: 'Cartes à débloquer', icon: 'sparkles', color: '#D4A537' },
+  ] },
+  { section: 'Communication', items: [
+    { href: '/admin/notifications', label: 'Notifications', desc: 'Messages de la cloche', icon: 'notifications', color: '#e11d48' },
+    { href: '/admin/push', label: 'Notifications push', desc: 'Message sur l\'écran des téléphones', icon: 'phone-portrait', color: '#3B5BA5' },
+  ] },
+  { section: 'Réglages', items: [
+    { href: '/admin/email', label: 'Email (SMTP)', desc: 'Serveur d\'envoi des emails', icon: 'paper-plane', color: '#14b8a6' },
+    { href: '/admin/integration', label: 'Intégration (dons)', desc: 'Formulaire de don du site', icon: 'code-slash', color: '#0ea5e9' },
+  ] },
 ];
 
 function flag(code: string | null) {
@@ -95,17 +103,25 @@ export default function AdminHome() {
         ))}
       </Panel>
 
-      <Text style={[a.h2, { marginTop: 6 }]}>Gestion</Text>
-      <View style={s.grid}>
-        {MENU.map((m, i) => (
-          <FadeIn key={m.label} delay={i * 35} style={s.cell}>
-            <PressableScale onPress={() => router.push(m.href)} style={s.tile} scaleTo={0.94}>
-              <View style={[s.tileIcon, { backgroundColor: m.color }]}><Icon name={m.icon} size={22} color="#fff" /></View>
-              <Text style={s.tileLabel} numberOfLines={2}>{m.label}</Text>
-            </PressableScale>
-          </FadeIn>
-        ))}
-      </View>
+      {MENU.map((group, gi) => (
+        <View key={group.section} style={{ gap: 8 }}>
+          <Text style={s.section}>{group.section}</Text>
+          <View style={s.list}>
+            {group.items.map((m, i) => (
+              <FadeIn key={m.label} delay={(gi * 4 + i) * 30}>
+                <PressableScale onPress={() => router.push(m.href)} style={[s.row, i === group.items.length - 1 && { borderBottomWidth: 0 }]} scaleTo={0.97}>
+                  <View style={[s.rowIcon, { backgroundColor: m.color }]}><Icon name={m.icon} size={19} color="#fff" /></View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.rowLabel}>{m.label}</Text>
+                    <Text style={s.rowDesc} numberOfLines={1}>{m.desc}</Text>
+                  </View>
+                  <Icon name="chevron-forward" size={18} color="rgba(26,35,51,0.35)" />
+                </PressableScale>
+              </FadeIn>
+            ))}
+          </View>
+        </View>
+      ))}
     </AdminScreen>
   );
 }
@@ -113,9 +129,10 @@ export default function AdminHome() {
 const s = StyleSheet.create({
   liveDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.green },
   country: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.parchment, borderRadius: 12, padding: 10 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  cell: { width: '31%', flexGrow: 1 },
-  tile: { backgroundColor: '#fff', borderRadius: 18, padding: 12, minHeight: 104, gap: 8, borderWidth: 1, borderColor: 'rgba(212,165,55,0.18)' },
-  tileIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  tileLabel: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.ink },
+  section: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim, textTransform: 'uppercase', letterSpacing: 1, marginTop: 6 },
+  list: { backgroundColor: '#fff', borderRadius: 18, borderWidth: 1, borderColor: 'rgba(212,165,55,0.2)', overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(26,35,51,0.08)' },
+  rowIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  rowLabel: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.ink },
+  rowDesc: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(26,35,51,0.55)', marginTop: 1 },
 });
