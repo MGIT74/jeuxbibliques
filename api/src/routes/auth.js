@@ -413,7 +413,7 @@ async function deleteAccount(user) {
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
-    for (const table of ['scores', 'progress', 'user_cards', 'bug_reports']) {
+    for (const table of ['scores', 'progress', 'user_cards', 'bug_reports', 'push_tokens']) {
       try {
         await conn.query(`DELETE FROM ${table} WHERE user_id = ?`, [user.id]);
       } catch (err) {

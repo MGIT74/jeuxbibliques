@@ -45,6 +45,12 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#D4A537"
+        }
       ]
     ],
     "experiments": {

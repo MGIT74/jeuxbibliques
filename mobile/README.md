@@ -37,3 +37,24 @@ eas submit --platform all
 Identifiants de l'app : `org.jeuxbibliques.app` (iOS bundle id et Android package),
 modifiables dans `app.json` avant le premier build.
 Un compte développeur Apple (99 $/an) et Google Play (25 $ une fois) est nécessaire pour publier.
+
+## Notifications push
+
+Quand un admin crée une notification (Admin → Notifications, case
+« Envoyer aussi en notification push » cochée), le serveur l'envoie à tous
+les téléphones via le service Expo. Toucher la notification ouvre l'écran
+Notifications de l'app.
+
+Mise en place (une seule fois) :
+
+1. `eas init` dans `mobile/` (ajoute le `projectId` nécessaire aux jetons push).
+2. **Android** : créer un projet Firebase, y ajouter l'app `org.jeuxbibliques.app`,
+   télécharger `google-services.json` dans `mobile/`, ajouter
+   `"googleServicesFile": "./google-services.json"` dans `android` de `app.json`,
+   puis `eas credentials` → Android → Google Service Account Key (FCM V1).
+3. **iOS** : rien à faire à la main, `eas build -p ios` crée la clé APNs
+   automatiquement (compte Apple Developer requis).
+
+Les push ne fonctionnent pas dans Expo Go sur Android : tester avec une
+build (`eas build -p android --profile preview`). Sur iPhone, Expo Go suffit
+une fois `eas init` fait.

@@ -1,14 +1,42 @@
 import { useEffect } from 'react';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import { registerForPush } from '../src/lib/push';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
 import { Manrope_500Medium, Manrope_700Bold } from '@expo-google-fonts/manrope';
-import { AuthProvider } from '../src/contexts/AuthContext';
+import { AuthProvider, useAuth } from '../src/contexts/AuthContext';
 import { colors } from '../src/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// Enregistre le téléphone pour les notifications push (et le rattache au compte
+// à chaque connexion / déconnexion), et ouvre l'écran Notifications au toucher.
+function PushManager() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading) registerForPush();
+  }, [loading, user?.id]);
+
+  useEffect(() => {
+    const open = (data: Record<string, unknown> | undefined) => {
+      if (data?.screen === 'notifications') router.push('/notifications');
+    };
+    // App fermée puis ouverte via la notification
+    Notifications.getLastNotificationResponseAsync()
+      .then((r) => r && open(r.notification.request.content.data))
+      .catch(() => {});
+    // App ouverte ou en arrière-plan
+    const sub = Notifications.addNotificationResponseReceivedListener((r) => open(r.notification.request.content.data));
+    return () => sub.remove();
+  }, [router]);
+
+  return null;
+}
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ Fraunces_600SemiBold, Fraunces_700Bold, Manrope_500Medium, Manrope_700Bold });
@@ -23,6 +51,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AuthProvider>
         <StatusBar style="dark" />
+        <PushManager />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.parchment }, animation: 'slide_from_right' }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="auth" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />

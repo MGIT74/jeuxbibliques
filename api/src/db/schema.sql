@@ -223,3 +223,15 @@ CREATE TABLE IF NOT EXISTS banner_clicks (
   CONSTRAINT fk_banner_clicks_banner FOREIGN KEY (banner_id) REFERENCES banners(id) ON DELETE CASCADE,
   INDEX idx_banner_clicks_banner_date (banner_id, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Jetons de notification push des téléphones (application mobile Expo)
+CREATE TABLE IF NOT EXISTS push_tokens (
+  id CHAR(36) PRIMARY KEY,
+  token VARCHAR(255) NOT NULL,
+  user_id CHAR(36) NULL,
+  platform VARCHAR(20) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_push_token (token),
+  INDEX idx_push_tokens_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

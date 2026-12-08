@@ -1,7 +1,10 @@
 const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 const pool = require('../db/pool');
-const { requireAuth, requireAdmin } = require('../middleware/auth');
+const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit');
+const { requireAuth, requireAdmin, JWT_SECRET } = require('../middleware/auth');
+const { sendPushToAll, isValidToken } = require('../lib/push');
 
 const router = express.Router();
 
@@ -34,6 +37,34 @@ router.get('/notifications', requireAuth, async (req, res) => {
   res.json(rows.map(withIsoDates));
 });
 
+// POST /push-tokens — l'application mobile enregistre le jeton push du telephone.
+// Connexion facultative : si un token JWT valide est present, le jeton est
+// rattache au compte (sinon il reste anonyme, ex. visiteur non inscrit).
+const pushTokenLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false });
+
+router.post('/push-tokens', pushTokenLimiter, async (req, res) => {
+  const { token, platform } = req.body || {};
+  if (!isValidToken(token)) return res.status(422).json({ message: 'Jeton push invalide.' });
+
+  let userId = null;
+  const header = req.headers.authorization || '';
+  if (header.startsWith('Bearer ')) {
+    try {
+      const payload = jwt.verify(header.slice(7), JWT_SECRET);
+      const [u] = await pool.query('SELECT id FROM users WHERE id = ?', [payload.sub]);
+      if (u.length) userId = u[0].id;
+    } catch { /* jeton expire ou invalide : enregistrement anonyme */ }
+  }
+
+  const safePlatform = ['ios', 'android'].includes(platform) ? platform : null;
+  await pool.query(
+    `INSERT INTO push_tokens (id, token, user_id, platform) VALUES (?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), platform = VALUES(platform), updated_at = CURRENT_TIMESTAMP`,
+    [uuidv4(), token, userId, safePlatform]
+  );
+  res.json({ ok: true });
+});
+
 // --- Admin ---
 
 router.get('/admin/notifications', requireAuth, requireAdmin, async (req, res) => {
@@ -42,7 +73,7 @@ router.get('/admin/notifications', requireAuth, requireAdmin, async (req, res) =
 });
 
 router.post('/admin/notifications', requireAuth, requireAdmin, async (req, res) => {
-  const { title, message, type, is_active } = req.body;
+  const { title, message, type, is_active, send_push } = req.body;
 
   if (!title || !message) {
     return res.status(422).json({ message: 'title et message sont requis.' });
@@ -56,6 +87,12 @@ router.post('/admin/notifications', requireAuth, requireAdmin, async (req, res) 
   );
 
   const [rows] = await pool.query('SELECT * FROM notifications WHERE id = ?', [id]);
+  const active = is_active === undefined ? true : !!is_active;
+  // Envoi push en arriere-plan (ne retarde pas la reponse a l'admin)
+  if (active && send_push !== false) {
+    sendPushToAll({ title, body: message, data: { screen: 'notifications', id } })
+      .then((n) => console.log(`Notification push envoyee a ${n} telephone(s).`));
+  }
   res.status(201).json(withIsoDates(rows[0]));
 });
 

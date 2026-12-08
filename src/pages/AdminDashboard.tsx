@@ -2342,6 +2342,7 @@ function NotificationsTab({ darkMode }: { darkMode: boolean }) {
     message: '',
     type: 'info' as AppNotification['type'],
     is_active: true,
+    send_push: true,
   });
 
   useEffect(() => {
@@ -2359,13 +2360,13 @@ function NotificationsTab({ darkMode }: { darkMode: boolean }) {
   }
 
   function resetForm() {
-    setFormData({ title: '', message: '', type: 'info', is_active: true });
+    setFormData({ title: '', message: '', type: 'info', is_active: true, send_push: true });
     setEditing(null);
     setShowForm(false);
   }
 
   function handleEdit(n: AppNotification) {
-    setFormData({ title: n.title, message: n.message, type: n.type, is_active: !!n.is_active });
+    setFormData({ title: n.title, message: n.message, type: n.type, is_active: !!n.is_active, send_push: false });
     setEditing(n);
     setShowForm(true);
   }
@@ -2519,6 +2520,21 @@ function NotificationsTab({ darkMode }: { darkMode: boolean }) {
                 Notification active (visible immédiatement)
               </label>
             </div>
+
+            {!editing && (
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  id="notif_send_push"
+                  checked={formData.send_push}
+                  onChange={(e) => setFormData({ ...formData, send_push: e.target.checked })}
+                  className="w-4 h-4 rounded text-gold focus:ring-gold"
+                />
+                <label htmlFor="notif_send_push" className={`text-sm ${darkMode ? 'text-parchment/80' : 'text-ink/80'}`}>
+                  Envoyer aussi en notification push sur les téléphones (app mobile)
+                </label>
+              </div>
+            )}
 
             <div className="flex gap-3 pt-2">
               <button
