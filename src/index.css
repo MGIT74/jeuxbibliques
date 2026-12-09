@@ -172,3 +172,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.jb-slide,.jb-game-card,.jb-card-art img{transition:none!important}}
 /* Avoid intermediate low-contrast frames when switching themes. */
 .jb-app,.jb-header{transition:none}
+
+/* The public website presents the games; the app starts with the account form. */
+.jb-login-page{max-width:980px;margin:0 auto;padding:32px 20px 36px;min-height:calc(100vh - 135px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.jb-login-banner{width:100%;max-width:840px}.jb-login-banner:empty{display:none}.jb-login-banner>div{margin-bottom:0}
+.jb-auth-inline{width:100%;display:flex;justify-content:center}.jb-auth-card{max-height:none;overflow:visible;box-shadow:var(--jb-shadow);border-radius:24px}.jb-auth-card h2{font-size:clamp(28px,5vw,36px);font-weight:800;letter-spacing:-.055em;margin-bottom:8px}.jb-auth-card .seal{background:var(--jb-soft);color:var(--jb-ink);box-shadow:none;border:1px solid var(--jb-line)}.jb-auth-card .seal:before{display:none}
+.jb-auth-card input{border-color:var(--jb-line)}.jb-auth-intro,.jb-login-back{color:var(--jb-muted)}.jb-login-back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600}.jb-login-back:hover{color:var(--jb-ink)}
+.jb-catalog-title{font-size:clamp(31px,4vw,48px);font-weight:800;letter-spacing:-.065em;line-height:1.06;margin-top:10px}.jb-catalog-subtitle{display:flex;align-items:center;gap:6px;color:var(--jb-muted);font-size:15px;margin-top:7px}
+@media(max-width:700px){.jb-login-page{padding:22px 14px 28px;gap:16px;justify-content:flex-start}.jb-auth-card{border-radius:19px}}

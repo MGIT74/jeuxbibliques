@@ -1,16 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { X, Mail, Lock, User, Loader2, Church, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../lib/api';
 
 interface AuthModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  onClose?: () => void;
+  inline?: boolean;
   onSuccess?: () => void;
   initialMode?: 'signin' | 'signup';
 }
 
-export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }: AuthModalProps) {
+export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', inline = false }: AuthModalProps) {
+  const formId = useId();
   const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -78,7 +80,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
       setPassword('');
       setUsername('');
       setChurchName('');
-      (onSuccess ?? onClose)();
+      (onSuccess ?? onClose)?.();
     } catch (err) {
       console.error('Auth error:', err);
       setError(err instanceof Error ? err.message : 'Une erreur est survenue');
@@ -88,15 +90,15 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="jb-auth bg-parchment rounded-tile shadow-tile max-w-md w-full p-8 relative border border-gold/20" role="dialog" aria-modal="true" aria-label={mode === 'signin' ? 'Connexion' : mode === 'signup' ? 'Créer un compte' : 'Mot de passe oublié'}>
-        <button
+    <div className={inline ? 'jb-auth-inline' : 'fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4'}>
+      <div className={`jb-auth bg-parchment rounded-tile shadow-tile max-w-md w-full p-7 sm:p-8 relative border border-gold/20 ${inline ? 'jb-auth-card' : ''}`} role={inline ? undefined : 'dialog'} aria-modal={inline ? undefined : true} aria-label={inline ? undefined : mode === 'signin' ? 'Connexion' : mode === 'signup' ? 'Créer un compte' : 'Mot de passe oublié'}>
+        {!inline && <button
           onClick={onClose}
           aria-label="Fermer"
           className="absolute top-4 right-4 text-ink/40 hover:text-ink transition-colors"
         >
           <X size={24} />
-        </button>
+        </button>}
 
         <div className="seal w-12 h-12 mx-auto mb-4">
           <User size={20} />
@@ -105,6 +107,9 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
         <h2 className="font-display text-2xl font-semibold text-ink mb-6 text-center">
           {mode === 'signin' ? 'Connexion' : mode === 'signup' ? 'Créer un compte' : 'Mot de passe oublié'}
         </h2>
+        {inline && mode !== 'forgot' && (
+          <p className="jb-auth-intro text-center text-sm mb-6">{mode === 'signin' ? 'Retrouve tes jeux, tes points et ta progression.' : 'Crée ton compte pour commencer à jouer.'}</p>
+        )}
 
         {mode === 'forgot' ? (
           <div>
@@ -118,11 +123,13 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
                   Entre l'adresse email de ton compte, on t'enverra un lien pour choisir un nouveau mot de passe.
                 </p>
                 <div>
-                  <label className="block text-sm font-medium text-ink/70 mb-1">Email</label>
+                  <label htmlFor={formId + "-email"} className="block text-sm font-medium text-ink/70 mb-1">Email</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
                     <input
                       type="email"
+                      id={formId + "-email"}
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full pl-10 pr-4 py-3 border border-gold-dim/30 bg-white rounded-full focus:ring-2 focus:ring-gold/50 focus:border-transparent transition-all text-ink"
@@ -156,13 +163,15 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
           {mode === 'signup' && (
             <>
               <div>
-                <label className="block text-sm font-medium text-ink/70 mb-1">
+                <label htmlFor={formId + "-username"} className="block text-sm font-medium text-ink/70 mb-1">
                   Nom d'utilisateur
                 </label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
                   <input
                     type="text"
+                    id={formId + "-username"}
+                    autoComplete="username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     className="w-full pl-10 pr-4 py-3 border border-gold-dim/30 bg-white rounded-full focus:ring-2 focus:ring-gold/50 focus:border-transparent transition-all text-ink"
@@ -172,13 +181,15 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-ink/70 mb-1">
+                <label htmlFor={formId + "-church"} className="block text-sm font-medium text-ink/70 mb-1">
                   Eglise / Association
                 </label>
                 <div className="relative">
                   <Church className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
                   <input
                     type="text"
+                    id={formId + "-church"}
+                    autoComplete="organization"
                     value={churchName}
                     onChange={(e) => setChurchName(e.target.value)}
                     className="w-full pl-10 pr-4 py-3 border border-gold-dim/30 bg-white rounded-full focus:ring-2 focus:ring-gold/50 focus:border-transparent transition-all text-ink"
@@ -190,13 +201,15 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
           )}
 
           <div>
-            <label className="block text-sm font-medium text-ink/70 mb-1">
+            <label htmlFor={formId + "-email"} className="block text-sm font-medium text-ink/70 mb-1">
               Email
             </label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
               <input
                 type="email"
+                id={formId + "-email"}
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 border border-gold-dim/30 bg-white rounded-full focus:ring-2 focus:ring-gold/50 focus:border-transparent transition-all text-ink"
@@ -207,13 +220,15 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-ink/70 mb-1">
+            <label htmlFor={formId + "-password"} className="block text-sm font-medium text-ink/70 mb-1">
               Mot de passe
             </label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
               <input
                 type="password"
+                id={formId + "-password"}
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 border border-gold-dim/30 bg-white rounded-full focus:ring-2 focus:ring-gold/50 focus:border-transparent transition-all text-ink"

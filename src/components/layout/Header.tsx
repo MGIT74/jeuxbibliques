@@ -11,6 +11,7 @@ import { api } from '../../lib/api';
 
 interface HeaderProps {
   darkMode: boolean;
+  hideLogin?: boolean;
   onToggleDarkMode: () => void;
   onOpenAdmin?: () => void;
   onOpenProfile?: () => void;
@@ -18,7 +19,7 @@ interface HeaderProps {
   onOpenCollection?: () => void;
 }
 
-export function Header({ darkMode, onToggleDarkMode, onOpenAdmin, onOpenProfile, onOpenDonation, onOpenCollection }: HeaderProps) {
+export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAdmin, onOpenProfile, onOpenDonation, onOpenCollection }: HeaderProps) {
   const { user, profile, signOut } = useAuth();
   const { onlineCount } = useOnlineUsers();
   const { hearts } = useCards();
@@ -258,14 +259,14 @@ export function Header({ darkMode, onToggleDarkMode, onOpenAdmin, onOpenProfile,
                     </div>
                   )}
                 </div>
-              ) : (
+              ) : !hideLogin ? (
                 <button
                   onClick={() => setShowAuthModal(true)}
                   className="btn-primary text-sm sm:text-base px-4 sm:px-6 py-2"
                 >
                   Connexion
                 </button>
-              )}
+              ) : null}
             </div>
           </div>
         </div>

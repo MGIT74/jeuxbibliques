@@ -15,6 +15,7 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { CollectionPage } from './pages/CollectionPage';
 import { ProfileSettings } from './components/profile/ProfileSettings';
 import { AuthModal } from './components/auth/AuthModal';
+import { LoginPage } from './pages/LoginPage';
 import { CardRevealModal } from './components/layout/CardRevealModal';
 import { FreeTrialGate } from './components/shared/FreeTrialGate';
 import { useGames } from './hooks/useGameData';
@@ -135,7 +136,11 @@ function AppContent() {
   const websiteEntry = params.get('source') === 'website' &&
     (location.pathname === '/' || /^\/jeux\/[a-z-]+$/.test(location.pathname));
   const websiteMode = params.get('auth') === 'signup' ? 'signup' : 'signin';
-  const waitingForWebsiteAuth = websiteEntry && (authLoading || !user);
+  // Public legal/account recovery pages must remain reachable without a session.
+  const publicPaths = ['/verifier-email', '/reinitialiser-mot-de-passe', '/supprimer-compte', '/confidentialite', '/don'];
+  const pathname = location.pathname.replace(/\/+$/, '') || '/';
+  const requiresAccount = !publicPaths.includes(pathname);
+  const waitingForAuth = requiresAccount && (authLoading || !user);
 
   // The public site never handles passwords or session tokens. The existing
   // application authenticates on its own origin, then keeps the selected game.
@@ -178,6 +183,7 @@ function AppContent() {
     <div className={`jb-app min-h-screen transition-colors ${darkMode ? 'bg-ink-dark' : 'bg-parchment'}`}>
       <Header
         darkMode={darkMode}
+        hideLogin={waitingForAuth}
         onToggleDarkMode={() => setDarkMode(!darkMode)}
         onOpenAdmin={() => navigate('/admin')}
         onOpenProfile={() => setShowProfileSettings(true)}
@@ -185,12 +191,12 @@ function AppContent() {
         onOpenCollection={() => navigate('/collection')}
       />
 
-      {waitingForWebsiteAuth ? (
-        <main className="min-h-[65vh] flex flex-col items-center justify-center px-6 text-center">
-          <h1 className="font-display text-2xl font-semibold">Bienvenue dans Jeux Bibliques</h1>
-          <p className="mt-3 opacity-70">Connecte-toi ou crée ton compte pour commencer.</p>
-          {authLoading && <Loader2 className="animate-spin text-gold mt-6" size={32} />}
-        </main>
+      {waitingForAuth ? (
+        authLoading ? (
+          <main className="min-h-[65vh] flex items-center justify-center" role="status" aria-label="Vérification de la session">
+            <Loader2 className="animate-spin text-gold" size={36} />
+          </main>
+        ) : <LoginPage initialMode={websiteMode} />
       ) : <Routes>
         <Route path="/" element={<HomePage onSelectGame={handleSelectGame} darkMode={darkMode} />} />
         <Route
@@ -219,12 +225,6 @@ function AppContent() {
         isOpen={showProfileSettings}
         onClose={() => setShowProfileSettings(false)}
         darkMode={darkMode}
-      />
-      <AuthModal
-        isOpen={waitingForWebsiteAuth && !authLoading}
-        initialMode={websiteMode}
-        onClose={() => navigate('/', { replace: true })}
-        onSuccess={() => navigate(location.pathname, { replace: true })}
       />
       <AuthModal
         isOpen={showAuthModal}
