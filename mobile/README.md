@@ -16,7 +16,7 @@ Scanner le QR code avec l'app **Expo Go** (iPhone / Android).
 
 ## Expérience mobile
 
-- Intro animée au démarrage (2,3 secondes), qui reste affichée jusqu’à ce que le joueur touche « Passer » ; respect de la réduction des animations.
+- Intro animée au démarrage (2,3 secondes), qui reste affichée jusqu’à ce que le joueur touche « Passer » ; éventail interactif des dix jeux (glissement horizontal ou flèches), respect de la réduction des animations.
 - Connexion / inscription / récupération du mot de passe, avec la bannière publicitaire. Les écrans de jeu et le profil sont réservés aux utilisateurs connectés.
 - Catalogue illustré avec les dix visuels officiels du site, embarqués dans l'application.
 - Thèmes clair et sombre, suivant initialement le système et modifiables depuis la connexion, les jeux ou le profil. Le choix est mémorisé.
