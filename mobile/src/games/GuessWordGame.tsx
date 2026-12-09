@@ -1,9 +1,9 @@
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useEffect, useMemo, useState } from 'react';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { api } from '../lib/api';
 import { useFetch, shuffle, stripAccents } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
@@ -19,7 +19,7 @@ const FREE = new Set([' ', '-', "'", '’']);
 export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Difficulty; onFinish: (s: number, m: number) => void; onExit: () => void }) {
   const { colors } = useTheme();
   const s = make_s(colors);
-  const { user, refreshProfile } = useAuth();
+  const { user, spendHeart } = useAuth();
   const { data, loading, error } = useFetch<Word[]>(`/bible-words?difficulty=${difficulty}`);
   const maxWrong = difficulty === 'easy' ? 8 : difficulty === 'medium' ? 6 : 4;
   const words = useMemo(() => (data ? shuffle(data).slice(0, 5) : []), [data]);
@@ -57,11 +57,13 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [over]);
 
+  useReportRoundScore(score + (over === "won" ? 1 : 0), words.length, !loading && !error);
+
   if (loading) return <Loading />;
   if (error || !current) return <GameMessage text={error ?? 'Aucun mot disponible.'} onExit={onExit} />;
 
   function guess(l: string) {
-    if (over || guessed.has(l)) return;
+    if (over || usingHeart || guessed.has(l)) return;
     setGuessed((g) => new Set(g).add(l));
     if (!target.includes(l)) setWrong((w) => w + 1);
   }
@@ -72,10 +74,9 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
     if (remaining.length === 0) return;
     setUsingHeart(true);
     try {
-      await api.post('/hearts/use');
+      await spendHeart();
       const l = remaining[Math.floor(Math.random() * remaining.length)];
       setGuessed((g) => new Set(g).add(l));
-      refreshProfile();
     } catch { /* aucun cœur disponible */ }
     setUsingHeart(false);
   }
@@ -108,7 +109,7 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
           const used = guessed.has(l);
           const good = used && target.includes(l);
           return (
-            <PressableScale key={l} onPress={() => guess(l)} disabled={used || !!over}
+            <PressableScale key={l} onPress={() => guess(l)} disabled={used || !!over || usingHeart}
               style={[s.key, used && (good ? s.keyGood : s.keyBad)]}>
               <Text style={s.keyText}>{l}</Text>
             </PressableScale>

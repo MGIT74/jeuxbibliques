@@ -1,3 +1,4 @@
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useEffect, useMemo, useState } from 'react';
@@ -36,6 +37,8 @@ export function VerseOrderGame({ difficulty, onFinish, onExit }: { difficulty: D
     setOrdered([]);
     setResult(null);
   }, [original]);
+
+  useReportRoundScore(score, verses.length, !loading && !error);
 
   if (loading) return <Loading />;
   if (error || !verse) return <GameMessage text={error ?? 'Aucun verset disponible.'} onExit={onExit} />;

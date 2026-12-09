@@ -7,6 +7,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { api } from '../lib/api';
 import type { Card, Difficulty, QuizQuestion } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { Button, Loading } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { tap } from '../lib/feedback';
@@ -38,7 +39,7 @@ const LEVELS: { key: Difficulty; label: string }[] = [
 export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => void }) {
   const { colors } = useTheme();
   const s = make_s(colors);
-  const { refreshProfile } = useAuth();
+  const { saveScore } = useAuth();
   const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [loading, setLoading] = useState(false);
@@ -46,6 +47,8 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const [done, setDone] = useState(false);
   const [unlocked, setUnlocked] = useState<Card[]>([]);
   const startedAt = useRef(Date.now());
@@ -53,7 +56,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   const start = useCallback(async (level: Difficulty) => {
     setDifficulty(level);
     setLoading(true);
-    setError(null);
+    setError(null); setSaveError(false);
     try {
       const data = await api.get<QuizQuestion[]>(`/quiz-questions?game_type=${GAME_TYPE[slug]}&difficulty=${level}`);
       setQuestions(shuffle(data).slice(0, 10));
@@ -74,8 +77,9 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   async function finish(finalScore: number) {
     setDone(true);
     if (finalScore / questions.length >= 0.5) setTimeout(() => tap('success'), 300);
+    setSaving(true); setSaveError(false);
     try {
-      const res = await api.post<{ newly_unlocked_cards?: Card[] }>('/scores', {
+      const res = await saveScore({
         game_slug: slug,
         score: finalScore,
         max_score: questions.length,
@@ -83,8 +87,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
         time_spent: Math.floor((Date.now() - startedAt.current) / 1000),
       });
       if (res.newly_unlocked_cards?.length) setUnlocked(res.newly_unlocked_cards);
-      refreshProfile();
-    } catch { /* le score n'a pas pu être envoyé : on n'interrompt pas la fin de partie */ }
+    } catch { setSaveError(true); } finally { setSaving(false); }
   }
 
   function answer(a: string) {
@@ -105,6 +108,8 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   }
 
   useEffect(() => { /* réinitialise si on change de jeu */ setDifficulty(null); }, [slug]);
+
+  useReportRoundScore(score, questions.length, !!difficulty && !loading && !error);
 
   // 1) choix de la difficulté
   if (!difficulty) {
@@ -143,10 +148,12 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
         <Text style={s.h2}>{score} / {questions.length}</Text>
         {victory && <Text style={s.victory}>Victoire !</Text>}
         <Text style={s.body}>{pct}% de réussite</Text>
+        {saving && <Text style={s.body}>Enregistrement des points…</Text>}
+        {saveError && <Text style={[s.body, {color: colors.red}]}>Les points n’ont pas pu être confirmés. Vérifie ta connexion.</Text>}
         {unlocked.map((c) => (
           <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
         ))}
-        <Button title="Rejouer" onPress={() => start(difficulty)} style={{ alignSelf: 'stretch' }} />
+        <Button disabled={saving} title="Rejouer" onPress={() => start(difficulty)} style={{ alignSelf: 'stretch' }} />
         <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
       </View>
       {victory && <Confetti />}

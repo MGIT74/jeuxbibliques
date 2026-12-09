@@ -3,7 +3,7 @@ import type { Palette } from '../theme';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Confetti } from './Confetti';
 import { StyleSheet, Text, View } from 'react-native';
-import { api } from '../lib/api';
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import type { Card, Difficulty } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from './ui';
@@ -36,10 +36,12 @@ export function GameShell({
 }) {
   const { colors } = useTheme();
   const s = make_s(colors);
-  const { refreshProfile } = useAuth();
+  const { saveScore } = useAuth();
   const [difficulty, setDifficulty] = useState<Difficulty | null>(skipDifficulty ? 'easy' : null);
   const [result, setResult] = useState<{ score: number; max: number } | null>(null);
   const [unlocked, setUnlocked] = useState<Card[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const [runKey, setRunKey] = useState(0);
   const startedAt = useRef(Date.now());
   const saved = useRef(false);
@@ -51,8 +53,9 @@ export function GameShell({
     saved.current = true;
     setResult({ score, max });
     if (score / max >= 0.5) tap('success');
+    setSaving(true); setSaveError(false);
     try {
-      const res = await api.post<{ newly_unlocked_cards?: Card[] }>('/scores', {
+      const res = await saveScore({
         game_slug: slug,
         score,
         max_score: max,
@@ -60,8 +63,7 @@ export function GameShell({
         time_spent: Math.floor((Date.now() - startedAt.current) / 1000),
       });
       if (res.newly_unlocked_cards?.length) setUnlocked(res.newly_unlocked_cards);
-      refreshProfile();
-    } catch { /* score non envoyé : on n'interrompt pas la fin de partie */ }
+    } catch { setSaveError(true); } finally { setSaving(false); }
   }
 
   if (!difficulty) {
@@ -80,6 +82,7 @@ export function GameShell({
     const victory = pct >= 50;
     return (
       <View style={{ flex: 1 }}>
+      <ResultScore score={result.score} max={result.max} />
       <View style={s.center}>
         <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.inverseSurface, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
           <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
@@ -87,11 +90,13 @@ export function GameShell({
         <Text style={s.h2}>{result.score} / {result.max}</Text>
         {victory && <Text style={s.victory}>Victoire !</Text>}
         <Text style={s.body}>{pct}% de réussite</Text>
+        {saving && <Text style={s.body}>Enregistrement des points…</Text>}
+        {saveError && <Text style={[s.body, { color: colors.red }]}>Les points n’ont pas pu être confirmés. Vérifie ta connexion.</Text>}
         {unlocked.map((c) => (
           <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
         ))}
-        <Button title="Rejouer" onPress={() => { setResult(null); setUnlocked([]); setRunKey((k) => k + 1); }} style={{ alignSelf: 'stretch' }} />
-        {!skipDifficulty && <Button title="Changer de niveau" variant="ghost" onPress={() => { setResult(null); setUnlocked([]); setDifficulty(null); }} style={{ alignSelf: 'stretch' }} />}
+        <Button disabled={saving} title="Rejouer" onPress={() => { setResult(null); setUnlocked([]); setRunKey((k) => k + 1); }} style={{ alignSelf: 'stretch' }} />
+        {!skipDifficulty && <Button disabled={saving} title="Changer de niveau" variant="ghost" onPress={() => { setResult(null); setUnlocked([]); setDifficulty(null); }} style={{ alignSelf: 'stretch' }} />}
         <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
       </View>
       {victory && <Confetti />}
@@ -100,6 +105,11 @@ export function GameShell({
   }
 
   return <View style={{ flex: 1 }} key={`${difficulty}-${runKey}`}>{render({ difficulty, onFinish })}</View>;
+}
+
+function ResultScore({ score, max }: { score: number; max: number }) {
+  useReportRoundScore(score, max);
+  return null;
 }
 
 export function GameMessage({ text, onExit }: { text: string; onExit: () => void }) {

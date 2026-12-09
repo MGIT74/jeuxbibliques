@@ -10,8 +10,6 @@ const slides = ['quiz', 'guess-word', 'who-said', 'true-false', 'verse-order'];
 const stars = [[8,19],[91,27],[15,63],[84,69],[44,12],[71,82],[26,81],[94,48]];
 export function LaunchIntro({ onFinish }: { onFinish: () => void }) {
   const t = useRef(new Animated.Value(0)).current;
-  const finish = useRef(onFinish);
-  finish.current = onFinish;
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const cardW = Math.min(148, width * .28, height * .18);
@@ -20,19 +18,19 @@ export function LaunchIntro({ onFinish }: { onFinish: () => void }) {
     let animation: Animated.CompositeAnimation | undefined;
     AccessibilityInfo.isReduceMotionEnabled().catch(() => false).then((reduce) => {
       if (!alive) return;
-      if (reduce) { finish.current(); return; }
+      if (reduce) { t.setValue(1); return; }
       animation = Animated.timing(t, { toValue: 1, duration: 2300, easing: Easing.linear, useNativeDriver: true });
-      animation.start(({ finished }) => { if (alive && finished) finish.current(); });
+      animation.start();
     });
-    const safety = setTimeout(() => { if (alive) finish.current(); }, 2900);
+    const safety = setTimeout(() => { if (alive) { animation?.stop(); t.setValue(1); } }, 2900);
     return () => { alive = false; clearTimeout(safety); animation?.stop(); };
   }, [t]);
-  const fade = t.interpolate({ inputRange: [0, .13, .86, 1], outputRange: [0, 1, 1, 0] });
+  const fade = t.interpolate({ inputRange: [0, .13, 1], outputRange: [0, 1, 1] });
   return (
     <View style={[StyleSheet.absoluteFill, { zIndex: 1000, elevation: 1000 }]} accessibilityViewIsModal>
       <LinearGradient colors={['#11131e', '#0b0b0d', '#171d16']} style={StyleSheet.absoluteFill} />
       {stars.map(([x,y], i) => <Animated.Text key={i} style={{ position: 'absolute', left: width*x/100, top: height*y/100, color: i%2 ? '#c9e6ff' : '#d5f8a4', fontSize: i%3 ? 15 : 25, opacity: fade }}>✦</Animated.Text>)}
-      <Animated.View style={[s.center, { opacity: fade, paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <Animated.View style={[s.center, { opacity: fade, paddingTop: insets.top, paddingBottom: insets.bottom + 58 }]}>
         <Animated.View style={{ alignItems: 'center', transform: [{ scale: t.interpolate({ inputRange: [0,.16,.35,1], outputRange: [.65,1.08,1,1] }) }] }}>
           <Image source={require('../../assets/icon.png')} style={s.logo} contentFit="contain" />
           <Text style={s.brand}>jeuxbibliques.</Text>
@@ -57,8 +55,8 @@ export function LaunchIntro({ onFinish }: { onFinish: () => void }) {
         <Text style={s.tagline}>Joue. Découvre. Grandis.</Text>
         <View style={s.progress}><Animated.View style={{ width: 104, height: 3, borderRadius: 4, backgroundColor: '#d5f8a4', transform: [{ translateX: t.interpolate({ inputRange: [0,1], outputRange: [-104,0] }) }] }} /></View>
       </Animated.View>
-      <Pressable accessibilityRole="button" accessibilityLabel="Passer l'introduction" onPress={onFinish} style={{ position: 'absolute', right: 18, bottom: Math.max(insets.bottom, 14)+12, padding: 12 }}>
-        <Text style={{ color: '#b4b4bf', fontFamily: fonts.bodyBold, fontSize: 13 }}>Passer ›</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel="Passer l'introduction" onPress={onFinish} style={[s.next, { bottom: Math.max(insets.bottom, 14) + 18 }]}>
+        <Text style={s.nextText}>Passer  →</Text>
       </Pressable>
     </View>
   );
@@ -69,5 +67,7 @@ const s = StyleSheet.create({
   brand: { color: '#fff', fontFamily: fonts.displayBold, fontSize: 30, letterSpacing: -1.6, marginTop: 13 },
   eyebrow: { color: '#d5f8a4', fontFamily: fonts.bodyBold, fontSize: 10, letterSpacing: 3, marginTop: 10 },
   tagline: { color: '#f5f5f7', fontFamily: fonts.displayBold, fontSize: 17, textAlign: 'center' },
+  next: { position: 'absolute', alignSelf: 'center', width: '76%', maxWidth: 320, minHeight: 50, backgroundColor: '#d5f8a4', borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  nextText: { color: '#19250e', fontFamily: fonts.bodyBold, fontSize: 16 },
   progress: { backgroundColor: '#34363a', width: 104, height: 3, overflow: 'hidden', borderRadius: 4 },
 });

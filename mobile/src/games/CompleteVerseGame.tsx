@@ -1,3 +1,4 @@
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useEffect, useMemo, useState } from 'react';
@@ -37,6 +38,8 @@ export function CompleteVerseGame({ difficulty, onFinish, onExit }: { difficulty
   const round = useMemo(() => (verse ? buildBlanks(verse.text, blankCount) : null), [verse, blankCount]);
 
   useEffect(() => { if (round) { setFilled(round.answers.map(() => null)); setChecked(false); } }, [round]);
+
+  useReportRoundScore(score, verses.length, !loading && !error);
 
   if (loading) return <Loading />;
   if (error || !verse || !round) return <GameMessage text={error ?? 'Aucun verset disponible.'} onExit={onExit} />;

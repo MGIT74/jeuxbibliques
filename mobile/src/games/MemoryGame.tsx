@@ -1,3 +1,4 @@
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useEffect, useMemo, useState } from 'react';
@@ -36,10 +37,12 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
 
   useEffect(() => {
     if (cards.length > 0 && matched.size === cards.length / 2) {
-      const t = setTimeout(() => onFinish(pairCount, pairCount), 500);
+      const t = setTimeout(() => onFinish(cards.length / 2, cards.length / 2), 500);
       return () => clearTimeout(t);
     }
-  }, [matched, cards.length, pairCount, onFinish]);
+  }, [matched, cards.length, onFinish]);
+
+  useReportRoundScore(matched.size, cards.length / 2, !loading && !error);
 
   if (loading) return <Loading />;
   if (error || cards.length === 0) return <GameMessage text={error ?? 'Aucune carte disponible.'} onExit={onExit} />;
@@ -63,7 +66,7 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
-      <Text style={s.info}>Associe chaque mot à son indice · {moves} coups · {matched.size}/{pairCount}</Text>
+      <Text style={s.info}>Associe chaque mot à son indice · {moves} coups · {matched.size}/{cards.length / 2}</Text>
       <View style={s.grid}>
         {cards.map((c) => {
           const open = flipped.includes(c.id) || matched.has(c.pairId);

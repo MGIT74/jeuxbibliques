@@ -1,7 +1,8 @@
 import { useTheme } from '../../src/contexts/ThemeContext';
 import type { Palette } from '../../src/theme';
 import { StyleSheet, Text, View } from 'react-native';
-import { PressableScale } from '../../src/components/PressableScale';
+import { GameHeader } from '../../src/components/GameHeader';
+import { RoundScoreProvider } from '../../src/contexts/RoundScoreContext';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { QuestionGame, QUESTION_GAME_SLUGS } from '../../src/games/QuestionGame';
@@ -36,7 +37,7 @@ export default function GameScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const exit = () => router.back();
+  const exit = () => router.canGoBack() ? router.back() : router.replace('/');
 
   function content() {
     if (QUESTION_GAME_SLUGS.includes(slug)) return <QuestionGame slug={slug} onExit={exit} />;
@@ -68,21 +69,15 @@ export default function GameScreen() {
 
   return (
     <View style={{ flex: 1, paddingTop: insets.top }}>
-      <View style={s.bar}>
-        <PressableScale onPress={exit} hitSlop={12} style={s.backBtn}><Icon name="chevron-back" size={22} color={colors.goldDim} /><Text style={s.back}>Retour</Text></PressableScale>
-        <Text style={s.title} numberOfLines={1}>{TITLES[slug] ?? 'Jeu'}</Text>
-        <View style={{ width: 80 }} />
-      </View>
-      {content()}
+      <RoundScoreProvider key={slug}>
+        <GameHeader title={TITLES[slug] ?? 'Jeu'} onExit={exit} />
+        {content()}
+      </RoundScoreProvider>
     </View>
   );
 }
 
 const make_s = (colors: Palette) => StyleSheet.create({
-  bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10 },
-  backBtn: { flexDirection: 'row', alignItems: 'center', width: 80 },
-  back: { fontFamily: fonts.bodyBold, color: colors.goldDim, fontSize: 16 },
-  title: { fontFamily: fonts.display, fontSize: 18, color: colors.ink, flex: 1, textAlign: 'center' },
   soon: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 },
   soonTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.ink, textAlign: 'center' },
 });

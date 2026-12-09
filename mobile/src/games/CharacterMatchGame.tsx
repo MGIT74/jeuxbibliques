@@ -1,3 +1,4 @@
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useMemo, useState } from 'react';
@@ -24,6 +25,8 @@ export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficult
 
   const stories = useMemo(() => shuffle(items.map((i) => i.story_title)), [items]);
   const available = stories.filter((st) => !Object.values(chosen).includes(st));
+
+  useReportRoundScore(checked ? items.filter((i) => chosen[i.id] === i.story_title).length : 0, items.length, !loading && !error);
 
   if (loading) return <Loading />;
   if (error || items.length === 0) return <GameMessage text={error ?? 'Aucun personnage disponible.'} onExit={onExit} />;

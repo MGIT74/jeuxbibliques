@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '../../src/lib/api';
 import type { Game } from '../../src/lib/types';
@@ -16,6 +16,7 @@ import { fonts, radius, type Palette } from '../../src/theme';
 
 import { useTheme } from '../../src/contexts/ThemeContext';
 import { ThemeToggle } from '../../src/components/ThemeToggle';
+import { PlayerStats } from '../../src/components/PlayerStats';
 import { getGameArtwork, gameArt } from '../../src/lib/gameArtwork';
 
 export default function HomeScreen() {
@@ -23,7 +24,7 @@ export default function HomeScreen() {
   const s = styles(colors);
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { user } = useAuth();
+  const { user, refreshProfile } = useAuth();
   const unread = useUnreadNotifications(!!user);
   const { columns } = useLayout();
   const [games, setGames] = useState<Game[]>([]);
@@ -44,43 +45,39 @@ export default function HomeScreen() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+  useFocusEffect(useCallback(() => { void refreshProfile(); }, [refreshProfile]));
 
   function openGame(game: Game) {
     router.push({ pathname: '/game/[slug]', params: { slug: game.slug } });
   }
 
-  if (loading) return <Loading />;
-
   return (
-    <FlatList
+    <View style={{ flex: 1, paddingTop: insets.top }}>
+      <View style={s.header}>
+        <View style={s.brandRow}>
+          <Image source={require('../../assets/icon.png')} style={s.logo} />
+          <Text style={s.title} numberOfLines={1}>jeuxbibliques.</Text>
+          <ThemeToggle size={38} />
+          <PressableScale accessibilityRole="button" accessibilityLabel="Notifications" onPress={() => router.push('/notifications')} style={s.bell} hitSlop={4}>
+            <Icon name="notifications-outline" size={21} color={colors.ink} />
+            {unread > 0 && <View style={s.bellBadge}><Text style={s.bellBadgeText}>{unread > 9 ? '9+' : unread}</Text></View>}
+          </PressableScale>
+        </View>
+        <View style={s.playerRow}>
+          <Text style={[s.subtitle, { flex: 1 }]} numberOfLines={1}>{user ? `Shalom, ${user.username ?? ''}` : 'Bienvenue'}</Text>
+          <PlayerStats />
+        </View>
+      </View>
+      {loading ? <Loading /> : <FlatList
       data={games}
       keyExtractor={(g) => g.id}
       key={`grid-${columns}`}
       numColumns={columns}
       columnWrapperStyle={{ gap: 12, paddingHorizontal: 16 }}
-      contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 24, gap: 12 }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} tintColor={colors.gold} />}
+      contentContainerStyle={{ paddingTop: 12, paddingBottom: 24, gap: 12 }}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); void refreshProfile(); }} tintColor={colors.gold} />}
       ListHeaderComponent={
         <View>
-          <View style={s.header}>
-            <View style={{ flex: 1 }}>
-              <Text style={s.title}>jeuxbibliques.</Text>
-              <Text style={s.subtitle}>{user ? `Shalom, ${user.username ?? ''}` : 'Étudie la Bible en jouant'}</Text>
-            </View>
-            <ThemeToggle />
-            {user && (
-              <PressableScale onPress={() => router.push('/notifications')} style={s.bell} hitSlop={8}>
-                <Icon name="notifications-outline" size={24} color={colors.ink} />
-                {unread > 0 && <View style={s.bellBadge}><Text style={s.bellBadgeText}>{unread > 9 ? '9+' : unread}</Text></View>}
-              </PressableScale>
-            )}
-            {user && (
-              <View style={s.stats}>
-                <View style={s.statRow}><Icon name="trophy" size={15} color={colors.goldDim} /><Text style={s.stat}>{user.total_points}</Text></View>
-                <View style={s.statRow}><Icon name="heart" size={15} color={colors.coral} /><Text style={s.stat}>{user.hearts}</Text></View>
-              </View>
-            )}
-          </View>
           <BannerSlider />
           <View style={s.section}>
             <Text style={s.heading}>Choisis ton aventure</Text>
@@ -111,22 +108,23 @@ export default function HomeScreen() {
           </FadeIn>
         );
       }}
-    />
+    />}
+    </View>
   );
 }
 
 const styles = (c: Palette) => StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 16, gap: 10 },
-  title: { fontFamily: fonts.displayBold, fontSize: 19, color: c.ink, letterSpacing: -1 },
+  header: { paddingHorizontal: 16, paddingTop: 5, paddingBottom: 8, gap: 7, backgroundColor: c.parchment, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.border },
+  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  playerRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  logo: { width: 33, height: 33, borderRadius: 9 },
+  title: { flex: 1, fontFamily: fonts.displayBold, fontSize: 18, color: c.ink, letterSpacing: -.8 },
   subtitle: { fontFamily: fonts.body, fontSize: 13, color: c.muted, marginTop: 3 },
   heading: { fontFamily: fonts.displayBold, fontSize: 26, color: c.ink, letterSpacing: -1.1 },
   section: { paddingHorizontal: 16, paddingBottom: 5, paddingTop: 4 },
-  stats: { alignItems: 'flex-end', gap: 4 },
-  bell: { padding: 5 },
+  bell: { width: 38, height: 38, borderRadius: 19, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
   bellBadge: { position: 'absolute', top: -2, right: -4, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   bellBadgeText: { color: '#fff', fontFamily: fonts.bodyBold, fontSize: 10 },
-  statRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  stat: { fontFamily: fonts.bodyBold, fontSize: 13, color: c.ink },
   error: { color: c.red, fontFamily: fonts.body, marginHorizontal: 16, marginBottom: 12 },
   tile: { flex: 1, backgroundColor: c.surface, borderRadius: radius.tile, overflow: 'hidden', borderWidth: 1, borderColor: c.border },
   cover: { width: '100%', aspectRatio: 0.75 },

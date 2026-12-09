@@ -1,3 +1,4 @@
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -59,6 +60,8 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
   }, [won]);
 
   const correct = useMemo(() => board.filter((id, i) => id === SOLVED[i]).length, [board]);
+
+  useReportRoundScore(correct, 12);
 
   function press(i: number) {
     if (won) return;

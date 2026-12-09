@@ -1,3 +1,4 @@
+import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useMemo, useRef, useState } from 'react';
@@ -62,6 +63,8 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
   const [found, setFound] = useState<{ word: string; cells: Pos[] }[]>([]);
   const [sel, setSel] = useState<Pos[]>([]);
   const start = useRef<Pos | null>(null);
+
+  useReportRoundScore(found.length, game?.placed.length ?? 0, !loading && !error);
 
   if (loading) return <Loading />;
   if (error || !game || game.placed.length === 0) return <GameMessage text={error ?? 'Aucun mot disponible.'} onExit={onExit} />;
