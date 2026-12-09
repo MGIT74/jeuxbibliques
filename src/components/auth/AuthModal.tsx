@@ -6,10 +6,11 @@ import { api } from '../../lib/api';
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onSuccess?: () => void;
   initialMode?: 'signin' | 'signup';
 }
 
-export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModalProps) {
+export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }: AuthModalProps) {
   const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -77,7 +78,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
       setPassword('');
       setUsername('');
       setChurchName('');
-      onClose();
+      (onSuccess ?? onClose)();
     } catch (err) {
       console.error('Auth error:', err);
       setError(err instanceof Error ? err.message : 'Une erreur est survenue');
