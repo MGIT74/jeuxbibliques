@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route, useNavigate, useParams } from 'react-router-dom';
+import { Routes, Route, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Ban, Loader2 } from 'lucide-react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { OnlineUsersProvider } from './contexts/OnlineUsersContext';
@@ -128,8 +128,22 @@ function GamePage({ darkMode, onRequestAuth }: { darkMode: boolean; onRequestAut
 }
 
 function AppContent() {
-  const { isBlocked } = useAuth();
+  const { isBlocked, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const websiteEntry = params.get('source') === 'website' &&
+    (location.pathname === '/' || /^\/jeux\/[a-z-]+$/.test(location.pathname));
+  const websiteMode = params.get('auth') === 'signup' ? 'signup' : 'signin';
+  const waitingForWebsiteAuth = websiteEntry && (authLoading || !user);
+
+  // The public site never handles passwords or session tokens. The existing
+  // application authenticates on its own origin, then keeps the selected game.
+  useEffect(() => {
+    if (websiteEntry && !authLoading && user) {
+      navigate(location.pathname, { replace: true });
+    }
+  }, [websiteEntry, authLoading, user, location.pathname, navigate]);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('darkMode') === 'true';
@@ -171,7 +185,13 @@ function AppContent() {
         onOpenCollection={() => navigate('/collection')}
       />
 
-      <Routes>
+      {waitingForWebsiteAuth ? (
+        <main className="min-h-[65vh] flex flex-col items-center justify-center px-6 text-center">
+          <h1 className="font-display text-2xl font-semibold">Bienvenue dans Jeux Bibliques</h1>
+          <p className="mt-3 opacity-70">Connecte-toi ou crée ton compte pour commencer.</p>
+          {authLoading && <Loader2 className="animate-spin text-gold mt-6" size={32} />}
+        </main>
+      ) : <Routes>
         <Route path="/" element={<HomePage onSelectGame={handleSelectGame} darkMode={darkMode} />} />
         <Route
           path="/jeux/:slug"
@@ -185,7 +205,7 @@ function AppContent() {
         <Route path="/supprimer-compte" element={<DeleteAccountPage onBack={() => navigate('/')} darkMode={darkMode} />} />
         <Route path="/confidentialite" element={<PrivacyPage onBack={() => navigate('/')} darkMode={darkMode} />} />
         <Route path="*" element={<HomePage onSelectGame={handleSelectGame} darkMode={darkMode} />} />
-      </Routes>
+      </Routes>}
 
       <footer className={`text-center text-xs py-6 ${darkMode ? 'text-parchment/50' : 'text-ink/50'}`}>
         <button onClick={() => navigate('/confidentialite')} className="hover:underline">Politique de confidentialité</button>
@@ -199,6 +219,12 @@ function AppContent() {
         isOpen={showProfileSettings}
         onClose={() => setShowProfileSettings(false)}
         darkMode={darkMode}
+      />
+      <AuthModal
+        isOpen={waitingForWebsiteAuth && !authLoading}
+        initialMode={websiteMode}
+        onClose={() => navigate('/', { replace: true })}
+        onSuccess={() => navigate(location.pathname, { replace: true })}
       />
       <AuthModal
         isOpen={showAuthModal}
