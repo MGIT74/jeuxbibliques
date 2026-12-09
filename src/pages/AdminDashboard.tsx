@@ -11,6 +11,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useAdminStats, useAdminUsers, useAdminScores, useGameStats, useMarketingUsers } from '../hooks/useAdmin';
 import { api } from '../lib/api';
 import { compressImage } from '../lib/image';
+import { getGameTheme, getGameArtwork } from '../lib/gameTheme';
 import { sanitizeIframeHtml } from '../lib/sanitize';
 import type { Banner, DonationSettings, SmtpSettings, AppNotification, Game, Card, BugReport } from '../types/database';
 import { LiveWorldMap } from '../components/admin/LiveWorldMap';
@@ -648,7 +649,10 @@ function GamesTab({ darkMode }: { darkMode: boolean }) {
 
   return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {games.map(({ game, total_plays, avg_score }) => (
+      {games.map(({ game, total_plays, avg_score }) => {
+        const theme = getGameTheme(game.slug);
+        const artwork = getGameArtwork(game);
+        return (
         <div
           key={game.id}
           className={`${darkMode ? 'bg-ink-light' : 'bg-white'} rounded-2xl overflow-hidden shadow-lg ${game.is_active === false ? 'opacity-60' : ''}`}
@@ -677,10 +681,17 @@ function GamesTab({ darkMode }: { darkMode: boolean }) {
                   className={inputClass}
                 />
               </div>
-              <div>
-                <label className={`block text-xs font-medium mb-1 ${darkMode ? 'text-parchment/70' : 'text-ink/70'}`}>
-                  Image de couverture (carrée, ex : 512x512)
-                </label>
+              {theme && (
+                <div>
+                  <p className={`text-xs font-medium mb-2 ${darkMode ? 'text-parchment/70' : 'text-ink/70'}`}>Illustration actuelle du site web</p>
+                  <img src={theme.artwork} alt={game.name} width={360} height={480} className="w-full max-w-[220px] aspect-[3/4] object-contain mx-auto rounded-xl border border-gold/15" />
+                  <p className={`text-xs mt-2 ${darkMode ? 'text-parchment/60' : 'text-ink/60'}`}>Illustration officielle, identique à la vitrine et à l'accueil de l'application.</p>
+                </div>
+              )}
+              <details open={!theme} className="group">
+                <summary className={`text-xs font-medium mb-2 cursor-pointer ${darkMode ? 'text-parchment/70' : 'text-ink/70'}`}>
+                  {theme ? 'Couverture enregistrée (application mobile)' : 'Image de couverture (carrée, ex : 512x512)'}
+                </summary>
                 {formData.cover_image_url && (
                   <div className="relative mb-2">
                     <img
@@ -711,10 +722,10 @@ function GamesTab({ darkMode }: { darkMode: boolean }) {
                 )}
                 {!formData.cover_image_url && (
                   <p className={`text-xs mt-1 ${darkMode ? 'text-parchment/50' : 'text-ink/40'}`}>
-                    Sans image, le jeu affiche son icône par défaut sur l'accueil.
+                    Sans image enregistrée, l'application mobile affiche son icône par défaut. {theme && 'Le site web conserve son illustration officielle.'}
                   </p>
                 )}
-              </div>
+              </details>
               <div className="flex gap-2 pt-1">
                 <button
                   onClick={cancelEdit}
@@ -734,8 +745,8 @@ function GamesTab({ darkMode }: { darkMode: boolean }) {
           ) : (
             <>
               <div className="relative">
-                {game.cover_image_url ? (
-                  <img src={game.cover_image_url} alt={game.name} className="w-full aspect-square object-cover" />
+                {artwork ? (
+                  <img src={artwork} alt={game.name} loading="lazy" decoding="async" className={`w-full ${theme ? 'aspect-[3/4] object-contain' : 'aspect-square object-cover'}`} style={theme ? { backgroundColor: theme.deep } : undefined} />
                 ) : (
                   <div className={`w-full aspect-square flex items-center justify-center ${darkMode ? 'bg-ink' : 'bg-parchment-dim'}`}>
                     <Gamepad2 size={40} className={darkMode ? 'text-parchment/30' : 'text-ink/20'} />
@@ -800,7 +811,8 @@ function GamesTab({ darkMode }: { darkMode: boolean }) {
             </>
           )}
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

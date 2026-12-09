@@ -1,6 +1,6 @@
 import { ArrowUpRight, Play, BookOpen } from 'lucide-react';
 import type { Game } from '../../types/database';
-import { getGameTheme } from '../../lib/gameTheme';
+import { getGameTheme, getGameArtwork } from '../../lib/gameTheme';
 import type { CSSProperties } from 'react';
 
 interface GameCardProps {
@@ -10,7 +10,7 @@ interface GameCardProps {
 
 export function GameCard({ game, onClick }: GameCardProps) {
   const theme = getGameTheme(game.slug);
-  const artwork = theme?.artwork || game.cover_image_url;
+  const artwork = getGameArtwork(game);
   return (
     <button type="button" onClick={onClick} className="jb-game-card group" style={{ '--game-accent': theme?.accent || '#d8f8a0', '--game-deep': theme?.deep || '#536843' } as CSSProperties} aria-label={'Jouer à ' + game.name}>
       <div className="jb-card-art">

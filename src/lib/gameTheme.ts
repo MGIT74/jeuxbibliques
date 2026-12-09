@@ -15,3 +15,10 @@ export const gameOrder = Object.keys(gameThemes);
 export function getGameTheme(slug: string | undefined) {
   return slug ? gameThemes[slug] : undefined;
 }
+
+
+// Keep the public catalogue and administration aligned. The saved cover remains
+// available for native/mobile clients and for games without a bundled poster.
+export function getGameArtwork(game: { slug: string; cover_image_url?: string | null }) {
+  return getGameTheme(game.slug)?.artwork || game.cover_image_url || null;
+}
