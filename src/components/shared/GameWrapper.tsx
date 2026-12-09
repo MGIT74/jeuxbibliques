@@ -1,5 +1,8 @@
 import { ArrowLeft, RotateCcw, Trophy } from 'lucide-react';
+import { useParams } from 'react-router-dom';
+import type { CSSProperties } from 'react';
 import type { Difficulty } from '../../types/database';
+import { getGameTheme } from '../../lib/gameTheme';
 import { DifficultySelector } from './DifficultySelector';
 
 interface GameWrapperProps {
@@ -15,64 +18,22 @@ interface GameWrapperProps {
   showDifficulty?: boolean;
 }
 
-export function GameWrapper({
-  title,
-  score,
-  maxScore,
-  difficulty,
-  onDifficultyChange,
-  onBack,
-  onRestart,
-  darkMode,
-  children,
-  showDifficulty = true,
-}: GameWrapperProps) {
+export function GameWrapper({ title, score, maxScore, difficulty, onDifficultyChange, onBack, onRestart, darkMode, children, showDifficulty = true }: GameWrapperProps) {
+  const { slug } = useParams();
+  const theme = getGameTheme(slug);
   return (
-    <div className="min-h-screen">
-      <div className={`${darkMode ? 'bg-ink-light border-gold/10' : 'bg-white border-gold-dim/15'} border-b sticky top-16 z-30`}>
-        <div className="max-w-4xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between mb-4">
-            <button
-              onClick={onBack}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl ${darkMode ? 'bg-ink hover:bg-ink/70 text-parchment' : 'bg-parchment-dim hover:bg-parchment-dim/70 text-ink'} transition-colors`}
-            >
-              <ArrowLeft size={20} />
-              Retour
-            </button>
-
-            <h2 className={`text-xl font-bold ${darkMode ? 'text-parchment' : 'text-ink'}`}>
-              {title}
-            </h2>
-
-            <div className="flex items-center gap-3">
-              <div className={`flex items-center gap-2 px-4 py-2 rounded-xl ${darkMode ? 'bg-ink' : 'bg-gold/10'}`}>
-                <Trophy className="text-gold" size={20} />
-                <span className={`font-bold ${darkMode ? 'text-parchment' : 'text-ink'}`}>
-                  {score}/{maxScore}
-                </span>
-              </div>
-              <button
-                onClick={onRestart}
-                className={`p-2 rounded-xl ${darkMode ? 'bg-ink hover:bg-ink/70 text-parchment' : 'bg-parchment-dim hover:bg-parchment-dim/70 text-ink'} transition-colors`}
-              >
-                <RotateCcw size={20} />
-              </button>
-            </div>
-          </div>
-
-          {showDifficulty && (
-            <DifficultySelector
-              selected={difficulty}
-              onChange={onDifficultyChange}
-              darkMode={darkMode}
-            />
-          )}
-        </div>
+    <main className="jb-game-shell" data-game={slug} style={{ '--game-accent': theme?.accent || '#d8f8a0', '--game-deep': theme?.deep || '#536843' } as CSSProperties}>
+      <div className="jb-game-top">
+        <button type="button" onClick={onBack} className="jb-back"><ArrowLeft size={18}/> <span>Les jeux</span></button>
+        <div className="jb-game-top-actions"><div className="jb-score" aria-label={'Score : ' + score + ' sur ' + maxScore}><Trophy size={20}/><span><strong>{score}</strong> / {maxScore}</span></div>
+          <button type="button" onClick={onRestart} className="jb-icon-button" aria-label="Recommencer" title="Recommencer"><RotateCcw size={19}/></button></div>
       </div>
-
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        {children}
-      </div>
-    </div>
+      <section className="jb-game-banner">
+        {theme && <div className="jb-game-banner-art"><img src={theme.artwork} alt="" width={360} height={480}/></div>}
+        <div className="jb-game-banner-copy"><div className="jb-eyebrow"><span/> À TOI DE JOUER</div><h1>{title}</h1><p>Un nouveau défi t’attend !</p></div>
+      </section>
+      {showDifficulty && <DifficultySelector selected={difficulty} onChange={onDifficultyChange} darkMode={darkMode}/>}
+      <div className="jb-play-content">{children}</div>
+    </main>
   );
 }

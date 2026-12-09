@@ -90,15 +90,16 @@ export function Header({ darkMode, onToggleDarkMode, onOpenAdmin, onOpenProfile,
   return (
     <>
       <header
-        className={`${darkMode ? 'bg-ink border-gold/10' : 'bg-parchment border-gold-dim/20'} border-b sticky top-0 z-40 backdrop-blur transition-colors`}
+        className="jb-header sticky top-0 z-40 backdrop-blur transition-colors"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <a href="/" className="flex items-center flex-shrink-0">
+            <a href="/" className="jb-brand flex items-center flex-shrink-0">
               <div className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl overflow-hidden bg-white shadow-tile">
                 <img src="/logo.png" alt="Jeux Bibliques" className="w-full h-full object-contain" />
               </div>
+              <span className="jb-brand-text">jeux<span>bibliques.</span></span>
             </a>
 
             <div className="flex items-center gap-2 sm:gap-4">
@@ -152,6 +153,8 @@ export function Header({ darkMode, onToggleDarkMode, onOpenAdmin, onOpenProfile,
 
               <button
                 onClick={onToggleDarkMode}
+                aria-label={darkMode ? 'Activer le mode clair' : 'Activer le mode sombre'}
+                title={darkMode ? 'Mode clair' : 'Mode sombre'}
                 className={`p-2 rounded-full ${darkMode ? 'bg-ink-light text-gold hover:bg-ink-light/70' : 'bg-parchment-dim text-ink/60 hover:bg-parchment-dim/70'} transition-colors`}
               >
                 {darkMode ? <Sun size={20} /> : <Moon size={20} />}

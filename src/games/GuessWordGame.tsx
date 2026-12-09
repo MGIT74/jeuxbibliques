@@ -256,7 +256,7 @@ export function GuessWordGame({ onBack, darkMode }: GuessWordGameProps) {
           </div>
           <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-blue-500 to-cyan-500 transition-all duration-300"
+              className="h-full jb-game-progress transition-all duration-300"
               style={{ width: `${((currentIndex + 1) / gameWords.length) * 100}%` }}
             />
           </div>

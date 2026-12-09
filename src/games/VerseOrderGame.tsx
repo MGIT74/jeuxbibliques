@@ -206,7 +206,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
           </div>
           <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-orange-500 to-amber-500 transition-all duration-300"
+              className="h-full jb-game-progress transition-all duration-300"
               style={{ width: `${((currentIndex + 1) / gameVerses.length) * 100}%` }}
             />
           </div>
@@ -292,7 +292,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
         {!showResult && words.length === 0 && orderedWords.length > 0 && (
           <button
             onClick={checkAnswer}
-            className="w-full mt-6 py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-xl font-semibold hover:from-orange-600 hover:to-amber-600 transition-all flex items-center justify-center gap-2"
+            className="w-full mt-6 py-3 jb-game-primary rounded-xl font-semibold transition-all flex items-center justify-center gap-2"
           >
             <Check size={20} />
             Vérifier ma réponse

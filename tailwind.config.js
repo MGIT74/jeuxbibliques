@@ -6,13 +6,13 @@ export default {
     extend: {
       colors: {
         ink: {
-          DEFAULT: '#1A2333',
-          light: '#26324A',
-          dark: '#101725',
+          DEFAULT: '#18191f',
+          light: '#202128',
+          dark: '#09090b',
         },
         parchment: {
-          DEFAULT: '#F5F1E8',
-          dim: '#EAE3D2',
+          DEFAULT: '#f5f5f7',
+          dim: '#e9e9ee',
         },
         gold: {
           DEFAULT: '#D4A537',
@@ -20,8 +20,8 @@ export default {
           dim: '#A9812A',
         },
         lapis: {
-          DEFAULT: '#3B5BA5',
-          bright: '#4E72C4',
+          DEFAULT: '#3b5ba5',
+          bright: '#87b0ff',
           dim: '#2C4480',
         },
         coral: {
@@ -31,16 +31,16 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Fraunces"', 'Georgia', 'serif'],
-        sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+        display: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        sans: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
       },
       borderRadius: {
         seal: '999px',
-        tile: '1.25rem 0.5rem 1.25rem 0.5rem',
+        tile: '1.25rem',
       },
       boxShadow: {
         seal: '0 0 0 3px rgba(212,165,55,0.35), 0 8px 20px -6px rgba(26,35,51,0.45)',
-        tile: '0 10px 30px -12px rgba(26,35,51,0.35)',
+        tile: '0 8px 26px -14px rgba(12,13,20,0.28)',
       },
       animation: {
         'bounce-slow': 'bounce 2s infinite',

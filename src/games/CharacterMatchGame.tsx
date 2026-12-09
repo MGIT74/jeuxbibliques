@@ -250,7 +250,7 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
         {!showResults && allMatched && (
           <button
             onClick={checkAnswers}
-            className="w-full mt-6 py-3 bg-gradient-to-r from-cyan-500 to-teal-500 text-white rounded-xl font-semibold hover:from-cyan-600 hover:to-teal-600 transition-all flex items-center justify-center gap-2"
+            className="w-full mt-6 py-3 jb-game-primary rounded-xl font-semibold transition-all flex items-center justify-center gap-2"
           >
             <Check size={20} />
             Verifier mes reponses

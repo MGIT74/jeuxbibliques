@@ -89,9 +89,10 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin' }
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-parchment rounded-tile shadow-tile max-w-md w-full p-8 relative border border-gold/20">
+      <div className="jb-auth bg-parchment rounded-tile shadow-tile max-w-md w-full p-8 relative border border-gold/20" role="dialog" aria-modal="true" aria-label={mode === 'signin' ? 'Connexion' : mode === 'signup' ? 'Créer un compte' : 'Mot de passe oublié'}>
         <button
           onClick={onClose}
+          aria-label="Fermer"
           className="absolute top-4 right-4 text-ink/40 hover:text-ink transition-colors"
         >
           <X size={24} />

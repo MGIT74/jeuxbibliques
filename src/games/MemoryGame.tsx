@@ -214,7 +214,7 @@ export function MemoryGame({ onBack, darkMode }: MemoryGameProps) {
               >
                 {/* Dos de la carte (visible avant retournement) */}
                 <div
-                  className="absolute inset-0 rounded-xl flex items-center justify-center bg-gradient-to-br from-sky-400 to-sky-600 shadow-md hover:shadow-lg"
+                  className="absolute inset-0 rounded-xl flex items-center justify-center jb-memory-back shadow-md hover:shadow-lg"
                   style={{ backfaceVisibility: 'hidden' }}
                 >
                   <RotateCcw className="text-white opacity-50" size={24} />

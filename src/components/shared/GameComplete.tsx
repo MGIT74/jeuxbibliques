@@ -43,10 +43,10 @@ export function GameComplete({ score, maxScore, onRestart, onHome, darkMode }: G
         {percentage}% de réussite
       </p>
 
-      <div className="flex justify-center gap-4">
+      <div className="flex flex-wrap justify-center gap-4">
         <button
           onClick={onRestart}
-          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-lapis to-gold text-white rounded-xl font-semibold hover:from-lapis-bright hover:to-gold-bright transition-all"
+          className="jb-game-primary flex items-center gap-2 px-6 py-3 rounded-full font-bold transition-all"
         >
           <RotateCcw size={20} />
           Rejouer

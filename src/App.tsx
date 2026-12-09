@@ -146,7 +146,7 @@ function AppContent() {
   }, [websiteEntry, authLoading, user, location.pathname, navigate]);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('darkMode') === 'true';
+      return localStorage.getItem('darkMode') !== 'false';
     }
     return false;
   });
@@ -175,7 +175,7 @@ function AppContent() {
   }
 
   return (
-    <div className={`min-h-screen transition-colors ${darkMode ? 'bg-ink-dark' : 'bg-parchment'}`}>
+    <div className={`jb-app min-h-screen transition-colors ${darkMode ? 'bg-ink-dark' : 'bg-parchment'}`}>
       <Header
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode(!darkMode)}

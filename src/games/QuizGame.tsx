@@ -145,7 +145,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
           </div>
           <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-lapis to-gold transition-all duration-300"
+              className="h-full jb-game-progress transition-all duration-300"
               style={{ width: `${((currentIndex + 1) / gameQuestions.length) * 100}%` }}
             />
           </div>
