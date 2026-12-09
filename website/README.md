@@ -55,3 +55,13 @@ la connexion sur un autre domaine. Aucun jeton ni mot de passe n'est transféré
   catalogue ouvrent l'application.
 - Vérifier les scénarios invité, compte existant, inscription et annulation sur
   un environnement de test de l'application avant déploiement.
+
+## Télécharger l'application mobile
+
+Les badges App Store et Google Play sont visibles sur la page d'accueil.
+Ils affichent « Bientôt sur » et ne redirigent pas tant qu'une fiche officielle
+n'est pas configurée. Une fois l'application publiée, renseigner dans Hostinger
+les variables de compilation `PUBLIC_APP_STORE_URL` et `PUBLIC_GOOGLE_PLAY_URL`
+avec les URL HTTPS des fiches officielles (`apps.apple.com` et `play.google.com`),
+puis relancer le déploiement. Chaque badge devient alors un lien de téléchargement.
+Ces paramètres publics ne contiennent aucun secret.
