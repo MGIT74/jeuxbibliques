@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,10 +11,16 @@ import { useUnreadNotifications } from '../../src/lib/notifications';
 import { useLayout } from '../../src/lib/layout';
 import { Loading } from '../../src/components/ui';
 import { PressableScale, FadeIn } from '../../src/components/PressableScale';
-import { Icon, GAME_ICONS, GAME_COLORS } from '../../src/components/Icon';
-import { colors, fonts, radius } from '../../src/theme';
+import { Icon, GAME_ICONS } from '../../src/components/Icon';
+import { fonts, radius, type Palette } from '../../src/theme';
+
+import { useTheme } from '../../src/contexts/ThemeContext';
+import { ThemeToggle } from '../../src/components/ThemeToggle';
+import { getGameArtwork, gameArt } from '../../src/lib/gameArtwork';
 
 export default function HomeScreen() {
+  const { colors } = useTheme();
+  const s = styles(colors);
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
@@ -40,8 +46,7 @@ export default function HomeScreen() {
   useEffect(() => { load(); }, [load]);
 
   function openGame(game: Game) {
-    if (!user) router.push('/auth');
-    else router.push({ pathname: '/game/[slug]', params: { slug: game.slug } });
+    router.push({ pathname: '/game/[slug]', params: { slug: game.slug } });
   }
 
   if (loading) return <Loading />;
@@ -59,9 +64,10 @@ export default function HomeScreen() {
         <View>
           <View style={s.header}>
             <View style={{ flex: 1 }}>
-              <Text style={s.title}>Jeux Bibliques</Text>
+              <Text style={s.title}>jeuxbibliques.</Text>
               <Text style={s.subtitle}>{user ? `Shalom, ${user.username ?? ''}` : 'Étudie la Bible en jouant'}</Text>
             </View>
+            <ThemeToggle />
             {user && (
               <PressableScale onPress={() => router.push('/notifications')} style={s.bell} hitSlop={8}>
                 <Icon name="notifications-outline" size={24} color={colors.ink} />
@@ -76,55 +82,58 @@ export default function HomeScreen() {
             )}
           </View>
           <BannerSlider />
-          {!user && (
-            <PressableScale onPress={() => router.push('/auth')} style={s.invite}>
-              <Icon name="sparkles" size={18} color={colors.goldBright} />
-              <Text style={s.inviteText}>Crée ton compte pour jouer gratuitement à vie</Text>
-            </PressableScale>
-          )}
+          <View style={s.section}>
+            <Text style={s.heading}>Choisis ton aventure</Text>
+            <Text style={s.subtitle}>À toi de jouer !</Text>
+          </View>
           {error && <Text style={s.error}>{error} Tire vers le bas pour réessayer.</Text>}
         </View>
       }
-      renderItem={({ item, index }) => (
-        <FadeIn delay={index * 60} style={{ flex: 1 }}>
-        <PressableScale onPress={() => openGame(item)} style={s.tile} scaleTo={0.93}>
-          {item.cover_image_url ? (
-            <Image source={{ uri: item.cover_image_url }} style={s.cover} contentFit="cover" />
-          ) : (
-            <View style={[s.cover, s.coverFallback, { backgroundColor: (GAME_COLORS[item.color ?? ''] ?? colors.lapis) + '22' }]}>
-              <View style={[s.seal, { backgroundColor: GAME_COLORS[item.color ?? ''] ?? colors.lapis }]}>
-                <Icon name={GAME_ICONS[item.icon ?? ''] ?? 'book'} size={34} color="#fff" />
+      renderItem={({ item, index }) => {
+        const artwork = getGameArtwork(item);
+        const accent = gameArt[item.slug]?.accent ?? colors.gold;
+        return (
+          <FadeIn delay={Math.min(index, 9) * 55} style={{ flex: 1 }}>
+            <PressableScale accessibilityRole="button" accessibilityLabel={`Jouer à ${item.name}`} onPress={() => openGame(item)} style={s.tile} scaleTo={0.96}>
+              {artwork ? <Image source={artwork} style={s.cover} contentFit="cover" /> : (
+                <View style={[s.cover, s.coverFallback, { backgroundColor: accent }]}>
+                  <Icon name={GAME_ICONS[item.icon ?? ''] ?? 'book'} size={42} color="#1a2333" />
+                </View>
+              )}
+              <View style={s.details}>
+                <Text style={s.tileName} numberOfLines={2}>{item.name}</Text>
+                <View style={s.meta}>
+                  <Text style={s.age}>{item.min_age}+ ans</Text>
+                  <View style={[s.play, {backgroundColor: accent}]}><Icon name="play" size={16} color="#18181c" /></View>
+                </View>
               </View>
-            </View>
-          )}
-          <Text style={s.tileName} numberOfLines={2}>{item.name}</Text>
-        </PressableScale>
-        </FadeIn>
-      )}
+            </PressableScale>
+          </FadeIn>
+        );
+      }}
     />
   );
 }
 
-const s = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 12 },
-  title: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink },
-  subtitle: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.65)', marginTop: 2 },
+const styles = (c: Palette) => StyleSheet.create({
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 16, gap: 10 },
+  title: { fontFamily: fonts.displayBold, fontSize: 19, color: c.ink, letterSpacing: -1 },
+  subtitle: { fontFamily: fonts.body, fontSize: 13, color: c.muted, marginTop: 3 },
+  heading: { fontFamily: fonts.displayBold, fontSize: 26, color: c.ink, letterSpacing: -1.1 },
+  section: { paddingHorizontal: 16, paddingBottom: 5, paddingTop: 4 },
   stats: { alignItems: 'flex-end', gap: 4 },
-  bell: { marginRight: 14, padding: 4 },
-  bellBadge: { position: 'absolute', top: -2, right: -4, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: colors.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  bell: { padding: 5 },
+  bellBadge: { position: 'absolute', top: -2, right: -4, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   bellBadgeText: { color: '#fff', fontFamily: fonts.bodyBold, fontSize: 10 },
   statRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  seal: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(212,165,55,0.6)' },
-  stat: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.goldDim },
-  invite: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginHorizontal: 16, marginBottom: 16, backgroundColor: colors.ink, borderRadius: 14, padding: 14 },
-  inviteText: { color: colors.goldBright, fontFamily: fonts.bodyBold, textAlign: 'center' },
-  error: { color: colors.red, fontFamily: fonts.body, marginHorizontal: 16, marginBottom: 12 },
-  tile: {
-    flex: 1, backgroundColor: '#fff', borderRadius: radius.tile, overflow: 'hidden',
-    borderWidth: 1, borderColor: 'rgba(212,165,55,0.25)',
-    shadowColor: colors.ink, shadowOpacity: 0.12, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 3,
-  },
-  cover: { width: '100%', aspectRatio: 1 },
-  coverFallback: { backgroundColor: colors.parchmentDim, alignItems: 'center', justifyContent: 'center' },
-  tileName: { fontFamily: fonts.display, fontSize: 15, color: colors.ink, padding: 10, minHeight: 56 },
+  stat: { fontFamily: fonts.bodyBold, fontSize: 13, color: c.ink },
+  error: { color: c.red, fontFamily: fonts.body, marginHorizontal: 16, marginBottom: 12 },
+  tile: { flex: 1, backgroundColor: c.surface, borderRadius: radius.tile, overflow: 'hidden', borderWidth: 1, borderColor: c.border },
+  cover: { width: '100%', aspectRatio: 0.75 },
+  coverFallback: { alignItems: 'center', justifyContent: 'center' },
+  details: { flex: 1, padding: 10, gap: 6 },
+  tileName: { fontFamily: fonts.displayBold, fontSize: 14, color: c.ink, minHeight: 40 },
+  meta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto' },
+  age: { color: c.muted, fontFamily: fonts.bodyBold, fontSize: 12 },
+  play: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
 });

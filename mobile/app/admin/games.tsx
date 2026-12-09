@@ -1,17 +1,21 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { api } from '../../src/lib/api';
 import type { Game } from '../../src/lib/types';
-import { AdminScreen, Badge, FormModal, IconButton, ImageField, Panel, Spinner, a, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Badge, FormModal, IconButton, ImageField, Panel, Spinner, useAdminStyles, errorAlert } from '../../src/admin/ui';
 import { Field } from '../../src/components/ui';
 import { Icon, GAME_ICONS, GAME_COLORS } from '../../src/components/Icon';
+import { getGameArtwork } from '../../src/lib/gameArtwork';
 import { colors } from '../../src/theme';
 
 type AdminGame = Game & { is_active: boolean };
 interface GameStat { game: AdminGame; total_plays: number; avg_score: number }
 
 export default function AdminGames() {
+  const { colors } = useTheme();
+  const a = useAdminStyles();
   const [games, setGames] = useState<GameStat[] | null>(null);
   const [editing, setEditing] = useState<AdminGame | null>(null);
   const [form, setForm] = useState({ name: '', description: '', cover_image_url: '' });
@@ -54,8 +58,8 @@ export default function AdminGames() {
       <Text style={a.small}>Masque un jeu pour tous les joueurs pendant une mise à jour ou des tests. Les admins le voient toujours.</Text>
       {games === null ? <Spinner /> : games.map(({ game: g, total_plays, avg_score }) => (
         <Panel key={g.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, opacity: g.is_active ? 1 : 0.65 }}>
-          {g.cover_image_url ? (
-            <Image source={{ uri: g.cover_image_url }} style={{ width: 56, height: 56, borderRadius: 12 }} contentFit="cover" />
+          {getGameArtwork(g) ? (
+            <Image source={getGameArtwork(g)} style={{ width: 56, height: 56, borderRadius: 12 }} contentFit="cover" />
           ) : (
             <View style={{ width: 56, height: 56, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: GAME_COLORS[g.color ?? ''] ?? colors.lapis }}>
               <Icon name={GAME_ICONS[g.icon ?? ''] ?? 'book'} size={26} color="#fff" />
@@ -75,7 +79,7 @@ export default function AdminGames() {
         <Field label="Nom du jeu" value={form.name} onChangeText={(v) => setForm({ ...form, name: v })} />
         <Field label="Description" value={form.description} onChangeText={(v) => setForm({ ...form, description: v })} multiline />
         <ImageField label="Image de couverture (carrée)" value={form.cover_image_url} onChange={(v) => setForm({ ...form, cover_image_url: v })} maxWidth={900} aspectRatio={1} />
-        <Text style={a.small}>Sans image, l'icône par défaut du jeu est affichée.</Text>
+        <Text style={a.small}>Les jeux officiels utilisent leur illustration Jeux Bibliques. Cette image sert de couverture de secours.</Text>
       </FormModal>
     </AdminScreen>
   );

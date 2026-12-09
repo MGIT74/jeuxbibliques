@@ -1,8 +1,9 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { api } from '../../src/lib/api';
-import { AdminScreen, Badge, Empty, FormModal, IconButton, ImageField, Panel, Spinner, SwitchRow, a, confirmDestructive, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Badge, Empty, FormModal, IconButton, ImageField, Panel, Spinner, SwitchRow, useAdminStyles, confirmDestructive, errorAlert } from '../../src/admin/ui';
 import { Button, Field } from '../../src/components/ui';
 import { colors } from '../../src/theme';
 
@@ -10,6 +11,8 @@ interface AdminCard { id: string; name: string; description: string | null; imag
 const EMPTY = { name: '', description: '', image_url: '', points_threshold: '100', hearts_reward: '1', is_active: true, display_order: '0' };
 
 export default function AdminCards() {
+  const { colors } = useTheme();
+  const a = useAdminStyles();
   const [cards, setCards] = useState<AdminCard[] | null>(null);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminCard | null>(null);

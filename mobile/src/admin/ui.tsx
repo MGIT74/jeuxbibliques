@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { ReactNode, useState } from 'react';
 import {
   ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, RefreshControl, ScrollView,
@@ -14,6 +16,7 @@ import { colors, fonts } from '../theme';
 
 /** Écran d'admin : en-tête + contenu défilant avec « tirer pour rafraîchir ». */
 export function AdminScreen({ title, children, onRefresh, right }: { title: string; children: ReactNode; onRefresh?: () => Promise<void> | void; right?: ReactNode }) {
+  const { colors } = useTheme();
   const [refreshing, setRefreshing] = useState(false);
   return (
     <View style={{ flex: 1 }}>
@@ -37,14 +40,19 @@ export function Centered({ children }: { children: ReactNode }) {
 }
 
 export function Spinner() {
+  const { colors } = useTheme();
   return <Centered><ActivityIndicator size="large" color={colors.gold} /></Centered>;
 }
 
 export function Empty({ text }: { text: string }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   return <Centered><Text style={a.muted}>{text}</Text></Centered>;
 }
 
 export function StatCard({ label, value, icon, color }: { label: string; value: string | number; icon: IconName; color: string }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   return (
     <View style={a.stat}>
       <View style={[a.statIcon, { backgroundColor: color }]}><Icon name={icon} size={20} color="#fff" /></View>
@@ -59,15 +67,22 @@ export function StatGrid({ children }: { children: ReactNode }) {
 }
 
 export function Panel({ children, style }: { children: ReactNode; style?: object }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   return <View style={[a.panel, style]}>{children}</View>;
 }
 
 export function Badge({ text, color }: { text: string; color: string }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   return <View style={[a.badge, { backgroundColor: color + '22' }]}><Text style={[a.badgeText, { color }]}>{text}</Text></View>;
 }
 
 /** Petit bouton icône (modifier, masquer, supprimer…). */
-export function IconButton({ icon, color = colors.goldDim, onPress, loading, label }: { icon: IconName; color?: string; onPress: () => void; loading?: boolean; label?: string }) {
+export function IconButton({ icon, color: suppliedColor, onPress, loading, label }: { icon: IconName; color?: string; onPress: () => void; loading?: boolean; label?: string }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
+  const color = suppliedColor ?? colors.goldDim;
   return (
     <PressableScale onPress={onPress} disabled={loading} style={[a.iconBtn, { backgroundColor: color + '18' }]} accessibilityLabel={label}>
       {loading ? <ActivityIndicator size="small" color={color} /> : <Icon name={icon} size={18} color={color} />}
@@ -76,6 +91,8 @@ export function IconButton({ icon, color = colors.goldDim, onPress, loading, lab
 }
 
 export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { key: T; label: string }[]; onChange: (v: T) => void }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   return (
     <View style={a.segment}>
       {options.map((o) => (
@@ -88,6 +105,8 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
 }
 
 export function SwitchRow({ label, value, onChange, hint }: { label: string; value: boolean; onChange: (v: boolean) => void; hint?: string }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   return (
     <View style={a.switchRow}>
       <View style={{ flex: 1 }}>
@@ -103,6 +122,8 @@ export function SwitchRow({ label, value, onChange, hint }: { label: string; val
 export function FormModal({ visible, title, onClose, onSave, saving, saveLabel = 'Enregistrer', children }: {
   visible: boolean; title: string; onClose: () => void; onSave: () => void; saving?: boolean; saveLabel?: string; children: ReactNode;
 }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.parchment }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -124,6 +145,8 @@ export function FormModal({ visible, title, onClose, onSave, saving, saveLabel =
 export function ImageField({ label, value, onChange, maxWidth = 1600, aspectRatio = 16 / 9 }: {
   label: string; value: string; onChange: (v: string) => void; maxWidth?: number; aspectRatio?: number;
 }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   const [busy, setBusy] = useState(false);
   async function choose() {
     setBusy(true);
@@ -164,6 +187,8 @@ function fmtDate(d: Date) {
 
 /** Sélecteur date + heure (natif iOS / Android), vide = aucune limite. */
 export function DateTimeField({ label, value, onChange }: { label: string; value: Date | null; onChange: (d: Date | null) => void }) {
+  const { colors } = useTheme();
+  const a = makeAdminStyles(colors);
   const [iosOpen, setIosOpen] = useState(false);
   const [draft, setDraft] = useState<Date>(value ?? new Date());
 
@@ -204,7 +229,7 @@ export function DateTimeField({ label, value, onChange }: { label: string; value
         <Modal visible={iosOpen} transparent animationType="fade" onRequestClose={() => setIosOpen(false)}>
           <View style={a.dateBackdrop}>
             <View style={a.dateSheet}>
-              <DateTimePicker value={draft} mode="datetime" display="inline" locale="fr-FR" onChange={(_, d) => d && setDraft(d)} themeVariant="light" accentColor={colors.goldDim} />
+              <DateTimePicker value={draft} mode="datetime" display="inline" locale="fr-FR" onChange={(_, d) => d && setDraft(d)} themeVariant={colors.parchment === "#0b0b0d" ? "dark" : "light"} accentColor={colors.goldDim} />
               <View style={{ flexDirection: 'row', gap: 10 }}>
                 <Button title="Annuler" variant="ghost" onPress={() => setIosOpen(false)} style={{ flex: 1 }} />
                 <Button title="Valider" onPress={() => { onChange(draft); setIosOpen(false); }} style={{ flex: 1 }} />
@@ -229,34 +254,36 @@ export function errorAlert(e: unknown) {
   Alert.alert('Erreur', e instanceof Error ? e.message : 'Une erreur est survenue.');
 }
 
-export const a = StyleSheet.create({
-  muted: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.55)', textAlign: 'center' },
-  label: { fontFamily: fonts.bodyBold, fontSize: 14, color: 'rgba(26,35,51,0.8)' },
-  hint: { fontFamily: fonts.body, fontSize: 12, color: 'rgba(26,35,51,0.55)', marginTop: 2 },
+export const makeAdminStyles = (colors: Palette) => StyleSheet.create({
+  muted: { fontFamily: fonts.body, fontSize: 14, color: (colors.ink + '8c'), textAlign: 'center' },
+  label: { fontFamily: fonts.bodyBold, fontSize: 14, color: (colors.ink + 'cc') },
+  hint: { fontFamily: fonts.body, fontSize: 12, color: (colors.ink + '8c'), marginTop: 2 },
   h2: { fontFamily: fonts.displayBold, fontSize: 18, color: colors.ink },
   text: { fontFamily: fonts.body, fontSize: 14, color: colors.ink, lineHeight: 20 },
   bold: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.ink },
-  small: { fontFamily: fonts.body, fontSize: 12, color: 'rgba(26,35,51,0.55)' },
-  stat: { flexBasis: '47%', flexGrow: 1, backgroundColor: '#fff', borderRadius: 18, padding: 14, gap: 4, borderWidth: 1, borderColor: 'rgba(212,165,55,0.18)' },
+  small: { fontFamily: fonts.body, fontSize: 12, color: (colors.ink + '8c') },
+  stat: { flexBasis: '47%', flexGrow: 1, backgroundColor: colors.surface, borderRadius: 18, padding: 14, gap: 4, borderWidth: 1, borderColor: colors.border },
   statIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   statValue: { fontFamily: fonts.displayBold, fontSize: 26, color: colors.ink },
-  statLabel: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(26,35,51,0.6)' },
-  panel: { backgroundColor: '#fff', borderRadius: 18, padding: 14, gap: 10, borderWidth: 1, borderColor: 'rgba(212,165,55,0.18)' },
+  statLabel: { fontFamily: fonts.body, fontSize: 13, color: (colors.ink + '99') },
+  panel: { backgroundColor: colors.surface, borderRadius: 18, padding: 14, gap: 10, borderWidth: 1, borderColor: colors.border },
   badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, alignSelf: 'flex-start' },
   badgeText: { fontFamily: fonts.bodyBold, fontSize: 11 },
   iconBtn: { width: 38, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   segment: { flexDirection: 'row', backgroundColor: colors.parchmentDim, borderRadius: 14, padding: 4, gap: 4 },
   segItem: { flex: 1, paddingVertical: 9, borderRadius: 10, alignItems: 'center' },
-  segOn: { backgroundColor: '#fff', shadowColor: colors.ink, shadowOpacity: 0.1, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
-  segText: { fontFamily: fonts.bodyBold, fontSize: 13, color: 'rgba(26,35,51,0.55)' },
-  switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 14, padding: 12, borderWidth: 1, borderColor: 'rgba(212,165,55,0.25)' },
+  segOn: { backgroundColor: colors.surface, shadowColor: colors.ink, shadowOpacity: 0.1, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
+  segText: { fontFamily: fonts.bodyBold, fontSize: 13, color: (colors.ink + '8c') },
+  switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: colors.border },
   switchLabel: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.ink },
-  modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(26,35,51,0.12)' },
+  modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: (colors.ink + '1f') },
   modalTitle: { fontFamily: fonts.displayBold, fontSize: 19, color: colors.ink, flex: 1, textAlign: 'center' },
-  imageBox: { width: '100%', backgroundColor: '#fff', borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.gold, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  imageBox: { width: '100%', backgroundColor: colors.surface, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.gold, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   imageHint: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.goldDim },
-  dateBtn: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(212,165,55,0.4)', paddingHorizontal: 14, paddingVertical: 13 },
+  dateBtn: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.surface, borderRadius: 14, borderWidth: 1, borderColor: (colors.goldDim + '66'), paddingHorizontal: 14, paddingVertical: 13 },
   dateText: { fontFamily: fonts.body, fontSize: 15, color: colors.ink },
   dateBackdrop: { flex: 1, backgroundColor: 'rgba(16,23,37,0.6)', justifyContent: 'flex-end' },
   dateSheet: { backgroundColor: colors.parchment, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 16, paddingBottom: 34, gap: 12 },
 });
+
+export function useAdminStyles() { const { colors } = useTheme(); return makeAdminStyles(colors); }

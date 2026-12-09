@@ -1,13 +1,14 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { api } from '../../src/lib/api';
 import {
   AdminScreen, Badge, DateTimeField, Empty, FormModal, IconButton, ImageField, Panel, Segmented, Spinner, SwitchRow,
-  a, confirmDestructive, errorAlert,
+  useAdminStyles, confirmDestructive, errorAlert,
 } from '../../src/admin/ui';
 import { Button, Field } from '../../src/components/ui';
-import { colors } from '../../src/theme';
+import type { Palette } from '../../src/theme';
 
 interface AdminBanner {
   id: string; title: string; image_url: string; link_url: string | null; is_active: boolean | number;
@@ -24,15 +25,18 @@ function rangeLabel(p: Period, startIso: string, endIso: string) {
   return `${s.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} – ${e.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 }
 
-function status(b: AdminBanner): { text: string; color: string } {
+function status(b: AdminBanner, colors: Palette): { text: string; color: string } {
+
   if (!b.is_active) return { text: 'Désactivée', color: colors.red };
   const now = Date.now();
   if (b.start_date && new Date(b.start_date).getTime() > now) return { text: 'Programmée', color: colors.lapis };
-  if (b.end_date && new Date(b.end_date).getTime() < now) return { text: 'Terminée', color: 'rgba(26,35,51,0.5)' };
+  if (b.end_date && new Date(b.end_date).getTime() < now) return { text: 'Terminée', color: (colors.ink + '80') };
   return { text: 'En ligne', color: colors.green };
 }
 
 export default function AdminBanners() {
+  const { colors } = useTheme();
+  const a = useAdminStyles();
   const [banners, setBanners] = useState<AdminBanner[] | null>(null);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminBanner | null>(null);
@@ -128,7 +132,7 @@ export default function AdminBanners() {
       </Panel>
 
       {banners === null ? <Spinner /> : banners.length === 0 ? <Empty text="Aucune bannière." /> : banners.map((b) => {
-        const st = status(b);
+        const st = status(b, colors);
         return (
           <Panel key={b.id}>
             <Image source={{ uri: b.image_url }} style={{ width: '100%', aspectRatio: 3, borderRadius: 10 }} contentFit="cover" />

@@ -1,3 +1,5 @@
+import { useTheme } from '../src/contexts/ThemeContext';
+import type { Palette } from '../src/theme';
 import { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { api } from '../src/lib/api';
@@ -26,6 +28,8 @@ function ago(iso: string) {
 }
 
 export default function NotificationsScreen() {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const [items, setItems] = useState<AppNotification[] | null>(null);
   const [lastSeen, setLastSeen] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -72,11 +76,11 @@ export default function NotificationsScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  empty: { fontFamily: fonts.body, fontSize: 15, color: 'rgba(26,35,51,0.6)', textAlign: 'center', marginTop: 40 },
-  card: { flexDirection: 'row', gap: 12, backgroundColor: '#fff', borderRadius: 16, padding: 14, borderWidth: 1.5, borderColor: 'rgba(212,165,55,0.2)' },
+const make_s = (colors: Palette) => StyleSheet.create({
+  empty: { fontFamily: fonts.body, fontSize: 15, color: (colors.ink + '99'), textAlign: 'center', marginTop: 40 },
+  card: { flexDirection: 'row', gap: 12, backgroundColor: colors.surface, borderRadius: 16, padding: 14, borderWidth: 1.5, borderColor: colors.border },
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.ink, flexShrink: 1 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.red },
-  msg: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.8)', lineHeight: 20 },
-  date: { fontFamily: fonts.body, fontSize: 12, color: 'rgba(26,35,51,0.5)' },
+  msg: { fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'cc'), lineHeight: 20 },
+  date: { fontFamily: fonts.body, fontSize: 12, color: (colors.ink + '80') },
 });

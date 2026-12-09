@@ -1,3 +1,4 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useEffect, useRef } from 'react';
 import { Animated, ColorValue } from 'react-native';
 import { Tabs } from 'expo-router';
@@ -39,16 +40,18 @@ const icon = (name: IconName, outline: IconName) => ({ focused, color }: { focus
 );
 
 export default function TabsLayout() {
+  const { colors } = useTheme();
   return (
     <Tabs
       screenListeners={{ tabPress: () => tap('light') }}
       screenOptions={{
         headerShown: false,
+        sceneStyle: { backgroundColor: colors.parchment },
         animation: 'shift',
         tabBarActiveTintColor: colors.goldDim,
-        tabBarInactiveTintColor: 'rgba(26,35,51,0.55)',
+        tabBarInactiveTintColor: (colors.ink + '8c'),
         tabBarLabelStyle: { fontFamily: fonts.bodyBold, fontSize: 11 },
-        tabBarStyle: { backgroundColor: colors.parchment, borderTopColor: 'rgba(212,165,55,0.3)' },
+        tabBarStyle: { backgroundColor: colors.parchment, borderTopColor: (colors.goldDim + '4d') },
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Jeux', tabBarIcon: icon('game-controller', 'game-controller-outline') }} />

@@ -1,3 +1,5 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
+import type { Palette } from '../../src/theme';
 import { StyleSheet, Text, View } from 'react-native';
 import { PressableScale } from '../../src/components/PressableScale';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -29,6 +31,8 @@ const TITLES: Record<string, string> = {
 };
 
 export default function GameScreen() {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -74,7 +78,7 @@ export default function GameScreen() {
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10 },
   backBtn: { flexDirection: 'row', alignItems: 'center', width: 80 },
   back: { fontFamily: fonts.bodyBold, color: colors.goldDim, fontSize: 16 },

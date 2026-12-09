@@ -1,14 +1,20 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, Platform, Text, TextInput, View } from 'react-native';
 import { api } from '../../src/lib/api';
 import type { Profile } from '../../src/lib/types';
 import { useAuth } from '../../src/contexts/AuthContext';
-import { AdminScreen, Badge, Empty, IconButton, Panel, Spinner, a, confirmDestructive, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Badge, Empty, IconButton, Panel, Spinner, useAdminStyles, confirmDestructive, errorAlert } from '../../src/admin/ui';
 import { colors, fonts } from '../../src/theme';
 
 type AdminUser = Profile & { is_blocked?: boolean | number; church_name?: string | null; created_at: string };
 
 export default function AdminUsers() {
+  const { colors } = useTheme();
+  const search = { backgroundColor: colors.surface, borderRadius: 14, borderWidth: 1, borderColor: (colors.goldDim + '66'), paddingHorizontal: 14, paddingVertical: 12, fontFamily: fonts.body, fontSize: 15, color: colors.ink } as const;
+  const avatar = { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.inverseSurface, alignItems: 'center', justifyContent: 'center' } as const;
+  const avatarText = { fontFamily: fonts.displayBold, fontSize: 17, color: colors.goldBright } as const;
+  const a = useAdminStyles();
   const { user: me } = useAuth();
   const [users, setUsers] = useState<AdminUser[] | null>(null);
   const [q, setQ] = useState('');
@@ -88,7 +94,3 @@ export default function AdminUsers() {
     </AdminScreen>
   );
 }
-
-const search = { backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(212,165,55,0.4)', paddingHorizontal: 14, paddingVertical: 12, fontFamily: fonts.body, fontSize: 15, color: colors.ink } as const;
-const avatar = { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' } as const;
-const avatarText = { fontFamily: fonts.displayBold, fontSize: 17, color: colors.goldBright } as const;

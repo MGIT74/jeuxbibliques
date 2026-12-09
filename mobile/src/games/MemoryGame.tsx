@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { useEffect, useMemo, useState } from 'react';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -12,6 +14,8 @@ interface Word { id: string; word: string; hint: string | null; category: string
 interface MCard { id: number; content: string; type: 'word' | 'hint'; pairId: number }
 
 export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Difficulty; onFinish: (s: number, m: number) => void; onExit: () => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { data, loading, error } = useFetch<Word[]>(`/bible-words?difficulty=${difficulty}`);
   const pairCount = difficulty === 'easy' ? 4 : difficulty === 'medium' ? 6 : 8;
 
@@ -77,12 +81,12 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   card: { width: '31%', maxWidth: 170, flexGrow: 1, minHeight: 92, borderRadius: 14, padding: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
-  closed: { backgroundColor: colors.ink, borderColor: colors.gold },
-  open: { backgroundColor: '#fff', borderColor: colors.gold },
+  closed: { backgroundColor: colors.inverseSurface, borderColor: colors.gold },
+  open: { backgroundColor: colors.surface, borderColor: colors.gold },
   matched: { backgroundColor: 'rgba(63,155,110,0.18)', borderColor: colors.green },
   cardText: { fontFamily: fonts.bodyBold, fontSize: 13, textAlign: 'center' },
   tag: { fontFamily: fonts.body, fontSize: 9, color: colors.goldDim, marginTop: 4 },

@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { useEffect, useMemo, useState } from 'react';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -15,6 +17,8 @@ const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const FREE = new Set([' ', '-', "'", '’']);
 
 export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Difficulty; onFinish: (s: number, m: number) => void; onExit: () => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { user, refreshProfile } = useAuth();
   const { data, loading, error } = useFetch<Word[]>(`/bible-words?difficulty=${difficulty}`);
   const maxWrong = difficulty === 'easy' ? 8 : difficulty === 'medium' ? 6 : 4;
@@ -115,17 +119,17 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
-  wordBox: { backgroundColor: colors.ink, borderRadius: radius.tile, padding: 18, gap: 12 },
+  wordBox: { backgroundColor: colors.inverseSurface, borderRadius: radius.tile, padding: 18, gap: 12 },
   letters: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' },
   slot: { width: 30, height: 40, borderBottomWidth: 2, borderColor: colors.goldBright, alignItems: 'center', justifyContent: 'center' },
-  slotText: { fontFamily: fonts.displayBold, fontSize: 24, color: colors.parchment },
+  slotText: { fontFamily: fonts.displayBold, fontSize: 24, color: colors.inverseText },
   hint: { fontFamily: fonts.body, fontSize: 14, color: colors.goldBright, textAlign: 'center' },
   actions: { flexDirection: 'row', gap: 10 },
   result: { fontFamily: fonts.displayBold, fontSize: 18, textAlign: 'center' },
   keys: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
-  key: { width: 42, height: 46, borderRadius: 10, backgroundColor: '#fff', borderWidth: 1.5, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  key: { width: 42, height: 46, borderRadius: 10, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
   keyGood: { backgroundColor: 'rgba(63,155,110,0.25)', borderColor: colors.green },
   keyBad: { backgroundColor: 'rgba(200,80,61,0.2)', borderColor: colors.red, opacity: 0.6 },
   keyText: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.ink },

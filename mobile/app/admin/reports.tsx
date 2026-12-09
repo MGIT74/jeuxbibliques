@@ -1,8 +1,9 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { api } from '../../src/lib/api';
-import { AdminScreen, Empty, IconButton, Panel, Segmented, Spinner, a, confirmDestructive, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Empty, IconButton, Panel, Segmented, Spinner, useAdminStyles, confirmDestructive, errorAlert } from '../../src/admin/ui';
 import { PressableScale } from '../../src/components/PressableScale';
 import { colors } from '../../src/theme';
 
@@ -13,6 +14,8 @@ const ST: Record<Status, { label: string; color: string }> = {
 };
 
 export default function AdminReports() {
+  const { colors } = useTheme();
+  const a = useAdminStyles();
   const [items, setItems] = useState<Report[] | null>(null);
   const [filter, setFilter] = useState<'all' | Status>('all');
   const [zoom, setZoom] = useState<string | null>(null);

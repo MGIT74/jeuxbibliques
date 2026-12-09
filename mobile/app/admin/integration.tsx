@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Text } from 'react-native';
 import { api } from '../../src/lib/api';
-import { AdminScreen, Spinner, SwitchRow, a, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Spinner, SwitchRow, useAdminStyles, errorAlert } from '../../src/admin/ui';
 import { Button, Field, Notice } from '../../src/components/ui';
 import { tap } from '../../src/lib/feedback';
 
 export default function AdminIntegration() {
+  const a = useAdminStyles();
   const [loading, setLoading] = useState(true);
   const [iframe, setIframe] = useState('');
   const [active, setActive] = useState(false);

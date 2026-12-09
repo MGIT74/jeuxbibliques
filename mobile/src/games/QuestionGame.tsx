@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Confetti } from '../components/Confetti';
 import { PressableScale } from '../components/PressableScale';
@@ -34,6 +36,8 @@ const LEVELS: { key: Difficulty; label: string }[] = [
 ];
 
 export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { refreshProfile } = useAuth();
   const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -133,7 +137,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     return (
       <View style={{ flex: 1 }}>
       <View style={s.center}>
-        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
+        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.inverseSurface, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
           <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
         </View>
         <Text style={s.h2}>{score} / {questions.length}</Text>
@@ -161,8 +165,8 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
       {answers.map((a) => {
         const isCorrect = a === current.correct_answer;
         const showState = selected !== null;
-        const bg = !showState ? '#fff' : isCorrect ? 'rgba(63,155,110,0.15)' : a === selected ? 'rgba(200,80,61,0.15)' : '#fff';
-        const border = !showState ? 'rgba(212,165,55,0.4)' : isCorrect ? colors.green : a === selected ? colors.red : 'rgba(212,165,55,0.25)';
+        const bg = !showState ? colors.surface : isCorrect ? 'rgba(63,155,110,0.15)' : a === selected ? 'rgba(200,80,61,0.15)' : colors.surface;
+        const border = !showState ? (colors.goldDim + '66') : isCorrect ? colors.green : a === selected ? colors.red : colors.border;
         return (
           <PressableScale key={a} onPress={() => answer(a)} style={[s.answer, { backgroundColor: bg, borderColor: border }]}>
             <Text style={s.answerText}>{a}</Text>
@@ -174,17 +178,17 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 14 },
   h2: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink, textAlign: 'center' },
-  body: { fontFamily: fonts.body, fontSize: 16, color: 'rgba(26,35,51,0.7)', textAlign: 'center' },
+  body: { fontFamily: fonts.body, fontSize: 16, color: (colors.ink + 'b3'), textAlign: 'center' },
   victory: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.goldDim, textAlign: 'center' },
   unlock: { fontFamily: fonts.bodyBold, color: colors.goldDim, textAlign: 'center' },
   progress: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
-  questionBox: { backgroundColor: colors.ink, borderRadius: radius.tile, padding: 20 },
-  question: { fontFamily: fonts.display, fontSize: 20, color: colors.parchment, lineHeight: 28 },
+  questionBox: { backgroundColor: colors.inverseSurface, borderRadius: radius.tile, padding: 20 },
+  question: { fontFamily: fonts.display, fontSize: 20, color: colors.inverseText, lineHeight: 28 },
   ref: { fontFamily: fonts.body, fontSize: 13, color: colors.goldBright, marginTop: 10 },
   answer: { borderWidth: 1.5, borderRadius: radius.button, padding: 16 },
   answerText: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.ink },
-  explanation: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.8)', lineHeight: 20, marginTop: 4 },
+  explanation: { fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'cc'), lineHeight: 20, marginTop: 4 },
 });

@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PressableScale } from '../components/PressableScale';
 import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -39,6 +41,8 @@ function newBoard(): string[] {
 const fmt = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 
 export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficulty; onFinish: (s: number, m: number) => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const [board, setBoard] = useState<string[]>(newBoard);
   const [selected, setSelected] = useState<number | null>(null);
   const [moves, setMoves] = useState(0);
@@ -130,13 +134,13 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
   );
 }
 
-const s = StyleSheet.create({
-  intro: { backgroundColor: '#fff', borderRadius: radius.tile, padding: 14, borderWidth: 1, borderColor: 'rgba(212,165,55,0.25)' },
-  introText: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.75)', lineHeight: 20 },
+const make_s = (colors: Palette) => StyleSheet.create({
+  intro: { backgroundColor: colors.surface, borderRadius: radius.tile, padding: 14, borderWidth: 1, borderColor: colors.border },
+  introText: { fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'bf'), lineHeight: 20 },
   stats: { flexDirection: 'row', justifyContent: 'space-between' },
   stat: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
   statRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  board: { width: '100%', maxWidth: 520, alignSelf: 'center', backgroundColor: colors.ink, borderRadius: radius.tile, padding: 12, gap: 10, borderWidth: 2, borderColor: colors.gold },
+  board: { width: '100%', maxWidth: 520, alignSelf: 'center', backgroundColor: colors.inverseSurface, borderRadius: radius.tile, padding: 12, gap: 10, borderWidth: 2, borderColor: colors.gold },
   row: { flexDirection: 'row', gap: 10 },
   cell: { flex: 1, aspectRatio: 1, borderRadius: 16, padding: 2, borderWidth: 3, borderColor: 'transparent' },
   cellSel: { borderColor: colors.goldBright, transform: [{ scale: 0.94 }] },
@@ -149,5 +153,5 @@ const s = StyleSheet.create({
   modalBg: { flex: 1, backgroundColor: 'rgba(16,23,37,0.7)', alignItems: 'center', justifyContent: 'center', padding: 24 },
   modal: { backgroundColor: colors.parchment, borderRadius: radius.tile, padding: 20, width: '100%' },
   modalTitle: { fontFamily: fonts.displayBold, fontSize: 20, color: colors.ink },
-  modalText: { fontFamily: fonts.body, fontSize: 15, color: 'rgba(26,35,51,0.8)', lineHeight: 22, marginTop: 8 },
+  modalText: { fontFamily: fonts.body, fontSize: 15, color: (colors.ink + 'cc'), lineHeight: 22, marginTop: 8 },
 });

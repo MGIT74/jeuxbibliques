@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { useMemo, useRef, useState } from 'react';
 import { GestureResponderEvent, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useFetch, shuffle, stripAccents } from '../lib/game';
@@ -39,6 +41,8 @@ function buildGrid(words: string[], size: number) {
 }
 
 export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: Difficulty; onFinish: (s: number, m: number) => void; onExit: () => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { data, loading, error } = useFetch<Word[]>(`/bible-words?difficulty=${difficulty}`);
   const size = difficulty === 'easy' ? 8 : difficulty === 'medium' ? 10 : 12;
   const wordCount = difficulty === 'easy' ? 4 : difficulty === 'medium' ? 6 : 8;
@@ -108,7 +112,7 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
     <ScrollView contentContainerStyle={{ padding: 16, gap: 14, alignItems: 'center' }} scrollEnabled={false}>
       <Text style={s.info}>Mots trouvés : {found.length} / {game.placed.length}</Text>
       <View
-        style={{ width: boardPx, height: boardPx, backgroundColor: '#fff', borderRadius: 12, borderWidth: 1.5, borderColor: colors.gold, overflow: 'hidden' }}
+        style={{ width: boardPx, height: boardPx, backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1.5, borderColor: colors.gold, overflow: 'hidden' }}
         onStartShouldSetResponder={() => true}
         onMoveShouldSetResponder={() => true}
         onResponderTerminationRequest={() => false}
@@ -124,7 +128,7 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
               const bg = selected ? colors.goldBright : colorOf(r, c);
               return (
                 <View key={c} style={{ width: cell, height: cell, alignItems: 'center', justifyContent: 'center', backgroundColor: bg ?? 'transparent' }}>
-                  <Text style={{ fontFamily: fonts.bodyBold, fontSize: cell * 0.5, color: colors.ink }}>{letter}</Text>
+                  <Text style={{ fontFamily: fonts.bodyBold, fontSize: cell * 0.5, color: bg ? colors.accentText : colors.ink }}>{letter}</Text>
                 </View>
               );
             })}
@@ -141,7 +145,7 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
   list: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
   word: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.ink, backgroundColor: colors.parchmentDim, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10 },

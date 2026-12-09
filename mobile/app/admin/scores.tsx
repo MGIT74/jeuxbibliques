@@ -1,7 +1,8 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { api } from '../../src/lib/api';
-import { AdminScreen, Badge, Empty, Panel, Segmented, Spinner, a, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Badge, Empty, Panel, Segmented, Spinner, useAdminStyles, errorAlert } from '../../src/admin/ui';
 import { colors } from '../../src/theme';
 
 interface RecentScore { id: string; username: string; game_name: string; score: number; max_score: number; difficulty: string; created_at: string }
@@ -12,6 +13,8 @@ const DIFF: Record<string, { label: string; color: string }> = {
 };
 
 export default function AdminScores() {
+  const { colors } = useTheme();
+  const a = useAdminStyles();
   const [tab, setTab] = useState<'recent' | 'games'>('recent');
   const [scores, setScores] = useState<RecentScore[] | null>(null);
   const [games, setGames] = useState<GameStat[] | null>(null);

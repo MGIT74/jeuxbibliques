@@ -1,8 +1,9 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { api } from '../../src/lib/api';
 import { shareTextFile } from '../../src/lib/shareFile';
-import { AdminScreen, Empty, Panel, Spinner, StatCard, StatGrid, a, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Empty, Panel, Spinner, StatCard, StatGrid, useAdminStyles, errorAlert } from '../../src/admin/ui';
 import { Button } from '../../src/components/ui';
 import { Icon } from '../../src/components/Icon';
 import { colors } from '../../src/theme';
@@ -10,6 +11,8 @@ import { colors } from '../../src/theme';
 interface MarketingUser { id: string; username: string | null; email: string | null; full_name: string | null; newsletter_consent: boolean | number; marketing_consent: boolean | number; consent_date: string | null; created_at: string }
 
 export default function AdminMarketing() {
+  const { colors } = useTheme();
+  const a = useAdminStyles();
   const [users, setUsers] = useState<MarketingUser[] | null>(null);
   const [exporting, setExporting] = useState(false);
 
@@ -34,7 +37,7 @@ export default function AdminMarketing() {
     setExporting(false);
   }
 
-  const Check = ({ on }: { on: boolean }) => <Icon name={on ? 'checkmark-circle' : 'close-circle'} size={18} color={on ? colors.green : 'rgba(26,35,51,0.25)'} />;
+  const Check = ({ on }: { on: boolean }) => <Icon name={on ? 'checkmark-circle' : 'close-circle'} size={18} color={on ? colors.green : (colors.ink + '40')} />;
 
   return (
     <AdminScreen title="Marketing" onRefresh={load}>

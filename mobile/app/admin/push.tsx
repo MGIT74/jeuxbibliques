@@ -1,8 +1,9 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { api } from '../../src/lib/api';
-import { AdminScreen, Empty, Panel, StatCard, StatGrid, SwitchRow, a, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Empty, Panel, StatCard, StatGrid, SwitchRow, useAdminStyles, errorAlert } from '../../src/admin/ui';
 import { Button, Field, Notice } from '../../src/components/ui';
 import { PressableScale } from '../../src/components/PressableScale';
 import { Icon, IconName } from '../../src/components/Icon';
@@ -15,6 +16,8 @@ interface Campaign { id: string; title: string; body: string; audience: Audience
 const AUD_LABEL: Record<Audience, string> = { me: 'Moi seulement (test)', members: 'Membres connectés', all: 'Tout le monde' };
 
 export default function AdminPush() {
+  const { colors } = useTheme();
+  const a = useAdminStyles();
   const [stats, setStats] = useState<PushStats | null>(null);
   const [history, setHistory] = useState<Campaign[]>([]);
   const [title, setTitle] = useState('');
@@ -85,11 +88,11 @@ export default function AdminPush() {
           <Image source={require('../../assets/icon.png')} style={{ width: 36, height: 36, borderRadius: 8 }} />
           <View style={{ flex: 1 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text style={{ fontFamily: fonts.bodyBold, fontSize: 11, color: 'rgba(26,35,51,0.5)' }}>JEUX BIBLIQUES</Text>
-              <Text style={{ fontFamily: fonts.body, fontSize: 11, color: 'rgba(26,35,51,0.5)' }}>maintenant</Text>
+              <Text style={{ fontFamily: fonts.bodyBold, fontSize: 11, color: (colors.ink + '80') }}>JEUX BIBLIQUES</Text>
+              <Text style={{ fontFamily: fonts.body, fontSize: 11, color: (colors.ink + '80') }}>maintenant</Text>
             </View>
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.ink }} numberOfLines={1}>{title || 'Titre de la notification'}</Text>
-            <Text style={{ fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.8)' }} numberOfLines={3}>{body || 'Ton message apparaîtra ici.'}</Text>
+            <Text style={{ fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'cc') }} numberOfLines={3}>{body || 'Ton message apparaîtra ici.'}</Text>
           </View>
         </View>
       </View>
@@ -97,8 +100,8 @@ export default function AdminPush() {
       <Text style={a.label}>Destinataires</Text>
       {options.map((o) => (
         <PressableScale key={o.id} onPress={() => setAudience(o.id)} scaleTo={0.98}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 14, borderWidth: 2, borderColor: audience === o.id ? colors.gold : 'rgba(212,165,55,0.2)', backgroundColor: audience === o.id ? 'rgba(212,165,55,0.12)' : '#fff' }}>
-          <Icon name={o.icon} size={20} color={audience === o.id ? colors.goldDim : 'rgba(26,35,51,0.45)'} />
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 14, borderWidth: 2, borderColor: audience === o.id ? colors.gold : colors.border, backgroundColor: audience === o.id ? colors.border : '#fff' }}>
+          <Icon name={o.icon} size={20} color={audience === o.id ? colors.goldDim : (colors.ink + '73')} />
           <View style={{ flex: 1 }}>
             <Text style={a.bold}>{o.title}</Text>
             <Text style={a.small}>{o.desc}</Text>

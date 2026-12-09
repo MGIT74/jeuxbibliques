@@ -1,8 +1,10 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
+import type { Palette } from '../../src/theme';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter, Href } from 'expo-router';
 import { api } from '../../src/lib/api';
-import { AdminScreen, Panel, StatCard, StatGrid, Spinner, a } from '../../src/admin/ui';
+import { AdminScreen, Panel, StatCard, StatGrid, Spinner, useAdminStyles } from '../../src/admin/ui';
 import { PressableScale, FadeIn } from '../../src/components/PressableScale';
 import { Icon, IconName } from '../../src/components/Icon';
 import { colors, fonts } from '../../src/theme';
@@ -41,6 +43,9 @@ function flag(code: string | null) {
 }
 
 export default function AdminHome() {
+  const { colors } = useTheme();
+  const s = make_s(colors);
+  const a = useAdminStyles();
   const router = useRouter();
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [online, setOnline] = useState<OnlineUser[]>([]);
@@ -115,7 +120,7 @@ export default function AdminHome() {
                     <Text style={s.rowLabel}>{m.label}</Text>
                     <Text style={s.rowDesc} numberOfLines={1}>{m.desc}</Text>
                   </View>
-                  <Icon name="chevron-forward" size={18} color="rgba(26,35,51,0.35)" />
+                  <Icon name="chevron-forward" size={18} color={colors.ink + '59'} />
                 </PressableScale>
               </FadeIn>
             ))}
@@ -126,13 +131,13 @@ export default function AdminHome() {
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   liveDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.green },
   country: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.parchment, borderRadius: 12, padding: 10 },
   section: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim, textTransform: 'uppercase', letterSpacing: 1, marginTop: 6 },
-  list: { backgroundColor: '#fff', borderRadius: 18, borderWidth: 1, borderColor: 'rgba(212,165,55,0.2)', overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(26,35,51,0.08)' },
+  list: { backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: (colors.ink + '14') },
   rowIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   rowLabel: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.ink },
-  rowDesc: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(26,35,51,0.55)', marginTop: 1 },
+  rowDesc: { fontFamily: fonts.body, fontSize: 13, color: (colors.ink + '8c'), marginTop: 1 },
 });

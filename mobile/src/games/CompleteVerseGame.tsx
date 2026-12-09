@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { useEffect, useMemo, useState } from 'react';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -20,6 +22,8 @@ function buildBlanks(text: string, count: number) {
 }
 
 export function CompleteVerseGame({ difficulty, onFinish, onExit }: { difficulty: Difficulty; onFinish: (s: number, m: number) => void; onExit: () => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { data, loading, error } = useFetch<Verse[]>(`/verses?difficulty=${difficulty}`);
   const blankCount = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 3 : 4;
   const verses = useMemo(() => (data ? shuffle(data).slice(0, 5) : []), [data]);
@@ -92,11 +96,11 @@ export function CompleteVerseGame({ difficulty, onFinish, onExit }: { difficulty
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
-  verseBox: { backgroundColor: colors.ink, borderRadius: radius.tile, padding: 18 },
+  verseBox: { backgroundColor: colors.inverseSurface, borderRadius: radius.tile, padding: 18 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8 },
-  word: { fontFamily: fonts.display, fontSize: 18, color: colors.parchment, lineHeight: 28 },
+  word: { fontFamily: fonts.display, fontSize: 18, color: colors.inverseText, lineHeight: 28 },
   blank: { backgroundColor: 'rgba(230,190,90,0.18)', borderBottomWidth: 2, borderColor: colors.goldBright, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2, marginRight: 6 },
   blankText: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.goldBright },
   ok: { backgroundColor: 'rgba(63,155,110,0.35)', borderColor: colors.green },
@@ -104,6 +108,6 @@ const s = StyleSheet.create({
   correction: { fontFamily: fonts.body, fontSize: 11, color: '#9be3bb' },
   ref: { fontFamily: fonts.body, fontSize: 13, color: colors.goldBright, marginTop: 12 },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  option: { backgroundColor: '#fff', borderWidth: 1.5, borderColor: colors.gold, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14 },
+  option: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.gold, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14 },
   optionText: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.ink },
 });

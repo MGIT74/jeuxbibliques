@@ -1,3 +1,4 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { Stack } from 'expo-router';
 import { Text, View } from 'react-native';
 import { useAuth } from '../../src/contexts/AuthContext';
@@ -8,6 +9,7 @@ import { colors, fonts } from '../../src/theme';
 // Toute la section /admin est réservée aux administrateurs
 // (le serveur vérifie aussi les droits à chaque requête).
 export default function AdminLayout() {
+  const { colors } = useTheme();
   const { user } = useAuth();
   if (!user?.is_admin) {
     return (

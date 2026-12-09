@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { useEffect, useMemo, useState } from 'react';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -11,6 +13,8 @@ interface Verse { id: string; reference: string; text: string }
 interface W { id: number; word: string }
 
 export function VerseOrderGame({ difficulty, onFinish, onExit }: { difficulty: Difficulty; onFinish: (s: number, m: number) => void; onExit: () => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { data, loading, error } = useFetch<Verse[]>(`/verses?difficulty=${difficulty}`);
   const wordLimit = difficulty === 'easy' ? 6 : difficulty === 'medium' ? 8 : 10;
   const verses = useMemo(() => (data ? shuffle(data).slice(0, 5) : []), [data]);
@@ -55,7 +59,7 @@ export function VerseOrderGame({ difficulty, onFinish, onExit }: { difficulty: D
         {ordered.length === 0 && <Text style={s.placeholder}>Touche les mots ci-dessous…</Text>}
         {ordered.map((w) => (
           <PressableScale key={w.id} disabled={result !== null} onPress={() => { setOrdered((o) => o.filter((x) => x.id !== w.id)); setPool((p) => [...p, w]); }} style={s.chipOrdered}>
-            <Text style={s.chipText}>{w.word}</Text>
+            <Text style={[s.chipText, { color: colors.accentText }]}>{w.word}</Text>
           </PressableScale>
         ))}
       </View>
@@ -72,14 +76,14 @@ export function VerseOrderGame({ difficulty, onFinish, onExit }: { difficulty: D
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
-  help: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.75)' },
-  zone: { minHeight: 90, flexDirection: 'row', flexWrap: 'wrap', gap: 8, backgroundColor: colors.ink, borderRadius: radius.tile, padding: 14, borderWidth: 2, borderColor: 'transparent' },
+  help: { fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'bf') },
+  zone: { minHeight: 90, flexDirection: 'row', flexWrap: 'wrap', gap: 8, backgroundColor: colors.inverseSurface, borderRadius: radius.tile, padding: 14, borderWidth: 2, borderColor: 'transparent' },
   ok: { borderColor: colors.green }, ko: { borderColor: colors.red },
   placeholder: { fontFamily: fonts.body, color: 'rgba(245,241,232,0.5)' },
   zoneFree: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { backgroundColor: '#fff', borderWidth: 1.5, borderColor: colors.gold, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14 },
+  chip: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.gold, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14 },
   chipOrdered: { backgroundColor: colors.goldBright, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14 },
   chipText: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.ink },
   answer: { fontFamily: fonts.bodyBold, color: colors.green, fontSize: 14 },

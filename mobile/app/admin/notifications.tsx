@@ -1,7 +1,8 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { api } from '../../src/lib/api';
-import { AdminScreen, Badge, Empty, FormModal, IconButton, Panel, Segmented, Spinner, SwitchRow, a, confirmDestructive, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Badge, Empty, FormModal, IconButton, Panel, Segmented, Spinner, SwitchRow, useAdminStyles, confirmDestructive, errorAlert } from '../../src/admin/ui';
 import { Button, Field } from '../../src/components/ui';
 import { Icon, IconName } from '../../src/components/Icon';
 import { colors } from '../../src/theme';
@@ -16,6 +17,8 @@ const TYPES: Record<NType, { label: string; icon: IconName; color: string }> = {
 };
 
 export default function AdminNotifications() {
+  const { colors } = useTheme();
+  const a = useAdminStyles();
   const [items, setItems] = useState<AdminNotif[] | null>(null);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminNotif | null>(null);

@@ -1,3 +1,5 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
+import type { Palette } from '../../src/theme';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -11,6 +13,8 @@ import { colors, fonts } from '../../src/theme';
 const CONFIRM_WORD = 'SUPPRIMER';
 
 export default function DeleteAccountScreen() {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const router = useRouter();
   const { user, clearSession } = useAuth();
   const [password, setPassword] = useState('');
@@ -73,11 +77,11 @@ export default function DeleteAccountScreen() {
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   warn: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: 'rgba(200,80,61,0.1)', borderRadius: 14, padding: 14 },
   warnTitle: { fontFamily: fonts.displayBold, fontSize: 18, color: colors.red },
-  body: { fontFamily: fonts.body, fontSize: 15, color: 'rgba(26,35,51,0.8)', lineHeight: 22 },
+  body: { fontFamily: fonts.body, fontSize: 15, color: (colors.ink + 'cc'), lineHeight: 22 },
   bold: { fontFamily: fonts.bodyBold, color: colors.ink },
   li: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  liText: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.8)', lineHeight: 20 },
+  liText: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'cc'), lineHeight: 20 },
 });

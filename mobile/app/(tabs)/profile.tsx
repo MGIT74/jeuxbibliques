@@ -1,3 +1,6 @@
+import { ThemeToggle } from '../../src/components/ThemeToggle';
+import { useTheme } from '../../src/contexts/ThemeContext';
+import type { Palette } from '../../src/theme';
 import { useCallback, useState } from 'react';
 import { Alert, Linking, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useRouter, Href } from 'expo-router';
@@ -15,6 +18,8 @@ const WEB_URL = 'https://app.jeuxbibliques.org';
 const SHOW_DONATION = Platform.OS !== 'ios';
 
 function Row({ icon, label, detail, onPress, badge, danger }: { icon: IconName; label: string; detail?: string; onPress: () => void; badge?: number; danger?: boolean }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   return (
     <PressableScale onPress={onPress} style={s.row} scaleTo={0.97}>
       <View style={[s.rowIcon, danger && { backgroundColor: 'rgba(200,80,61,0.12)' }]}>
@@ -25,12 +30,14 @@ function Row({ icon, label, detail, onPress, badge, danger }: { icon: IconName; 
         {detail ? <Text style={s.rowDetail} numberOfLines={1}>{detail}</Text> : null}
       </View>
       {badge ? <View style={s.badge}><Text style={s.badgeText}>{badge > 9 ? '9+' : badge}</Text></View> : null}
-      {!danger && <Icon name="chevron-forward" size={18} color="rgba(26,35,51,0.35)" />}
+      {!danger && <Icon name="chevron-forward" size={18} color={colors.ink + '59'} />}
     </PressableScale>
   );
 }
 
 export default function ProfileScreen() {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { user, signOut, refreshProfile } = useAuth();
@@ -56,7 +63,7 @@ export default function ProfileScreen() {
   if (!user) {
     return (
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: 16, paddingBottom: 32, gap: 16 }}>
-        <Text style={s.title}>Profil</Text>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={s.title}>Profil</Text><ThemeToggle /></View>
         <Card>
           <Text style={s.name}>Bienvenue</Text>
           <Text style={s.email}>Crée ton compte pour jouer gratuitement à vie, sauvegarder ta progression et débloquer des cartes.</Text>
@@ -72,7 +79,7 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: 16, paddingBottom: 40, gap: 16 }}>
-      <Text style={s.title}>Profil</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={s.title}>Profil</Text><ThemeToggle /></View>
       <Card>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
           <View style={s.avatar}><Text style={s.avatarText}>{(user.username ?? '?').slice(0, 1).toUpperCase()}</Text></View>
@@ -123,22 +130,22 @@ export default function ProfileScreen() {
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   title: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink },
   name: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.ink },
-  email: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.65)', marginTop: 2, lineHeight: 20 },
-  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.ink, borderWidth: 2, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  email: { fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'a6'), marginTop: 2, lineHeight: 20 },
+  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.inverseSurface, borderWidth: 2, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: fonts.displayBold, fontSize: 24, color: colors.goldBright },
   stats: { flexDirection: 'row', gap: 12, marginTop: 16 },
   stat: { flex: 1, backgroundColor: colors.parchmentDim, borderRadius: 14, padding: 12, alignItems: 'center', gap: 2 },
   statValue: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.ink },
-  statLabel: { fontFamily: fonts.body, fontSize: 12, color: 'rgba(26,35,51,0.6)' },
+  statLabel: { fontFamily: fonts.body, fontSize: 12, color: (colors.ink + '99') },
   section: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim, textTransform: 'uppercase', letterSpacing: 1, marginTop: 4, marginBottom: -6 },
-  group: { backgroundColor: '#fff', borderRadius: 18, borderWidth: 1, borderColor: 'rgba(212,165,55,0.2)', overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(26,35,51,0.08)' },
-  rowIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: 'rgba(212,165,55,0.14)', alignItems: 'center', justifyContent: 'center' },
+  group: { backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: (colors.ink + '14') },
+  rowIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   rowLabel: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.ink },
-  rowDetail: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(26,35,51,0.55)', marginTop: 1 },
+  rowDetail: { fontFamily: fonts.body, fontSize: 13, color: (colors.ink + '8c'), marginTop: 1 },
   badge: { minWidth: 22, height: 22, borderRadius: 11, backgroundColor: colors.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   badgeText: { color: '#fff', fontFamily: fonts.bodyBold, fontSize: 12 },
 });

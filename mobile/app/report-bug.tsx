@@ -1,3 +1,5 @@
+import { useTheme } from '../src/contexts/ThemeContext';
+import type { Palette } from '../src/theme';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -11,6 +13,8 @@ import { tap } from '../src/lib/feedback';
 import { colors, fonts } from '../src/theme';
 
 export default function ReportBugScreen() {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const router = useRouter();
   const [description, setDescription] = useState('');
   const [screenshot, setScreenshot] = useState<string | null>(null);
@@ -70,9 +74,9 @@ export default function ReportBugScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  label: { fontFamily: fonts.bodyBold, fontSize: 14, color: 'rgba(26,35,51,0.8)' },
-  pick: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.gold, borderRadius: 14, padding: 18, alignItems: 'center', gap: 8, backgroundColor: '#fff' },
+const make_s = (colors: Palette) => StyleSheet.create({
+  label: { fontFamily: fonts.bodyBold, fontSize: 14, color: (colors.ink + 'cc') },
+  pick: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.gold, borderRadius: 14, padding: 18, alignItems: 'center', gap: 8, backgroundColor: colors.surface },
   pickText: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.goldDim },
-  change: { fontFamily: fonts.body, fontSize: 12, color: 'rgba(26,35,51,0.5)', textAlign: 'center' },
+  change: { fontFamily: fonts.body, fontSize: 12, color: (colors.ink + '80'), textAlign: 'center' },
 });

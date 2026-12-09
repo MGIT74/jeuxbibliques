@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { useMemo, useState } from 'react';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -10,6 +12,8 @@ import { colors, fonts } from '../theme';
 interface Character { id: string; name: string; story_title: string; book: string | null }
 
 export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficulty: Difficulty; onFinish: (s: number, m: number) => void; onExit: () => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { data, loading, error } = useFetch<Character[]>(`/bible-characters?difficulty=${difficulty}`);
   const count = difficulty === 'easy' ? 4 : difficulty === 'medium' ? 6 : 8;
 
@@ -69,14 +73,14 @@ export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficult
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
-  row: { backgroundColor: '#fff', borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(212,165,55,0.4)', padding: 14, gap: 4 },
+  row: { backgroundColor: colors.surface, borderRadius: 14, borderWidth: 1.5, borderColor: (colors.goldDim + '66'), padding: 14, gap: 4 },
   active: { borderColor: colors.lapis, backgroundColor: 'rgba(59,91,165,0.08)' },
   ok: { borderColor: colors.green, backgroundColor: 'rgba(63,155,110,0.15)' },
   ko: { borderColor: colors.red, backgroundColor: 'rgba(200,80,61,0.12)' },
   name: { fontFamily: fonts.display, fontSize: 17, color: colors.ink },
-  story: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.7)' },
+  story: { fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'b3') },
   answer: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.green },
   story2: { backgroundColor: colors.parchmentDim, borderRadius: 12, padding: 12 },
   story2Text: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.ink },

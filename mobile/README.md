@@ -14,14 +14,15 @@ npx expo start
 
 Scanner le QR code avec l'app **Expo Go** (iPhone / Android).
 
-## Contenu de cette première version
+## Expérience mobile
 
-- Connexion / inscription (token stocké de façon sécurisée)
-- Accueil : bannières publicitaires (avec comptage des clics) + liste des jeux
-- Collection de cartes
-- Profil (points, cœurs, déconnexion)
-- 3 jeux : Quiz Biblique, Vrai ou Faux, Qui a dit ça ? (scores envoyés au serveur, cartes débloquées)
-- Les 7 autres jeux affichent « Bientôt disponible » et sont à porter ensuite.
+- Intro animée au démarrage (2,3 secondes, avec possibilité de la passer et respect de la réduction des animations).
+- Connexion / inscription / récupération du mot de passe, avec la bannière publicitaire. Les écrans de jeu et le profil sont réservés aux utilisateurs connectés.
+- Catalogue illustré avec les dix visuels officiels du site, embarqués dans l'application.
+- Thèmes clair et sombre, suivant initialement le système et modifiables depuis la connexion, les jeux ou le profil. Le choix est mémorisé.
+- Dix jeux, collection de cartes, profil, notifications et administration, connectés à la même API que le site.
+
+Le fond de l'écran de lancement natif a changé : une nouvelle build Android/iOS est nécessaire pour voir cette partie. L'intro React Native est visible également via Expo Go lorsque le SDK est compatible.
 
 ## Publier
 

@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { api } from '../../src/lib/api';
-import { AdminScreen, Spinner, SwitchRow, a, errorAlert } from '../../src/admin/ui';
+import { AdminScreen, Spinner, SwitchRow, useAdminStyles, errorAlert } from '../../src/admin/ui';
 import { Button, Field, Notice } from '../../src/components/ui';
 import { tap } from '../../src/lib/feedback';
 
 interface Smtp { host: string | null; port: number | null; secure: boolean | number; username: string | null; from_email: string | null; from_name: string | null; is_active: boolean | number; require_email_verification: boolean | number; has_password: boolean }
 
 export default function AdminEmail() {
+  const a = useAdminStyles();
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({ host: '', port: '587', secure: false, username: '', password: '', from_email: '', from_name: 'Jeux Bibliques', is_active: false, require_email_verification: false });
   const [hasPassword, setHasPassword] = useState(false);

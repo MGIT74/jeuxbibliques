@@ -1,3 +1,5 @@
+import { useTheme } from '../contexts/ThemeContext';
+import type { Palette } from '../theme';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Confetti } from './Confetti';
 import { StyleSheet, Text, View } from 'react-native';
@@ -32,6 +34,8 @@ export function GameShell({
   render: (p: ShellApi) => ReactNode;
   skipDifficulty?: boolean;
 }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { refreshProfile } = useAuth();
   const [difficulty, setDifficulty] = useState<Difficulty | null>(skipDifficulty ? 'easy' : null);
   const [result, setResult] = useState<{ score: number; max: number } | null>(null);
@@ -77,7 +81,7 @@ export function GameShell({
     return (
       <View style={{ flex: 1 }}>
       <View style={s.center}>
-        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
+        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.inverseSurface, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
           <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
         </View>
         <Text style={s.h2}>{result.score} / {result.max}</Text>
@@ -99,6 +103,8 @@ export function GameShell({
 }
 
 export function GameMessage({ text, onExit }: { text: string; onExit: () => void }) {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   return (
     <View style={s.center}>
       <Text style={s.body}>{text}</Text>
@@ -107,10 +113,10 @@ export function GameMessage({ text, onExit }: { text: string; onExit: () => void
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 14 },
   h2: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink, textAlign: 'center' },
-  body: { fontFamily: fonts.body, fontSize: 16, color: 'rgba(26,35,51,0.7)', textAlign: 'center' },
+  body: { fontFamily: fonts.body, fontSize: 16, color: (colors.ink + 'b3'), textAlign: 'center' },
   victory: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.goldDim, textAlign: 'center' },
   unlock: { fontFamily: fonts.bodyBold, color: colors.goldDim, textAlign: 'center' },
 });

@@ -1,3 +1,4 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text } from 'react-native';
 import { api } from '../../src/lib/api';
@@ -8,6 +9,7 @@ import { tap } from '../../src/lib/feedback';
 import { colors, fonts } from '../../src/theme';
 
 export default function ChangeEmailScreen() {
+  const { colors } = useTheme();
   const { user, setUser } = useAuth();
   const [newEmail, setNewEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -35,7 +37,7 @@ export default function ChangeEmailScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScreenHeader title="Adresse email" />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }} keyboardShouldPersistTaps="handled">
-        <Text style={{ fontFamily: fonts.body, fontSize: 15, color: 'rgba(26,35,51,0.7)' }}>
+        <Text style={{ fontFamily: fonts.body, fontSize: 15, color: (colors.ink + 'b3') }}>
           Adresse actuelle : <Text style={{ fontFamily: fonts.bodyBold, color: colors.ink }}>{user?.email}</Text>
         </Text>
         <Field label="Nouvelle adresse email" value={newEmail} onChangeText={setNewEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />

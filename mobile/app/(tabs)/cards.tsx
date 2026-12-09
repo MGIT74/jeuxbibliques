@@ -1,3 +1,5 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
+import type { Palette } from '../../src/theme';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -13,6 +15,8 @@ import { useLayout } from '../../src/lib/layout';
 import { colors, fonts, radius } from '../../src/theme';
 
 export default function CardsScreen() {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
@@ -78,10 +82,10 @@ export default function CardsScreen() {
   );
 }
 
-const s = StyleSheet.create({
+const make_s = (colors: Palette) => StyleSheet.create({
   title: { fontFamily: fonts.displayBold, fontSize: 28, color: colors.ink },
-  sub: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(26,35,51,0.65)', marginTop: 2 },
-  card: { flex: 1, backgroundColor: '#fff', borderRadius: radius.tile, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(212,165,55,0.25)' },
+  sub: { fontFamily: fonts.body, fontSize: 14, color: (colors.ink + 'a6'), marginTop: 2 },
+  card: { flex: 1, backgroundColor: colors.surface, borderRadius: radius.tile, overflow: 'hidden', borderWidth: 1, borderColor: colors.border },
   img: { width: '100%', aspectRatio: 0.75 },
   lock: { position: 'absolute', top: '30%', alignSelf: 'center' },
   name: { fontFamily: fonts.display, fontSize: 14, color: colors.ink, paddingHorizontal: 10, paddingTop: 8 },

@@ -6,11 +6,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#FFFFFF"
+      "backgroundColor": "#0b0b0d"
     },
     "ios": {
       "supportsTablet": true,
@@ -51,6 +51,15 @@
         "expo-notifications",
         {
           "color": "#D4A537"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0b0b0d",
+          "image": "./assets/icon.png",
+          "imageWidth": 150,
+          "resizeMode": "contain"
         }
       ]
     ],

@@ -1,3 +1,5 @@
+import { useTheme } from '../../src/contexts/ThemeContext';
+import type { Palette } from '../../src/theme';
 import { useMemo, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { api } from '../../src/lib/api';
@@ -17,6 +19,8 @@ const AGES: { key: 'child' | 'teen' | 'adult'; label: string }[] = [
 ];
 
 export default function EditProfileScreen() {
+  const { colors } = useTheme();
+  const s = make_s(colors);
   const { user, setUser } = useAuth();
   const [username, setUsername] = useState(user?.username ?? '');
   const [fullName, setFullName] = useState(user?.full_name ?? '');
@@ -72,7 +76,7 @@ export default function EditProfileScreen() {
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {AGES.map((a) => (
               <PressableScale key={a.key} onPress={() => setAgeGroup(a.key)} style={[s.age, ageGroup === a.key && s.ageOn]}>
-                <Text style={[s.ageText, ageGroup === a.key && { color: colors.ink }]}>{a.label}</Text>
+                <Text style={[s.ageText, ageGroup === a.key && { color: colors.accentText }]}>{a.label}</Text>
               </PressableScale>
             ))}
           </View>
@@ -83,7 +87,7 @@ export default function EditProfileScreen() {
           <PressableScale onPress={() => setPicker(true)} style={s.select} scaleTo={0.98}>
             <Icon name="location-outline" size={18} color={colors.goldDim} />
             <Text style={[s.selectText, !countryName && { color: '#8a8f9a' }]}>{countryName ?? 'Sélectionne ton pays'}</Text>
-            <Icon name="chevron-down" size={18} color="rgba(26,35,51,0.4)" />
+            <Icon name="chevron-down" size={18} color={colors.ink + '66'} />
           </PressableScale>
         </View>
 
@@ -127,18 +131,18 @@ export default function EditProfileScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  label: { fontFamily: fonts.bodyBold, fontSize: 14, color: 'rgba(26,35,51,0.8)' },
-  age: { flex: 1, borderWidth: 1.5, borderColor: 'rgba(212,165,55,0.4)', borderRadius: 14, paddingVertical: 12, alignItems: 'center', backgroundColor: '#fff' },
+const make_s = (colors: Palette) => StyleSheet.create({
+  label: { fontFamily: fonts.bodyBold, fontSize: 14, color: (colors.ink + 'cc') },
+  age: { flex: 1, borderWidth: 1.5, borderColor: (colors.goldDim + '66'), borderRadius: 14, paddingVertical: 12, alignItems: 'center', backgroundColor: colors.surface },
   ageOn: { backgroundColor: colors.goldBright, borderColor: colors.gold },
-  ageText: { fontFamily: fonts.bodyBold, fontSize: 13, color: 'rgba(26,35,51,0.7)', textAlign: 'center' },
-  select: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(212,165,55,0.4)', paddingHorizontal: 14, paddingVertical: 14 },
+  ageText: { fontFamily: fonts.bodyBold, fontSize: 13, color: (colors.ink + 'b3'), textAlign: 'center' },
+  select: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.surface, borderRadius: 14, borderWidth: 1, borderColor: (colors.goldDim + '66'), paddingHorizontal: 14, paddingVertical: 14 },
   selectText: { flex: 1, fontFamily: fonts.body, fontSize: 16, color: colors.ink },
-  prefs: { backgroundColor: '#fff', borderRadius: 16, padding: 14, gap: 12, borderWidth: 1, borderColor: 'rgba(212,165,55,0.2)' },
+  prefs: { backgroundColor: colors.surface, borderRadius: 16, padding: 14, gap: 12, borderWidth: 1, borderColor: colors.border },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   switchText: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: colors.ink, lineHeight: 20 },
   modalTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.ink },
-  search: { backgroundColor: '#fff', borderRadius: 12, borderWidth: 1, borderColor: 'rgba(212,165,55,0.4)', paddingHorizontal: 14, paddingVertical: 12, fontFamily: fonts.body, fontSize: 16, color: colors.ink },
-  countryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, paddingHorizontal: 6, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(26,35,51,0.1)' },
+  search: { backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: (colors.goldDim + '66'), paddingHorizontal: 14, paddingVertical: 12, fontFamily: fonts.body, fontSize: 16, color: colors.ink },
+  countryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, paddingHorizontal: 6, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: (colors.ink + '1a') },
   countryText: { fontFamily: fonts.body, fontSize: 16, color: colors.ink },
 });
