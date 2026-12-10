@@ -27,3 +27,14 @@ assert.equal(jump.shots.length,1);
 for(let i=0;i<8;i++)jump=step(jump,{...idle,right:true},0,1/40);
 assert.ok(jump.x>before+30);
 console.log('Simultaneous movement, jump and shot verified.');
+const {sheepPosition}=await import('../src/games/david/engine.ts');
+for(const stage of [0,1]){
+ for(const anchor of STAGES[stage].sheep){
+  for(let t=0;t<20;t+=.1){
+   const sheep=sheepPosition(anchor,t);
+   assert.ok(Math.abs(sheep.x-anchor)<=18);
+   assert.ok(STAGES[stage].platforms.some(([x,w])=>sheep.x>x&&sheep.x<x+w));
+  }
+ }
+}
+console.log('Sheep patrol stays on safe terrain.');

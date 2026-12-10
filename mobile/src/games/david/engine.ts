@@ -44,9 +44,15 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
     });
     if(s.enemyHP>0&&s.shield===0&&near(s.x,s.enemyX,39)&&near(s.y,GROUND,40)){s.hearts--;s.shield=1.5;s.x=Math.max(18,s.x-45*s.direction);}
   }
-  s.sheep=level.sheep.filter(x=>previous.sheep.includes(x)||(near(s.x,x,25)&&near(s.y,GROUND,38)&& (x<level.enemy-100||s.enemyHP===0)));
+  s.sheep=level.sheep.filter(x=>previous.sheep.includes(x)||(near(s.x,sheepPosition(x,s.elapsed).x,25)&&near(s.y,GROUND,38)&& (x<level.enemy-100||s.enemyHP===0)));
   if(s.hearts<=0)s.status='lost';
   else if(s.x>=WORLD-80&&s.enemyHP===0&&s.sheep.length===3)s.status='won';
   return s;
 }
 export function starY(x:number, stage:Stage){return STAGES[stage].platforms.some(([a,w])=>x>=a&&x<=a+w)?GROUND-47:GROUND-85;}
+
+/** Sheep wander around their spawn point; collision uses the identical position. */
+export function sheepPosition(anchor:number, elapsed:number){
+  const phase=elapsed*1.35+anchor*.013;
+  return {x:anchor+Math.sin(phase)*18, direction:Math.cos(phase)>=0?1:-1};
+}

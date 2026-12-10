@@ -5,15 +5,21 @@ import { StatusBar } from 'expo-status-bar';
 import { useFocusEffect } from 'expo-router';
 import { useTheme } from '../../contexts/ThemeContext';
 import { Button } from '../../components/ui';
+import { PlayerStats } from '../../components/PlayerStats';
 import { tap } from '../../lib/feedback';
-import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, starY, type Controls, type Stage } from './engine';
+import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, starY, sheepPosition, type Controls, type Stage } from './engine';
 const cover = require('../../../assets/david/cover.jpg');
 const sprites = { david: require('../../../assets/david/david.png'), lion: require('../../../assets/david/lion.png'), bear: require('../../../assets/david/bear.png'), sheep: require('../../../assets/david/sheep.png') };
 const runFrames = [require('../../../assets/david/run1.png'), require('../../../assets/david/run2.png'), require('../../../assets/david/run3.png'), require('../../../assets/david/run2.png')];
 const jumpFrame = require('../../../assets/david/jump.png');
+const animalFrames = {
+  lion: [require('../../../assets/david/lion1.png'),require('../../../assets/david/lion2.png'),require('../../../assets/david/lion3.png')],
+  bear: [require('../../../assets/david/bear1.png'),require('../../../assets/david/bear2.png'),require('../../../assets/david/bear3.png')],
+  sheep: [require('../../../assets/david/sheep1.png'),require('../../../assets/david/sheep2.png'),require('../../../assets/david/sheep3.png')],
+};
 const davidFrames = [sprites.david, ...new Set(runFrames), jumpFrame];
 const blank = (): Controls => ({left:false,right:false,jump:false,fire:false});
-export function DavidAdventure({onExit}:{onExit:()=>void}) {
+export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequestExit:()=>void}) {
   const {colors}=useTheme();
   const [focused,setFocused]=useState(false);
   useFocusEffect(useCallback(()=>{setFocused(true);return()=>{setFocused(false);};},[]));
@@ -30,7 +36,7 @@ export function DavidAdventure({onExit}:{onExit:()=>void}) {
   const landscape=width>height;
   const areaWidth=available.width||Math.min(width,760);
   const areaHeight=available.height||height-100;
-  const scale=landscape?Math.max(.35,Math.min(areaWidth/WIDTH,(areaHeight-42)/HEIGHT)):Math.min(areaWidth/WIDTH,Math.max(.45,(areaHeight-150)/HEIGHT),1.65);
+  const scale=landscape?Math.max(.35,Math.min(areaWidth/WIDTH,(areaHeight-38)/HEIGHT)):Math.min(areaWidth/WIDTH,Math.max(.45,(areaHeight-150)/HEIGHT),1.65);
   const viewport=landscape?Math.max(WIDTH,Math.min(WORLD,areaWidth/scale)):WIDTH;
   const camera=Math.max(0,Math.min(WORLD-viewport,state.x-viewport*.36));
   const level=STAGES[stage];
@@ -67,16 +73,19 @@ export function DavidAdventure({onExit}:{onExit:()=>void}) {
     <Button title="Retour aux jeux" variant="ghost" onPress={onExit}/>
     </View>
   </View>;
-  return <View style={{flex:1,paddingHorizontal:9,paddingBottom:10,gap:landscape?4:8,justifyContent:'center'}} onLayout={e=>{const {width:w,height:h}=e.nativeEvent.layout;setAvailable(old=>old.width===w-18&&old.height===h-10?old:{width:w-18,height:h-10});}}>
-    <StatusBar hidden={landscape}/><View style={{flexDirection:landscape?'row':'column',gap:6,justifyContent:'space-between'}}><View style={[s.top,landscape&&{flex:1}]}><Text style={{color:textColor,fontWeight:'800',flex:1}}>CHAPITRE {stage+1}/2 · {level.title}</Text><Pressable accessibilityRole="button" onPress={()=>{controls.current=blank();pulses.current=blank();setPaused(p=>!p);}} style={s.pause}><Text style={s.white}>{paused?'▶':'Ⅱ'}</Text></Pressable></View>
-    <View style={s.top}><Text style={{color:landscape?'#263b2b':textColor,fontSize:17,backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>{'❤️'.repeat(Math.max(0,state.hearts))}{'♡'.repeat(3-Math.max(0,state.hearts))}</Text><Text style={{color:landscape?'#263b2b':textColor,fontWeight:'700',backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>⭐ {state.stars.length}/8    🐑 {state.sheep.length}/3</Text></View></View>
-    <View style={{width:viewport*scale,height:HEIGHT*scale,alignSelf:'center',overflow:'hidden',borderRadius:18,backgroundColor:'#83cef0'}}>
+  return <View style={{flex:1,paddingHorizontal:landscape?0:9,paddingBottom:landscape?0:10,gap:landscape?0:8,justifyContent:landscape?'flex-start':'center'}} onLayout={e=>{const {width:w,height:h}=e.nativeEvent.layout;setAvailable(old=>old.width===w-(landscape?0:18)&&old.height===h-(landscape?0:10)?old:{width:w-(landscape?0:18),height:h-(landscape?0:10)});}}>
+    <StatusBar hidden={landscape}/><View style={{flexDirection:landscape?'row':'column',gap:6,justifyContent:'space-between',height:landscape?38:undefined,paddingHorizontal:landscape?8:0,alignItems:landscape?'center':'stretch'}}><View style={[s.top,landscape&&{flex:1}]}>{landscape&&<Pressable accessibilityRole="button" accessibilityLabel="Quitter le jeu" onPress={()=>{setPaused(true);onRequestExit();}} style={s.pause}><Text style={s.white}>‹</Text></Pressable>}<Text style={{color:textColor,fontWeight:'800',flex:1,fontSize:landscape?12:14}} numberOfLines={1}>CHAPITRE {stage+1}/2 · {level.title}</Text><Pressable accessibilityRole="button" onPress={()=>{controls.current=blank();pulses.current=blank();setPaused(p=>!p);}} style={s.pause}><Text style={s.white}>{paused?'▶':'Ⅱ'}</Text></Pressable></View>
+    <View style={s.top}><Text style={{color:landscape?'#263b2b':textColor,fontSize:17,backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>{'❤️'.repeat(Math.max(0,state.hearts))}{'♡'.repeat(3-Math.max(0,state.hearts))}</Text><Text style={{color:landscape?'#263b2b':textColor,fontWeight:'700',backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>⭐ {state.stars.length}/8    🐑 {state.sheep.length}/3</Text>{landscape&&<PlayerStats compact/>}</View></View>
+    <View style={{width:viewport*scale,height:HEIGHT*scale,alignSelf:'center',overflow:'hidden',borderRadius:landscape?0:18,backgroundColor:'#83cef0'}}>
       <View pointerEvents="none" style={{width:viewport,height:HEIGHT,position:'absolute',left:(viewport*scale-viewport)/2,top:(HEIGHT*scale-HEIGHT)/2,transform:[{scale}]}}>
         <Scene camera={camera}/>
         {level.platforms.map(([x,w])=><View key={x} style={{position:'absolute',left:x-camera,top:GROUND,width:w,height:HEIGHT-GROUND+12,backgroundColor:'#b77e45',borderTopWidth:9,borderTopColor:'#7cb345',borderBottomColor:'#855b39',borderBottomWidth:10,borderRadius:5}}/>)}
         {level.stars.filter(x=>!state.stars.includes(x)).map(x=><Text key={x} style={{position:'absolute',left:x-camera-11,top:starY(x,stage)-13,fontSize:23}}>⭐</Text>)}
-        {level.sheep.filter(x=>!state.sheep.includes(x)).map(x=><Image key={x} source={sprites.sheep} style={{position:'absolute',left:x-camera-25,top:GROUND-42,width:50,height:42}} contentFit="contain"/>)}
-        {state.enemyHP>0&&<><Image source={sprites[level.animal as 'lion'|'bear']} style={{position:'absolute',left:state.enemyX-camera-45,top:GROUND-67,width:90,height:67,transform:[{scaleX:state.enemyDir>0?-1:1}]}} contentFit="contain"/><View style={{position:'absolute',left:state.enemyX-camera-26,top:GROUND-79,width:52,height:6,borderRadius:4,backgroundColor:'#654432'}}><View style={{height:6,width:52*state.enemyHP/(stage===0?2:3),backgroundColor:'#f6ce68',borderRadius:4}}/></View></>}
+        {level.sheep.filter(x=>!state.sheep.includes(x)).map(x=>{
+          const sheep=sheepPosition(x,state.elapsed);
+          return <Animal key={x} kind="sheep" x={sheep.x-camera} direction={sheep.direction} elapsed={state.elapsed+x*.012} />;
+        })}
+        {state.enemyHP>0&&<><Animal kind={level.animal} x={state.enemyX-camera} direction={state.enemyDir} elapsed={state.elapsed}/><View style={{position:'absolute',left:state.enemyX-camera-26,top:GROUND-79,width:52,height:6,borderRadius:4,backgroundColor:'#654432'}}><View style={{height:6,width:52*state.enemyHP/(stage===0?2:3),backgroundColor:'#f6ce68',borderRadius:4}}/></View></>}
         <Text style={{position:'absolute',left:WORLD-65-camera,top:GROUND-59,fontSize:36}}>🏁</Text>
         {state.shots.map((p,i)=><View key={i} style={{position:'absolute',left:p.x-camera-4,top:p.y-4,width:8,height:8,borderRadius:4,backgroundColor:'#715540',borderWidth:1,borderColor:'#efcf9b'}}/>)}
         <View style={{position:'absolute',left:state.x-camera-24,top:state.y-58+(state.grounded&&moving?Math.sin(state.elapsed*20)*1.5:0),width:48,height:58,opacity:state.shield>0&&Math.floor(state.elapsed*10)%2===0?.45:1,transform:[{scaleX:state.direction}]}}>
@@ -116,6 +125,16 @@ function Control({label,name,field,input,pulses}:{label:string;name:string;field
     onAccessibilityTap={()=>{if(field==='jump'||field==='fire')pulses.current[field]=true;else {input.current[field]=true;setTimeout(()=>{input.current[field]=false;},180);}}}
     style={[s.control,pressed&&{backgroundColor:'#bce78b',transform:[{scale:.95}]}]}>
     <View pointerEvents="none" style={{alignItems:'center'}}><Text style={s.controlGlyph}>{label}</Text><Text style={s.controlLabel}>{name}</Text></View>
+  </View>;
+}
+function Animal({kind,x,direction,elapsed}:{kind:keyof typeof animalFrames;x:number;direction:number;elapsed:number}){
+  const small=kind==='sheep', width=small?50:90, height=small?42:67;
+  const frames=animalFrames[kind];
+  const cycle=[0,1,2,1];
+  const selected=cycle[Math.floor(elapsed*(kind==='bear'?5:kind==='lion'?8:6))%cycle.length];
+  const facing=small?direction:-direction;
+  return <View style={{position:'absolute',left:x-width/2,top:GROUND-height,width,height,transform:[{scaleX:facing}]}}>
+    {frames.map((source,i)=><Image key={i} source={source} contentFit="contain" style={{position:'absolute',width,height,opacity:i===selected?1:0}}/>)}
   </View>;
 }
 function Scene({camera}:{camera:number}){
