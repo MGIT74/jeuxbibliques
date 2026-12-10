@@ -1,9 +1,10 @@
 import { useTheme } from '../../src/contexts/ThemeContext';
 import type { Palette } from '../../src/theme';
-import { StyleSheet, Text, View } from 'react-native';
+import { useCallback, useRef } from 'react';
+import { Alert, BackHandler, StyleSheet, Text, View } from 'react-native';
 import { GameHeader } from '../../src/components/GameHeader';
 import { RoundScoreProvider } from '../../src/contexts/RoundScoreContext';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { QuestionGame, QUESTION_GAME_SLUGS } from '../../src/games/QuestionGame';
 import { GameShell } from '../../src/components/GameShell';
@@ -37,7 +38,29 @@ export default function GameScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const exit = () => router.canGoBack() ? router.back() : router.replace('/');
+  const exit = useCallback(() => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  }, [router]);
+  const confirming = useRef(false);
+  const confirmExit = useCallback(() => {
+    if (confirming.current) return;
+    confirming.current = true;
+    const dismiss = () => { confirming.current = false; };
+    Alert.alert('Quitter le jeu ?', 'Une partie en cours risque d’être perdue.', [
+      { text: 'Continuer', style: 'cancel', onPress: dismiss },
+      { text: 'Quitter', style: 'destructive', onPress: () => { dismiss(); exit(); } },
+    ], { cancelable: true, onDismiss: dismiss });
+  }, [exit]);
+
+  // Android : intercepte aussi le bouton et le geste système de retour.
+  useFocusEffect(useCallback(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      confirmExit();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [confirmExit]));
 
   function content() {
     if (QUESTION_GAME_SLUGS.includes(slug)) return <QuestionGame slug={slug} onExit={exit} />;
@@ -70,7 +93,7 @@ export default function GameScreen() {
   return (
     <View style={{ flex: 1, paddingTop: insets.top }}>
       <RoundScoreProvider key={slug}>
-        <GameHeader title={TITLES[slug] ?? 'Jeu'} onExit={exit} />
+        <GameHeader title={TITLES[slug] ?? 'Jeu'} onExit={confirmExit} />
         {content()}
       </RoundScoreProvider>
     </View>

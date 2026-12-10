@@ -82,7 +82,8 @@ function AppNavigator() {
             >
               <Stack.Protected guard={!!user}>
                 <Stack.Screen name="(tabs)" />
-                <Stack.Screen name="game/[slug]" />
+                {/* Les gestes horizontaux appartiennent aux jeux, pas à la navigation. */}
+                <Stack.Screen name="game/[slug]" options={{ gestureEnabled: false, fullScreenGestureEnabled: false }} />
                 <Stack.Screen name="notifications" />
                 <Stack.Screen name="profile/edit" />
                 <Stack.Screen name="profile/email" />
