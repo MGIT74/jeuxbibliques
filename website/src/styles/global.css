@@ -14,3 +14,7 @@
 /* App download badges – consistent with the site's dark, understated design. */
 .app-download{margin:19px auto 0;display:grid;justify-items:center;gap:10px}.app-download>p{font-size:12px;color:#a3a3af;line-height:1.5}.store-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}.store-badge{display:flex;align-items:center;text-align:left;gap:10px;min-width:151px;min-height:48px;padding:8px 14px;background:#121216;border:1px solid #3c3c45;border-radius:10px;color:#f7f7f8;transition:background .2s,border .2s}.store-badge svg{width:26px;height:26px;flex:none}.store-badge>span{display:grid;gap:1px}.store-badge small{font-size:10px;line-height:1.2;color:#b9b9c3}.store-badge strong{font-size:17px;font-weight:650;letter-spacing:-.035em;line-height:1.15}a.store-badge:hover{background:#222228;border-color:var(--accent)}
 @media(max-width:720px){.app-download{margin-top:17px}.store-badges{gap:7px}.store-badge{min-width:130px;padding:8px 10px;gap:8px}.store-badge strong{font-size:15px}.store-badge svg{width:23px;height:23px}}
+
+/* Reuse the same download badges in the footer. */
+.footer-download{display:grid;gap:8px;align-items:start}.footer-download>span{font-size:12px;color:var(--muted)}.footer-download .store-badges{justify-content:flex-start}
+@media(max-width:720px){.footer-download{width:100%;margin-top:4px}}

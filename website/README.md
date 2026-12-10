@@ -58,7 +58,7 @@ la connexion sur un autre domaine. Aucun jeton ni mot de passe n'est transféré
 
 ## Télécharger l'application mobile
 
-Les badges App Store et Google Play sont visibles sur la page d'accueil.
+Les badges App Store et Google Play sont visibles sur la page d'accueil et dans le pied de page.
 Ils affichent « Bientôt sur » et ne redirigent pas tant qu'une fiche officielle
 n'est pas configurée. Une fois l'application publiée, renseigner dans Hostinger
 les variables de compilation `PUBLIC_APP_STORE_URL` et `PUBLIC_GOOGLE_PLAY_URL`
