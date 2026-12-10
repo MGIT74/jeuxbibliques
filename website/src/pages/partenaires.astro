@@ -1,13 +1,13 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-const app = 'https://app.jeuxbibliques.org';
 const contact = 'mailto:support@jeuxbibliques.org?subject=Demande%20de%20partenariat%20Jeux%20Bibliques&body=Bonjour%2C%0A%0ANom%20de%20l%27organisation%20%3A%0ASite%20web%20%3A%0APr%C3%A9sentation%20du%20projet%20%3A%0AProposition%20de%20partenariat%20%3A';
 ---
 <!doctype html>
 <html lang="fr"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="Découvrez les partenaires de Jeux Bibliques et proposez votre partenariat."/><link rel="icon" href="/logo.png"/><link rel="canonical" href="https://jeuxbibliques.org/partenaires/"/><title>Nos partenaires — Jeux Bibliques</title></head>
 <body>
-<header class="header"><a class="brand" href="/" aria-label="Jeux Bibliques, accueil"><img src="/logo.png" width="42" height="42" alt=""/><span>jeux<span class="brand-sub">bibliques.</span></span></a><nav aria-label="Navigation principale"><a href="/#jeux">Les jeux</a><a href="/#decouvrir">Notre univers</a><a href="/partenaires/" aria-current="page">Nos partenaires</a></nav><a class="login" href={app+'/?source=website&auth=signin'}>Connexion ↗</a></header>
+<SiteHeader partners />
 <main class="partners-page">
 <section class="partners-hero"><p class="eyebrow"><span class="live-dot"></span> ENSEMBLE POUR LA FOI</p><h1>Nos partenaires<span>.</span></h1><p>Des organisations qui nous accompagnent pour faire découvrir la Bible et transmettre des valeurs positives aux familles.</p><a class="button button-main" href="#devenir-partenaire">Devenir partenaire ↗</a></section>
 <section class="partners-section" aria-labelledby="partners-title"><div class="section-heading"><div><p class="eyebrow">ILS NOUS ACCOMPAGNENT</p><h2 id="partners-title">Découvrez nos partenaires.</h2></div><p>Retrouvez les annonces de nos partenaires actuellement diffusées sur Jeux Bibliques.</p></div>

@@ -2,6 +2,7 @@
 import gamesData from '../../../api/data/games.json';
 import '../styles/global.css';
 import StoreBadges from '../components/StoreBadges.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 const app = 'https://app.jeuxbibliques.org';
@@ -25,11 +26,7 @@ const play = (slug: string) => app + '/jeux/' + slug + '?source=website&auth=sig
   <title>Jeux Bibliques — Joue. Découvre. Grandis.</title>
 </head>
 <body>
-  <header class="header">
-    <a class="brand" href="/" aria-label="Jeux Bibliques, accueil"><img src="/logo.png" alt="" width="42" height="42" /><span>jeux<span class="brand-sub">bibliques.</span></span></a>
-    <nav aria-label="Navigation principale"><a href="#jeux">Les jeux</a><a href="#decouvrir">Notre univers</a><a href="/partenaires/">Nos partenaires</a></nav>
-    <a class="login" href={app + '/?source=website&auth=signin'}>Connexion <span aria-hidden="true">↗</span></a>
-  </header>
+  <SiteHeader />
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="grid-plane grid-left" aria-hidden="true"></div><div class="grid-plane grid-right" aria-hidden="true"></div>

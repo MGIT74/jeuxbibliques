@@ -1,0 +1,35 @@
+---
+const { partners = false } = Astro.props;
+const app = 'https://app.jeuxbibliques.org';
+const links = [
+  { href: '/#jeux', label: 'Les jeux' },
+  { href: '/#decouvrir', label: 'Notre univers' },
+  { href: '/partenaires/', label: 'Nos partenaires' },
+];
+---
+<header class="header">
+  <a class="brand" href="/" aria-label="Jeux Bibliques, accueil"><img src="/logo.png" alt="" width="42" height="42" /><span>jeux<span class="brand-sub">bibliques.</span></span></a>
+  <nav class="desktop-nav" aria-label="Navigation principale">
+    {links.map(link => <a href={link.href} aria-current={partners && link.href === '/partenaires/' ? 'page' : undefined}>{link.label}</a>)}
+  </nav>
+  <div class="header-actions">
+    <a class="login" href={app + '/?source=website&auth=signin'}>Jouer <span aria-hidden="true">↗</span></a>
+    <details class="mobile-menu">
+      <summary aria-label="Menu de navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <nav aria-label="Navigation mobile">
+        {links.map(link => <a href={link.href} aria-current={partners && link.href === '/partenaires/' ? 'page' : undefined}>{link.label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  if (menu) {
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+    document.addEventListener('click', event => { if (!menu.contains(event.target as Node)) menu.open = false; });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+    });
+    matchMedia('(max-width: 800px)').addEventListener('change', () => { menu.open = false; });
+  }
+</script>
