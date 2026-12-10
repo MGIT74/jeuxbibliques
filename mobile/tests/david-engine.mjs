@@ -23,9 +23,10 @@ jump=step(jump,{...idle,right:true,jump:true,fire:true},0,1/40);
 assert.ok(jump.x>before);
 assert.ok(jump.y<220);
 assert.equal(jump.grounded,false);
-assert.equal(jump.shots.length,1);
+assert.equal(jump.shots.length,0); // windup before stone release
 for(let i=0;i<8;i++)jump=step(jump,{...idle,right:true},0,1/40);
 assert.ok(jump.x>before+30);
+assert.equal(jump.shots.length,1); // exactly one release during the animation
 console.log('Simultaneous movement, jump and shot verified.');
 const {sheepPosition}=await import('../src/games/david/engine.ts');
 for(const stage of [0,1]){
@@ -38,3 +39,11 @@ for(const stage of [0,1]){
  }
 }
 console.log('Sheep patrol stays on safe terrain.');
+
+let throwState=initial(0);
+throwState=step(throwState,{...idle,fire:true},0,.025);
+assert.ok(throwState.throwTime>0);
+for(let i=0;i<15;i++)throwState=step(throwState,idle,0,.025);
+assert.equal(throwState.shots.length,1);
+assert.equal(throwState.throwTime,0);
+console.log('Sling windup, single projectile release and recovery verified.');

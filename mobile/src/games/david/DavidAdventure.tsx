@@ -7,7 +7,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { Button } from '../../components/ui';
 import { PlayerStats } from '../../components/PlayerStats';
 import { tap } from '../../lib/feedback';
-import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, starY, sheepPosition, type Controls, type Stage } from './engine';
+import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, THROW_DURATION, THROW_WINDUP, starY, sheepPosition, type Controls, type Stage } from './engine';
 const cover = require('../../../assets/david/cover.jpg');
 const sprites = { david: require('../../../assets/david/david.png'), lion: require('../../../assets/david/lion.png'), bear: require('../../../assets/david/bear.png'), sheep: require('../../../assets/david/sheep.png') };
 const runFrames = [require('../../../assets/david/run1.png'), require('../../../assets/david/run2.png'), require('../../../assets/david/run3.png'), require('../../../assets/david/run2.png')];
@@ -17,7 +17,8 @@ const animalFrames = {
   bear: [require('../../../assets/david/bear1.png'),require('../../../assets/david/bear2.png'),require('../../../assets/david/bear3.png')],
   sheep: [require('../../../assets/david/sheep1.png'),require('../../../assets/david/sheep2.png'),require('../../../assets/david/sheep3.png')],
 };
-const davidFrames = [sprites.david, ...new Set(runFrames), jumpFrame];
+const throwFrames = [require('../../../assets/david/throw1.png'),require('../../../assets/david/throw2.png'),require('../../../assets/david/throw3.png')];
+const davidFrames = [sprites.david, ...new Set(runFrames), jumpFrame, ...throwFrames];
 const blank = (): Controls => ({left:false,right:false,jump:false,fire:false});
 export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequestExit:()=>void}) {
   const {colors}=useTheme();
@@ -63,7 +64,8 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
   },[started,paused,focused,foreground,stage,state.status]);
   const textColor=colors.ink;
   const moving=controls.current.left!==controls.current.right;
-  const davidFrame=!state.grounded?jumpFrame:moving?runFrames[Math.floor(state.elapsed*10)%runFrames.length]:sprites.david;
+  const throwElapsed=THROW_DURATION-state.throwTime;
+  const davidFrame=state.throwTime>0?throwFrames[throwElapsed<THROW_WINDUP/2?0:throwElapsed<THROW_WINDUP?1:2]:!state.grounded?jumpFrame:moving?runFrames[Math.floor(state.elapsed*10)%runFrames.length]:sprites.david;
   if(!started)return <View style={{flex:1,padding:16,gap:12,justifyContent:'center',flexDirection:landscape?'row':'column',alignItems:landscape?'center':'stretch'}}>
     <StatusBar hidden={landscape}/><Image source={cover} style={{width:landscape?'48%':'100%',aspectRatio:16/9,borderRadius:18}} contentFit="cover"/>
     <View style={{flex:landscape?1:undefined,gap:landscape?5:12}}><Text style={{color:'#85b84b',fontSize:12,fontWeight:'800',letterSpacing:2}}>AVENTURE BIBLIQUE · BÊTA</Text>
@@ -87,9 +89,9 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
         })}
         {state.enemyHP>0&&<><Animal kind={level.animal} x={state.enemyX-camera} direction={state.enemyDir} elapsed={state.elapsed}/><View style={{position:'absolute',left:state.enemyX-camera-26,top:GROUND-79,width:52,height:6,borderRadius:4,backgroundColor:'#654432'}}><View style={{height:6,width:52*state.enemyHP/(stage===0?2:3),backgroundColor:'#e35f45',borderRadius:4}}/></View>{Math.abs(state.x-state.enemyX)<155&&<View style={{position:'absolute',left:state.enemyX-camera-10,top:GROUND-103,width:20,height:20,borderRadius:10,backgroundColor:'#b9342b',borderWidth:1,borderColor:'#ffe4a3',alignItems:'center',justifyContent:'center'}}><Text style={{color:'#fff',fontSize:14,fontWeight:'900'}}>!</Text></View>}</>}
         <Text style={{position:'absolute',left:WORLD-65-camera,top:GROUND-59,fontSize:36}}>🏁</Text>
-        {state.shots.map((p,i)=><View key={i} style={{position:'absolute',left:p.x-camera-4,top:p.y-4,width:8,height:8,borderRadius:4,backgroundColor:'#715540',borderWidth:1,borderColor:'#efcf9b'}}/>)}
+        {state.shots.map((p,i)=><View key={i} style={{position:'absolute',left:p.x-camera-(p.vx>0?20:4),top:p.y-4,width:25,height:8,flexDirection:p.vx>0?'row':'row-reverse',alignItems:'center'}}><View style={{width:16,height:3,borderRadius:2,backgroundColor:'#ffedb9',opacity:.8}}/><View style={{width:8,height:8,borderRadius:4,backgroundColor:'#715540',borderWidth:1,borderColor:'#efcf9b'}}/></View>)}
         <View style={{position:'absolute',left:state.x-camera-24,top:state.y-58+(state.grounded&&moving?Math.sin(state.elapsed*20)*1.5:0),width:48,height:58,opacity:state.shield>0&&Math.floor(state.elapsed*10)%2===0?.45:1,transform:[{scaleX:state.direction}]}}>
-          {davidFrames.map((frame,i)=><Image key={i} source={frame} contentFit="contain" style={{position:'absolute',width:48,height:58,opacity:frame===davidFrame?1:0}}/>)}
+          {davidFrames.map((frame,i)=><Image key={i} source={frame} contentFit="contain" style={{position:'absolute',width:throwFrames.includes(frame)?96:48,height:throwFrames.includes(frame)?72:58,left:throwFrames.includes(frame)?-24:0,top:throwFrames.includes(frame)?-14:0,opacity:frame===davidFrame?1:0}}/>)}
         </View>
       </View>
       {(paused||state.status!=='playing')&&<View style={s.overlay}><Text style={s.result}>{paused?'Pause':state.status==='lost'?'Réessaie, David !':stage===0?'Le lion est repoussé !':'Bravo, courageux berger !'}</Text><Text style={{color:'#f9e9c2',textAlign:'center'}}>{paused?'Prêt à reprendre ?':state.status==='won'?'Les trois brebis sont en sécurité.':'Tu peux recommencer le chapitre.'}</Text><Pressable style={s.action} onPress={()=>paused?setPaused(false):reset(state.status==='won'&&stage===0?1:stage)}><Text style={s.actionText}>{paused?'Reprendre':state.status==='won'&&stage===0?'Chapitre 2 →':'Rejouer'}</Text></Pressable>{state.status==='won'&&stage===1&&<Pressable onPress={onExit}><Text style={s.white}>Retour aux jeux</Text></Pressable>}</View>}
