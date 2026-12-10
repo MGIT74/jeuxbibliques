@@ -246,12 +246,11 @@ function Goliath({x,state}:{x:number;state:ReturnType<typeof initial>}){
  const phase=goliathPhase(state),attack=phase==="attack";
  return <View style={{position:"absolute",left:x-48,top:GROUND-136,width:96,height:136}}>
  {attack&&<View style={{position:"absolute",left:-86,bottom:0,width:268,height:12,borderRadius:8,backgroundColor:"#e99a5c99"}}/>}
- {[0,1].map(i=><View key={i} style={{position:"absolute",bottom:0,left:29+i*24,width:20,height:48,borderRadius:5,backgroundColor:"#594739",transform:[{rotate:`${Math.sin(state.elapsed*5+i*Math.PI)*8}deg`}]}}/>)}
- <View style={{position:"absolute",top:39,left:19,width:59,height:63,borderRadius:13,backgroundColor:"#8c7761",borderWidth:3,borderColor:"#e3bd78"}}/>
- <View style={{position:"absolute",top:6,left:29,width:39,height:39,borderRadius:14,backgroundColor:"#c18a61",borderTopWidth:9,borderColor:"#655447",alignItems:"center",justifyContent:"center"}}><Text style={{fontWeight:"900",color:"#402a23"}}>• •</Text></View>
- <View style={{position:"absolute",top:43,left:1,width:20,height:49,borderRadius:8,backgroundColor:"#bc8960",transform:[{rotate:attack?"75deg":"12deg"}]}}/>
- <View style={{position:"absolute",top:43,right:1,width:32,height:53,borderRadius:14,backgroundColor:"#ad814c",borderWidth:4,borderColor:"#e6c382",transform:[{translateY:phase==="open"?26:0}]}}/>
- <View style={{position:"absolute",left:0,top:16,width:5,height:87,backgroundColor:"#76503c",transform:[{rotate:attack?"-65deg":"-15deg"}]}}/>
+ {[
+ {phase:"warning",source:require('../../../assets/david/goliath-guard.webp'),width:110,left:-10},
+ {phase:"attack",source:require('../../../assets/david/goliath-attack.webp'),width:192,left:-87},
+ {phase:"open",source:require('../../../assets/david/goliath-open.webp'),width:115,left:-8},
+ ].map(frame=><Image key={frame.phase} source={frame.source} contentFit="contain" contentPosition="bottom" style={{position:"absolute",bottom:0,left:frame.left,width:frame.width,height:136,opacity:phase===frame.phase?1:0,transform:[{translateY:Math.sin(state.elapsed*5)*1.5}]}}/> )}
  <Text style={{position:"absolute",top:-37,left:-45,width:186,textAlign:"center",fontSize:11,fontWeight:"900",color:"#fff",backgroundColor:phase==="open"?"#387345":"#a83c31",borderRadius:8,padding:4}}>{phase==="open"?"VISE SON FRONT !":phase==="attack"?"SAUTE !":"ATTENTION !"}</Text>
  </View>;
 }
