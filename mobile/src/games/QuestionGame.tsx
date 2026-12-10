@@ -14,6 +14,8 @@ import { Icon } from '../components/Icon';
 import { tap } from '../lib/feedback';
 import { colors, fonts, radius } from '../theme';
 
+const DURATIONS: Record<Difficulty, number> = { easy: 30, medium: 20, hard: 15 };
+
 const GAME_TYPE: Record<string, string> = {
   quiz: 'quiz',
   'true-false': 'true_false',
@@ -41,6 +43,10 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   const { colors } = useTheme();
   const s = make_s(colors);
   const { saveScore } = useAuth();
+  const [timed, setTimed] = useState(false);
+  const [remaining, setRemaining] = useState(30);
+  const [expired, setExpired] = useState(false);
+  const deadline = useRef(0);
   const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [loading, setLoading] = useState(false);
@@ -56,7 +62,8 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   const answerLock = useRef(false);
 
   const start = useCallback(async (level: Difficulty) => {
-    answerLock.current = false;
+    answerLock.current = false; deadline.current = 0; setExpired(false);
+    setRemaining(DURATIONS[level]);
     setDifficulty(level);
     setLoading(true);
     setError(null); setSaveError(false);
@@ -93,8 +100,28 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     } catch { setSaveError(true); } finally { setSaving(false); }
   }
 
+  const duration = DURATIONS[difficulty ?? 'easy'];
+  const expire = useCallback(() => {
+    if (answerLock.current) return;
+    answerLock.current = true;
+    setRemaining(0); setExpired(true);
+  }, []);
+  useEffect(() => {
+    if (slug !== 'quiz' || !timed || !difficulty || !current || loading || error || done || selected !== null || expired) return;
+    const end = Date.now() + duration * 1000;
+    deadline.current = end; setRemaining(duration);
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setRemaining(left);
+      if (!left) expire();
+    };
+    const timer = setInterval(tick, 100);
+    return () => { clearInterval(timer); deadline.current = 0; };
+  }, [slug, timed, difficulty, current, index, loading, error, done, selected, expired, duration, expire, questions]);
+
   function answer(a: string) {
     if (answerLock.current) return;
+    if (timed && deadline.current && Date.now() >= deadline.current) { expire(); return; }
     answerLock.current = true;
     setSelected(a);
     const correct = a === current.correct_answer;
@@ -105,11 +132,12 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     if (!answerLock.current) return;
     answerLock.current = false;
     if (index < questions.length - 1) {
-      setIndex(i => i + 1); setSelected(null);
+      setRemaining(duration);
+      setIndex(i => i + 1); setSelected(null); setExpired(false);
     } else { void finish(score); }
   }
 
-  useEffect(() => { /* réinitialise si on change de jeu */ setDifficulty(null); }, [slug]);
+  useEffect(() => { /* réinitialise si on change de jeu */ setDifficulty(null); setTimed(false); setExpired(false); }, [slug]);
 
   useReportRoundScore(score, questions.length, !!difficulty && !loading && !error);
 
@@ -118,8 +146,12 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     return (
       <View style={s.center}>
         <Text style={s.h2}>Choisis ton niveau</Text>
+        {slug === 'quiz' && <View style={{alignSelf:'stretch',gap:8}}>
+          <Button title={(!timed ? '✓ ' : '') + 'Découverte · sans chrono'} variant={timed ? 'ghost' : 'primary'} onPress={() => setTimed(false)}/>
+          <Button title={(timed ? '✓ ' : '') + 'Chrono · 30 / 20 / 15 sec'} variant={timed ? 'primary' : 'ghost'} onPress={() => setTimed(true)}/>
+        </View>}
         {LEVELS.map((l) => (
-          <Button key={l.key} title={l.label} onPress={() => start(l.key)} style={{ alignSelf: 'stretch' }} />
+          <Button key={l.key} title={l.label + (slug === 'quiz' && timed ? ' · ' + DURATIONS[l.key] + ' s' : '')} onPress={() => start(l.key)} style={{ alignSelf: 'stretch' }} />
         ))}
       </View>
     );
@@ -157,6 +189,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
           <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
         ))}
         <Button disabled={saving} title="Rejouer" onPress={() => start(difficulty)} style={{ alignSelf: 'stretch' }} />
+        {slug === "quiz" && <Button disabled={saving} title="Changer de mode ou de niveau" variant="ghost" onPress={() => setDifficulty(null)} style={{alignSelf:"stretch"}}/>}
         <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
       </View>
       {victory && <Confetti />}
@@ -169,13 +202,21 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
       <Text style={s.progress}>Question {index + 1} / {questions.length} · Score {score}</Text>
       <RoundProgress score={index + 1} max={questions.length} accent="#ffce70"/>
+      {slug === 'quiz' && timed && <View accessible accessibilityLabel={remaining + ' secondes restantes'} style={{alignSelf:'center',width:100,height:100,alignItems:'center',justifyContent:'center'}}>
+        {Array.from({length:60},(_,i) => {
+          const angle = i * Math.PI / 30 - Math.PI / 2;
+          const tint = remaining <= 5 ? colors.red : remaining <= 10 ? '#e5a749' : colors.goldDim;
+          return <View key={i} style={{position:'absolute',left:47+Math.cos(angle)*44,top:47+Math.sin(angle)*44,width:6,height:6,borderRadius:3,backgroundColor:i < remaining/duration*60 ? tint : colors.border}}/>;
+        })}
+        <Text style={{fontFamily:fonts.bodyBold,fontSize:32,color:remaining <= 5 ? colors.red : colors.ink}}>{remaining}</Text><Text style={s.progress}>SEC</Text>
+      </View>}
       <GameMotion key={index} style={s.questionBox}>
         <Text style={s.question}>{current.question}</Text>
         {current.verse_reference ? <Text style={s.ref}>{current.verse_reference}</Text> : null}
       </GameMotion>
       {answers.map((a, i) => {
         const isCorrect = a === current.correct_answer;
-        const showState = selected !== null;
+        const showState = selected !== null || expired;
         const bg = !showState ? colors.surface : isCorrect ? 'rgba(63,155,110,0.15)' : a === selected ? 'rgba(200,80,61,0.15)' : colors.surface;
         const border = !showState ? (colors.goldDim + '66') : isCorrect ? colors.green : a === selected ? colors.red : colors.border;
         return (
@@ -185,7 +226,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
           </PressableScale></GameMotion>
         );
       })}
-      {selected !== null && <GameMotion><Text style={s.explanation}>{selected === current.correct_answer ? "Bravo ! +1 au score" : "Bien essayé ! Voici la bonne réponse."}{"\n"}{current.explanation}</Text><Button title={index === questions.length - 1 ? "Voir mon résultat" : "Question suivante"} onPress={nextQuestion}/></GameMotion>}
+      {(selected !== null || expired) && <GameMotion><Text style={s.explanation}>{expired ? "Temps écoulé ! Voici la bonne réponse." : selected === current.correct_answer ? "Bravo ! +1 au score" : "Bien essayé ! Voici la bonne réponse."}{"\n"}{current.explanation}</Text><Button title={index === questions.length - 1 ? "Voir mon résultat" : "Question suivante"} onPress={nextQuestion}/></GameMotion>}
     </ScrollView>
   );
 }

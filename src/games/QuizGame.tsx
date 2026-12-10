@@ -1,10 +1,13 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Loader2, Check, X } from 'lucide-react';
+import { Loader2, Check, X, Timer, BookOpen } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
 import { GameComplete } from '../components/shared/GameComplete';
 import { useQuizQuestions, shuffleArray } from '../hooks/useGameData';
 import { useScore } from '../hooks/useScore';
 import type { Difficulty, QuizQuestion } from '../types/database';
+
+const DURATIONS: Record<Difficulty, number> = { easy: 30, medium: 20, hard: 15 };
+type QuizMode = 'discovery' | 'timed';
 
 interface QuizGameProps {
   onBack: () => void;
@@ -12,6 +15,9 @@ interface QuizGameProps {
 }
 
 export function QuizGame({ onBack, darkMode }: QuizGameProps) {
+  const [mode, setMode] = useState<QuizMode | null>(null);
+  const [remaining, setRemaining] = useState(30);
+  const deadline = useRef(0);
   const [difficulty, setDifficulty] = useState<Difficulty>('easy');
   const { questions, loading } = useQuizQuestions('quiz', difficulty);
   const { saveScore } = useScore();
@@ -27,15 +33,16 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
 
   const initGame = useCallback(() => {
     if (questions.length > 0) {
-      startTime.current = Date.now(); answered.current = false;
+      startTime.current = Date.now(); answered.current = false; deadline.current = 0;
       setGameQuestions(shuffleArray(questions).slice(0, 10));
       setCurrentIndex(0);
+      setRemaining(DURATIONS[difficulty]);
       setScore(0);
       setSelectedAnswer(null);
       setShowResult(false);
       setIsComplete(false);
     }
-  }, [questions]);
+  }, [questions, difficulty]);
 
   useEffect(() => {
     initGame();
@@ -46,8 +53,30 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
 
   const answers = useMemo(() => currentQuestion ? shuffleArray([currentQuestion.correct_answer, ...currentQuestion.wrong_answers]) : [], [currentQuestion]);
 
+  const duration = DURATIONS[difficulty];
+  const expire = useCallback(() => {
+    if (answered.current) return;
+    answered.current = true;
+    setRemaining(0); setSelectedAnswer(null); setShowResult(true);
+  }, []);
+
+  useEffect(() => {
+    if (mode !== 'timed' || !currentQuestion || loading || showResult || isComplete) return;
+    const end = Date.now() + duration * 1000;
+    deadline.current = end;
+    setRemaining(duration);
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setRemaining(left);
+      if (left === 0) expire();
+    };
+    const timer = window.setInterval(tick, 100);
+    return () => { window.clearInterval(timer); deadline.current = 0; };
+  }, [mode, currentQuestion, currentIndex, duration, loading, showResult, isComplete, expire, gameQuestions]);
+
   function handleAnswer(answer: string) {
     if (answered.current) return;
+    if (mode === 'timed' && deadline.current && Date.now() >= deadline.current) { expire(); return; }
     answered.current = true;
     setSelectedAnswer(answer);
     setShowResult(true);
@@ -58,6 +87,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
     if (!answered.current) return;
     answered.current = false;
     if (currentIndex < maxScore - 1) {
+      setRemaining(duration);
       setCurrentIndex(i => i + 1);
       setSelectedAnswer(null);
       setShowResult(false);
@@ -65,6 +95,17 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
       setIsComplete(true);
       saveScore('quiz', score, maxScore, difficulty, Math.floor((Date.now() - startTime.current) / 1000));
     }
+  }
+
+  if (!mode) {
+    return <GameWrapper title="Quiz Biblique" score={0} maxScore={10} difficulty={difficulty}
+      onDifficultyChange={(d) => { setMode(null); setDifficulty(d); }} onBack={onBack} onRestart={() => setMode(null)} darkMode={darkMode}>
+      <section className="jb-quiz-modes">
+        <h2>Choisis ton mode de jeu</h2>
+        <button onClick={() => { initGame(); setMode('discovery'); }} disabled={loading}><BookOpen size={28}/><strong>Découverte</strong><span>Apprends à ton rythme, sans limite de temps.</span></button>
+        <button onClick={() => { initGame(); setMode('timed'); }} disabled={loading}><Timer size={28}/><strong>Chrono</strong><span>{duration} secondes par question.</span></button>
+      </section>
+    </GameWrapper>;
   }
 
   if (loading) {
@@ -82,16 +123,16 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
-        onDifficultyChange={setDifficulty}
+        onDifficultyChange={(d) => { setMode(null); setDifficulty(d); }}
         onBack={onBack}
-        onRestart={initGame}
+        onRestart={() => { initGame(); setMode(null); }}
         darkMode={darkMode}
         showDifficulty={false}
       >
         <GameComplete
           score={score}
           maxScore={maxScore}
-          onRestart={initGame}
+          onRestart={() => { initGame(); setMode(null); }}
           onHome={onBack}
           darkMode={darkMode}
         />
@@ -106,9 +147,9 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
-        onDifficultyChange={setDifficulty}
+        onDifficultyChange={(d) => { setMode(null); setDifficulty(d); }}
         onBack={onBack}
-        onRestart={initGame}
+        onRestart={() => { initGame(); setMode(null); }}
         darkMode={darkMode}
       >
         <div className={`text-center py-12 ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
@@ -124,9 +165,9 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
-      onDifficultyChange={(d) => { setDifficulty(d); }}
+      onDifficultyChange={(d) => { setMode(null); setDifficulty(d); }}
       onBack={onBack}
-      onRestart={initGame}
+      onRestart={() => { initGame(); setMode(null); }}
       darkMode={darkMode}
     >
       <div className={`${darkMode ? 'bg-ink-light' : 'bg-white'} rounded-2xl p-6 shadow-lg`}>
@@ -147,6 +188,10 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
           </div>
         </div>
 
+        {mode === 'timed' && <div className="jb-quiz-timer" style={{color: remaining <= 5 ? '#ef7777' : remaining <= 10 ? '#e5a749' : 'var(--jb-focus)'}} role="timer" aria-label={remaining + ' secondes restantes'}>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--jb-line)" strokeWidth="6"/><circle className="jb-timer-ring" cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeDasharray={2 * Math.PI * 44} strokeDashoffset={2 * Math.PI * 44 * (1 - remaining / duration)} transform="rotate(-90 50 50)"/></svg>
+          <div><strong>{remaining}</strong><span>SEC</span></div>
+        </div>}
         <h3 className={`text-xl font-semibold mb-6 ${darkMode ? 'text-parchment' : 'text-ink'}`}>
           {currentQuestion.question}
         </h3>
@@ -193,7 +238,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
         {showResult && (
           <div role="status" className={`jb-enter mt-6 p-4 rounded-xl ${darkMode ? 'bg-blue-900/20 border-blue-800' : 'bg-blue-50 border-blue-200'} border`}>
             <p className={`text-sm ${darkMode ? 'text-lapis-bright' : 'text-lapis-dim'}`}>
-              <strong>{selectedAnswer === currentQuestion.correct_answer ? "Bravo ! +1 au score" : "Bien essayé ! Voici la bonne réponse."}</strong><br/>{currentQuestion.explanation}
+              <strong>{selectedAnswer === null ? "Temps écoulé ! Voici la bonne réponse." : selectedAnswer === currentQuestion.correct_answer ? "Bravo ! +1 au score" : "Bien essayé ! Voici la bonne réponse."}</strong><br/>{currentQuestion.explanation}
             </p>
             {currentQuestion.verse_reference && (
               <p className={`text-xs mt-2 ${darkMode ? 'text-lapis-bright' : 'text-lapis'}`}>

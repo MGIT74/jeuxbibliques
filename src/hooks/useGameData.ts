@@ -32,20 +32,21 @@ export function useVerses(difficulty?: Difficulty) {
 }
 
 export function useQuizQuestions(gameType: string, difficulty?: Difficulty) {
-  const [questions, setQuestions] = useState<QuizQuestion[]>([]);
-  const [loading, setLoading] = useState(true);
+  const key = gameType + ':' + (difficulty ?? '');
+  const [result, setResult] = useState<{ key: string; questions: QuizQuestion[] } | null>(null);
+  const empty = useState<QuizQuestion[]>([])[0];
 
   useEffect(() => {
+    let active = true;
     const params = new URLSearchParams({ game_type: gameType });
     if (difficulty) params.set('difficulty', difficulty);
-
     api.get<QuizQuestion[]>(`/quiz-questions?${params.toString()}`)
-      .then(setQuestions)
-      .catch((err) => console.error('Error fetching questions:', err))
-      .finally(() => setLoading(false));
-  }, [gameType, difficulty]);
+      .then(questions => { if (active) setResult({ key, questions }); })
+      .catch(err => { console.error('Error fetching questions:', err); if (active) setResult({ key, questions: [] }); });
+    return () => { active = false; };
+  }, [gameType, difficulty, key]);
 
-  return { questions, loading };
+  return { questions: result?.key === key ? result.questions : empty, loading: result?.key !== key };
 }
 
 export function useBibleWords(difficulty?: Difficulty) {
