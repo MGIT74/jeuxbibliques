@@ -1,3 +1,4 @@
+import { GameMotion, RoundProgress } from '../components/GameMotion';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
@@ -70,6 +71,7 @@ export function CompleteVerseGame({ difficulty, onFinish, onExit }: { difficulty
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 14 }}>
       <Text style={s.info}>Verset {index + 1} / {verses.length} · Score {score}</Text>
+      <RoundProgress score={index+1} max={verses.length} accent="#d3ef83"/>
       <View style={s.verseBox}>
         <View style={s.wrap}>
           {round.words.map((w, i) => {
@@ -79,11 +81,11 @@ export function CompleteVerseGame({ difficulty, onFinish, onExit }: { difficulty
             const val = filled[k];
             const ok = checked ? val?.toLowerCase() === round.answers[k].toLowerCase() : null;
             return (
-              <PressableScale key={i} onPress={() => { if (!checked && val) setFilled((f) => f.map((x, j) => (j === k ? null : x))); }}
+              <GameMotion key={i} effect={ok === true ? "success" : ok === false ? "error" : val ? "success" : "none"}><PressableScale onPress={() => { if (!checked && val) setFilled((f) => f.map((x, j) => (j === k ? null : x))); }}
                 style={[s.blank, ok === true && s.ok, ok === false && s.ko]}>
                 <Text style={s.blankText}>{val ?? '＿＿＿'}</Text>
                 {ok === false && <Text style={s.correction}>{round.answers[k]}</Text>}
-              </PressableScale>
+              </PressableScale></GameMotion>
             );
           })}
         </View>

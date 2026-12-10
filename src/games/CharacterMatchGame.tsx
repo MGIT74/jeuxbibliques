@@ -159,7 +159,7 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
                   key={item.character.id}
                   onClick={() => handleCharacterClick(index)}
                   disabled={showResults || item.selectedStory !== null}
-                  className={`w-full p-4 rounded-xl border-2 transition-all text-left ${
+                  className={`${showResults ? item.isCorrect ? "jb-correct" : "jb-wrong" : ""} w-full p-4 rounded-xl border-2 transition-all text-left ${
                     showResults
                       ? item.isCorrect
                         ? 'border-green-500 bg-green-50 dark:bg-green-900/20'
@@ -193,7 +193,7 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
                     )}
                   </div>
                   {item.selectedStory && (
-                    <div className="mt-2 flex items-center gap-2">
+                    <div key={item.selectedStory} className="jb-enter mt-2 flex items-center gap-2">
                       <Link2 size={14} className="text-cyan-500" />
                       <span className={`text-sm ${darkMode ? 'text-cyan-400' : 'text-cyan-600'}`}>
                         {item.selectedStory}

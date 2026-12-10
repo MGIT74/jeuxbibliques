@@ -175,7 +175,7 @@ export function TrueFalseGame({ onBack, darkMode }: TrueFalseGameProps) {
                 key={answer}
                 onClick={() => handleAnswer(answer)}
                 disabled={showResult}
-                className={buttonClass}
+                className={buttonClass + (showResult ? isCorrect ? " jb-correct" : isSelected ? " jb-wrong" : "" : " jb-enter")}
               >
                 <div className={`w-16 h-16 rounded-full flex items-center justify-center ${
                   isVrai ? 'bg-green-100 dark:bg-green-900/40' : 'bg-red-100 dark:bg-red-900/40'
@@ -196,7 +196,7 @@ export function TrueFalseGame({ onBack, darkMode }: TrueFalseGameProps) {
         </div>
 
         {showResult && currentQuestion.explanation && (
-          <div className={`mt-6 p-4 rounded-xl ${darkMode ? 'bg-teal-900/20 border-teal-800' : 'bg-teal-50 border-teal-200'} border`}>
+          <div role="status" className={`jb-enter mt-6 p-4 rounded-xl ${darkMode ? 'bg-teal-900/20 border-teal-800' : 'bg-teal-50 border-teal-200'} border`}>
             <p className={`text-sm ${darkMode ? 'text-teal-300' : 'text-teal-800'}`}>
               {currentQuestion.explanation}
             </p>

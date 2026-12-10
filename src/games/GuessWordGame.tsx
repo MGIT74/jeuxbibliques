@@ -150,8 +150,8 @@ export function GuessWordGame({ onBack, darkMode }: GuessWordGameProps) {
 
           return (
             <div
-              key={index}
-              className={`w-10 h-12 sm:w-12 sm:h-14 flex items-center justify-center text-xl sm:text-2xl font-bold rounded-lg transition-all ${
+              key={index + ":" + isRevealed}
+              className={` ${isRevealed && !isSpecial ? "jb-correct" : ""} w-10 h-12 sm:w-12 sm:h-14 flex items-center justify-center text-xl sm:text-2xl font-bold rounded-lg transition-all ${
                 isSpecial
                   ? ''
                   : isRevealed

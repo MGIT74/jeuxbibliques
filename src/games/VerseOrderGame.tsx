@@ -239,7 +239,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
                 draggable={!showResult}
                 onDragStart={() => handleDragStart(word)}
                 onClick={() => handleWordClick(word, true)}
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg cursor-pointer transition-all ${
+                className={`${showResult ? isCorrect ? "jb-correct" : "jb-wrong" : "jb-enter"} flex items-center gap-1 px-3 py-2 rounded-lg cursor-pointer transition-all ${
                   showResult
                     ? isCorrect
                       ? 'bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200'
@@ -300,7 +300,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
         )}
 
         {showResult && (
-          <div className={`mt-6 p-4 rounded-xl ${
+          <div role="status" className={`jb-enter mt-6 p-4 rounded-xl ${
             isCorrect
               ? darkMode ? 'bg-green-900/20 border-green-800' : 'bg-green-50 border-green-200'
               : darkMode ? 'bg-red-900/20 border-red-800' : 'bg-red-50 border-red-200'

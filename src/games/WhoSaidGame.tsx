@@ -194,7 +194,7 @@ export function WhoSaidGame({ onBack, darkMode }: WhoSaidGameProps) {
                 key={index}
                 onClick={() => handleAnswer(answer)}
                 disabled={showResult}
-                className={buttonClass}
+                className={buttonClass + (showResult ? isCorrect ? " jb-correct" : isSelected ? " jb-wrong" : "" : " jb-enter")}
               >
                 <div className="flex items-center justify-center gap-2">
                   <span>{answer}</span>
@@ -207,7 +207,7 @@ export function WhoSaidGame({ onBack, darkMode }: WhoSaidGameProps) {
         </div>
 
         {showResult && (
-          <div className={`mt-6 p-4 rounded-xl ${darkMode ? 'bg-rose-900/20 border-rose-800' : 'bg-rose-50 border-rose-200'} border`}>
+          <div role="status" className={`jb-enter mt-6 p-4 rounded-xl ${darkMode ? 'bg-rose-900/20 border-rose-800' : 'bg-rose-50 border-rose-200'} border`}>
             <p className={`text-sm ${darkMode ? 'text-rose-300' : 'text-rose-800'}`}>
               {currentQuestion.explanation}
             </p>

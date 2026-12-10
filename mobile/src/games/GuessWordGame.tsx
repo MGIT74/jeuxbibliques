@@ -1,3 +1,4 @@
+import { GameMotion, RoundProgress } from '../components/GameMotion';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
@@ -84,6 +85,7 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 14 }}>
       <Text style={s.info}>Mot {index + 1} / {words.length} · Score {score} · Essais restants {Math.max(0, maxWrong - wrong)}</Text>
+      <RoundProgress score={index+1} max={words.length} accent="#73baff"/>
       <View style={s.wordBox}>
         <View style={s.letters}>
           {[...current.word.toUpperCase()].map((orig, i) => {
@@ -91,9 +93,9 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
             if (FREE.has(l)) return <View key={i} style={{ width: 14 }} />;
             const shown = guessed.has(l) || over === 'lost';
             return (
-              <View key={i} style={s.slot}>
+              <GameMotion key={i} style={s.slot} effect={shown ? "success" : "none"}>
                 <Text style={[s.slotText, over === 'lost' && !guessed.has(l) && { color: colors.coral }]}>{shown ? orig : ''}</Text>
-              </View>
+              </GameMotion>
             );
           })}
         </View>
@@ -103,7 +105,7 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
         {!showHint && current.hint ? <Button title="Indice" variant="ghost" onPress={() => setShowHint(true)} style={{ flex: 1 }} /> : null}
         {user ? <Button title={`Révéler une lettre (${user.hearts} ♥)`} variant="ghost" onPress={useHeart} disabled={user.hearts <= 0 || !!over} loading={usingHeart} style={{ flex: 1 }} /> : null}
       </View>
-      {over && <Text style={[s.result, { color: over === 'won' ? colors.green : colors.red }]}>{over === 'won' ? 'Bravo !' : `Perdu… c'était « ${current.word} »`}</Text>}
+      {over && <GameMotion effect={over === "won" ? "success" : "error"}><Text style={[s.result, { color: over === 'won' ? colors.green : colors.red }]}>{over === 'won' ? 'Bravo !' : `Perdu… c'était « ${current.word} »`}</Text></GameMotion>}
       <View style={s.keys}>
         {ALPHABET.map((l) => {
           const used = guessed.has(l);

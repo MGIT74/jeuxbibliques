@@ -155,7 +155,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
               <div key={idx} className="relative">
                 <button
                   onClick={() => blank.userAnswer && clearBlank(blankIndex)}
-                  className={`min-w-[80px] px-3 py-2 rounded-lg border-2 border-dashed transition-all ${
+                  className={`${isCorrect ? "jb-correct" : isWrong ? "jb-wrong" : ""} min-w-[80px] px-3 py-2 rounded-lg border-2 border-dashed transition-all ${
                     showResult
                       ? isCorrect
                         ? 'border-green-500 bg-green-50 dark:bg-green-900/20'
@@ -168,7 +168,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
                   }`}
                 >
                   {blank.userAnswer ? (
-                    <span className={`font-medium ${
+                    <span key={blank.userAnswer} className={`jb-enter font-medium ${
                       showResult
                         ? isCorrect
                           ? 'text-green-700 dark:text-green-300'
@@ -331,7 +331,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
         )}
 
         {showResult && (
-          <div className={`p-4 rounded-xl ${
+          <div role="status" className={`jb-enter p-4 rounded-xl ${
             blanks.every(b => b.userAnswer.toLowerCase() === b.word.toLowerCase())
               ? darkMode ? 'bg-green-900/20 border-green-800' : 'bg-green-50 border-green-200'
               : darkMode ? 'bg-red-900/20 border-red-800' : 'bg-red-50 border-red-200'

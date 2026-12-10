@@ -1,3 +1,4 @@
+import { GameMotion } from '../components/GameMotion';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
@@ -52,15 +53,14 @@ export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficult
         const story = chosen[i.id];
         const correct = checked ? story === i.story_title : null;
         return (
-          <PressableScale
-            key={i.id}
+          <GameMotion key={i.id} effect={correct === true ? "success" : correct === false ? "error" : story ? "success" : "none"}><PressableScale
             onPress={() => { if (checked) return; if (story) setChosen((c) => { const n = { ...c }; delete n[i.id]; return n; }); else setActive(i.id); }}
             style={[s.row, active === i.id && s.active, correct === true && s.ok, correct === false && s.ko]}
           >
             <Text style={s.name}>{i.name}{i.book ? ` (${i.book})` : ''}</Text>
             <Text style={s.story}>{story ?? (active === i.id ? 'Choisis une histoire…' : '—')}</Text>
             {correct === false && <Text style={s.answer}>✔ {i.story_title}</Text>}
-          </PressableScale>
+          </PressableScale></GameMotion>
         );
       })}
       <Text style={[s.info, { marginTop: 8 }]}>Histoires</Text>
