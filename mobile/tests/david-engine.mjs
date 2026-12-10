@@ -105,3 +105,17 @@ for(const stage of [0,1]){
  assert.equal(step({...initial(stage),x:anchor},idle,stage,.025).sheep.includes(anchor),false);
 }
 console.log('Rescue gate, elevated sheep, courage and points verified.');
+for(const stage of [2,3]){
+ let s=initial(stage);
+ for(let i=0;i<10000&&s.status==='playing';i++){
+  const p=STAGES[stage].platforms.find(([x,w])=>s.x>=x&&s.x<x+w);
+  const close=p&&p[0]+p[1]-s.x<32&&p[0]+p[1]<6000;
+  const wait=stage===3&&s.blessed&&s.enemyHP>0&&s.enemyX-s.x<240;
+  const elevated=STAGES[stage].elevated.some(x=>!s.sheep.includes(x)&&s.x>=x-85&&s.x<x+10);
+  s=step(s,{...idle,right:!wait,jump:!!close||elevated||wait,fire:wait&&!s.grounded&&s.y<180},stage,.025);
+  if(readyForBoss(s,stage))s=receiveCourage(s,stage);
+ }
+ assert.equal(s.status,'won',JSON.stringify({stage,x:s.x,hearts:s.hearts,items:s.sheep,enemy:s.enemyHP}));
+ assert.equal(s.sheep.length,STAGES[stage].sheep.length);
+}
+console.log('Provision journey and five-stone Goliath finale verified.');
