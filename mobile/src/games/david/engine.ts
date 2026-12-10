@@ -1,15 +1,29 @@
-export const WIDTH = 420, HEIGHT = 270, GROUND = 220, WORLD = 1800;
+export const WIDTH = 420, HEIGHT = 270, GROUND = 220, WORLD = 6000;
 export type Controls = { left: boolean; right: boolean; jump: boolean; fire: boolean };
 export type Stage = 0 | 1;
 export const STAGES = [
-  { title: 'Le lion des collines', animal: 'lion', platforms: [[0, 410], [480, 450], [1000, 800]], sheep: [270, 760, 1440], stars: [155, 340, 455, 590, 840, 965, 1170, 1530], enemy: 1280 },
-  { title: 'L’ours de la vallée', animal: 'bear', platforms: [[0, 350], [430, 360], [870, 340], [1290, 510]], sheep: [240, 680, 1530], stars: [120, 310, 390, 550, 830, 1030, 1250, 1660], enemy: 1450 },
+  {
+    title: 'Le lion des collines', animal: 'lion',
+    platforms: [[0,410],[480,450],[1000,510],[1590,550],[2210,420],[2710,490],[3270,330],[3680,520],[4275,370],[4725,420],[5225,775]],
+    sheep: [270,760,1260,1880,2460,3040,3890,4500,5680],
+    stars: [155,340,455,590,840,965,1170,1430,1550,1740,2070,2175,2350,2580,2670,2850,3130,3240,3460,3640,4050,4235,4610,4690,4880,5100,5180,5530,5800],
+    enemy: 5450, checkpoints:[1900,3900],
+    zones:['Les pâturages','Le chemin des rochers','La colline du lion'],
+  },
+  {
+    title: 'L’ours de la vallée', animal: 'bear',
+    platforms: [[0,350],[430,360],[870,340],[1290,540],[1910,510],[2500,340],[2920,440],[3440,350],[3870,380],[4330,420],[4830,340],[5250,750]],
+    sheep: [240,680,1030,1530,2110,2700,3150,4030,5770],
+    stars: [120,310,390,550,750,830,1030,1250,1430,1760,1870,2070,2350,2460,2660,2800,2880,3110,3310,3400,3620,3830,4060,4290,4510,4790,5000,5210,5680,5900],
+    enemy: 5500, checkpoints:[2100,4020],
+    zones:['La vallée verdoyante','Le passage des ravins','Le refuge de l’ours'],
+  },
 ] as const;
 export const THROW_WINDUP = .16, THROW_DURATION = .36;
 export type Shot = { x: number; y: number; vx: number };
-export type State = { x: number; y: number; vy: number; direction: 1|-1; grounded: boolean; hearts: number; stars: number[]; sheep: number[]; shots: Shot[]; enemyX: number; enemyHP: number; enemyDir: number; cooldown: number; throwTime: number; shield: number; elapsed: number; checkpoint: number; status: 'playing'|'won'|'lost' };
+export type State = { x: number; y: number; vy: number; direction: 1|-1; grounded: boolean; hearts: number; stars: number[]; sheep: number[]; shots: Shot[]; enemyX: number; enemyHP: number; enemyDir: number; cooldown: number; throwTime: number; shield: number; elapsed: number; checkpoint: number; milestone: number; status: 'playing'|'won'|'lost' };
 export function initial(stage: Stage): State {
-  return {x: 55, y: GROUND, vy: 0, direction: 1, grounded: true, hearts: 3, stars: [], sheep: [], shots: [], enemyX: STAGES[stage].enemy, enemyHP: stage === 0 ? 2 : 3, enemyDir: -1, cooldown: 0, throwTime: 0, shield: 0, elapsed: 0, checkpoint: 55, status: 'playing'};
+  return {x: 55, y: GROUND, vy: 0, direction: 1, grounded: true, hearts: 3, stars: [], sheep: [], shots: [], enemyX: STAGES[stage].enemy, enemyHP: stage === 0 ? 2 : 3, enemyDir: -1, cooldown: 0, throwTime: 0, shield: 0, elapsed: 0, checkpoint: 55, milestone: 55, status: 'playing'};
 }
 const near = (a: number,b: number,d: number) => Math.abs(a-b)<d;
 export function step(previous: State, input: Controls, stage: Stage, dt: number): State {
@@ -25,7 +39,7 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
   s.y+=s.vy*dt;
   const land=level.platforms.some(([x,w])=>s.x>=x+6&&s.x<=x+w-6);
   s.grounded=false;
-  if(land&&previous.y<=GROUND+1&&s.y>=GROUND&&s.vy>=0){s.y=GROUND;s.vy=0;s.grounded=true;s.checkpoint=s.x;}
+  if(land&&previous.y<=GROUND+1&&s.y>=GROUND&&s.vy>=0){s.y=GROUND;s.vy=0;s.grounded=true;s.checkpoint=s.x; for(const point of level.checkpoints)if(s.x>=point)s.milestone=Math.max(s.milestone,point);}
   if(s.y>HEIGHT+50){
     s.hearts--; s.x=s.checkpoint; s.y=GROUND; s.vy=0; s.grounded=true;s.shield=1.5;
   }
@@ -52,7 +66,7 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
   }
   s.sheep=level.sheep.filter(x=>previous.sheep.includes(x)||(near(s.x,sheepPosition(x,s.elapsed).x,25)&&near(s.y,GROUND,38)&& (x<level.enemy-100||s.enemyHP===0)));
   if(s.hearts<=0)s.status='lost';
-  else if(s.x>=WORLD-80&&s.enemyHP===0&&s.sheep.length===3)s.status='won';
+  else if(s.x>=WORLD-80&&s.enemyHP===0&&s.sheep.length===level.sheep.length)s.status='won';
   return s;
 }
 export function starY(x:number, stage:Stage){return STAGES[stage].platforms.some(([a,w])=>x>=a&&x<=a+w)?GROUND-47:GROUND-85;}
@@ -61,4 +75,9 @@ export function starY(x:number, stage:Stage){return STAGES[stage].platforms.some
 export function sheepPosition(anchor:number, elapsed:number){
   const phase=elapsed*1.35+anchor*.013;
   return {x:anchor+Math.sin(phase)*18, direction:Math.cos(phase)>=0?1:-1};
+}
+
+/** Retry from the last marked refuge; preserve rescued sheep and stars. */
+export function retryFromMilestone(state:State):State {
+  return {...state,x:state.milestone,y:GROUND,vy:0,grounded:true,hearts:3,shield:1.5,checkpoint:state.milestone,shots:[],throwTime:0,cooldown:0,status:'playing'};
 }

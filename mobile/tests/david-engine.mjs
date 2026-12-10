@@ -3,13 +3,13 @@ import {initial,step,STAGES} from '../src/games/david/engine.ts';
 const idle={left:false,right:false,jump:false,fire:false};
 for(const stage of [0,1]){
  let s=initial(stage);
- for(let i=0;i<3000&&s.status==='playing';i++){
+ for(let i=0;i<6000&&s.status==='playing';i++){
   const p=STAGES[stage].platforms.find(([x,w])=>s.x>=x&&s.x<x+w);
-  const close= p&&p[0]+p[1]-s.x<32&&p[0]+p[1]<1800;
+  const close= p&&p[0]+p[1]-s.x<32&&p[0]+p[1]<6000;
   const wait=s.enemyHP>0&&Math.abs(s.enemyX-s.x)<205;
   s=step(s,{...idle,right:!wait,jump:!!close,fire:wait},stage,1/40);
  }
- assert.equal(s.status,'won'); assert.equal(s.hearts,3); assert.equal(s.sheep.length,3); assert.equal(s.enemyHP,0);
+ assert.equal(s.status,'won'); assert.equal(s.hearts,3); assert.equal(s.sheep.length,STAGES[stage].sheep.length); assert.equal(s.enemyHP,0);
 }
 let s=initial(0);
 for(let i=0;i<300;i++)s=step(s,{...idle,right:true},0,1/40);
@@ -47,3 +47,19 @@ for(let i=0;i<15;i++)throwState=step(throwState,idle,0,.025);
 assert.equal(throwState.shots.length,1);
 assert.equal(throwState.throwTime,0);
 console.log('Sling windup, single projectile release and recovery verified.');
+const {WORLD,retryFromMilestone}=await import('../src/games/david/engine.ts');
+assert.ok(WORLD>=6000);
+for(const stage of [0,1]){
+ const level=STAGES[stage];
+ assert.equal(level.zones.length,3);
+ assert.equal(level.checkpoints.length,2);
+ for(const point of level.checkpoints)assert.ok(level.platforms.some(([x,w])=>point>x+10&&point<x+w-10));
+ const before={...initial(stage),x:level.checkpoints[0],milestone:level.checkpoints[0],hearts:0,status:'lost',sheep:[level.sheep[0]],stars:[level.stars[0]]};
+ const after=retryFromMilestone(before);
+ assert.equal(after.x,level.checkpoints[0]);
+ assert.equal(after.hearts,3);
+ assert.equal(after.status,'playing');
+ assert.deepEqual(after.sheep,before.sheep);
+ assert.deepEqual(after.stars,before.stars);
+}
+console.log('Extended chapters, safe refuges and checkpoint retry verified.');
