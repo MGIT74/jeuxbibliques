@@ -2,6 +2,7 @@
 import gamesData from '../../../api/data/games.json';
 import '../styles/global.css';
 import StoreBadges from '../components/StoreBadges.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 const app = 'https://app.jeuxbibliques.org';
 const gameOrder = ['word-search','memory','quiz','guess-word','pectoral','who-said','true-false','verse-order','character-match','complete-verse'];
@@ -26,7 +27,7 @@ const play = (slug: string) => app + '/jeux/' + slug + '?source=website&auth=sig
 <body>
   <header class="header">
     <a class="brand" href="/" aria-label="Jeux Bibliques, accueil"><img src="/logo.png" alt="" width="42" height="42" /><span>jeux<span class="brand-sub">bibliques.</span></span></a>
-    <nav aria-label="Navigation principale"><a href="#jeux">Les jeux</a><a href="#decouvrir">Notre univers</a></nav>
+    <nav aria-label="Navigation principale"><a href="#jeux">Les jeux</a><a href="#decouvrir">Notre univers</a><a href="/partenaires/">Nos partenaires</a></nav>
     <a class="login" href={app + '/?source=website&auth=signin'}>Connexion <span aria-hidden="true">↗</span></a>
   </header>
   <main>
@@ -64,7 +65,7 @@ const play = (slug: string) => app + '/jeux/' + slug + '?source=website&auth=sig
       <div class="benefits"><article><span>01</span><h3>Apprendre en jouant</h3><p>Des défis bibliques adaptés à plusieurs niveaux.</p></article><article><span>02</span><h3>Grandir ensemble</h3><p>À découvrir en famille, entre amis ou seul.</p></article><article><span>03</span><h3>Progresser à son rythme</h3><p>Retrouve tes points et ta progression avec ton compte.</p></article></div>
     </section>
   </main>
-  <footer><a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36"/><span>jeux<span class="brand-sub">bibliques.</span></span></a><p>© {new Date().getFullYear()} Jeux Bibliques.</p><a href={app+'/confidentialite'}>Confidentialité</a><a href={app+'/?source=website&auth=signin'}>Accéder à l'application ↗</a><div class="footer-download" aria-label="Application mobile"><span>Télécharger l’application</span><StoreBadges /></div></footer>
+  <SiteFooter />
   <script>
     const slides = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-slide]'));
     const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dot]'));

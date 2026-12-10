@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+const app = 'https://app.jeuxbibliques.org';
+const contact = 'mailto:support@jeuxbibliques.org?subject=Demande%20de%20partenariat%20Jeux%20Bibliques&body=Bonjour%2C%0A%0ANom%20de%20l%27organisation%20%3A%0ASite%20web%20%3A%0APr%C3%A9sentation%20du%20projet%20%3A%0AProposition%20de%20partenariat%20%3A';
+---
+<!doctype html>
+<html lang="fr"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="Découvrez les partenaires de Jeux Bibliques et proposez votre partenariat."/><link rel="icon" href="/logo.png"/><link rel="canonical" href="https://jeuxbibliques.org/partenaires/"/><title>Nos partenaires — Jeux Bibliques</title></head>
+<body>
+<header class="header"><a class="brand" href="/" aria-label="Jeux Bibliques, accueil"><img src="/logo.png" width="42" height="42" alt=""/><span>jeux<span class="brand-sub">bibliques.</span></span></a><nav aria-label="Navigation principale"><a href="/#jeux">Les jeux</a><a href="/#decouvrir">Notre univers</a><a href="/partenaires/" aria-current="page">Nos partenaires</a></nav><a class="login" href={app+'/?source=website&auth=signin'}>Connexion ↗</a></header>
+<main class="partners-page">
+<section class="partners-hero"><p class="eyebrow"><span class="live-dot"></span> ENSEMBLE POUR LA FOI</p><h1>Nos partenaires<span>.</span></h1><p>Des organisations qui nous accompagnent pour faire découvrir la Bible et transmettre des valeurs positives aux familles.</p><a class="button button-main" href="#devenir-partenaire">Devenir partenaire ↗</a></section>
+<section class="partners-section" aria-labelledby="partners-title"><div class="section-heading"><div><p class="eyebrow">ILS NOUS ACCOMPAGNENT</p><h2 id="partners-title">Découvrez nos partenaires.</h2></div><p>Retrouvez les annonces de nos partenaires actuellement diffusées sur Jeux Bibliques.</p></div>
+<div class="partner-slider" data-partner-slider hidden><div class="partner-banner"><img data-banner-image alt=""/><a data-banner-link class="partner-link" hidden target="_blank" rel="noopener noreferrer sponsored">Découvrir ↗</a></div><div class="partner-controls"><button class="arrow" data-prev aria-label="Annonce précédente">←</button><strong data-banner-title aria-live="polite"></strong><button class="arrow" data-next aria-label="Annonce suivante">→</button><button class="pause" data-pause aria-label="Mettre en pause">Ⅱ</button></div></div>
+<p class="partner-status" data-status role="status">Chargement des partenaires…</p><div class="partner-grid" data-partner-grid></div></section>
+<section class="partners-section" id="conditions"><div class="section-heading"><div><p class="eyebrow">NOS PRINCIPES</p><h2>Conditions de partenariat</h2></div><p>Principes proposés pour les collaborations, à convenir ensemble avant toute diffusion.</p></div><div class="conditions-grid">
+<article><span>01</span><h3>Valeurs communes</h3><p>Une activité et des messages respectueux de la foi chrétienne, des familles et de notre communauté.</p></article>
+<article><span>02</span><h3>Protection des enfants</h3><p>Des contenus adaptés à un jeune public, sans publicité trompeuse ni promotion de produits inadaptés.</p></article>
+<article><span>03</span><h3>Validation des visuels</h3><p>Les bannières, textes et liens sont examinés avant publication. Le partenaire dispose des droits nécessaires sur ses contenus.</p></article>
+<article><span>04</span><h3>Collaboration transparente</h3><p>La durée, les emplacements et les éventuelles conditions financières sont définis par accord préalable. Aucune diffusion n'est garantie avant validation.</p></article>
+</div></section>
+<section id="devenir-partenaire" class="partner-cta"><p class="eyebrow">CONSTRUISONS ENSEMBLE</p><h2>Et si on faisait équipe ?</h2><p>Présente-nous ton organisation et ton projet. Nous étudierons ensemble les possibilités de collaboration.</p><a class="button button-main" href={contact}>Nous proposer un partenariat ↗</a><p class="partner-email">support@jeuxbibliques.org</p></section>
+</main><SiteFooter/>
+<script>
+type Banner = {id:string;title:string;image_url:string;link_url?:string;duration_seconds?:number};
+const base='https://app.jeuxbibliques.org';
+const slider=document.querySelector<HTMLElement>('[data-partner-slider]')!;
+const status=document.querySelector<HTMLElement>('[data-status]')!;
+const grid=document.querySelector<HTMLElement>('[data-partner-grid]')!;
+const image=document.querySelector<HTMLImageElement>('[data-banner-image]')!;
+const link=document.querySelector<HTMLAnchorElement>('[data-banner-link]')!;
+const title=document.querySelector<HTMLElement>('[data-banner-title]')!;
+const pause=document.querySelector<HTMLButtonElement>('[data-pause]')!;
+let banners:Banner[]=[],index=0,timer:number|undefined,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function safeUrl(value:string|undefined){try{const u=new URL(value||'',base);return value&&['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function schedule(){clearTimeout(timer);if(!paused&&banners.length>1&&!document.hidden)timer=window.setTimeout(()=>show(index+1),Math.max(3,Math.min(30,Number(banners[index].duration_seconds)||5))*1000)}
+function show(n:number){index=(n+banners.length)%banners.length;const b=banners[index];image.src=safeUrl(b.image_url);image.alt=b.title||'Annonce partenaire';title.textContent=b.title||'Annonce partenaire';const url=safeUrl(b.link_url);link.hidden=!url;if(url)link.href=url;else link.removeAttribute('href');schedule()}
+function updatePause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Relancer le défilement':'Mettre en pause')}
+link.addEventListener('click',()=>{if(banners[index])void fetch(base+'/api/banners/'+encodeURIComponent(banners[index].id)+'/click',{method:'POST',keepalive:true}).catch(()=>{})});
+document.querySelector('[data-prev]')!.addEventListener('click',()=>show(index-1));document.querySelector('[data-next]')!.addEventListener('click',()=>show(index+1));pause.addEventListener('click',()=>{paused=!paused;updatePause();schedule()});document.addEventListener('visibilitychange',schedule);
+let start=0;slider.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});slider.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)show(index+(dx<0?1:-1))},{passive:true});
+fetch(base+'/api/banners').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!Array.isArray(data))throw Error();banners=data.filter((b:Banner)=>b&&safeUrl(b.image_url));if(!banners.length){status.textContent='Les prochaines annonces partenaires seront disponibles ici.';return}status.hidden=true;slider.hidden=false;updatePause();show(0);if(banners.length===1)slider.querySelectorAll('button').forEach(b=>b.hidden=true);
+for(const b of banners){const card=document.createElement('article');const img=document.createElement('img');img.src=safeUrl(b.image_url);img.alt=b.title||'Annonce partenaire';img.loading='lazy';const h=document.createElement('h3');h.textContent=b.title||'Annonce partenaire';card.append(img,h);const url=safeUrl(b.link_url);if(url){const a=document.createElement('a');a.href=url;a.textContent='Découvrir ↗';a.target='_blank';a.rel='noopener noreferrer sponsored';a.addEventListener('click',()=>void fetch(base+'/api/banners/'+encodeURIComponent(b.id)+'/click',{method:'POST',keepalive:true}).catch(()=>{}));card.append(a)}grid.append(card)}
+}).catch(()=>{status.textContent='Les annonces sont temporairement indisponibles. Réessaie plus tard.'});
+</script></body></html>

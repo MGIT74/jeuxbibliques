@@ -65,3 +65,7 @@ les variables de compilation `PUBLIC_APP_STORE_URL` et `PUBLIC_GOOGLE_PLAY_URL`
 avec les URL HTTPS des fiches officielles (`apps.apple.com` et `play.google.com`),
 puis relancer le déploiement. Chaque badge devient alors un lien de téléchargement.
 Ces paramètres publics ne contiennent aucun secret.
+
+## Partenaires
+
+La page /partenaires/ lit les annonces actives depuis https://app.jeuxbibliques.org/api/banners et réutilise leur titre, image, lien et durée. Autoriser https://jeuxbibliques.org dans CORS_ALLOWED_ORIGINS de l’API si une liste restrictive est configurée. Les propositions de partenariat utilisent le contact support existant ; les principes de collaboration sont à valider avec le responsable du site.

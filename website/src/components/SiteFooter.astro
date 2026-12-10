@@ -1,0 +1,15 @@
+---
+import StoreBadges from './StoreBadges.astro';
+const app = 'https://app.jeuxbibliques.org';
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about"><a class="brand" href="/"><img src="/logo.png" alt="" width="42" height="42"/><span>jeux<span class="brand-sub">bibliques.</span></span></a><p>Joue. Découvre. Grandis dans la foi. Des jeux bibliques pour petits et grands.</p></div>
+      <div class="footer-column"><h3>Explorer</h3><a href="/#jeux">Les jeux</a><a href="/#decouvrir">Notre univers</a><a href="/partenaires/">Nos partenaires</a><a href={app+'/?source=website&auth=signin'}>Mon espace ↗</a></div>
+      <div class="footer-column"><h3>Partenariats</h3><a href="/partenaires/#conditions">Conditions de partenariat</a><a href="/partenaires/#devenir-partenaire">Devenir partenaire ↗</a><a href="mailto:support@jeuxbibliques.org">Nous contacter</a></div>
+      <div class="footer-column footer-download"><h3>Joue sur mobile</h3><StoreBadges /></div>
+    </div>
+    <div class="footer-bottom"><span>© {new Date().getFullYear()} Jeux Bibliques.</span><a href={app+'/confidentialite'}>Politique de confidentialité</a></div>
+  </div>
+</footer>
