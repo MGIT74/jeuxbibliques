@@ -63,3 +63,24 @@ for(const stage of [0,1]){
  assert.deepEqual(after.stars,before.stars);
 }
 console.log('Extended chapters, safe refuges and checkpoint retry verified.');
+const {restAtRefuge}=await import('../src/games/david/engine.ts');
+for(const stage of [0,1]){
+ const level=STAGES[stage];
+ for(let index=0;index<2;index++){
+  const point=level.checkpoints[index], mission=level.refuges[index];
+  const base={...initial(stage),hearts:1,x:point,milestone:point};
+  const rested=restAtRefuge(base,stage,index);
+  assert.equal(rested.hearts,2);
+  assert.equal(restAtRefuge(rested,stage,index),rested);
+  let progress=rested;
+  for(const x of mission.supplies){
+   assert.ok(level.platforms.some(([a,w])=>x>a+6&&x<a+w-6));
+   progress=step({...progress,x},idle,stage,.025);
+  }
+  assert.ok(mission.supplies.every(x=>progress.supplies.includes(x)));
+  assert.equal(progress.hearts,3);
+  assert.equal(step({...progress,hearts:2},idle,stage,.025).hearts,2);
+  assert.deepEqual(retryFromMilestone({...progress,status:'lost',hearts:0}).supplies,progress.supplies);
+ }
+}
+console.log('Four refuge missions, rest and one-time rewards verified.');

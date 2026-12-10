@@ -9,6 +9,10 @@ export const STAGES = [
     stars: [155,340,455,590,840,965,1170,1430,1550,1740,2070,2175,2350,2580,2670,2850,3130,3240,3460,3640,4050,4235,4610,4690,4880,5100,5180,5530,5800],
     enemy: 5450, checkpoints:[1900,3900],
     zones:['Les pâturages','Le chemin des rochers','La colline du lion'],
+    refuges:[
+      {name:'Le camp du berger', story:'Le troupeau a soif. Retrouve trois cruches d’eau près du chemin avant de poursuivre.', item:'💧', goal:'Cruches d’eau', supplies:[2020,2320,2510]},
+      {name:'La maison des oliviers', story:'Le soir approche. Rassemble trois fagots pour préparer un feu et protéger le troupeau.', item:'🪵', goal:'Fagots de bois', supplies:[4080,4400,4550]},
+    ],
   },
   {
     title: 'L’ours de la vallée', animal: 'bear',
@@ -17,13 +21,17 @@ export const STAGES = [
     stars: [120,310,390,550,750,830,1030,1250,1430,1760,1870,2070,2350,2460,2660,2800,2880,3110,3310,3400,3620,3830,4060,4290,4510,4790,5000,5210,5680,5900],
     enemy: 5500, checkpoints:[2100,4020],
     zones:['La vallée verdoyante','Le passage des ravins','Le refuge de l’ours'],
+    refuges:[
+      {name:'L’abri de la forêt', story:'Les brebis sont affamées. Retrouve trois sacs de nourriture sur le sentier.', item:'🌾', goal:'Sacs de nourriture', supplies:[2200,2580,2770]},
+      {name:'La grotte du voyageur', story:'Il fait sombre près de la grotte. Rassemble trois lampes pour éclairer le chemin.', item:'🏺', goal:'Lampes à huile', supplies:[4140,4450,4630]},
+    ],
   },
 ] as const;
 export const THROW_WINDUP = .16, THROW_DURATION = .36;
 export type Shot = { x: number; y: number; vx: number };
-export type State = { x: number; y: number; vy: number; direction: 1|-1; grounded: boolean; hearts: number; stars: number[]; sheep: number[]; shots: Shot[]; enemyX: number; enemyHP: number; enemyDir: number; cooldown: number; throwTime: number; shield: number; elapsed: number; checkpoint: number; milestone: number; status: 'playing'|'won'|'lost' };
+export type State = { x: number; y: number; vy: number; direction: 1|-1; grounded: boolean; hearts: number; stars: number[]; sheep: number[]; shots: Shot[]; enemyX: number; enemyHP: number; enemyDir: number; cooldown: number; throwTime: number; shield: number; elapsed: number; checkpoint: number; milestone: number; supplies: number[]; resting: number[]; status: 'playing'|'won'|'lost' };
 export function initial(stage: Stage): State {
-  return {x: 55, y: GROUND, vy: 0, direction: 1, grounded: true, hearts: 3, stars: [], sheep: [], shots: [], enemyX: STAGES[stage].enemy, enemyHP: stage === 0 ? 2 : 3, enemyDir: -1, cooldown: 0, throwTime: 0, shield: 0, elapsed: 0, checkpoint: 55, milestone: 55, status: 'playing'};
+  return {x: 55, y: GROUND, vy: 0, direction: 1, grounded: true, hearts: 3, stars: [], sheep: [], shots: [], enemyX: STAGES[stage].enemy, enemyHP: stage === 0 ? 2 : 3, enemyDir: -1, cooldown: 0, throwTime: 0, shield: 0, elapsed: 0, checkpoint: 55, milestone: 55, supplies: [], resting: [], status: 'playing'};
 }
 const near = (a: number,b: number,d: number) => Math.abs(a-b)<d;
 export function step(previous: State, input: Controls, stage: Stage, dt: number): State {
@@ -65,6 +73,14 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
     if(s.enemyHP>0&&s.shield===0&&near(s.x,s.enemyX,39)&&near(s.y,GROUND,40)){s.hearts--;s.shield=1.5;s.x=Math.max(18,s.x-45*s.direction);}
   }
   s.sheep=level.sheep.filter(x=>previous.sheep.includes(x)||(near(s.x,sheepPosition(x,s.elapsed).x,25)&&near(s.y,GROUND,38)&& (x<level.enemy-100||s.enemyHP===0)));
+  // Each refuge offers a one-time field mission and one heart on completion.
+  s.supplies=level.refuges.flatMap((refuge,index)=>s.milestone>=level.checkpoints[index]
+    ?refuge.supplies.filter(x=>previous.supplies.includes(x)||(near(s.x,x,22)&&near(s.y,GROUND,40))):[]);
+  for(const refuge of level.refuges){
+    if(refuge.supplies.every(x=>s.supplies.includes(x))&&!refuge.supplies.every(x=>previous.supplies.includes(x))){
+      s.hearts=Math.min(3,s.hearts+1);
+    }
+  }
   if(s.hearts<=0)s.status='lost';
   else if(s.x>=WORLD-80&&s.enemyHP===0&&s.sheep.length===level.sheep.length)s.status='won';
   return s;
@@ -80,4 +96,11 @@ export function sheepPosition(anchor:number, elapsed:number){
 /** Retry from the last marked refuge; preserve rescued sheep and stars. */
 export function retryFromMilestone(state:State):State {
   return {...state,x:state.milestone,y:GROUND,vy:0,grounded:true,hearts:3,shield:1.5,checkpoint:state.milestone,shots:[],throwTime:0,cooldown:0,status:'playing'};
+}
+
+/** A refuge is a one-time rest stop; it restores a heart and records the visit. */
+export function restAtRefuge(state:State,stage:Stage,index:number):State {
+  const point=STAGES[stage].checkpoints[index];
+  if(point===undefined||state.status!=='playing'||state.milestone<point||state.resting.includes(index))return state;
+  return {...state,hearts:Math.min(3,state.hearts+1),resting:[...state.resting,index]};
 }
