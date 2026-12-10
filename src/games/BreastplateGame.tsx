@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, type CSSProperties } from 'react';
 import { Info, Sparkles, Clock, Move, Trophy, X } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
 import { shuffleArray } from '../hooks/useGameData';
@@ -127,7 +127,7 @@ function Confetti() {
   }));
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-[70]">
+    <div className="jb-pectoral-confetti fixed inset-0 pointer-events-none overflow-hidden z-[70]">
       {pieces.map((p, i) => (
         <span
           key={i}
@@ -159,30 +159,36 @@ function StoneTile({
   isCorrect,
   isSelected,
   showColorHint,
-  spinning,
+  fresh,
+  travel,
   onClick,
 }: {
   stone: Stone;
   isCorrect: boolean;
   isSelected: boolean;
   showColorHint: boolean;
-  spinning: boolean;
+  fresh: boolean;
+  travel?: { x: number; y: number };
   onClick: () => void;
 }) {
   return (
     <button
       onClick={onClick}
-      className={`relative aspect-square w-full rounded-2xl transition-transform duration-300 ${
-        spinning ? 'animate-[spin_0.4s_ease-in-out]' : ''
-      } ${isSelected ? 'scale-95 ring-4 ring-gold' : 'hover:scale-105'}`}
+      className={`jb-gem relative aspect-square w-full rounded-2xl ${isSelected ? 'jb-gem-selected' : ''} ${fresh ? 'jb-gem-fresh' : ''} ${travel ? 'jb-gem-travel' : ''}`}
       style={{
         background: `linear-gradient(135deg, ${stone.from}, ${stone.to})`,
+        "--gem-x": (travel?.x ?? 0) + "%", "--gem-y": (travel?.y ?? 0) + "%",
         boxShadow: isCorrect
           ? `0 0 0 3px #D4A537, 0 0 18px 4px rgba(212,165,55,0.65), inset 0 -6px 10px rgba(0,0,0,0.25), inset 0 6px 10px rgba(255,255,255,0.35)`
           : `0 6px 14px rgba(0,0,0,0.35), inset 0 -6px 10px rgba(0,0,0,0.25), inset 0 6px 10px rgba(255,255,255,0.35)`,
-      }}
+      } as CSSProperties}
+      aria-label={stone.name + (isCorrect ? " — bien placée" : "")}
+      aria-pressed={isSelected}
       title={stone.name}
     >
+      <span className="jb-gem-facets" aria-hidden="true"/>
+      <span className="jb-gem-glint" aria-hidden="true"/>
+      {fresh && <span className="jb-gem-burst" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i} style={{"--angle": i*45+"deg"} as CSSProperties}>✦</i>)}</span>}
       {/* reflet brillant */}
       <span
         className="absolute top-1.5 left-1.5 w-1/3 h-1/4 rounded-full opacity-70"
@@ -208,7 +214,13 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
   const [attempts, setAttempts] = useState(1);
   const [seconds, setSeconds] = useState(0);
   const [isWon, setIsWon] = useState(false);
-  const [spinningIndex, setSpinningIndex] = useState<number | null>(null);
+  const [fresh, setFresh] = useState<string[]>([]);
+  const [travel, setTravel] = useState<Record<string, {x:number;y:number}>>({});
+  const [feedback, setFeedback] = useState('');
+  const [animating, setAnimating] = useState(false);
+  const animationTimer = useRef<ReturnType<typeof setTimeout>>();
+  const locked = useRef(false);
+  useEffect(() => () => clearTimeout(animationTimer.current), []);
   const [discoveryMode, setDiscoveryMode] = useState(false);
   const [infoStone, setInfoStone] = useState<Stone | null>(null);
   const [bestScore, setBestScore] = useState<BestScore | null>(null);
@@ -222,6 +234,7 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
     while (shuffled.every((id, i) => id === SOLVED_ORDER[i])) {
       shuffled = shuffleArray(SOLVED_ORDER);
     }
+    clearTimeout(animationTimer.current); locked.current = false; setAnimating(false); setFresh([]); setTravel({}); setFeedback("");
     setBoard(shuffled);
     setSelectedIndex(null);
     setMoves(0);
@@ -256,7 +269,7 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
   }
 
   function handleStoneClick(index: number) {
-    if (isWon) return;
+    if (isWon || locked.current) return;
 
     // Mode decouverte : on affiche juste la fiche de la pierre, sans
     // toucher a la grille.
@@ -283,22 +296,28 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
     // Echange des deux pierres selectionnees.
     const next = [...board];
     [next[selectedIndex], next[index]] = [next[index], next[selectedIndex]];
+    const from = selectedIndex;
+    const dx = (from % 3 - index % 3) * 112;
+    const dy = (Math.floor(from / 3) - Math.floor(index / 3)) * 112;
+    const placed = next.filter((id, i) => id === SOLVED_ORDER[i] && board[i] !== id);
+    locked.current = true; setAnimating(true); setFresh(placed);
+    setTravel({[next[index]]:{x:dx,y:dy},[next[from]]:{x:-dx,y:-dy}});
+    setFeedback(placed.length === 2 ? "Double réussite ! +2 pierres" : placed.length ? "Magnifique ! +1 pierre" : "Continue, tu y es presque !");
     setBoard(next);
     setSelectedIndex(null);
     setMoves((m) => m + 1);
     playClickTone();
 
-    if (difficulty === 'hard') {
-      setSpinningIndex(index);
-      setTimeout(() => setSpinningIndex(null), 400);
-    }
-
-    if (next.every((id, i) => id === SOLVED_ORDER[i])) {
-      finishGame(moves + 1, Math.floor((Date.now() - startTimeRef.current) / 1000));
-    }
+    animationTimer.current = setTimeout(() => {
+      locked.current = false; setAnimating(false); setFresh([]); setTravel({});
+      if (next.every((id, i) => id === SOLVED_ORDER[i])) {
+        finishGame(moves + 1, Math.floor((Date.now() - startTimeRef.current) / 1000));
+      }
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650);
   }
 
   function finishGame(finalMoves: number, finalSeconds: number) {
+    setSeconds(finalSeconds);
     setIsWon(true);
     playSuccessChime();
 
@@ -355,7 +374,7 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
         </div>
 
         <button
-          onClick={() => setDiscoveryMode((v) => !v)}
+          onClick={() => { setSelectedIndex(null); setDiscoveryMode((v) => !v); }}
           className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
             discoveryMode
               ? 'bg-lapis text-white'
@@ -369,15 +388,17 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
         </button>
       </div>
 
+      <div className="jb-round-track"><div style={{width:SOLVED_ORDER.filter((id,i)=>board[i]===id).length/12*100+"%"}}/></div>
+      <p className="jb-round-feedback" role="status">{feedback || "Place les 12 pierres dans le bon ordre."}</p>
       {/* Plateau 4x3 */}
-      <div className={`max-w-md mx-auto rounded-tile p-5 border-2 ${darkMode ? 'bg-ink-light border-gold/25' : 'bg-parchment-dim border-gold-dim/30'}`}>
+      <div className={`jb-gem-board max-w-md mx-auto rounded-tile p-5 border-2 ${darkMode ? 'bg-ink-light border-gold/25' : 'bg-parchment-dim border-gold-dim/30'}`}>
         <div className="grid grid-cols-3 gap-3">
           {board.map((stoneId, index) => {
             const stone = STONES.find((s) => s.id === stoneId)!;
             const correctStoneForSlot = STONES[index];
             const isCorrect = stoneId === SOLVED_ORDER[index];
             return (
-              <div key={index} className="relative">
+              <div key={stoneId} className="relative">
                 {difficulty === 'easy' && !isCorrect && (
                   <span
                     className="absolute -inset-1 rounded-2xl opacity-30"
@@ -389,8 +410,9 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
                   isCorrect={isCorrect}
                   isSelected={selectedIndex === index}
                   showColorHint={difficulty === 'easy'}
-                  spinning={spinningIndex === index}
-                  onClick={() => handleStoneClick(index)}
+                  fresh={fresh.includes(stoneId)}
+                  travel={travel[stoneId]}
+                  onClick={() => { if (!animating) handleStoneClick(index); }}
                 />
               </div>
             );
