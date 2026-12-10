@@ -181,7 +181,7 @@ function AppContent() {
 
   return (
     <div className={`jb-app min-h-screen transition-colors ${darkMode ? 'bg-ink-dark' : 'bg-parchment'}`}>
-      <Header
+      {!waitingForAuth && <Header
         darkMode={darkMode}
         hideLogin={waitingForAuth}
         onToggleDarkMode={() => setDarkMode(!darkMode)}
@@ -189,14 +189,14 @@ function AppContent() {
         onOpenProfile={() => setShowProfileSettings(true)}
         onOpenDonation={() => navigate('/don')}
         onOpenCollection={() => navigate('/collection')}
-      />
+      />}
 
       {waitingForAuth ? (
         authLoading ? (
           <main className="min-h-[65vh] flex items-center justify-center" role="status" aria-label="Vérification de la session">
             <Loader2 className="animate-spin text-gold" size={36} />
           </main>
-        ) : <LoginPage initialMode={websiteMode} />
+        ) : <LoginPage initialMode={websiteMode} darkMode={darkMode} onToggleDarkMode={() => setDarkMode(!darkMode)} />
       ) : <Routes>
         <Route path="/" element={<HomePage onSelectGame={handleSelectGame} darkMode={darkMode} />} />
         <Route

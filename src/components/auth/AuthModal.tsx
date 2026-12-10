@@ -1,5 +1,5 @@
 import { useState, useEffect, useId } from 'react';
-import { X, Mail, Lock, User, Loader2, Church, ArrowLeft } from 'lucide-react';
+import { X, Mail, Lock, User, Loader2, Church, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../lib/api';
 
@@ -16,6 +16,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
   const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [username, setUsername] = useState('');
   const [churchName, setChurchName] = useState('');
   const [loading, setLoading] = useState(false);
@@ -101,11 +102,11 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
         </button>}
 
         <div className="seal w-12 h-12 mx-auto mb-4">
-          <User size={20} />
+          {inline ? <img src="/logo.png" alt="Jeux Bibliques" /> : <User size={20} />}
         </div>
 
         <h2 className="font-display text-2xl font-semibold text-ink mb-6 text-center">
-          {mode === 'signin' ? 'Connexion' : mode === 'signup' ? 'Créer un compte' : 'Mot de passe oublié'}
+          {mode === 'signin' ? (inline ? 'Bon retour !' : 'Connexion') : mode === 'signup' ? 'Créer un compte' : 'Mot de passe oublié'}
         </h2>
         {inline && mode !== 'forgot' && (
           <p className="jb-auth-intro text-center text-sm mb-6">{mode === 'signin' ? 'Retrouve tes jeux, tes points et ta progression.' : 'Crée ton compte pour commencer à jouer.'}</p>
@@ -226,16 +227,18 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 id={formId + "-password"}
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 border border-gold-dim/30 bg-white rounded-full focus:ring-2 focus:ring-gold/50 focus:border-transparent transition-all text-ink"
+                style={{ paddingRight: 48 }}
                 placeholder="••••••••"
                 required
                 minLength={6}
               />
+              <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-gold-dim p-1" aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={19}/> : <Eye size={19}/>}</button>
             </div>
             {mode === 'signin' && (
               <button
