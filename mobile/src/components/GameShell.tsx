@@ -1,6 +1,7 @@
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { ReactNode, useEffect, useRef, useState } from 'react';
+import { GameMotion } from './GameMotion';
 import { Confetti } from './Confetti';
 import { StyleSheet, Text, View } from 'react-native';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
@@ -84,9 +85,10 @@ export function GameShell({
       <View style={{ flex: 1 }}>
       <ResultScore score={result.score} max={result.max} />
       <View style={s.center}>
-        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.inverseSurface, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
+        <GameMotion effect="success" style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.inverseSurface, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
           <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
-        </View>
+        </GameMotion>
+        <View style={{flexDirection:"row", gap:8}}>{[1,2,3].map((n) => <GameMotion key={n} delay={n*120} effect="enter"><Icon name={n <= (pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0) ? "star" : "star-outline"} size={29} color={colors.goldBright}/></GameMotion>)}</View>
         <Text style={s.h2}>{result.score} / {result.max}</Text>
         {victory && <Text style={s.victory}>Victoire !</Text>}
         <Text style={s.body}>{pct}% de réussite</Text>

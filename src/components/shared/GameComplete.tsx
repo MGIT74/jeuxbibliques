@@ -9,13 +9,14 @@ interface GameCompleteProps {
 }
 
 export function GameComplete({ score, maxScore, onRestart, onHome, darkMode }: GameCompleteProps) {
-  const percentage = Math.round((score / maxScore) * 100);
+  const percentage = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
   const stars = percentage >= 90 ? 3 : percentage >= 70 ? 2 : percentage >= 50 ? 1 : 0;
 
   return (
-    <div className={`text-center py-12 px-6 rounded-2xl ${darkMode ? 'bg-ink-light' : 'bg-white'} shadow-lg`}>
+    <div className={`jb-victory text-center py-12 px-6 rounded-2xl ${darkMode ? 'bg-ink-light' : 'bg-white'} shadow-lg`}>
+      {stars > 0 && <div className="jb-confetti" aria-hidden="true">{Array.from({length: 24}, (_, i) => <i key={i} style={{left: (i * 37 % 100) + "%", background: ["#d8f8a0","#ffce70","#a8a2ff","#ff94c2"][i%4], animationDelay: i * 35 + "ms"}}/>)}</div>}
       <div className="mb-6">
-        <div className="w-20 h-20 mx-auto bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center mb-4">
+        <div className="jb-trophy w-20 h-20 mx-auto bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center mb-4">
           <Trophy className="text-white" size={40} />
         </div>
         <h2 className={`text-2xl font-bold mb-2 ${darkMode ? 'text-parchment' : 'text-ink'}`}>
@@ -31,7 +32,8 @@ export function GameComplete({ score, maxScore, onRestart, onHome, darkMode }: G
           <Star
             key={i}
             size={40}
-            className={i <= stars ? 'text-amber-400 fill-amber-400' : darkMode ? 'text-parchment/50' : 'text-ink/30'}
+            style={{animationDelay: i * 120 + "ms"}}
+            className={i <= stars ? 'jb-star text-amber-400 fill-amber-400' : darkMode ? 'text-parchment/50' : 'text-ink/30'}
           />
         ))}
       </div>

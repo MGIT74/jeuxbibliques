@@ -4,7 +4,7 @@ import { useCards } from '../contexts/CardsContext';
 import type { Difficulty, Card } from '../types/database';
 
 export function useScore() {
-  const { user } = useAuth();
+  const { user, refreshProfile } = useAuth();
   const { notifyUnlocked, refreshMyCards } = useCards();
 
   async function saveScore(gameSlug: string, score: number, maxScore: number, difficulty: Difficulty, timeSpent: number) {
@@ -23,8 +23,9 @@ export function useScore() {
 
       if (result.newly_unlocked_cards && result.newly_unlocked_cards.length > 0) {
         notifyUnlocked(result.newly_unlocked_cards);
-        await refreshMyCards();
+
       }
+      await Promise.all([refreshProfile(), refreshMyCards()]);
     } catch (err) {
       console.error('Error saving score:', err);
     }

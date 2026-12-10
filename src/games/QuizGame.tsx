@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Loader2, Check, X } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
 import { GameComplete } from '../components/shared/GameComplete';
@@ -22,10 +22,12 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
-  const [startTime] = useState(Date.now());
+  const startTime = useRef(Date.now());
+  const answered = useRef(false);
 
   const initGame = useCallback(() => {
     if (questions.length > 0) {
+      startTime.current = Date.now(); answered.current = false;
       setGameQuestions(shuffleArray(questions).slice(0, 10));
       setCurrentIndex(0);
       setScore(0);
@@ -42,33 +44,27 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
   const currentQuestion = gameQuestions[currentIndex];
   const maxScore = gameQuestions.length;
 
-  function handleAnswer(answer: string) {
-    if (showResult) return;
+  const answers = useMemo(() => currentQuestion ? shuffleArray([currentQuestion.correct_answer, ...currentQuestion.wrong_answers]) : [], [currentQuestion]);
 
+  function handleAnswer(answer: string) {
+    if (answered.current) return;
+    answered.current = true;
     setSelectedAnswer(answer);
     setShowResult(true);
-
-    if (answer === currentQuestion.correct_answer) {
-      setScore(s => s + 1);
-    }
-
-    setTimeout(() => {
-      if (currentIndex < gameQuestions.length - 1) {
-        setCurrentIndex(i => i + 1);
-        setSelectedAnswer(null);
-        setShowResult(false);
-      } else {
-        const finalScore = answer === currentQuestion.correct_answer ? score + 1 : score;
-        setIsComplete(true);
-        saveScore('quiz', finalScore, maxScore, difficulty, Math.floor((Date.now() - startTime) / 1000));
-      }
-    }, 1500);
+    if (answer === currentQuestion.correct_answer) setScore(s => s + 1);
   }
 
-  function getShuffledAnswers() {
-    if (!currentQuestion) return [];
-    const answers = [currentQuestion.correct_answer, ...currentQuestion.wrong_answers];
-    return shuffleArray(answers);
+  function nextQuestion() {
+    if (!answered.current) return;
+    answered.current = false;
+    if (currentIndex < maxScore - 1) {
+      setCurrentIndex(i => i + 1);
+      setSelectedAnswer(null);
+      setShowResult(false);
+    } else {
+      setIsComplete(true);
+      saveScore('quiz', score, maxScore, difficulty, Math.floor((Date.now() - startTime.current) / 1000));
+    }
   }
 
   if (loading) {
@@ -155,8 +151,8 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
           {currentQuestion.question}
         </h3>
 
-        <div className="space-y-3">
-          {getShuffledAnswers().map((answer, index) => {
+        <div className="space-y-3" key={currentIndex}>
+          {answers.map((answer, index) => {
             const isCorrect = answer === currentQuestion.correct_answer;
             const isSelected = answer === selectedAnswer;
 
@@ -178,10 +174,11 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
 
             return (
               <button
-                key={index}
+                key={answer}
                 onClick={() => handleAnswer(answer)}
                 disabled={showResult}
-                className={buttonClass}
+                className={buttonClass + " jb-answer " + (showResult ? isCorrect ? "jb-correct" : isSelected ? "jb-wrong" : "" : "jb-enter")}
+                style={{ animationDelay: showResult ? "0ms" : index * 45 + "ms" }}
               >
                 <div className="flex items-center justify-between">
                   <span className={darkMode ? 'text-parchment' : 'text-ink'}>{answer}</span>
@@ -193,10 +190,10 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
           })}
         </div>
 
-        {showResult && currentQuestion.explanation && (
-          <div className={`mt-6 p-4 rounded-xl ${darkMode ? 'bg-blue-900/20 border-blue-800' : 'bg-blue-50 border-blue-200'} border`}>
+        {showResult && (
+          <div role="status" className={`jb-enter mt-6 p-4 rounded-xl ${darkMode ? 'bg-blue-900/20 border-blue-800' : 'bg-blue-50 border-blue-200'} border`}>
             <p className={`text-sm ${darkMode ? 'text-lapis-bright' : 'text-lapis-dim'}`}>
-              {currentQuestion.explanation}
+              <strong>{selectedAnswer === currentQuestion.correct_answer ? "Bravo ! +1 au score" : "Bien essayé ! Voici la bonne réponse."}</strong><br/>{currentQuestion.explanation}
             </p>
             {currentQuestion.verse_reference && (
               <p className={`text-xs mt-2 ${darkMode ? 'text-lapis-bright' : 'text-lapis'}`}>
@@ -205,6 +202,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
             )}
           </div>
         )}
+        {showResult && <button className="jb-game-primary w-full mt-4 rounded-full py-3 font-bold" onClick={nextQuestion}>{currentIndex === maxScore - 1 ? "Voir mon résultat" : "Question suivante →"}</button>}
       </div>
     </GameWrapper>
   );

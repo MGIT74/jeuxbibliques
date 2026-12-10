@@ -61,7 +61,8 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
   const [isSelecting, setIsSelecting] = useState(false);
   const [score, setScore] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
-  const [startTime] = useState(Date.now());
+  const [startTime, setStartTime] = useState(Date.now());
+  const [lastWord, setLastWord] = useState("");
 
   const gridSize = difficulty === 'easy' ? 8 : difficulty === 'medium' ? 10 : 12;
   const wordCount = difficulty === 'easy' ? 4 : difficulty === 'medium' ? 6 : 8;
@@ -144,6 +145,7 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
       }
     }
 
+    setStartTime(Date.now()); setLastWord(""); setIsSelecting(false);
     setGrid(newGrid);
     setWordsToFind(placedWords.map(word => ({ word, found: false })));
     setScore(0);
@@ -175,7 +177,12 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
     const dr = Math.sign(row - start.row);
     const dc = Math.sign(col - start.col);
 
-    if (dr === 0 && dc === 0) return;
+    if (dr !== 0 && dc !== 0 && Math.abs(row - start.row) !== Math.abs(col - start.col)) return;
+    if (dr === 0 && dc === 0) {
+      setSelectedCells([start]);
+      setGrid(prev => prev.map((r, ri) => r.map((c, ci) => ({...c, isSelected: ri === start.row && ci === start.col}))));
+      return;
+    }
 
     const isDiagonal = dr !== 0 && dc !== 0;
     const isHorizontal = dr === 0;
@@ -219,6 +226,7 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
     );
 
     if (wordIndex !== -1) {
+      setLastWord(wordsToFind[wordIndex].word);
       setWordsToFind(prev => prev.map((w, i) =>
         i === wordIndex ? { ...w, found: true } : w
       ));
@@ -325,6 +333,8 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
           Trouve tous les mots caches dans la grille
         </p>
 
+        <div className="jb-round-track"><div style={{width: score / maxScore * 100 + "%"}}/></div>
+        <p role="status" className="jb-round-feedback">{lastWord ? "Bravo ! " + lastWord + " trouvé" : "Glisse sur les lettres pour former un mot."}</p>
         <div className="flex flex-wrap gap-2 justify-center mb-6">
           {wordsToFind.map((w, idx) => (
             <span
@@ -344,7 +354,7 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
         </div>
 
         <div
-          className="inline-block mx-auto select-none touch-none"
+          className="jb-word-board mx-auto select-none touch-none"
           style={{ touchAction: 'none' }}
           onMouseLeave={() => {
             if (isSelecting) {
@@ -369,11 +379,11 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
                     onMouseDown={() => handleCellMouseDown(ri, ci)}
                     onMouseEnter={() => handleCellMouseEnter(ri, ci)}
                     onMouseUp={handleCellMouseUp}
-                    className={`w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 flex items-center justify-center font-bold text-sm sm:text-base rounded transition-all ${
+                    className={`aspect-square min-w-0 flex items-center justify-center font-bold text-sm sm:text-base rounded transition-all ${
                       cell.isSelected
-                        ? 'bg-emerald-400 text-white scale-110'
+                        ? 'jb-word-selected'
                         : cell.isFound
-                          ? `${wordColors[cell.wordIndex !== null ? cell.wordIndex % wordColors.length : 0]} ${darkMode ? 'text-parchment' : 'text-ink'}`
+                          ? `jb-word-found ${wordColors[cell.wordIndex !== null ? cell.wordIndex % wordColors.length : 0]} ${darkMode ? 'text-parchment' : 'text-ink'}`
                           : darkMode
                             ? 'bg-gray-700 text-gray-200 hover:bg-gray-600'
                             : 'bg-gray-100 text-gray-800 hover:bg-gray-200'

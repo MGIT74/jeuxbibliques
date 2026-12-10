@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { fonts, type Palette } from '../theme';
+import { GameMotion } from './GameMotion';
 import { Icon } from './Icon';
 
 /** Shared, reactive wallet display: never owns a separate copy of the balances. */
@@ -14,11 +15,11 @@ export function PlayerStats({ compact = false }: { compact?: boolean }) {
     <View style={s.row}>
       <View accessible accessibilityLabel={`${user.total_points} points cumulés`} style={[s.chip, compact && s.compact]}>
         <Icon name="trophy" size={compact ? 15 : 17} color={colors.goldDim} />
-        <Text style={s.number} numberOfLines={1}>{user.total_points}</Text>
+        <GameMotion key={user.total_points} effect="success"><Text style={s.number} numberOfLines={1}>{user.total_points}</Text></GameMotion>
       </View>
       <View accessible accessibilityLabel={`${user.hearts} cœurs disponibles`} style={[s.chip, compact && s.compact]}>
         <Icon name="heart" size={compact ? 15 : 17} color={colors.coral} />
-        <Text style={s.number} numberOfLines={1}>{user.hearts}</Text>
+        <GameMotion key={user.hearts} effect="success"><Text style={s.number} numberOfLines={1}>{user.hearts}</Text></GameMotion>
       </View>
     </View>
   );

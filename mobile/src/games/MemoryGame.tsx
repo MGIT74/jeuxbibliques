@@ -1,7 +1,8 @@
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { GameMotion, RoundProgress } from '../components/GameMotion';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFetch, shuffle } from '../lib/game';
@@ -34,6 +35,9 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
   const [matched, setMatched] = useState<Set<number>>(new Set());
   const [moves, setMoves] = useState(0);
   const [locked, setLocked] = useState(false);
+  const [mismatch, setMismatch] = useState<number[]>([]);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   useEffect(() => {
     if (cards.length > 0 && matched.size === cards.length / 2) {
@@ -57,9 +61,10 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
       const [a, b] = next.map((id) => cards.find((c) => c.id === id)!);
       if (a.pairId === b.pairId) {
         tap('success');
-        setTimeout(() => { setMatched((m) => new Set(m).add(a.pairId)); setFlipped([]); setLocked(false); }, 400);
+        timer.current = setTimeout(() => { setMatched((m) => new Set(m).add(a.pairId)); setFlipped([]); setLocked(false); }, 400);
       } else {
-        setTimeout(() => { setFlipped([]); setLocked(false); }, 1000);
+        setMismatch(next); tap("error");
+        timer.current = setTimeout(() => { setMismatch([]); setFlipped([]); setLocked(false); }, 1000);
       }
     }
   }
@@ -67,16 +72,19 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
       <Text style={s.info}>Associe chaque mot à son indice · {moves} coups · {matched.size}/{cards.length / 2}</Text>
+      <RoundProgress score={matched.size} max={cards.length / 2} accent="#a8a2ff"/>
+      <Text style={s.info}>{mismatch.length ? "Essaie une autre paire !" : matched.size ? "Bravo ! Paires trouvées : " + matched.size : "Retourne deux cartes."}</Text>
       <View style={s.grid}>
         {cards.map((c) => {
           const open = flipped.includes(c.id) || matched.has(c.pairId);
           return (
-            <PressableScale key={c.id} onPress={() => press(c)} style={[s.card, open ? (matched.has(c.pairId) ? s.matched : s.open) : s.closed]}>
+            <GameMotion key={c.id} style={s.card} effect={matched.has(c.pairId) ? "success" : mismatch.includes(c.id) ? "error" : open ? "enter" : "none"}>
+            <PressableScale disabled={locked || open} onPress={() => press(c)} style={[s.face, open ? (matched.has(c.pairId) ? s.matched : s.open) : s.closed]}>
               <Text style={[s.cardText, open ? { color: colors.ink } : { color: colors.goldBright, fontSize: 28 }]} numberOfLines={5}>
                 {open ? c.content : '✦'}
               </Text>
               {open && <Text style={s.tag}>{c.type === 'word' ? 'MOT' : 'INDICE'}</Text>}
-            </PressableScale>
+            </PressableScale></GameMotion>
           );
         })}
       </View>
@@ -87,7 +95,8 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
 const make_s = (colors: Palette) => StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  card: { width: '31%', maxWidth: 170, flexGrow: 1, minHeight: 92, borderRadius: 14, padding: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
+  card: { width: '31%', maxWidth: 170, flexGrow: 1, minHeight: 92 },
+  face: { flex: 1, minHeight: 92, borderRadius: 14, padding: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
   closed: { backgroundColor: colors.inverseSurface, borderColor: colors.gold },
   open: { backgroundColor: colors.surface, borderColor: colors.gold },
   matched: { backgroundColor: 'rgba(63,155,110,0.18)', borderColor: colors.green },

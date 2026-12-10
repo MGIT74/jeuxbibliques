@@ -1,10 +1,15 @@
+import { useReducedMotion } from './GameMotion';
 import { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 const COLORS = ['#D4A537', '#E6BE5A', '#3B5BA5', '#E8735C', '#3F9B6E', '#F5F1E8', '#8b5cf6'];
 
 /** Pluie de confettis (animation native, aucune bibliothèque externe). */
-export function Confetti({ count = 70 }: { count?: number }) {
+export function Confetti({ count = 32 }: { count?: number }) {
+  const reduced = useReducedMotion();
+  return reduced ? null : <ConfettiPieces count={count}/>;
+}
+function ConfettiPieces({ count }: { count: number }) {
   const { width, height } = useWindowDimensions();
   const pieces = useMemo(
     () => Array.from({ length: count }, (_, i) => ({
@@ -19,10 +24,10 @@ export function Confetti({ count = 70 }: { count?: number }) {
     })),
     [count, width],
   );
-  const progress = useRef(pieces.map(() => new Animated.Value(0))).current;
+  const progress = useRef(Array.from({length: count}, () => new Animated.Value(0))).current;
 
   useEffect(() => {
-    Animated.parallel(
+    const animation = Animated.parallel(
       progress.map((v, i) =>
         Animated.timing(v, {
           toValue: 1,
@@ -32,7 +37,9 @@ export function Confetti({ count = 70 }: { count?: number }) {
           useNativeDriver: true,
         }),
       ),
-    ).start();
+    );
+    animation.start();
+    return () => animation.stop();
   }, [progress, pieces]);
 
   return (

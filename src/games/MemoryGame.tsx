@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Loader2, RotateCcw } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
 import { GameComplete } from '../components/shared/GameComplete';
@@ -41,13 +41,18 @@ export function MemoryGame({ onBack, darkMode }: MemoryGameProps) {
   const [matchedPairs, setMatchedPairs] = useState<number>(0);
   const [moves, setMoves] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
-  const [startTime] = useState(Date.now());
+  const startTime = useRef(Date.now());
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const [mismatch, setMismatch] = useState<number[]>([]);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const [isChecking, setIsChecking] = useState(false);
 
   const pairCount = difficulty === 'easy' ? 4 : difficulty === 'medium' ? 6 : 8;
-  const maxScore = pairCount;
+  const maxScore = cards.length / 2 || pairCount;
 
   const initGame = useCallback(() => {
+    clearTimeout(timer.current);
+    setMismatch([]); startTime.current = Date.now();
     if (words.length > 0) {
       const selectedWords = shuffleArray(words).slice(0, pairCount);
       const gameCards: MemoryCard[] = [];
@@ -107,26 +112,26 @@ export function MemoryGame({ onBack, darkMode }: MemoryGameProps) {
       const secondCard = cards.find(c => c.id === secondId);
 
       if (firstCard && secondCard && firstCard.pairId === secondCard.pairId) {
-        setTimeout(() => {
+        timer.current = setTimeout(() => {
           setCards(prev => prev.map(c =>
             c.pairId === firstCard.pairId ? { ...c, isMatched: true } : c
           ));
-          setMatchedPairs(m => {
-            const newMatched = m + 1;
-            if (newMatched === pairCount) {
-              setIsComplete(true);
-              saveScore('memory', pairCount, maxScore, difficulty, Math.floor((Date.now() - startTime) / 1000));
-            }
-            return newMatched;
-          });
+          const newMatched = matchedPairs + 1;
+          setMatchedPairs(newMatched);
+          if (newMatched === maxScore) {
+            setIsComplete(true);
+            saveScore('memory', newMatched, maxScore, difficulty, Math.floor((Date.now() - startTime.current) / 1000));
+          }
           setFlippedCards([]);
           setIsChecking(false);
         }, 500);
       } else {
-        setTimeout(() => {
+        setMismatch(newFlipped);
+        timer.current = setTimeout(() => {
           setCards(prev => prev.map(c =>
             newFlipped.includes(c.id) ? { ...c, isFlipped: false } : c
           ));
+          setMismatch([]);
           setFlippedCards([]);
           setIsChecking(false);
         }, 1000);
@@ -185,21 +190,24 @@ export function MemoryGame({ onBack, darkMode }: MemoryGameProps) {
             Coups : <span className="font-bold">{moves}</span>
           </div>
           <div className={`text-sm ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-            Paires trouvees : <span className="font-bold text-sky-500">{matchedPairs}/{pairCount}</span>
+            Paires trouvees : <span className="font-bold text-sky-500">{matchedPairs}/{maxScore}</span>
           </div>
         </div>
 
         <p className={`text-center mb-6 ${darkMode ? 'text-parchment/80' : 'text-ink/70'}`}>
-          Trouve les paires mot / definition
+          Trouve les paires mot / définition
         </p>
 
+        <div className="jb-round-track"><div style={{width: matchedPairs / maxScore * 100 + "%"}}/></div>
+        <p role="status" className="jb-round-feedback">{mismatch.length ? "Essaie une autre paire !" : matchedPairs ? "Bravo, " + matchedPairs + " paire(s) trouvée(s) !" : "Retourne deux cartes."}</p>
         <div className={`grid ${gridCols} gap-3`}>
           {cards.map((card) => (
             <button
               key={card.id}
               onClick={() => handleCardClick(card.id)}
               disabled={card.isFlipped || card.isMatched || isChecking}
-              className="aspect-square"
+              className={`aspect-square jb-memory-card ${card.isMatched ? "jb-pair-found" : mismatch.includes(card.id) ? "jb-wrong" : ""}`}
+              aria-label={card.isFlipped || card.isMatched ? card.content : "Retourner une carte"}
               style={{ perspective: '1000px' }}
             >
               {/* Carte a deux faces : le conteneur tourne, chaque face a son

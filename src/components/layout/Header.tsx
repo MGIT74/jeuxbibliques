@@ -177,11 +177,11 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                     </span>
                     <div className="flex items-center gap-1 text-gold">
                       <Trophy size={16} />
-                      <span className="text-sm font-semibold">{profile.total_points}</span>
+                      <span key={profile.total_points} className="text-sm font-semibold jb-stat-change">{profile.total_points}</span>
                     </div>
-                    <div className="hidden sm:flex items-center gap-1 text-coral">
+                    <div className="flex items-center gap-1 text-coral">
                       <Heart size={16} className="fill-coral" />
-                      <span className="text-sm font-semibold">{hearts}</span>
+                      <span key={hearts} className="text-sm font-semibold jb-stat-change">{hearts}</span>
                     </div>
                   </button>
 

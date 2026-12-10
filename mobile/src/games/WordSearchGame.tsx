@@ -1,11 +1,13 @@
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GestureResponderEvent, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useFetch, shuffle, stripAccents } from '../lib/game';
 import type { Difficulty } from '../lib/types';
 import { Loading } from '../components/ui';
+import { GameMotion, RoundProgress } from '../components/GameMotion';
+import { tap } from '../lib/feedback';
 import { GameMessage } from '../components/GameShell';
 import { colors, fonts } from '../theme';
 
@@ -63,6 +65,9 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
   const [found, setFound] = useState<{ word: string; cells: Pos[] }[]>([]);
   const [sel, setSel] = useState<Pos[]>([]);
   const start = useRef<Pos | null>(null);
+  const selection = useRef<Pos[]>([]);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   useReportRoundScore(found.length, game?.placed.length ?? 0, !loading && !error);
 
@@ -87,22 +92,23 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
 
   function onStart(e: GestureResponderEvent) {
     const p = cellAt(e);
-    if (p) { start.current = p; setSel([p]); }
+    if (p) { start.current = p; selection.current = [p]; setSel([p]); }
   }
   function onMove(e: GestureResponderEvent) {
     const p = cellAt(e);
-    if (p && start.current) setSel(lineTo(start.current, p));
+    if (p && start.current) { selection.current = lineTo(start.current, p); setSel(selection.current); }
   }
   function onEnd() {
-    const word = sel.map((p) => game!.grid[p.row][p.col]).join('');
+    const cells = selection.current;
+    const word = cells.map((p) => game!.grid[p.row][p.col]).join('');
     const rev = [...word].reverse().join('');
     const hit = game!.placed.find((w) => !found.some((f) => f.word === w) && (w === word || w === rev));
     if (hit) {
-      const next = [...found, { word: hit, cells: sel }];
-      setFound(next);
-      if (next.length === game!.placed.length) setTimeout(() => onFinish(next.length, game!.placed.length), 600);
+      const next = [...found, { word: hit, cells }];
+      setFound(next); tap("success");
+      if (next.length === game!.placed.length) timer.current = setTimeout(() => onFinish(next.length, game!.placed.length), 600);
     }
-    start.current = null;
+    start.current = null; selection.current = [];
     setSel([]);
   }
 
@@ -114,6 +120,8 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 14, alignItems: 'center' }} scrollEnabled={false}>
       <Text style={s.info}>Mots trouvés : {found.length} / {game.placed.length}</Text>
+      <RoundProgress score={found.length} max={game.placed.length} accent="#76edb7"/>
+      <Text style={s.info}>{found.length ? "Bravo ! " + found[found.length - 1].word + " trouvé" : "Glisse sur les lettres."}</Text>
       <View
         style={{ width: boardPx, height: boardPx, backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1.5, borderColor: colors.gold, overflow: 'hidden' }}
         onStartShouldSetResponder={() => true}
@@ -122,13 +130,13 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
         onResponderGrant={onStart}
         onResponderMove={onMove}
         onResponderRelease={onEnd}
-        onResponderTerminate={onEnd}
+        onResponderTerminate={() => { start.current = null; selection.current = []; setSel([]); }}
       >
         {game.grid.map((row, r) => (
           <View key={r} style={{ flexDirection: 'row' }} pointerEvents="none">
             {row.map((letter, c) => {
               const selected = sel.some((p) => p.row === r && p.col === c);
-              const bg = selected ? colors.goldBright : colorOf(r, c);
+              const bg = selected ? "#76edb7" : colorOf(r, c);
               return (
                 <View key={c} style={{ width: cell, height: cell, alignItems: 'center', justifyContent: 'center', backgroundColor: bg ?? 'transparent' }}>
                   <Text style={{ fontFamily: fonts.bodyBold, fontSize: cell * 0.5, color: bg ? colors.accentText : colors.ink }}>{letter}</Text>
@@ -141,7 +149,7 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
       <View style={s.list}>
         {game.placed.map((w) => {
           const done = found.some((f) => f.word === w);
-          return <Text key={w} style={[s.word, done && s.wordDone]}>{done ? '✓ ' : ''}{w}</Text>;
+          return <GameMotion key={w} effect={done ? "success" : "none"}><Text style={[s.word, done && s.wordDone]}>{done ? '✓ ' : ''}{w}</Text></GameMotion>;
         })}
       </View>
     </ScrollView>

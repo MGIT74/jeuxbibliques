@@ -208,3 +208,27 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .jb-login-note{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--jb-muted);font-size:12px;padding:14px 0;border-top:1px solid var(--jb-line)}
 @media(max-width:800px){.jb-login-page{min-height:calc(100dvh - 64px);padding:12px;justify-content:flex-start}.jb-login-shell{grid-template-columns:1fr;max-width:520px;padding:8px;border-radius:24px;gap:8px}.jb-login-art{min-height:0;padding:20px;gap:14px;border-radius:17px}.jb-login-brand{font-size:19px}.jb-login-brand img{width:32px;height:32px}.jb-login-art h1{font-size:32px}.jb-login-deck{height:160px;max-width:280px}.jb-login-art-bottom{display:none}.jb-login-form-panel{border-radius:17px;padding:12px 20px}.jb-login-form-panel .jb-auth-card{padding:22px 0}.jb-login-form-panel .jb-auth-card .seal{display:none}}
 @media(prefers-reduced-motion:reduce){.jb-login-game{animation:none}}
+
+/* Game motion: short, purposeful feedback, with reduced-motion support. */
+.jb-enter{animation:jb-enter .32s ease-out both}
+.jb-answer{transform-origin:center}
+.jb-correct,.jb-pair-found{animation:jb-pop .38s ease-out both}
+.jb-wrong{animation:jb-shake .36s ease-in-out}
+.jb-round-track{height:8px;background:var(--jb-soft);border-radius:8px;overflow:hidden;margin:12px 0}
+.jb-round-track>div{height:100%;background:var(--game-accent);border-radius:8px;transition:width .35s ease}
+.jb-round-feedback{text-align:center;color:var(--jb-muted);font-weight:700;font-size:14px;margin:12px 0 18px;min-height:20px}
+.jb-word-board{width:100%;max-width:480px;display:block}
+.jb-word-selected{background:#70e6b2;color:#123426;box-shadow:0 0 12px #70e6b299}
+.jb-word-found{animation:jb-pop .32s ease-out}
+.jb-pair-found{filter:drop-shadow(0 0 7px #a8a2ff88)}
+.jb-victory{position:relative;overflow:hidden;isolation:isolate}
+.jb-trophy,.jb-star{animation:jb-pop .55s cubic-bezier(.2,.8,.2,1.3) both}
+.jb-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.jb-confetti i{position:absolute;top:-15px;width:7px;height:12px;border-radius:2px;animation:jb-fall 1.8s ease-in both}
+@keyframes jb-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes jb-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.055)}}
+@keyframes jb-shake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes jb-fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(450px) rotate(320deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.jb-enter,.jb-correct,.jb-wrong,.jb-pair-found,.jb-word-found,.jb-trophy,.jb-star,.jb-confetti i{animation:none}.jb-confetti{display:none}.jb-round-track>div{transition:none}}
+
+.jb-stat-change{animation:jb-pop .38s ease-out}@media(prefers-reduced-motion:reduce){.jb-stat-change{animation:none}}

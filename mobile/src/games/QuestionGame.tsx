@@ -1,6 +1,7 @@
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { GameMotion, RoundProgress } from '../components/GameMotion';
 import { Confetti } from '../components/Confetti';
 import { PressableScale } from '../components/PressableScale';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -52,8 +53,10 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   const [done, setDone] = useState(false);
   const [unlocked, setUnlocked] = useState<Card[]>([]);
   const startedAt = useRef(Date.now());
+  const answerLock = useRef(false);
 
   const start = useCallback(async (level: Difficulty) => {
+    answerLock.current = false;
     setDifficulty(level);
     setLoading(true);
     setError(null); setSaveError(false);
@@ -91,20 +94,19 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   }
 
   function answer(a: string) {
-    if (selected !== null) return;
+    if (answerLock.current) return;
+    answerLock.current = true;
     setSelected(a);
     const correct = a === current.correct_answer;
     tap(correct ? 'success' : 'error');
-    const newScore = correct ? score + 1 : score;
-    if (correct) setScore(newScore);
-    setTimeout(() => {
-      if (index < questions.length - 1) {
-        setIndex((i) => i + 1);
-        setSelected(null);
-      } else {
-        finish(newScore);
-      }
-    }, 1400);
+    if (correct) setScore(s => s + 1);
+  }
+  function nextQuestion() {
+    if (!answerLock.current) return;
+    answerLock.current = false;
+    if (index < questions.length - 1) {
+      setIndex(i => i + 1); setSelected(null);
+    } else { void finish(score); }
   }
 
   useEffect(() => { /* réinitialise si on change de jeu */ setDifficulty(null); }, [slug]);
@@ -142,9 +144,10 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     return (
       <View style={{ flex: 1 }}>
       <View style={s.center}>
-        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.inverseSurface, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
+        <GameMotion effect="success" style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: colors.inverseSurface, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colors.gold }}>
           <Icon name={pct >= 70 ? 'trophy' : pct >= 40 ? 'ribbon' : 'book'} size={46} color={colors.goldBright} />
-        </View>
+        </GameMotion>
+        <View style={{flexDirection:"row", gap:8}}>{[1,2,3].map((n) => <GameMotion key={n} delay={n*120} effect="enter"><Icon name={n <= (pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0) ? "star" : "star-outline"} size={29} color={colors.goldBright}/></GameMotion>)}</View>
         <Text style={s.h2}>{score} / {questions.length}</Text>
         {victory && <Text style={s.victory}>Victoire !</Text>}
         <Text style={s.body}>{pct}% de réussite</Text>
@@ -165,22 +168,24 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
       <Text style={s.progress}>Question {index + 1} / {questions.length} · Score {score}</Text>
-      <View style={s.questionBox}>
+      <RoundProgress score={index + 1} max={questions.length} accent="#ffce70"/>
+      <GameMotion key={index} style={s.questionBox}>
         <Text style={s.question}>{current.question}</Text>
         {current.verse_reference ? <Text style={s.ref}>{current.verse_reference}</Text> : null}
-      </View>
-      {answers.map((a) => {
+      </GameMotion>
+      {answers.map((a, i) => {
         const isCorrect = a === current.correct_answer;
         const showState = selected !== null;
         const bg = !showState ? colors.surface : isCorrect ? 'rgba(63,155,110,0.15)' : a === selected ? 'rgba(200,80,61,0.15)' : colors.surface;
         const border = !showState ? (colors.goldDim + '66') : isCorrect ? colors.green : a === selected ? colors.red : colors.border;
         return (
-          <PressableScale key={a} onPress={() => answer(a)} style={[s.answer, { backgroundColor: bg, borderColor: border }]}>
-            <Text style={s.answerText}>{a}</Text>
-          </PressableScale>
+          <GameMotion key={index + a} effect={showState ? isCorrect ? "success" : a === selected ? "error" : "none" : "enter"} delay={showState ? 0 : i * 45}>
+          <PressableScale disabled={showState} onPress={() => answer(a)} style={[s.answer, { backgroundColor: bg, borderColor: border }]}>
+            <Text style={s.answerText}>{a} {showState && isCorrect ? "✓" : showState && a === selected ? "×" : ""}</Text>
+          </PressableScale></GameMotion>
         );
       })}
-      {selected !== null && current.explanation ? <Text style={s.explanation}><Icon name="bulb" size={14} color={colors.goldDim} /> {current.explanation}</Text> : null}
+      {selected !== null && <GameMotion><Text style={s.explanation}>{selected === current.correct_answer ? "Bravo ! +1 au score" : "Bien essayé ! Voici la bonne réponse."}{"\n"}{current.explanation}</Text><Button title={index === questions.length - 1 ? "Voir mon résultat" : "Question suivante"} onPress={nextQuestion}/></GameMotion>}
     </ScrollView>
   );
 }
