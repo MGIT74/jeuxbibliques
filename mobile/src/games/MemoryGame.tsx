@@ -36,6 +36,7 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
   const [moves, setMoves] = useState(0);
   const [locked, setLocked] = useState(false);
   const [mismatch, setMismatch] = useState<number[]>([]);
+  const pending = useRef<number[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
@@ -52,8 +53,9 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
   if (error || cards.length === 0) return <GameMessage text={error ?? 'Aucune carte disponible.'} onExit={onExit} />;
 
   function press(card: MCard) {
-    if (locked || flipped.includes(card.id) || matched.has(card.pairId)) return;
-    const next = [...flipped, card.id];
+    if (locked || pending.current.length >= 2 || pending.current.includes(card.id) || matched.has(card.pairId)) return;
+    const next = [...pending.current, card.id];
+    pending.current = next;
     setFlipped(next);
     if (next.length === 2) {
       setMoves((m) => m + 1);
@@ -61,10 +63,10 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
       const [a, b] = next.map((id) => cards.find((c) => c.id === id)!);
       if (a.pairId === b.pairId) {
         tap('success');
-        timer.current = setTimeout(() => { setMatched((m) => new Set(m).add(a.pairId)); setFlipped([]); setLocked(false); }, 400);
+        timer.current = setTimeout(() => { setMatched((m) => new Set(m).add(a.pairId)); pending.current = []; setFlipped([]); setLocked(false); }, 400);
       } else {
         setMismatch(next); tap("error");
-        timer.current = setTimeout(() => { setMismatch([]); setFlipped([]); setLocked(false); }, 1000);
+        timer.current = setTimeout(() => { setMismatch([]); pending.current = []; setFlipped([]); setLocked(false); }, 1000);
       }
     }
   }
@@ -78,7 +80,7 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
         {cards.map((c) => {
           const open = flipped.includes(c.id) || matched.has(c.pairId);
           return (
-            <GameMotion key={c.id} style={s.card} effect={matched.has(c.pairId) ? "success" : mismatch.includes(c.id) ? "error" : open ? "enter" : "none"}>
+            <GameMotion key={c.id} style={s.card} effect={matched.has(c.pairId) ? "success" : mismatch.includes(c.id) ? "error" : "none"}>
             <PressableScale disabled={locked || open} onPress={() => press(c)} style={[s.face, open ? (matched.has(c.pairId) ? s.matched : s.open) : s.closed]}>
               <Text style={[s.cardText, open ? { color: colors.ink } : { color: colors.goldBright, fontSize: 28 }]} numberOfLines={5}>
                 {open ? c.content : '✦'}
@@ -95,11 +97,11 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
 const make_s = (colors: Palette) => StyleSheet.create({
   info: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.goldDim },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  card: { width: '31%', maxWidth: 170, flexGrow: 1, minHeight: 92 },
-  face: { flex: 1, minHeight: 92, borderRadius: 14, padding: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
+  card: { width: '31%', maxWidth: 170, flexGrow: 1, height: 110 },
+  face: { flex: 1, width: "100%", borderRadius: 14, padding: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
   closed: { backgroundColor: colors.inverseSurface, borderColor: colors.gold },
   open: { backgroundColor: colors.surface, borderColor: colors.gold },
-  matched: { backgroundColor: 'rgba(63,155,110,0.18)', borderColor: colors.green },
+  matched: { backgroundColor: colors.surface, borderColor: colors.green },
   cardText: { fontFamily: fonts.bodyBold, fontSize: 13, textAlign: 'center' },
   tag: { fontFamily: fonts.body, fontSize: 9, color: colors.goldDim, marginTop: 4 },
 });

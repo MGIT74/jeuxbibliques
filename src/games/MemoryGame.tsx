@@ -208,44 +208,17 @@ export function MemoryGame({ onBack, darkMode }: MemoryGameProps) {
               disabled={card.isFlipped || card.isMatched || isChecking}
               className={`aspect-square jb-memory-card ${card.isMatched ? "jb-pair-found" : mismatch.includes(card.id) ? "jb-wrong" : ""}`}
               aria-label={card.isFlipped || card.isMatched ? card.content : "Retourner une carte"}
-              style={{ perspective: '1000px' }}
+
             >
-              {/* Carte a deux faces : le conteneur tourne, chaque face a son
-                  backface masque, et la face "contenu" est pre-tournee de
-                  180deg pour redevenir bien lisible (non miroir) une fois la
-                  carte retournee — au lieu de faire pivoter le texte lui-meme. */}
-              <div
-                className={`relative w-full h-full transition-transform duration-300 ${
-                  card.isFlipped || card.isMatched ? 'rotate-y-180' : ''
-                }`}
-                style={{ transformStyle: 'preserve-3d' }}
-              >
-                {/* Dos de la carte (visible avant retournement) */}
-                <div
-                  className="absolute inset-0 rounded-xl flex items-center justify-center jb-memory-back shadow-md hover:shadow-lg"
-                  style={{ backfaceVisibility: 'hidden' }}
-                >
+              {card.isFlipped || card.isMatched ? (
+                <div key="front" className={`jb-memory-reveal w-full h-full rounded-xl flex items-center justify-center p-2 text-center ${card.isMatched ? `bg-gradient-to-br ${cardColors[card.pairId % cardColors.length]} text-white shadow-lg` : darkMode ? 'bg-gray-600 text-white' : 'bg-white border-2 border-sky-300 text-gray-800'}`}>
+                  <span className={`text-xs sm:text-sm font-medium break-words min-w-0 ${card.type === 'word' ? 'font-bold' : 'italic'}`}>{card.content}</span>
+                </div>
+              ) : (
+                <div key="back" className="jb-memory-reveal w-full h-full rounded-xl flex items-center justify-center jb-memory-back shadow-md">
                   <RotateCcw className="text-white opacity-50" size={24} />
                 </div>
-
-                {/* Face contenu (mot / definition), lisible une fois retournee */}
-                <div
-                  className={`absolute inset-0 rounded-xl rotate-y-180 flex items-center justify-center p-2 text-center ${
-                    card.isMatched
-                      ? `bg-gradient-to-br ${cardColors[card.pairId % cardColors.length]} text-white shadow-lg`
-                      : darkMode
-                        ? 'bg-gray-600 text-white'
-                        : 'bg-white border-2 border-sky-300 text-gray-800'
-                  }`}
-                  style={{ backfaceVisibility: 'hidden' }}
-                >
-                  <span className={`text-xs sm:text-sm font-medium ${
-                    card.type === 'word' ? 'font-bold' : 'italic'
-                  }`}>
-                    {card.content}
-                  </span>
-                </div>
-              </div>
+              )}
             </button>
           ))}
         </div>

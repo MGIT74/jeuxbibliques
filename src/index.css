@@ -255,3 +255,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @keyframes jb-gem-lock{0%,100%{scale:1}50%{scale:1.11;filter:brightness(1.4)}}
 @keyframes jb-gem-particle{0%{opacity:1;transform:rotate(var(--angle)) translateX(0) scale(.5)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateX(55px) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.jb-gem,.jb-gem-burst i{animation:none!important;transition:none}.jb-gem-burst,.jb-pectoral-confetti{display:none}}
+
+/* Keep a single opaque Memory face: avoids GPU backface/filter compositing glitches. */
+.jb-memory-card{min-width:0;min-height:0}
+.jb-memory-card.jb-pair-found{filter:none;box-shadow:0 0 12px #a8a2ff80;border-radius:12px}
+.jb-memory-reveal{animation:jb-memory-reveal .18s ease-out both}
+@keyframes jb-memory-reveal{from{transform:scaleX(.82)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.jb-memory-reveal{animation:none}}
