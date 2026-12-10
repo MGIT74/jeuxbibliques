@@ -2,6 +2,7 @@ import { useTheme } from '../../src/contexts/ThemeContext';
 import type { Palette } from '../../src/theme';
 import { useCallback, useRef } from 'react';
 import { Alert, BackHandler, StyleSheet, Text, View } from 'react-native';
+import { DavidAdventure } from '../../src/games/david/DavidAdventure';
 import { GameHeader } from '../../src/components/GameHeader';
 import { RoundScoreProvider } from '../../src/contexts/RoundScoreContext';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -20,6 +21,7 @@ import { Icon } from '../../src/components/Icon';
 import { colors, fonts } from '../../src/theme';
 
 const TITLES: Record<string, string> = {
+  david: 'David — L’aventure du berger',
   quiz: 'Quiz Biblique',
   'true-false': 'Vrai ou Faux',
   'who-said': 'Qui a dit ça ?',
@@ -63,6 +65,7 @@ export default function GameScreen() {
   }, [confirmExit]));
 
   function content() {
+    if (slug === 'david') return <DavidAdventure onExit={exit} />;
     if (QUESTION_GAME_SLUGS.includes(slug)) return <QuestionGame slug={slug} onExit={exit} />;
     switch (slug) {
       case 'memory':

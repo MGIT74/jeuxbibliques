@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict';
+import {initial,step,STAGES} from '../src/games/david/engine.ts';
+const idle={left:false,right:false,jump:false,fire:false};
+for(const stage of [0,1]){
+ let s=initial(stage);
+ for(let i=0;i<3000&&s.status==='playing';i++){
+  const p=STAGES[stage].platforms.find(([x,w])=>s.x>=x&&s.x<x+w);
+  const close= p&&p[0]+p[1]-s.x<32&&p[0]+p[1]<1800;
+  const wait=s.enemyHP>0&&Math.abs(s.enemyX-s.x)<205;
+  s=step(s,{...idle,right:!wait,jump:!!close,fire:wait},stage,1/40);
+ }
+ assert.equal(s.status,'won'); assert.equal(s.hearts,3); assert.equal(s.sheep.length,3); assert.equal(s.enemyHP,0);
+}
+let s=initial(0);
+for(let i=0;i<300;i++)s=step(s,{...idle,right:true},0,1/40);
+assert.equal(s.status,'lost');
+assert.equal(s.hearts,0);
+assert.equal(step(s,idle,0,1/40),s);
+console.log('David: two chapters winnable, fall damage and terminal state verified.');
