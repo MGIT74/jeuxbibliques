@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
-import {initial,step,STAGES} from '../src/games/david/engine.ts';
+import {initial,step,STAGES,readyForBoss,receiveCourage} from '../src/games/david/engine.ts';
 const idle={left:false,right:false,jump:false,fire:false};
 for(const stage of [0,1]){
  let s=initial(stage);
  for(let i=0;i<6000&&s.status==='playing';i++){
   const p=STAGES[stage].platforms.find(([x,w])=>s.x>=x&&s.x<x+w);
   const close= p&&p[0]+p[1]-s.x<32&&p[0]+p[1]<6000;
-  const wait=s.enemyHP>0&&Math.abs(s.enemyX-s.x)<205;
-  s=step(s,{...idle,right:!wait,jump:!!close,fire:wait},stage,1/40);
+  const wait=s.x>STAGES[stage].platforms.at(-1)[0]+25&&s.blessed&&s.enemyHP>0&&Math.abs(s.enemyX-s.x)<205;
+  const elevated=STAGES[stage].elevated.some(x=>!s.sheep.includes(x)&&s.x>=x-85&&s.x<x+10);
+  s=step(s,{...idle,right:!wait,jump:!!close||elevated,fire:wait},stage,1/40);
+  if(readyForBoss(s,stage))s=receiveCourage(s,stage);
  }
  assert.equal(s.status,'won'); assert.equal(s.hearts,3); assert.equal(s.sheep.length,STAGES[stage].sheep.length); assert.equal(s.enemyHP,0);
 }
@@ -84,3 +86,22 @@ for(const stage of [0,1]){
  }
 }
 console.log('Four refuge missions, rest and one-time rewards verified.');
+const {adventurePoints,sheepGround,GROUND}=await import('../src/games/david/engine.ts');
+for(const stage of [0,1]){
+ const level=STAGES[stage];
+ const before={...initial(stage),x:level.gate,checkpoint:level.gate};
+ assert.equal(step(before,{...idle,right:true},stage,.025).x,level.gate);
+ assert.equal(readyForBoss(before,stage),false);
+ assert.equal(receiveCourage(before,stage),before);
+ const full={...before,sheep:level.sheep.slice(0,8),hearts:1};
+ assert.equal(readyForBoss(full,stage),true);
+ const brave=receiveCourage(full,stage);
+ assert.equal(brave.hearts,3);
+ assert.equal(brave.blessed,true);
+ assert.equal(receiveCourage(brave,stage),brave);
+ assert.equal(adventurePoints(full),800);
+ const anchor=level.elevated[0];
+ assert.equal(sheepGround(anchor,stage),GROUND-48);
+ assert.equal(step({...initial(stage),x:anchor},idle,stage,.025).sheep.includes(anchor),false);
+}
+console.log('Rescue gate, elevated sheep, courage and points verified.');

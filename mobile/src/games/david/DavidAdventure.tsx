@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Pressable, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
+import { Animated, AppState, Pressable, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useFocusEffect } from 'expo-router';
@@ -7,7 +7,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { Button } from '../../components/ui';
 import { PlayerStats } from '../../components/PlayerStats';
 import { tap } from '../../lib/feedback';
-import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, THROW_DURATION, THROW_WINDUP, retryFromMilestone, restAtRefuge, starY, sheepPosition, type Controls, type Stage } from './engine';
+import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, THROW_DURATION, THROW_WINDUP, retryFromMilestone, restAtRefuge, starY, sheepPosition, sheepGround, readyForBoss, receiveCourage, adventurePoints, type Controls, type Stage } from './engine';
 const cover = require('../../../assets/david/cover.jpg');
 const sprites = { david: require('../../../assets/david/david.png'), lion: require('../../../assets/david/lion.png'), bear: require('../../../assets/david/bear.png'), sheep: require('../../../assets/david/sheep.png') };
 const runFrames = [require('../../../assets/david/run1.png'), require('../../../assets/david/run2.png'), require('../../../assets/david/run3.png'), require('../../../assets/david/run2.png')];
@@ -31,6 +31,9 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
   const [stage,setStage]=useState<Stage>(0);
   const [started,setStarted]=useState(false);
   const [paused,setPaused]=useState(false);
+  const [mapOpen,setMapOpen]=useState(false);
+  const [faithScene,setFaithScene]=useState(false);
+  const [lessonAnswer,setLessonAnswer]=useState<number|null>(null);
   const [refugeDialog,setRefugeDialog]=useState<number|null>(null);
   const [foreground,setForeground]=useState(true);
   const [state,setState]=useState(()=>initial(0));
@@ -62,10 +65,10 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
     const fresh=retryFromMilestone(current.current);
     current.current=fresh;setState(fresh);setRefugeDialog(null);setPaused(false);
   }
-  function reset(next:Stage){controls.current=blank();pulses.current=blank();const fresh=initial(next);current.current=fresh;setState(fresh);setStage(next);setRefugeDialog(null);setPaused(false);setStarted(true);}
+  function reset(next:Stage){controls.current=blank();pulses.current=blank();const fresh=initial(next);current.current=fresh;setState(fresh);setStage(next);setRefugeDialog(null);setPaused(false);setMapOpen(true);setFaithScene(false);setLessonAnswer(null);setStarted(true);}
   useEffect(()=>{const sub=AppState.addEventListener('change',v=>{controls.current=blank();pulses.current=blank();setForeground(v==='active');});return()=>sub.remove();},[]);
   useEffect(()=>{
-    if(!started||paused||refugeDialog!==null||!focused||!foreground||state.status!=='playing'){controls.current=blank();pulses.current=blank();return;}
+    if(!started||paused||mapOpen||faithScene||refugeDialog!==null||!focused||!foreground||state.status!=='playing'){controls.current=blank();pulses.current=blank();return;}
     let id=0, last=0;
     const frame=(now:number)=>{
       if(!last)last=now;
@@ -77,6 +80,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
         if(next.hearts<old.hearts)tap('error');
         if(next.supplies.length>old.supplies.length||next.sheep.length>old.sheep.length||next.enemyHP<old.enemyHP||next.milestone>old.milestone||next.status==='won')tap('success');
         if(next.status!=='playing')return;
+        if(readyForBoss(next,stage)){setFaithScene(true);return;}
         if(next.milestone>old.milestone){
           const index=(STAGES[stage].checkpoints as readonly number[]).indexOf(next.milestone);
           if(index>=0&&!next.resting.includes(index)){setRefugeDialog(index);return;}
@@ -86,7 +90,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
     };
     id=requestAnimationFrame(frame);
     return()=>{cancelAnimationFrame(id);controls.current=blank();pulses.current=blank();};
-  },[started,paused,refugeDialog,focused,foreground,stage,state.status]);
+  },[started,paused,mapOpen,faithScene,refugeDialog,focused,foreground,stage,state.status]);
   const textColor=colors.ink;
   const moving=controls.current.left!==controls.current.right;
   const throwElapsed=THROW_DURATION-state.throwTime;
@@ -95,14 +99,14 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
     <StatusBar hidden={landscape}/><Image source={cover} style={{width:landscape?'48%':'100%',aspectRatio:16/9,borderRadius:18}} contentFit="cover"/>
     <View style={{flex:landscape?1:undefined,gap:landscape?5:12}}><Text style={{color:'#85b84b',fontSize:12,fontWeight:'800',letterSpacing:2}}>AVENTURE BIBLIQUE · BÊTA</Text>
     <Text style={{color:textColor,fontSize:landscape?20:27,fontWeight:'800'}}>David — L’aventure du berger</Text>
-    <Text style={{color:colors.muted,fontSize:landscape?12:15,lineHeight:landscape?17:22}}>Explore six régions, retrouve les brebis perdues, franchis les ravins et repousse le lion puis l’ours avec ta fronde. Inspiré de 1 Samuel 17:34–37.</Text>
-    <Button title="Commencer l’aventure" onPress={()=>reset(0)}/>
+    <Text style={{color:colors.muted,fontSize:landscape?12:15,lineHeight:landscape?17:22}}>Ton troupeau s’est dispersé ! Pars à la recherche des brebis, prends soin d’elles et apprends à faire confiance à Dieu. Aventure imaginée à partir de 1 Samuel 17:34–37.</Text>
+    <Button title="Voir la carte et commencer" onPress={()=>reset(0)}/>
     <Button title="Retour aux jeux" variant="ghost" onPress={onExit}/>
     </View>
   </View>;
   return <View style={{flex:1,paddingHorizontal:landscape?0:9,paddingBottom:landscape?0:10,gap:landscape?0:8,justifyContent:landscape?'flex-start':'center'}} onLayout={e=>{const {width:w,height:h}=e.nativeEvent.layout;setAvailable(old=>old.width===w-(landscape?0:18)&&old.height===h-(landscape?0:10)?old:{width:w-(landscape?0:18),height:h-(landscape?0:10)});}}>
     <StatusBar hidden={landscape}/><View style={{flexDirection:landscape?'row':'column',gap:6,justifyContent:'space-between',height:landscape?38:undefined,paddingHorizontal:landscape?8:0,alignItems:landscape?'center':'stretch'}}><View style={[s.top,landscape&&{flex:1}]}>{landscape&&<Pressable accessibilityRole="button" accessibilityLabel="Quitter le jeu" onPress={()=>{setPaused(true);onRequestExit();}} style={s.pause}><Text style={s.white}>‹</Text></Pressable>}<Text style={{color:textColor,fontWeight:'800',flex:1,fontSize:landscape?12:14}} numberOfLines={1}>{stage+1}/2 · {level.zones[zone]} · {progress}%</Text><Pressable accessibilityRole="button" onPress={()=>{controls.current=blank();pulses.current=blank();setPaused(p=>!p);}} style={s.pause}><Text style={s.white}>{paused?'▶':'Ⅱ'}</Text></Pressable></View>
-    <View style={s.top}><Text style={{color:landscape?'#263b2b':textColor,fontSize:17,backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>{'❤️'.repeat(Math.max(0,state.hearts))}{'♡'.repeat(3-Math.max(0,state.hearts))}</Text><Text style={{color:landscape?'#263b2b':textColor,fontWeight:'700',backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>⭐ {state.stars.length}/{level.stars.length}    🐑 {state.sheep.length}/{level.sheep.length}</Text>{landscape&&<PlayerStats compact/>}</View></View>
+    <View style={s.top}><Pressable accessibilityRole="button" accessibilityLabel="Carte du parcours" onPress={()=>{controls.current=blank();pulses.current=blank();setMapOpen(true);}} style={s.pause}><Text style={{color:'#fff',fontSize:12,fontWeight:'800'}}>🗺</Text></Pressable><Text style={{color:landscape?'#263b2b':textColor,fontSize:17,backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>{'❤️'.repeat(Math.max(0,state.hearts))}{'♡'.repeat(3-Math.max(0,state.hearts))}</Text><Text style={{color:landscape?'#263b2b':textColor,fontWeight:'700',backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>🏆 {adventurePoints(state)}   🐑 {state.sheep.length}/{level.sheep.length}  💪 {Math.min(8,state.sheep.length)}/8</Text>{landscape&&<PlayerStats compact/>}</View></View>
     <View style={{width:viewport*scale,height:HEIGHT*scale,alignSelf:'center',overflow:'hidden',borderRadius:landscape?0:18,backgroundColor:'#83cef0'}}>
       <View pointerEvents="none" style={{width:viewport,height:HEIGHT,position:'absolute',left:(viewport*scale-viewport)/2,top:(HEIGHT*scale-HEIGHT)/2,transform:[{scale}]}}>
         <Scene camera={camera} viewport={viewport} stage={stage} zone={zone}/>
@@ -111,22 +115,28 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
           <Image source={refugeArt[stage][index]} contentFit="contain" style={{width:144,height:105,position:'absolute',bottom:0}}/>
           <Text style={{position:'absolute',top:-20,color:'#fff',fontSize:10,fontWeight:'800',backgroundColor:'#243823',padding:4,borderRadius:6}}>{state.milestone>=x?'✓ ':''}{level.refuges[index].name}</Text>
         </View>)}
+        {level.elevated.filter(x=>visible(x,86)).map(x=><View key={'ledge'+x} style={{position:'absolute',left:x-camera-43,top:GROUND-48,width:86,height:18,borderTopWidth:5,borderTopColor:'#8db747',backgroundColor:'#ae8050',borderRadius:5,borderBottomWidth:4,borderBottomColor:'#875d35'}}/>)}
         {level.stars.filter(x=>!state.stars.includes(x)&&visible(x)).map(x=><Text key={x} style={{position:'absolute',left:x-camera-11,top:starY(x,stage)-13,fontSize:23}}>⭐</Text>)}
         {level.sheep.filter(x=>!state.sheep.includes(x)&&visible(x)).map(x=>{
           const sheep=sheepPosition(x,state.elapsed);
-          return <Animal key={x} kind="sheep" x={sheep.x-camera} direction={sheep.direction} elapsed={state.elapsed+x*.012} />;
+          return <Animal key={x} kind="sheep" x={sheep.x-camera} direction={sheep.direction} elapsed={state.elapsed+x*.012} ground={sheepGround(x,stage)} />;
         })}
         {state.enemyHP>0&&visible(state.enemyX)&&<><Animal kind={level.animal} x={state.enemyX-camera} direction={state.enemyDir} elapsed={state.elapsed}/><View style={{position:'absolute',left:state.enemyX-camera-26,top:GROUND-79,width:52,height:6,borderRadius:4,backgroundColor:'#654432'}}><View style={{height:6,width:52*state.enemyHP/(stage===0?2:3),backgroundColor:'#e35f45',borderRadius:4}}/></View>{Math.abs(state.x-state.enemyX)<155&&<View style={{position:'absolute',left:state.enemyX-camera-10,top:GROUND-103,width:20,height:20,borderRadius:10,backgroundColor:'#b9342b',borderWidth:1,borderColor:'#ffe4a3',alignItems:'center',justifyContent:'center'}}><Text style={{color:'#fff',fontSize:14,fontWeight:'900'}}>!</Text></View>}</>}
 
         {level.refuges.flatMap((refuge,index)=>state.milestone>=level.checkpoints[index]?refuge.supplies.filter(x=>!state.supplies.includes(x)&&visible(x)).map(x=><View key={x} style={{position:'absolute',left:x-camera-13,top:GROUND-32,width:26,height:28,borderRadius:9,backgroundColor:'#fff1abdc',alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#b18a33'}}><Text style={{fontSize:19}}>{refuge.item}</Text></View>):[])}
+        {!state.blessed&&visible(level.gate)&&<View style={{position:'absolute',left:level.gate-camera-4,top:GROUND-80,width:8,height:80,backgroundColor:'#d8ad4c',borderRadius:4}}><Text style={{position:'absolute',left:-32,top:-22,width:80,fontSize:10,color:'#fff',fontWeight:'800',backgroundColor:'#243823',textAlign:'center'}}>PASSAGE</Text></View>}
+        {state.blessed&&state.shield>0&&<View style={{position:'absolute',left:state.x-camera-31,top:state.y-65,width:62,height:65,borderWidth:3,borderColor:'#ffe28b',borderRadius:31,backgroundColor:'#ffe28b30'}}/>}
         {visible(WORLD-65)&&<Text style={{position:'absolute',left:WORLD-65-camera,top:GROUND-59,fontSize:36}}>🏁</Text>}
         {state.shots.map((p,i)=><View key={i} style={{position:'absolute',left:p.x-camera-(p.vx>0?20:4),top:p.y-4,width:25,height:8,flexDirection:p.vx>0?'row':'row-reverse',alignItems:'center'}}><View style={{width:16,height:3,borderRadius:2,backgroundColor:'#ffedb9',opacity:.8}}/><View style={{width:8,height:8,borderRadius:4,backgroundColor:'#715540',borderWidth:1,borderColor:'#efcf9b'}}/></View>)}
         <View style={{position:'absolute',left:state.x-camera-24,top:state.y-58+(state.grounded&&moving?Math.sin(state.elapsed*20)*1.5:0),width:48,height:58,opacity:state.shield>0&&Math.floor(state.elapsed*10)%2===0?.45:1,transform:[{scaleX:state.direction}]}}>
           {davidFrames.map((frame,i)=><Image key={i} source={frame} contentFit="contain" style={{position:'absolute',width:throwFrames.includes(frame)?96:48,height:throwFrames.includes(frame)?72:58,left:throwFrames.includes(frame)?-24:0,top:throwFrames.includes(frame)?-14:0,opacity:frame===davidFrame?1:0}}/>)}
         </View>
       </View>
-      {activeMission&&refugeDialog===null&&!paused&&state.status==='playing'&&<View pointerEvents="none" style={{position:'absolute',top:7,alignSelf:'center',backgroundColor:'#243823e8',paddingHorizontal:10,paddingVertical:5,borderRadius:12}}><Text style={{color:'#fff5cc',fontSize:12,fontWeight:'800'}}>{activeMission.item} {activeMission.goal} · {activeMission.supplies.filter(x=>state.supplies.includes(x)).length}/3 · +1 ❤️</Text></View>}
-      {dialog&&refugeDialog!==null&&<View style={[s.overlay,{flexDirection:landscape?'row':'column',padding:landscape?12:8}]}>
+      {state.x>=level.gate-2&&!state.blessed&&!faithScene&&!mapOpen&&<View pointerEvents="none" style={{position:'absolute',top:34,alignSelf:'center',backgroundColor:'#4b3024ee',padding:8,borderRadius:8}}><Text style={{color:'#fff',fontSize:12,fontWeight:'800'}}>Retrouve les 8 brebis avant d’affronter le danger. Consulte la carte.</Text></View>}
+      {mapOpen&&<AdventureMap stage={stage} state={state} onClose={()=>{setMapOpen(false);setPaused(false);}}/>}
+      {faithScene&&!mapOpen&&<CourageScene animal={level.animal} onContinue={()=>{const fresh=receiveCourage(current.current,stage);current.current=fresh;setState(fresh);setFaithScene(false);controls.current=blank();pulses.current=blank();tap('success');}}/>}
+      {activeMission&&!mapOpen&&!faithScene&&refugeDialog===null&&!paused&&state.status==='playing'&&<View pointerEvents="none" style={{position:'absolute',top:7,alignSelf:'center',backgroundColor:'#243823e8',paddingHorizontal:10,paddingVertical:5,borderRadius:12}}><Text style={{color:'#fff5cc',fontSize:12,fontWeight:'800'}}>{activeMission.item} {activeMission.goal} · {activeMission.supplies.filter(x=>state.supplies.includes(x)).length}/3 · +1 ❤️</Text></View>}
+      {!mapOpen&&!faithScene&&dialog&&refugeDialog!==null&&<View style={[s.overlay,{flexDirection:landscape?'row':'column',padding:landscape?12:8}]}>
         <Image source={refugeArt[stage][refugeDialog]} contentFit="contain" style={{width:landscape?'28%':'42%',height:landscape?'80%':65}}/>
         <View style={{flex:landscape?1:undefined,alignItems:'center',gap:7,paddingHorizontal:6}}>
           <Text style={{color:'#d6f4a8',fontSize:11,fontWeight:'800',letterSpacing:1}}>REFUGE {refugeDialog+1} · POINT DE REPRISE</Text>
@@ -136,13 +146,50 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
           <Pressable accessibilityRole="button" onPress={leaveRefuge} style={s.action}><Text style={s.actionText}>Se reposer et partir →</Text></Pressable>
         </View>
       </View>}
-      {refugeDialog===null&&(paused||state.status!=='playing')&&<View style={s.overlay}><Text style={s.result}>{paused?'Pause':state.status==='lost'?'Réessaie, David !':stage===0?'Le lion est repoussé !':'Bravo, courageux berger !'}</Text><Text style={{color:'#f9e9c2',textAlign:'center'}}>{paused?'Prêt à reprendre ?':state.status==='won'?'Toutes les brebis sont en sécurité.':state.milestone>55?'Reprends depuis le dernier refuge, sans perdre tes brebis ni tes étoiles.':'Tu peux recommencer le chapitre.'}</Text><Pressable style={s.action} onPress={()=>paused?setPaused(false):state.status==='lost'?retry():reset(stage===0?1:stage)}><Text style={s.actionText}>{paused?'Reprendre':state.status==='won'&&stage===0?'Chapitre 2 →':state.status==='lost'&&state.milestone>55?'Reprendre au refuge':'Rejouer'}</Text></Pressable>{state.status==='won'&&stage===1&&<Pressable onPress={onExit}><Text style={s.white}>Retour aux jeux</Text></Pressable>}</View>}
+      {!mapOpen&&!faithScene&&refugeDialog===null&&(paused||state.status!=='playing')&&<View style={s.overlay}><Text style={s.result}>{paused?'Pause':state.status==='lost'?'Réessaie, David !':stage===0?'Le lion est repoussé !':'Bravo, courageux berger !'}</Text><Text style={{color:'#f9e9c2',textAlign:'center'}}>{paused?'Prêt à reprendre ?':state.status==='won'?'Toutes les brebis sont en sécurité.':state.milestone>55?'Reprends depuis le dernier refuge, sans perdre tes brebis ni tes étoiles.':'Tu peux recommencer le chapitre.'}</Text>{state.status==='won'&&!paused&&lessonAnswer===null&&<View style={{gap:5,alignItems:'center'}}><Text style={{color:'#fff5cc',fontSize:12,fontWeight:'800'}}>Que nous apprend David ?</Text>{['Aider les autres et faire confiance à Dieu','Être le plus fort pour impressionner les autres'].map((answer,i)=><Pressable key={answer} style={[s.action,{paddingVertical:5}]} onPress={()=>setLessonAnswer(i)}><Text style={s.actionText}>{answer}</Text></Pressable>)}</View>}
+      {state.status==='won'&&!paused&&lessonAnswer!==null&&<Text style={{color:'#d6f4a8',textAlign:'center',fontSize:12}}>{lessonAnswer===0?'Bravo ! ':'Souviens-toi : '}David a protégé les brebis et reconnu l’aide de Dieu. Nous aussi, nous pouvons être courageux et prendre soin des autres. (1 Samuel 17:34–37)</Text>}
+      {(state.status!=='won'||paused||lessonAnswer!==null)&&<Pressable style={s.action} onPress={()=>paused?setPaused(false):state.status==='lost'?retry():reset(stage===0?1:stage)}><Text style={s.actionText}>{paused?'Reprendre':state.status==='won'&&stage===0?'Chapitre 2 →':state.status==='lost'&&state.milestone>55?'Reprendre au refuge':'Rejouer'}</Text></Pressable>}{state.status==='won'&&stage===1&&<Pressable onPress={onExit}><Text style={s.white}>Retour aux jeux</Text></Pressable>}</View>}
     </View>
     {!landscape&&<Text style={{color:colors.muted,textAlign:'center',fontSize:12}}>{state.enemyHP>0?'Sauve les brebis et repousse '+(stage===0?'le lion':'l’ours')+'.':state.sheep.length<level.sheep.length?'Retrouve les brebis restantes.':'Rejoins le drapeau !'}</Text>}
-    <View style={[s.controls,landscape&&{position:'absolute',left:18,right:18,bottom:13},(paused||refugeDialog!==null||state.status!=='playing')&&{opacity:.35}]} key={`${stage}-${paused}-${refugeDialog}-${focused}-${foreground}-${state.status}`} pointerEvents={paused||refugeDialog!==null||state.status!=='playing'?'none':'box-none'}>
+    <View style={[s.controls,landscape&&{position:'absolute',left:18,right:18,bottom:13},(paused||mapOpen||faithScene||refugeDialog!==null||state.status!=='playing')&&{opacity:.35}]} key={`${stage}-${paused}-${mapOpen}-${faithScene}-${refugeDialog}-${focused}-${foreground}-${state.status}`} pointerEvents={paused||mapOpen||faithScene||refugeDialog!==null||state.status!=='playing'?'none':'box-none'}>
       <View style={s.controlGroup} pointerEvents="box-none"><Control label="←" name="Gauche" field="left" input={controls} pulses={pulses}/><Control label="→" name="Droite" field="right" input={controls} pulses={pulses}/></View>
       <View style={s.controlGroup} pointerEvents="box-none"><Control label="◎" name="Fronde" field="fire" input={controls} pulses={pulses}/><Control label="↑" name="Saut" field="jump" input={controls} pulses={pulses}/></View>
     </View>
+  </View>;
+}
+function AdventureMap({stage,state,onClose}:{stage:Stage;state:ReturnType<typeof initial>;onClose:()=>void}){
+  const level=STAGES[stage];
+  const pct=(x:number)=>`${Math.max(3,Math.min(97,x/WORLD*100))}%` as `${number}%`;
+  return <View style={[s.overlay,{backgroundColor:'#172a20f5',gap:6}]}>
+    <Text style={{color:'#d6f4a8',fontSize:12,fontWeight:'800',letterSpacing:1}}>MISSION · CHAPITRE {stage+1}</Text>
+    <Text style={s.result}>{level.title}</Text>
+    <Text style={{color:'#fff5cc',fontSize:12,textAlign:'center'}}>Retrouve les 8 brebis du chemin, puis délivre la dernière auprès de l’animal.</Text>
+    <View style={{width:'95%',height:83,backgroundColor:'#e9d8a4',borderRadius:15,borderWidth:2,borderColor:'#c69b57',overflow:'hidden'}}>
+      <View style={{position:'absolute',top:39,left:'3%',right:'3%',height:5,backgroundColor:'#846949',borderRadius:4}}/>
+      {level.platforms.map(([x,w])=><View key={x} style={{position:'absolute',top:38,left:pct(x),width:`${w/WORLD*94}%`,height:7,backgroundColor:'#76984e',borderRadius:4}}/>)}
+      {level.sheep.map((x,i)=><View key={x} style={{position:'absolute',left:pct(x),top:i%2?7:23,transform:[{translateX:-9}],alignItems:'center'}}><Text style={{fontSize:15,opacity:state.sheep.includes(x)?.45:1}}>{state.sheep.includes(x)?'✓':'🐑'}</Text><Text style={{fontSize:8,color:'#47392a',fontWeight:'800'}}>{i+1}</Text></View>)}
+      {level.checkpoints.map((x,i)=><Text key={x} style={{position:'absolute',left:pct(x),top:51,fontSize:16,transform:[{translateX:-8}]}}>⛺{i+1}</Text>)}
+      <Text style={{position:'absolute',left:pct(level.enemy),top:49,fontSize:17}}>{stage===0?'🦁':'🐻'}</Text>
+      <Text style={{position:'absolute',left:pct(state.x),top:39,fontSize:15,transform:[{translateX:-8}]}}>📍</Text>
+    </View>
+    <Text style={{color:'#fff5cc',fontSize:11}}>🐑 Brebis · ⛺ Refuge · 📍 David · 🏆 {adventurePoints(state)} points · 💪 Courage {Math.min(8,state.sheep.length)}/8</Text>
+    <Pressable style={s.action} onPress={onClose}><Text style={s.actionText}>{state.x<60?'Partir à la recherche →':'Reprendre l’aventure →'}</Text></Pressable>
+  </View>;
+}
+function CourageScene({animal,onContinue}:{animal:'lion'|'bear';onContinue:()=>void}){
+  const light=useRef(new Animated.Value(0)).current;
+  const [ready,setReady]=useState(false);
+  useEffect(()=>{
+    const animation=Animated.timing(light,{toValue:1,duration:1100,useNativeDriver:true});
+    animation.start(({finished})=>{if(finished)setReady(true);});
+    return()=>animation.stop();
+  },[light]);
+  return <View style={[s.overlay,{backgroundColor:'#172824eb',overflow:'hidden'}]}>
+    <Animated.View pointerEvents="none" style={{position:'absolute',top:0,width:115,height:'100%',backgroundColor:'#fff1ad55',borderRadius:60,opacity:light,transform:[{translateY:light.interpolate({inputRange:[0,1],outputRange:[-220,0]})}]}}/>
+    <Animated.View style={{width:80,height:80,borderRadius:40,backgroundColor:'#f6ce6866',borderWidth:2,borderColor:'#ffe8a0',alignItems:'center',justifyContent:'center',opacity:light,transform:[{scale:light.interpolate({inputRange:[0,1],outputRange:[.3,1]})}]}}><Image source={sprites.david} contentFit="contain" style={{width:62,height:72}}/></Animated.View>
+    <Text style={s.result}>Courage et confiance</Text>
+    <Text style={{color:'#fff5cc',textAlign:'center',fontSize:12,maxWidth:420}}>David se souvient que Dieu l’aide et il prend courage pour protéger la dernière brebis. (Inspiré de 1 Samuel 17:37)</Text>
+    <Pressable disabled={!ready} style={[s.action,!ready&&{opacity:.5}]} onPress={onContinue}><Text style={s.actionText}>{ready?'Faire face '+(animal==='lion'?'au lion':'à l’ours')+' →':'David prend courage…'}</Text></Pressable>
   </View>;
 }
 // Keep each finger independent. Pressable's single responder can cancel a
@@ -171,13 +218,13 @@ function Control({label,name,field,input,pulses}:{label:string;name:string;field
     <View pointerEvents="none" style={{alignItems:'center'}}><Text style={s.controlGlyph}>{label}</Text><Text style={s.controlLabel}>{name}</Text></View>
   </View>;
 }
-function Animal({kind,x,direction,elapsed}:{kind:keyof typeof animalFrames;x:number;direction:number;elapsed:number}){
+function Animal({kind,x,direction,elapsed,ground=GROUND}:{kind:keyof typeof animalFrames;x:number;direction:number;elapsed:number;ground?:number}){
   const small=kind==='sheep', width=small?50:90, height=small?42:67;
   const frames=animalFrames[kind];
   const cycle=[0,1,2,1];
   const selected=cycle[Math.floor(elapsed*(kind==='bear'?5:kind==='lion'?8:6))%cycle.length];
   const facing=small?direction:-direction;
-  return <View style={{position:'absolute',left:x-width/2,top:GROUND-height,width,height,transform:[{scaleX:facing}]}}>
+  return <View style={{position:'absolute',left:x-width/2,top:ground-height,width,height,transform:[{scaleX:facing}]}}>
     {frames.map((source,i)=><Image key={i} source={source} contentFit="contain" style={{position:'absolute',width,height,opacity:i===selected?1:0}}/>)}
   </View>;
 }
