@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { Image } from 'expo-image';
+import { StatusBar } from 'expo-status-bar';
 import { useFocusEffect } from 'expo-router';
 import { useTheme } from '../../contexts/ThemeContext';
 import { Button } from '../../components/ui';
@@ -25,9 +26,13 @@ export function DavidAdventure({onExit}:{onExit:()=>void}) {
   const pulses=useRef(blank());
   const current=useRef(state);
   const {width,height}=useWindowDimensions();
-  const [available,setAvailable]=useState(0);
-  const scale=Math.min((available||Math.min(width,760))/WIDTH, Math.max(.45,(height-290)/HEIGHT), 1.65);
-  const camera=Math.max(0,Math.min(WORLD-WIDTH,state.x-WIDTH*.36));
+  const [available,setAvailable]=useState({width:0,height:0});
+  const landscape=width>height;
+  const areaWidth=available.width||Math.min(width,760);
+  const areaHeight=available.height||height-100;
+  const scale=landscape?Math.max(.35,Math.min(areaWidth/WIDTH,(areaHeight-42)/HEIGHT)):Math.min(areaWidth/WIDTH,Math.max(.45,(areaHeight-150)/HEIGHT),1.65);
+  const viewport=landscape?Math.max(WIDTH,Math.min(WORLD,areaWidth/scale)):WIDTH;
+  const camera=Math.max(0,Math.min(WORLD-viewport,state.x-viewport*.36));
   const level=STAGES[stage];
   function reset(next:Stage){controls.current=blank();pulses.current=blank();const fresh=initial(next);current.current=fresh;setState(fresh);setStage(next);setPaused(false);setStarted(true);}
   useEffect(()=>{const sub=AppState.addEventListener('change',v=>{controls.current=blank();pulses.current=blank();setForeground(v==='active');});return()=>sub.remove();},[]);
@@ -53,19 +58,20 @@ export function DavidAdventure({onExit}:{onExit:()=>void}) {
   const textColor=colors.ink;
   const moving=controls.current.left!==controls.current.right;
   const davidFrame=!state.grounded?jumpFrame:moving?runFrames[Math.floor(state.elapsed*10)%runFrames.length]:sprites.david;
-  if(!started)return <View style={{flex:1,padding:16,gap:12,justifyContent:'center'}}>
-    <Image source={cover} style={{width:'100%',aspectRatio:16/9,borderRadius:18}} contentFit="cover"/>
-    <Text style={{color:'#85b84b',fontSize:12,fontWeight:'800',letterSpacing:2}}>AVENTURE BIBLIQUE · BÊTA</Text>
-    <Text style={{color:textColor,fontSize:27,fontWeight:'800'}}>David — L’aventure du berger</Text>
-    <Text style={{color:colors.muted,fontSize:15,lineHeight:22}}>Protège trois brebis, franchis les ravins et repousse le lion puis l’ours avec ta fronde. Inspiré de 1 Samuel 17:34–37.</Text>
+  if(!started)return <View style={{flex:1,padding:16,gap:12,justifyContent:'center',flexDirection:landscape?'row':'column',alignItems:landscape?'center':'stretch'}}>
+    <StatusBar hidden={landscape}/><Image source={cover} style={{width:landscape?'48%':'100%',aspectRatio:16/9,borderRadius:18}} contentFit="cover"/>
+    <View style={{flex:landscape?1:undefined,gap:landscape?5:12}}><Text style={{color:'#85b84b',fontSize:12,fontWeight:'800',letterSpacing:2}}>AVENTURE BIBLIQUE · BÊTA</Text>
+    <Text style={{color:textColor,fontSize:landscape?20:27,fontWeight:'800'}}>David — L’aventure du berger</Text>
+    <Text style={{color:colors.muted,fontSize:landscape?12:15,lineHeight:landscape?17:22}}>Protège trois brebis, franchis les ravins et repousse le lion puis l’ours avec ta fronde. Inspiré de 1 Samuel 17:34–37.</Text>
     <Button title="Commencer l’aventure" onPress={()=>reset(0)}/>
     <Button title="Retour aux jeux" variant="ghost" onPress={onExit}/>
+    </View>
   </View>;
-  return <View style={{flex:1,paddingHorizontal:9,paddingBottom:10,gap:8,justifyContent:'center'}} onLayout={e=>setAvailable(e.nativeEvent.layout.width-18)}>
-    <View style={s.top}><Text style={{color:textColor,fontWeight:'800',flex:1}}>CHAPITRE {stage+1}/2 · {level.title}</Text><Pressable accessibilityRole="button" onPress={()=>{controls.current=blank();pulses.current=blank();setPaused(p=>!p);}} style={s.pause}><Text style={s.white}>{paused?'▶':'Ⅱ'}</Text></Pressable></View>
-    <View style={s.top}><Text style={{color:textColor,fontSize:17}}>{'❤️'.repeat(Math.max(0,state.hearts))}{'♡'.repeat(3-Math.max(0,state.hearts))}</Text><Text style={{color:textColor,fontWeight:'700'}}>⭐ {state.stars.length}/8    🐑 {state.sheep.length}/3</Text></View>
-    <View style={{width:WIDTH*scale,height:HEIGHT*scale,alignSelf:'center',overflow:'hidden',borderRadius:18,backgroundColor:'#83cef0'}}>
-      <View pointerEvents="none" style={{width:WIDTH,height:HEIGHT,position:'absolute',left:(WIDTH*scale-WIDTH)/2,top:(HEIGHT*scale-HEIGHT)/2,transform:[{scale}]}}>
+  return <View style={{flex:1,paddingHorizontal:9,paddingBottom:10,gap:landscape?4:8,justifyContent:'center'}} onLayout={e=>{const {width:w,height:h}=e.nativeEvent.layout;setAvailable(old=>old.width===w-18&&old.height===h-10?old:{width:w-18,height:h-10});}}>
+    <StatusBar hidden={landscape}/><View style={{flexDirection:landscape?'row':'column',gap:6,justifyContent:'space-between'}}><View style={[s.top,landscape&&{flex:1}]}><Text style={{color:textColor,fontWeight:'800',flex:1}}>CHAPITRE {stage+1}/2 · {level.title}</Text><Pressable accessibilityRole="button" onPress={()=>{controls.current=blank();pulses.current=blank();setPaused(p=>!p);}} style={s.pause}><Text style={s.white}>{paused?'▶':'Ⅱ'}</Text></Pressable></View>
+    <View style={s.top}><Text style={{color:landscape?'#263b2b':textColor,fontSize:17,backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>{'❤️'.repeat(Math.max(0,state.hearts))}{'♡'.repeat(3-Math.max(0,state.hearts))}</Text><Text style={{color:landscape?'#263b2b':textColor,fontWeight:'700',backgroundColor:landscape?'#ffffffc9':'transparent',borderRadius:8}}>⭐ {state.stars.length}/8    🐑 {state.sheep.length}/3</Text></View></View>
+    <View style={{width:viewport*scale,height:HEIGHT*scale,alignSelf:'center',overflow:'hidden',borderRadius:18,backgroundColor:'#83cef0'}}>
+      <View pointerEvents="none" style={{width:viewport,height:HEIGHT,position:'absolute',left:(viewport*scale-viewport)/2,top:(HEIGHT*scale-HEIGHT)/2,transform:[{scale}]}}>
         <Scene camera={camera}/>
         {level.platforms.map(([x,w])=><View key={x} style={{position:'absolute',left:x-camera,top:GROUND,width:w,height:HEIGHT-GROUND+12,backgroundColor:'#b77e45',borderTopWidth:9,borderTopColor:'#7cb345',borderBottomColor:'#855b39',borderBottomWidth:10,borderRadius:5}}/>)}
         {level.stars.filter(x=>!state.stars.includes(x)).map(x=><Text key={x} style={{position:'absolute',left:x-camera-11,top:starY(x,stage)-13,fontSize:23}}>⭐</Text>)}
@@ -79,10 +85,10 @@ export function DavidAdventure({onExit}:{onExit:()=>void}) {
       </View>
       {(paused||state.status!=='playing')&&<View style={s.overlay}><Text style={s.result}>{paused?'Pause':state.status==='lost'?'Réessaie, David !':stage===0?'Le lion est repoussé !':'Bravo, courageux berger !'}</Text><Text style={{color:'#f9e9c2',textAlign:'center'}}>{paused?'Prêt à reprendre ?':state.status==='won'?'Les trois brebis sont en sécurité.':'Tu peux recommencer le chapitre.'}</Text><Pressable style={s.action} onPress={()=>paused?setPaused(false):reset(state.status==='won'&&stage===0?1:stage)}><Text style={s.actionText}>{paused?'Reprendre':state.status==='won'&&stage===0?'Chapitre 2 →':'Rejouer'}</Text></Pressable>{state.status==='won'&&stage===1&&<Pressable onPress={onExit}><Text style={s.white}>Retour aux jeux</Text></Pressable>}</View>}
     </View>
-    <Text style={{color:colors.muted,textAlign:'center',fontSize:12}}>{state.enemyHP>0?'Sauve les brebis et repousse '+(stage===0?'le lion':'l’ours')+'.':state.sheep.length<3?'Retrouve les brebis restantes.':'Rejoins le drapeau !'}</Text>
-    <View style={s.controls} key={`${stage}-${paused}-${focused}-${foreground}-${state.status}`} pointerEvents={paused||state.status!=='playing'?'none':'auto'}>
-      <View style={s.controlGroup}><Control label="←" name="Gauche" field="left" input={controls} pulses={pulses}/><Control label="→" name="Droite" field="right" input={controls} pulses={pulses}/></View>
-      <View style={s.controlGroup}><Control label="◎" name="Fronde" field="fire" input={controls} pulses={pulses}/><Control label="↑" name="Saut" field="jump" input={controls} pulses={pulses}/></View>
+    {!landscape&&<Text style={{color:colors.muted,textAlign:'center',fontSize:12}}>{state.enemyHP>0?'Sauve les brebis et repousse '+(stage===0?'le lion':'l’ours')+'.':state.sheep.length<3?'Retrouve les brebis restantes.':'Rejoins le drapeau !'}</Text>}
+    <View style={[s.controls,landscape&&{position:'absolute',left:18,right:18,bottom:13},(paused||state.status!=='playing')&&{opacity:.35}]} key={`${stage}-${paused}-${focused}-${foreground}-${state.status}`} pointerEvents={paused||state.status!=='playing'?'none':'box-none'}>
+      <View style={s.controlGroup} pointerEvents="box-none"><Control label="←" name="Gauche" field="left" input={controls} pulses={pulses}/><Control label="→" name="Droite" field="right" input={controls} pulses={pulses}/></View>
+      <View style={s.controlGroup} pointerEvents="box-none"><Control label="◎" name="Fronde" field="fire" input={controls} pulses={pulses}/><Control label="↑" name="Saut" field="jump" input={controls} pulses={pulses}/></View>
     </View>
   </View>;
 }
@@ -114,10 +120,10 @@ function Control({label,name,field,input,pulses}:{label:string;name:string;field
 }
 function Scene({camera}:{camera:number}){
  return <><View style={{position:'absolute',left:285,top:17,width:53,height:53,borderRadius:30,backgroundColor:'#ffe8a0'}}/>
- {[0,1,2,3,4,5].map(i=><View key={'cloud'+i} style={{position:'absolute',left:i*145-camera*.12,top:23+(i%3)*15,width:78,height:22,borderRadius:22,backgroundColor:'#eaf8ff',opacity:.8}}/>)}
- {[0,1,2,3,4,5,6].map(i=><View key={'hill'+i} style={{position:'absolute',left:i*155-camera*.25-60,top:100-(i%3)*18,width:230,height:190,borderTopLeftRadius:150,borderTopRightRadius:150,backgroundColor:i%2?'#91b9b1':'#a7c7bd'}}/>)}
- {[0,1,2,3,4,5,6,7].map(i=><View key={'near'+i} style={{position:'absolute',left:i*130-camera*.45-50,top:166-(i%3)*9,width:190,height:120,borderTopLeftRadius:100,borderTopRightRadius:100,backgroundColor:i%2?'#83ae68':'#a6bd6d'}}/>)}
+ {Array.from({length:10},(_,i)=>i).map(i=><View key={'cloud'+i} style={{position:'absolute',left:i*145-camera*.12,top:23+(i%3)*15,width:78,height:22,borderRadius:22,backgroundColor:'#eaf8ff',opacity:.8}}/>)}
+ {Array.from({length:12},(_,i)=>i).map(i=><View key={'hill'+i} style={{position:'absolute',left:i*155-camera*.25-60,top:100-(i%3)*18,width:230,height:190,borderTopLeftRadius:150,borderTopRightRadius:150,backgroundColor:i%2?'#91b9b1':'#a7c7bd'}}/>)}
+ {Array.from({length:14},(_,i)=>i).map(i=><View key={'near'+i} style={{position:'absolute',left:i*130-camera*.45-50,top:166-(i%3)*9,width:190,height:120,borderTopLeftRadius:100,borderTopRightRadius:100,backgroundColor:i%2?'#83ae68':'#a6bd6d'}}/>)}
  {[110,330,610,920,1120,1590,1760].map((x,i)=><View key={x} style={{position:'absolute',left:x-camera,top:GROUND-83,width:50,height:83}}><View style={{position:'absolute',left:22,top:30,width:8,height:53,backgroundColor:'#8b6038',borderRadius:4}}/><View style={{position:'absolute',left:0,top:0,width:50,height:43,borderRadius:22,backgroundColor:i%2?'#638c43':'#527c43'}}/><View style={{position:'absolute',left:9,top:5,width:30,height:27,borderRadius:15,backgroundColor:'#7aa64b'}}/></View>)}
  </>;
 }
-const s=StyleSheet.create({top:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:6},pause:{backgroundColor:'#263b2b',borderRadius:12,paddingHorizontal:15,paddingVertical:7},white:{color:'#fff',fontWeight:'800',fontSize:17},controls:{flexDirection:'row',justifyContent:'space-between',gap:8},controlGroup:{flexDirection:'row',gap:8},control:{width:64,height:66,borderRadius:20,backgroundColor:'#d8ebba',alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'#78934d'},controlGlyph:{fontSize:28,fontWeight:'900',color:'#263b2b'},controlLabel:{fontSize:10,fontWeight:'700',color:'#263b2b'},overlay:{position:"absolute",top:0,bottom:0,left:0,right:0,backgroundColor:'#182920e8',alignItems:'center',justifyContent:'center',padding:12,gap:8},result:{color:'#fff',fontSize:19,fontWeight:'800',textAlign:'center'},action:{backgroundColor:'#d6f4a8',borderRadius:20,paddingHorizontal:18,paddingVertical:8},actionText:{color:'#263b2b',fontWeight:'800'}});
+const s=StyleSheet.create({top:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:6},pause:{backgroundColor:'#263b2b',borderRadius:12,paddingHorizontal:15,paddingVertical:7},white:{color:'#fff',fontWeight:'800',fontSize:17},controls:{flexDirection:'row',justifyContent:'space-between',gap:8},controlGroup:{flexDirection:'row',gap:8},control:{width:64,height:66,borderRadius:20,backgroundColor:'#d8ebbae8',alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'#78934d'},controlGlyph:{fontSize:28,fontWeight:'900',color:'#263b2b'},controlLabel:{fontSize:10,fontWeight:'700',color:'#263b2b'},overlay:{position:"absolute",top:0,bottom:0,left:0,right:0,backgroundColor:'#182920e8',alignItems:'center',justifyContent:'center',padding:12,gap:8},result:{color:'#fff',fontSize:19,fontWeight:'800',textAlign:'center'},action:{backgroundColor:'#d6f4a8',borderRadius:20,paddingHorizontal:18,paddingVertical:8},actionText:{color:'#263b2b',fontWeight:'800'}});

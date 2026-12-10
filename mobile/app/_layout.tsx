@@ -73,17 +73,17 @@ function AppNavigator() {
         {loading ? <Loading /> : (
           <>
             <Stack
-              screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.parchment }, animation: 'slide_from_right' }}
+              screenOptions={{ headerShown: false, orientation: 'portrait_up', contentStyle: { backgroundColor: colors.parchment }, animation: 'slide_from_right' }}
               screenLayout={({ children, route }) => (
                 <View style={{ flex: 1, backgroundColor: colors.parchment, alignItems: 'center' }}>
-                  <View style={{ flex: 1, width: '100%', maxWidth: route.name === '(tabs)' ? GRID_MAX : CONTENT_MAX }}>{children}</View>
+                  <View style={{ flex: 1, width: '100%', maxWidth: route.name === 'game/[slug]' && (route.params as { slug?: string } | undefined)?.slug === 'david' ? undefined : route.name === '(tabs)' ? GRID_MAX : CONTENT_MAX }}>{children}</View>
                 </View>
               )}
             >
               <Stack.Protected guard={!!user}>
                 <Stack.Screen name="(tabs)" />
                 {/* Les gestes horizontaux appartiennent aux jeux, pas à la navigation. */}
-                <Stack.Screen name="game/[slug]" options={{ gestureEnabled: false, fullScreenGestureEnabled: false }} />
+                <Stack.Screen name="game/[slug]" options={({ route }) => ({ gestureEnabled: false, fullScreenGestureEnabled: false, orientation: (route.params as { slug?: string } | undefined)?.slug === 'david' ? 'landscape' : 'portrait_up' })} />
                 <Stack.Screen name="notifications" />
                 <Stack.Screen name="profile/edit" />
                 <Stack.Screen name="profile/email" />

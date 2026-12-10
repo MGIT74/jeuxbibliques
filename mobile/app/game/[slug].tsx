@@ -94,7 +94,7 @@ export default function GameScreen() {
   }
 
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
+    <View style={{ flex: 1, paddingTop: insets.top, paddingLeft: slug === 'david' ? insets.left : 0, paddingRight: slug === 'david' ? insets.right : 0, paddingBottom: slug === 'david' ? insets.bottom : 0 }}>
       <RoundScoreProvider key={slug}>
         <GameHeader title={TITLES[slug] ?? 'Jeu'} onExit={confirmExit} />
         {content()}
