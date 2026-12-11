@@ -49,8 +49,14 @@ const app = express();
 app.set('trust proxy', 1);
 
 const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || '*').split(',').map((o) => o.trim());
-app.use(cors({
-  origin: allowedOrigins.includes('*') ? true : allowedOrigins,
+// Le site vitrine peut consulter les bannières publiques et signaler un clic,
+// même si les autres routes restent soumises à la liste CORS configurée.
+const websiteOrigins = ['https://jeuxbibliques.org', 'https://www.jeuxbibliques.org'];
+app.use(cors((req, callback) => {
+  const publicBanner = (req.method === 'GET' && req.path === '/api/banners') ||
+    (req.method === 'POST' && /^\/api\/banners\/[^/]+\/click$/.test(req.path));
+  callback(null, { origin: allowedOrigins.includes('*') ? true :
+    publicBanner ? [...allowedOrigins, ...websiteOrigins] : allowedOrigins });
 }));
 
 app.use(express.json({ limit: '10mb' }));
