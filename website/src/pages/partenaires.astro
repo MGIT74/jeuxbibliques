@@ -26,6 +26,8 @@ const contact = 'mailto:support@jeuxbibliques.org?subject=Demande%20de%20partena
 .partner-track{display:grid;grid-template-columns:1fr;overflow:hidden}
 .partner-track .partner-banner{grid-area:1/1;min-width:0;width:100%;margin:0}
 .partner-track .partner-banner img{display:block}
+.partner-image-link{display:block;cursor:pointer}
+.partner-image-link:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .partner-track .partner-banner[aria-hidden="true"]{pointer-events:none}
 </style>
 <script>
@@ -44,9 +46,9 @@ function safeImage(value:string|undefined){
 }
 function makeSlide(b:Banner){
   const slide=document.createElement('div');slide.className='partner-banner';
-  const img=document.createElement('img');img.src=safeImage(b.image_url);img.alt=b.title||'Annonce partenaire';img.draggable=false;slide.append(img);
+  const img=document.createElement('img');img.src=safeImage(b.image_url);img.alt=b.title||'Annonce partenaire';img.draggable=false;
   const url=safeUrl(b.link_url);
-  if(url){const a=document.createElement('a');a.className='partner-link';a.href=url;a.textContent='Découvrir ↗';a.target='_blank';a.rel='noopener noreferrer sponsored';a.addEventListener('click',()=>void fetch(base+'/api/banners/'+encodeURIComponent(b.id)+'/click',{method:'POST',keepalive:true}).catch(()=>{}));slide.append(a)}
+  if(url){const a=document.createElement('a');a.className='partner-image-link';a.href=url;a.append(img);a.target='_blank';a.rel='noopener noreferrer sponsored';a.addEventListener('click',()=>void fetch(base+'/api/banners/'+encodeURIComponent(b.id)+'/click',{method:'POST',keepalive:true}).catch(()=>{}));slide.append(a)}else slide.append(img);
   return slide;
 }
 function schedule(){clearTimeout(timer);if(!busy&&!hover&&!reduced.matches&&banners.length>1&&!document.hidden&&!slider.contains(document.activeElement))timer=window.setTimeout(()=>show(1),Math.max(3,Math.min(30,Number(banners[index].duration_seconds)||5))*1000)}
