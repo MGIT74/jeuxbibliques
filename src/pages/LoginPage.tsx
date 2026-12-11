@@ -6,7 +6,7 @@ export function LoginPage({ initialMode, darkMode, onToggleDarkMode }: { initial
     <main className="jb-login-page">
       <div className="jb-login-shell">
         <section className="jb-login-art" aria-label="L'aventure Jeux Bibliques">
-          <div className="jb-login-brand"><img src="/logo.png" alt="" /> jeuxbibliques.</div>
+          <div className="jb-login-brand"><img src="/logo-centered.png" alt="" /> jeuxbibliques.</div>
           <div className="jb-login-art-copy">
             <span className="jb-login-kicker">L'AVENTURE COMMENCE</span>
             <h1>Joue. Découvre.<br/><span>Grandis dans la foi.</span></h1>

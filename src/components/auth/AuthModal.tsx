@@ -102,7 +102,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
         </button>}
 
         <div className="seal w-12 h-12 mx-auto mb-4">
-          {inline ? <img src="/logo.png" alt="Jeux Bibliques" /> : <User size={20} />}
+          {inline ? <img src="/logo-centered.png" alt="Jeux Bibliques" /> : <User size={20} />}
         </div>
 
         <h2 className="font-display text-2xl font-semibold text-ink mb-6 text-center">
