@@ -8,7 +8,7 @@ const links = [
 ];
 ---
 <header class="header">
-  <a class="brand" href="/" aria-label="Jeux Bibliques, accueil"><img src="/logo.png" alt="" width="42" height="42" /><span>jeux<span class="brand-sub">bibliques.</span></span></a>
+  <a class="brand" href="/" aria-label="Jeux Bibliques, accueil"><img src="/logo-centered.png" alt="" width="42" height="42" /><span>jeux<span class="brand-sub">bibliques.</span></span></a>
   <nav class="desktop-nav" aria-label="Navigation principale">
     {links.map(link => <a href={link.href} aria-current={partners && link.href === '/partenaires/' ? 'page' : undefined}>{link.label}</a>)}
   </nav>
