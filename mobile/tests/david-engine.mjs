@@ -119,3 +119,30 @@ for(const stage of [2,3]){
  assert.equal(s.sheep.length,STAGES[stage].sheep.length);
 }
 console.log('Provision journey and five-stone Goliath finale verified.');
+const {CHAPTERS,mountainLedges,WOLF_GUARDS,wolfPosition}=await import('../src/games/david/engine.ts');
+assert.deepEqual(CHAPTERS,[4,0,1,2,3]);
+const exploration=STAGES[4];
+assert.equal(initial(4).enemyHP,0);
+assert.equal(exploration.sheep.length,12);
+assert.equal(readyForBoss(initial(4),4),false);
+assert.equal(sheepGround(1380,4),GROUND-135);
+assert.equal(step({...initial(4),x:1380},idle,4,.025).sheep.includes(1380),false);
+for(const wolf of WOLF_GUARDS){
+ const state={...initial(4),x:wolf.anchor};
+ const locked=step(state,idle,4,.025);
+ assert.equal(locked.sheep.includes(wolf.anchor),false);
+ const pos=wolfPosition(wolf.x,.025);
+ const saved=step({...state,shots:[{x:pos.x-10.5,y:GROUND-25,vx:420}]},idle,4,.025);
+ assert.ok(saved.wolves.includes(wolf.anchor));
+}
+let climb={...initial(4),x:1210,checkpoint:1210};
+for(const [target,y] of [[1235,GROUND-45],[1305,GROUND-90],[1380,GROUND-135]]){
+ for(let i=0;i<180;i++){
+  climb=step(climb,{...idle,right:climb.x<target-3,left:climb.x>target+3,jump:climb.y>y+1},4,.025);
+  if(climb.grounded&&climb.y===y&&Math.abs(climb.x-target)<15)break;
+ }
+ assert.equal(climb.y,y,JSON.stringify({target,x:climb.x,y:climb.y}));
+}
+assert.ok(climb.sheep.includes(1380),JSON.stringify({x:climb.x,y:climb.y}));
+assert.equal(mountainLedges(4).length,20);
+console.log('Exploration, wolf rescue gates and three-tier mountain climb verified.');

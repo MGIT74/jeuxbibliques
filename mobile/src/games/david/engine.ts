@@ -1,6 +1,9 @@
 export const WIDTH = 420, HEIGHT = 270, GROUND = 220, WORLD = 6000;
 export type Controls = { left: boolean; right: boolean; jump: boolean; fire: boolean };
-export type Stage = 0 | 1 | 2 | 3;
+export type Stage = 0 | 1 | 2 | 3 | 4;
+export const CHAPTERS:readonly Stage[]=[4,0,1,2,3];
+export const chapterNumber=(stage:Stage)=>CHAPTERS.indexOf(stage)+1;
+export const nextChapter=(stage:Stage)=>CHAPTERS[chapterNumber(stage)]??CHAPTERS[0];
 type Level = {title:string; animal:"lion"|"bear"|"none"|"goliath"; platforms:readonly (readonly [number,number])[]; sheep:readonly number[]; stars:readonly number[]; enemy:number; gate:number; elevated:readonly number[]; checkpoints:readonly number[]; zones:readonly string[]; refuges:readonly {name:string;story:string;item:string;goal:string;supplies:readonly number[]}[]};
 export const STAGES: readonly Level[] = [
   {
@@ -29,12 +32,16 @@ export const STAGES: readonly Level[] = [
   },
   {title:'La route vers Éla',animal:'none',platforms:[[0,390],[470,430],[980,490],[1550,500],[2130,430],[2640,470],[3190,450],[3720,480],[4280,430],[4790,420],[5290,710]],sheep:[280,780,1300,1840,2410,3000],stars:[140,360,450,700,1100,1500,1750,2100,2350,2600,2850,3150,3500,4100,4700,5200,5600],enemy:6000,gate:5990,elevated:[280,1300,2410],checkpoints:[1800,3900],zones:['Le chemin de Jessé','Les ravins','Le camp d’Israël'],refuges:[{name:'Halte du voyageur',story:'Jessé a demandé à David de porter des provisions à ses frères.',item:'🍞',goal:'Pains',supplies:[2000,2300,2500]},{name:'Camp d’Israël',story:'David arrive au camp. Continue avec courage.',item:'🧀',goal:'Fromages',supplies:[4100,4500,4900]}]},
   {title:'David contre Goliath',animal:'goliath',platforms:[[0,420],[500,450],[1030,550],[1660,550],[2290,500],[2870,500],[3450,530],[4060,500],[4640,1360]],sheep:[320,1270,2000,3100,4380],stars:[150,410,590,990,1450,1610,1850,2250,2540,2800,3200,3400,3800,4040,4500,4800,5800],enemy:5550,gate:4780,elevated:[320,1270,3100,4380],checkpoints:[1900,4200],zones:['La vallée d’Éla','Le torrent','Face au géant'],refuges:[{name:'Le torrent',story:'David choisit cinq pierres lisses et garde sa fronde.',item:'💧',goal:'Eau',supplies:[2110,2500,2700]},{name:'Avant le combat',story:'David refuse de compter sur une armure trop lourde. Il avance avec confiance.',item:'⭐',goal:'Étoiles',supplies:[4300,4500,4700]}]},
+  {title:'À la recherche du troupeau',animal:'none',platforms:[[0,420],[490,510],[1070,640],[1780,570],[2420,530],[3020,570],[3660,670],[4400,550],[5020,980]],sheep:[280,680,1380,1860,2200,2700,3260,3520,4000,4640,5300,5700],stars:[140,390,540,900,1200,1550,2010,2300,2600,2850,3100,3450,3700,4150,4500,4900,5100,5500,5900],enemy:6000,gate:5990,elevated:[],checkpoints:[2200,4450],zones:['Les pâturages perdus','La montagne des loups','Le retour au troupeau'],refuges:[{name:'Refuge du berger',story:'Les brebis se sont dispersées. Monte sur les rochers et éloigne les loups avec ta fronde.',item:'💧',goal:'Eau',supplies:[2490,2820,3200]},{name:'La bergerie',story:'Encore quelques brebis à retrouver. Ne laisse personne derrière toi !',item:'🌾',goal:'Nourriture',supplies:[4600,5200,5500]}]},
 ];
+export const mountainLedges=(stage:Stage):{x:number;y:number;w:number}[]=>stage===4?[1380,3260,4000,4640].flatMap(x=>[{x:x-145,y:GROUND-45,w:100},{x:x-75,y:GROUND-90,w:100},{x:x,y:GROUND-135,w:100},{x:x+75,y:GROUND-90,w:100},{x:x+145,y:GROUND-45,w:100}]):[];
+export const WOLF_GUARDS=[{anchor:680,x:800},{anchor:1860,x:2020},{anchor:2700,x:2800},{anchor:3520,x:3450},{anchor:5300,x:5430},{anchor:5700,x:5800}];
+export const wolfPosition=(x:number,elapsed:number)=>({x:x+Math.sin(elapsed*1.6+x*.01)*48,direction:Math.cos(elapsed*1.6+x*.01)>=0?1:-1});
 export const THROW_WINDUP = .16, THROW_DURATION = .36;
 export type Shot = { x: number; y: number; vx: number };
-export type State = { x: number; y: number; vy: number; direction: 1|-1; grounded: boolean; hearts: number; stars: number[]; sheep: number[]; shots: Shot[]; enemyX: number; enemyHP: number; enemyDir: number; cooldown: number; throwTime: number; shield: number; elapsed: number; checkpoint: number; milestone: number; supplies: number[]; resting: number[]; blessed: boolean; status: 'playing'|'won'|'lost' };
+export type State = { x: number; y: number; vy: number; direction: 1|-1; grounded: boolean; hearts: number; stars: number[]; sheep: number[]; shots: Shot[]; enemyX: number; enemyHP: number; enemyDir: number; cooldown: number; throwTime: number; shield: number; elapsed: number; checkpoint: number; milestone: number; supplies: number[]; resting: number[]; blessed: boolean; wolves:number[]; status: 'playing'|'won'|'lost' };
 export function initial(stage: Stage): State {
-  return {x: 55, y: GROUND, vy: 0, direction: 1, grounded: true, hearts: 3, stars: [], sheep: [], shots: [], enemyX: STAGES[stage].enemy, enemyHP: stage === 0 ? 2 : stage===1?3:stage===2?0:1, enemyDir: -1, cooldown: 0, throwTime: 0, shield: 0, elapsed: 0, checkpoint: 55, milestone: 55, supplies: [], resting: [], blessed: false, status: 'playing'};
+  return {x: 55, y: GROUND, vy: 0, direction: 1, grounded: true, hearts: 3, stars: [], sheep: [], shots: [], enemyX: STAGES[stage].enemy, enemyHP: stage === 0 ? 2 : stage===1?3:stage===2||stage===4?0:1, enemyDir: -1, cooldown: 0, throwTime: 0, shield: 0, elapsed: 0, checkpoint: 55, milestone: 55, supplies: [], resting: [], blessed: false, wolves:[], status: 'playing'};
 }
 const near = (a: number,b: number,d: number) => Math.abs(a-b)<d;
 export function step(previous: State, input: Controls, stage: Stage, dt: number): State {
@@ -44,13 +51,13 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
   const s: State = {...previous, elapsed: previous.elapsed+dt, cooldown: Math.max(0,previous.cooldown-dt), throwTime: Math.max(0,previous.throwTime-dt), shield: Math.max(0,previous.shield-dt)};
   const dx = Number(input.right)-Number(input.left);
   if(dx) s.direction=dx>0?1:-1;
-  s.x=Math.max(18,Math.min(s.blessed||stage===2?WORLD-18:level.gate,s.x+dx*180*dt));
+  s.x=Math.max(18,Math.min(s.blessed||level.animal==="none"?WORLD-18:level.gate,s.x+dx*180*dt));
   if(input.jump && s.grounded){s.vy=-355; s.grounded=false;}
   s.vy+=850*dt;
   s.y+=s.vy*dt;
   const land=level.platforms.some(([x,w])=>s.x>=x+6&&s.x<=x+w-6);
   s.grounded=false;
-  const surfaces=[...level.elevated.filter(x=>Math.abs(s.x-x)<=43).map(()=>GROUND-48),...(land?[GROUND]:[])];
+  const surfaces=[...mountainLedges(stage).filter(p=>Math.abs(s.x-p.x)<=p.w/2).map(p=>p.y),...level.elevated.filter(x=>Math.abs(s.x-x)<=43).map(()=>GROUND-48),...(land?[GROUND]:[])];
   const landing=surfaces.sort((a,b)=>a-b).find(y=>previous.y<=y+1&&s.y>=y&&s.vy>=0);
   if(landing!==undefined){s.y=landing;s.vy=0;s.grounded=true;if(landing===GROUND)s.checkpoint=s.x; for(const point of level.checkpoints)if(s.x>=point)s.milestone=Math.max(s.milestone,point);}
   if(s.y>HEIGHT+50){
@@ -78,7 +85,17 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
     });
     if(s.enemyHP>0&&s.shield===0&&near(s.x,s.enemyX,stage===3&&phase==="attack"?135:39)&&near(s.y,GROUND,stage===3?28:40)){s.hearts--;s.shield=1.5;s.x=Math.max(18,s.x-45*s.direction);}
   }
-  s.sheep=level.sheep.filter(x=>previous.sheep.includes(x)||(near(s.x,stage>=2?x:sheepPosition(x,s.elapsed).x,25)&&near(s.y,sheepGround(x,stage),25)&& (x<level.enemy-100||s.enemyHP===0)));
+  if(stage===4){
+    s.wolves=[...previous.wolves];
+    for(const wolf of WOLF_GUARDS){
+      if(s.wolves.includes(wolf.anchor))continue;
+      const pos=wolfPosition(wolf.x,s.elapsed);
+      const hit=s.shots.findIndex(p=>near(p.x,pos.x,30)&&near(p.y,GROUND-25,30));
+      if(hit>=0){s.shots.splice(hit,1);s.wolves.push(wolf.anchor);continue;}
+      if(s.shield===0&&near(s.x,pos.x,31)&&near(s.y,GROUND,29)){s.hearts--;s.shield=1.5;}
+    }
+  }
+  s.sheep=level.sheep.filter(x=>previous.sheep.includes(x)||(near(s.x,stage===2||stage===3?x:sheepPosition(x,s.elapsed).x,25)&&near(s.y,sheepGround(x,stage),25)&& (x<level.enemy-100||s.enemyHP===0)&& (stage!==4||!WOLF_GUARDS.some(w=>w.anchor===x)||s.wolves.includes(x))));
   // Each refuge offers a one-time field mission and one heart on completion.
   s.supplies=level.refuges.flatMap((refuge,index)=>s.milestone>=level.checkpoints[index]
     ?refuge.supplies.filter(x=>previous.supplies.includes(x)||(near(s.x,x,22)&&near(s.y,GROUND,40))):[]);
@@ -112,15 +129,16 @@ export function restAtRefuge(state:State,stage:Stage,index:number):State {
 }
 
 export function sheepGround(anchor:number,stage:Stage):number {
+  if(stage===4&&[1380,3260,4000,4640].includes(anchor))return GROUND-135;
   return (STAGES[stage].elevated as readonly number[]).includes(anchor)?GROUND-48:GROUND;
 }
 export function readyForBoss(state:State,stage:Stage):boolean {
   const level=STAGES[stage];
-  return stage!==2&&!state.blessed&&state.status==='playing'&&state.x>=level.gate-2&&state.grounded&&level.sheep.filter(x=>x<level.enemy-100).every(x=>state.sheep.includes(x));
+  return level.animal!=="none"&&!state.blessed&&state.status==='playing'&&state.x>=level.gate-2&&state.grounded&&level.sheep.filter(x=>x<level.enemy-100).every(x=>state.sheep.includes(x));
 }
 export function receiveCourage(state:State,stage:Stage):State {
   return readyForBoss(state,stage)?{...state,blessed:true,hearts:3,shield:2,shots:[],throwTime:0,cooldown:0}:state;
 }
-export const adventurePoints=(state:State)=>state.sheep.length*100+state.stars.length*10+state.supplies.length*20;
+export const adventurePoints=(state:State)=>state.sheep.length*100+state.stars.length*10+state.supplies.length*20+state.wolves.length*25;
 
 export const goliathPhase=(state:State):"warning"|"attack"|"open"=>{const t=state.elapsed%4;return t<1.2?"warning":t<2.1?"attack":"open";};
