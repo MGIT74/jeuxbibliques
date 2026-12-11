@@ -64,7 +64,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
   function retry(){
     controls.current=blank();pulses.current=blank();
     const fresh=retryFromMilestone(current.current);
-    current.current=fresh;setState(fresh);setRefugeDialog(null);setPaused(false);
+    current.current=fresh;setState(fresh);setRefugeDialog(null);setPaused(false);setMapOpen(true);
   }
   function reset(next:Stage){controls.current=blank();pulses.current=blank();const fresh=initial(next);current.current=fresh;setState(fresh);setStage(next);setRefugeDialog(null);setPaused(false);setMapOpen(true);setFaithScene(false);setLessonAnswer(null);setStarted(true);}
   useEffect(()=>{const sub=AppState.addEventListener('change',v=>{controls.current=blank();pulses.current=blank();setForeground(v==='active');});return()=>sub.remove();},[]);
@@ -80,11 +80,11 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
         last=now;current.current=next;setState(next);
         if(next.hearts<old.hearts)tap('error');
         if(next.supplies.length>old.supplies.length||next.sheep.length>old.sheep.length||next.enemyHP<old.enemyHP||next.milestone>old.milestone||next.status==='won')tap('success');
-        if(next.status!=='playing')return;
-        if(readyForBoss(next,stage)){setFaithScene(true);return;}
+        if(next.status!=='playing'){if(next.status==='won')setMapOpen(true);return;}
+        if(readyForBoss(next,stage)){setFaithScene(true);setMapOpen(true);return;}
         if(next.milestone>old.milestone){
           const index=(STAGES[stage].checkpoints as readonly number[]).indexOf(next.milestone);
-          if(index>=0&&!next.resting.includes(index)){setRefugeDialog(index);return;}
+          if(index>=0&&!next.resting.includes(index)){setRefugeDialog(index);setMapOpen(true);return;}
         }
       }
       id=requestAnimationFrame(frame);
@@ -166,6 +166,7 @@ function AdventureMap({stage,state,onClose}:{stage:Stage;state:ReturnType<typeof
   const [mapSize,setMapSize]=useState({w:0,h:0});
   const route=Array.from({length:13},(_,i)=>({x:.04+i*.0767,y:[.70,.47,.29,.48,.72,.53,.26,.38,.72,.61,.32,.45,.69][i]}));
   const point=(x:number)=>{const t=Math.max(0,Math.min(12,x/WORLD*12)),i=Math.min(11,Math.floor(t)),f=t-i;return {x:(route[i].x+(route[i+1].x-route[i].x)*f)*mapSize.w,y:(route[i].y+(route[i+1].y-route[i].y)*f)*mapSize.h}};
+  const progress=Math.min(100,Math.round(state.x/(WORLD-80)*100));
   const marker=(x:number,offset=0)=>{const p=point(x);return {position:'absolute' as const,left:p.x-12,top:p.y-12+offset,width:24,alignItems:'center' as const}};
   return <View style={[s.overlay,{backgroundColor:'#172a20f5',gap:6}]}>
     <Text style={{color:'#d6f4a8',fontSize:12,fontWeight:'800',letterSpacing:1}}>MISSION · CHAPITRE {chapterNumber(stage)}</Text>
@@ -177,16 +178,18 @@ function AdventureMap({stage,state,onClose}:{stage:Stage;state:ReturnType<typeof
       {[.19,.51,.68,.78].map((x,i)=><View key={'mount'+i} style={{position:'absolute',left:x*mapSize.w-18,top:(i%2?.63:.04)*mapSize.h,width:47,height:33,alignItems:'center'}}><Text style={{fontSize:27}}>⛰️</Text></View>)}
       {[.09,.34,.44,.89].map((x,i)=><Text key={'forest'+i} style={{position:'absolute',left:x*mapSize.w,top:(i%2?.08:.72)*mapSize.h,fontSize:19}}>🌲🌲</Text>)}
       {route.slice(0,-1).map((a,i)=>{const b=route[i+1],dx=(b.x-a.x)*mapSize.w,dy=(b.y-a.y)*mapSize.h,w=Math.hypot(dx,dy);return <View key={i} style={{position:'absolute',left:(a.x+b.x)*mapSize.w/2-w/2,top:(a.y+b.y)*mapSize.h/2-4,width:w+2,height:8,backgroundColor:'#d8ba83',borderRadius:4,transform:[{rotate:`${Math.atan2(dy,dx)}rad`}]}}/>})}
+      {route.slice(0,-1).map((a,i)=>{const end=Math.min(state.x,(i+1)*WORLD/12);if(end<=i*WORLD/12)return null;const p=point(i*WORLD/12),q=point(end),dx=q.x-p.x,dy=q.y-p.y,w=Math.hypot(dx,dy);return <View key={'done'+i} style={{position:'absolute',left:(p.x+q.x)/2-w/2,top:(p.y+q.y)/2-3,width:w+1,height:6,backgroundColor:'#287d45',borderRadius:3,transform:[{rotate:`${Math.atan2(dy,dx)}rad`}]}}/>})}
       {level.sheep.map((x,i)=><View key={x} style={marker(x,i%2?7:-13)}><Text style={{fontSize:15,backgroundColor:'#faf2d5',borderRadius:8,opacity:state.sheep.includes(x)?.55:1}}>{state.sheep.includes(x)?'✓':stage===3?'🪨':stage===2?'🍞':'🐑'}</Text></View>)}
       {level.checkpoints.map((x,i)=><View key={x} style={marker(x,15)}><Text style={{fontSize:16}}>⛺{i+1}</Text></View>)}
       {stage===4&&WOLF_GUARDS.filter(w=>!state.wolves.includes(w.anchor)).map(w=><View key={w.anchor} style={marker(w.x,9)}><Text style={{fontSize:12}}>🐺</Text></View>)}
       <View style={marker(level.enemy,-15)}><Text style={{fontSize:17}}>{stage===0?'🦁':stage===1?'🐻':stage===3?'🛡️':'🏁'}</Text></View>
-      <View style={marker(state.x,0)}><Text style={{fontSize:16,backgroundColor:'#fff',borderRadius:12}}>📍</Text></View>
+      <View style={[marker(state.x,0),{zIndex:5}]}><View style={{width:28,height:28,borderRadius:14,backgroundColor:'#fff5cc',borderWidth:2,borderColor:'#276d3b',alignItems:'center',justifyContent:'center'}}><Image source={sprites.david} contentFit="contain" style={{width:21,height:23}}/></View></View>
       <Text style={{position:'absolute',right:5,top:3,fontSize:10,color:'#435338',fontWeight:'900'}}>↑ N</Text>
       </>}
     </View>
-    <Text style={{color:'#fff5cc',fontSize:11}}>{stage===3?"🪨 Pierres":stage===2?"🍞 Provisions":"🐑 Brebis"} · ⛺ Refuge · 📍 David · 🏆 {adventurePoints(state)} points</Text>
-    <Pressable style={s.action} onPress={onClose}><Text style={s.actionText}>{state.x<60?'Partir à la recherche →':'Reprendre l’aventure →'}</Text></Pressable>
+    <Text style={{color:'#fff5cc',fontSize:11}}>{stage===3?"🪨 Pierres":stage===2?"🍞 Provisions":"🐑 Brebis"} · ⛺ Refuge · 🏆 {adventurePoints(state)} points</Text>
+    <Text style={{color:'#d6f4a8',fontSize:12,fontWeight:'800'}}>📍 Tu es ici · {progress}% · {state.sheep.length}/{level.sheep.length} {stage===3?'pierres':stage===2?'provisions':'brebis'}</Text>
+    <Pressable style={s.action} onPress={onClose}><Text style={s.actionText}>{state.status==='won'?'Voir la suite →':state.x<60?'Partir à la recherche →':'Reprendre l’aventure →'}</Text></Pressable>
   </View>;
 }
 function CourageScene({animal,onContinue}:{animal:'lion'|'bear'|'none'|'goliath';onContinue:()=>void}){
