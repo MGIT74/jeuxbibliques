@@ -11,8 +11,8 @@ const contact = 'mailto:support@jeuxbibliques.org?subject=Demande%20de%20partena
 <main class="partners-page">
 <section class="partners-hero"><p class="eyebrow"><span class="live-dot"></span> ENSEMBLE POUR LA FOI</p><h1>Nos partenaires<span>.</span></h1><p>Des organisations qui nous accompagnent pour faire découvrir la Bible et transmettre des valeurs positives aux familles.</p><a class="button button-main" href="#devenir-partenaire">Devenir partenaire ↗</a></section>
 <section class="partners-section" aria-labelledby="partners-title"><div class="section-heading"><div><p class="eyebrow">ILS NOUS ACCOMPAGNENT</p><h2 id="partners-title">Découvrez nos partenaires.</h2></div><p>Retrouvez les annonces de nos partenaires actuellement diffusées sur Jeux Bibliques.</p></div>
-<div class="partner-slider" data-partner-slider hidden><div class="partner-banner"><img data-banner-image alt=""/><a data-banner-link class="partner-link" hidden target="_blank" rel="noopener noreferrer sponsored">Découvrir ↗</a></div><div class="partner-controls"><button class="arrow" data-prev aria-label="Annonce précédente">←</button><strong data-banner-title aria-live="polite"></strong><button class="arrow" data-next aria-label="Annonce suivante">→</button><button class="pause" data-pause aria-label="Mettre en pause">Ⅱ</button></div></div>
-<p class="partner-status" data-status role="status">Chargement des partenaires…</p><div class="partner-grid" data-partner-grid></div></section>
+<div class="partner-slider" data-partner-slider hidden tabindex="0" role="region" aria-label="Carrousel des partenaires"><div class="partner-track" data-partner-track></div></div>
+<p class="partner-status" data-status role="status">Chargement des partenaires…</p></section>
 <section class="partners-section" id="conditions"><div class="section-heading"><div><p class="eyebrow">NOS PRINCIPES</p><h2>Conditions de partenariat</h2></div><p>Principes proposés pour les collaborations, à convenir ensemble avant toute diffusion.</p></div><div class="conditions-grid">
 <article><span>01</span><h3>Valeurs communes</h3><p>Une activité et des messages respectueux de la foi chrétienne, des familles et de notre communauté.</p></article>
 <article><span>02</span><h3>Protection des enfants</h3><p>Des contenus adaptés à un jeune public, sans publicité trompeuse ni promotion de produits inadaptés.</p></article>
@@ -21,31 +21,54 @@ const contact = 'mailto:support@jeuxbibliques.org?subject=Demande%20de%20partena
 </div></section>
 <section id="devenir-partenaire" class="partner-cta"><p class="eyebrow">CONSTRUISONS ENSEMBLE</p><h2>Et si on faisait équipe ?</h2><p>Présente-nous ton organisation et ton projet. Nous étudierons ensemble les possibilités de collaboration.</p><a class="button button-main" href={contact}>Nous proposer un partenariat ↗</a><p class="partner-email">support@jeuxbibliques.org</p></section>
 </main><SiteFooter/>
+<style is:global>
+.partner-slider{touch-action:pan-y}
+.partner-track{display:grid;grid-template-columns:1fr;overflow:hidden}
+.partner-track .partner-banner{grid-area:1/1;min-width:0;width:100%;margin:0}
+.partner-track .partner-banner img{display:block}
+.partner-track .partner-banner[aria-hidden="true"]{pointer-events:none}
+</style>
 <script>
 type Banner = {id:string;title:string;image_url:string;link_url?:string;duration_seconds?:number};
 const base='https://app.jeuxbibliques.org';
 const slider=document.querySelector<HTMLElement>('[data-partner-slider]')!;
+const track=document.querySelector<HTMLElement>('[data-partner-track]')!;
 const status=document.querySelector<HTMLElement>('[data-status]')!;
-const grid=document.querySelector<HTMLElement>('[data-partner-grid]')!;
-const image=document.querySelector<HTMLImageElement>('[data-banner-image]')!;
-const link=document.querySelector<HTMLAnchorElement>('[data-banner-link]')!;
-const title=document.querySelector<HTMLElement>('[data-banner-title]')!;
-const pause=document.querySelector<HTMLButtonElement>('[data-pause]')!;
-let banners:Banner[]=[],index=0,timer:number|undefined,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let banners:Banner[]=[],index=0,timer:number|undefined,busy=false,hover=false,active:HTMLElement|undefined;
 function safeUrl(value:string|undefined){try{const u=new URL(value||'',base);return value&&['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
-// Les images importées dans l'administration sont stockées en data:image/... .
 function safeImage(value:string|undefined){
   if(typeof value!=='string')return '';
   if(/^data:image\/(?:png|jpe?g|webp|gif|avif);base64,[A-Za-z0-9+/=\s]+$/i.test(value))return value;
   return safeUrl(value);
 }
-function schedule(){clearTimeout(timer);if(!paused&&banners.length>1&&!document.hidden)timer=window.setTimeout(()=>show(index+1),Math.max(3,Math.min(30,Number(banners[index].duration_seconds)||5))*1000)}
-function show(n:number){index=(n+banners.length)%banners.length;const b=banners[index];image.src=safeImage(b.image_url);image.alt=b.title||'Annonce partenaire';title.textContent=b.title||'Annonce partenaire';const url=safeUrl(b.link_url);link.hidden=!url;if(url)link.href=url;else link.removeAttribute('href');schedule()}
-function updatePause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Relancer le défilement':'Mettre en pause')}
-link.addEventListener('click',()=>{if(banners[index])void fetch(base+'/api/banners/'+encodeURIComponent(banners[index].id)+'/click',{method:'POST',keepalive:true}).catch(()=>{})});
-document.querySelector('[data-prev]')!.addEventListener('click',()=>show(index-1));document.querySelector('[data-next]')!.addEventListener('click',()=>show(index+1));pause.addEventListener('click',()=>{paused=!paused;updatePause();schedule()});document.addEventListener('visibilitychange',schedule);
-let start=0;slider.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});slider.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)show(index+(dx<0?1:-1))},{passive:true});
-fetch(base+'/api/banners').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!Array.isArray(data))throw Error();banners=data.filter((b:Banner)=>b&&safeImage(b.image_url));if(!banners.length){status.textContent='Les prochaines annonces partenaires seront disponibles ici.';return}status.hidden=true;slider.hidden=false;updatePause();show(0);if(banners.length===1)slider.querySelectorAll('button').forEach(b=>b.hidden=true);
-for(const b of banners){const card=document.createElement('article');const img=document.createElement('img');img.src=safeImage(b.image_url);img.alt=b.title||'Annonce partenaire';img.loading='lazy';const h=document.createElement('h3');h.textContent=b.title||'Annonce partenaire';card.append(img,h);const url=safeUrl(b.link_url);if(url){const a=document.createElement('a');a.href=url;a.textContent='Découvrir ↗';a.target='_blank';a.rel='noopener noreferrer sponsored';a.addEventListener('click',()=>void fetch(base+'/api/banners/'+encodeURIComponent(b.id)+'/click',{method:'POST',keepalive:true}).catch(()=>{}));card.append(a)}grid.append(card)}
+function makeSlide(b:Banner){
+  const slide=document.createElement('div');slide.className='partner-banner';
+  const img=document.createElement('img');img.src=safeImage(b.image_url);img.alt=b.title||'Annonce partenaire';img.draggable=false;slide.append(img);
+  const url=safeUrl(b.link_url);
+  if(url){const a=document.createElement('a');a.className='partner-link';a.href=url;a.textContent='Découvrir ↗';a.target='_blank';a.rel='noopener noreferrer sponsored';a.addEventListener('click',()=>void fetch(base+'/api/banners/'+encodeURIComponent(b.id)+'/click',{method:'POST',keepalive:true}).catch(()=>{}));slide.append(a)}
+  return slide;
+}
+function schedule(){clearTimeout(timer);if(!busy&&!hover&&!reduced.matches&&banners.length>1&&!document.hidden&&!slider.contains(document.activeElement))timer=window.setTimeout(()=>show(1),Math.max(3,Math.min(30,Number(banners[index].duration_seconds)||5))*1000)}
+async function show(direction:number){
+  if(busy||banners.length<2||!active)return;
+  clearTimeout(timer);busy=true;
+  const old=active;index=(index+direction+banners.length)%banners.length;
+  const next=makeSlide(banners[index]);old.setAttribute('aria-hidden','true');old.inert=true;track.append(next);
+  if(!reduced.matches&&typeof next.animate==='function'){
+    const opts:KeyframeAnimationOptions={duration:550,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'};
+    await Promise.allSettled([old.animate([{transform:'translateX(0)'},{transform:'translateX('+(-direction*100)+'%)'}],opts).finished,next.animate([{transform:'translateX('+(direction*100)+'%)'},{transform:'translateX(0)'}],opts).finished]);
+  }
+  old.remove();next.getAnimations().forEach(a=>a.cancel());active=next;busy=false;schedule();
+}
+slider.addEventListener('mouseenter',()=>{hover=true;schedule()});slider.addEventListener('mouseleave',()=>{hover=false;schedule()});
+slider.addEventListener('focusin',schedule);slider.addEventListener('focusout',()=>queueMicrotask(schedule));
+slider.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();void show(e.key==='ArrowRight'?1:-1)}});
+document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
+let start=0;slider.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});slider.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)void show(dx<0?1:-1)},{passive:true});
+fetch(base+'/api/banners').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+  if(!Array.isArray(data))throw Error();banners=data.filter((b:Banner)=>b&&safeImage(b.image_url));
+  if(!banners.length){status.textContent='Les prochaines annonces partenaires seront disponibles ici.';return}
+  active=makeSlide(banners[0]);track.append(active);status.hidden=true;slider.hidden=false;schedule();
 }).catch(()=>{status.textContent='Les annonces sont temporairement indisponibles. Réessaie plus tard.'});
 </script></body></html>
