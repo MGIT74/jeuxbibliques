@@ -1,14 +1,33 @@
 import assert from 'node:assert/strict';
-import {initial,step,STAGES,readyForBoss,receiveCourage} from '../src/games/david/engine.ts';
+import {initial,step,STAGES,readyForBoss,receiveCourage,bossPhase,bossActive,bossMaxHP,arenaRight} from '../src/games/david/engine.ts';
 const idle={left:false,right:false,jump:false,fire:false};
+function fight(s,stage){
+ const phase=bossPhase(s,stage),dx=s.enemyX-s.x,dist=Math.abs(dx),dir=Math.sign(dx)||1;
+ let move=0,jump=false,fire=false;
+ if(phase==='warning'){
+   if(dist<90)move=-dir;
+   else if(dist>205)move=dir;
+ }else if(phase==='attack'){
+   if(dist<(stage===3?100:125)&&s.grounded)jump=true;
+   if(dist<180)move=stage===3?-dir:-s.enemyDir;
+ }else{
+   if(dist>145)move=dir;
+   else if(dist<55)move=-dir;
+   if(dist>=40&&dist<250){
+     if(stage===3){jump=s.grounded;fire=!s.grounded&&s.y<190&&s.vy<0;}
+     else fire=true;
+     if(s.direction!==dir)move=dir;
+   }
+ }
+ return {...idle,right:move>0,left:move<0,jump,fire};
+}
 for(const stage of [0,1]){
  let s=initial(stage);
  for(let i=0;i<6000&&s.status==='playing';i++){
   const p=STAGES[stage].platforms.find(([x,w])=>s.x>=x&&s.x<x+w);
   const close= p&&p[0]+p[1]-s.x<32&&p[0]+p[1]<6000;
-  const wait=s.x>STAGES[stage].platforms.at(-1)[0]+25&&s.blessed&&s.enemyHP>0&&Math.abs(s.enemyX-s.x)<205;
   const elevated=STAGES[stage].elevated.some(x=>!s.sheep.includes(x)&&s.x>=x-85&&s.x<x+10);
-  s=step(s,{...idle,right:!wait,jump:!!close||elevated,fire:wait},stage,1/40);
+  s=step(s,bossActive(s)?fight(s,stage):{...idle,right:true,jump:!!close||elevated},stage,1/40);
   if(readyForBoss(s,stage))s=receiveCourage(s,stage);
  }
  assert.equal(s.status,'won'); assert.equal(s.hearts,3); assert.equal(s.sheep.length,STAGES[stage].sheep.length); assert.equal(s.enemyHP,0);
@@ -110,9 +129,8 @@ for(const stage of [2,3]){
  for(let i=0;i<10000&&s.status==='playing';i++){
   const p=STAGES[stage].platforms.find(([x,w])=>s.x>=x&&s.x<x+w);
   const close=p&&p[0]+p[1]-s.x<32&&p[0]+p[1]<6000;
-  const wait=stage===3&&s.blessed&&s.enemyHP>0&&s.enemyX-s.x<240;
   const elevated=STAGES[stage].elevated.some(x=>!s.sheep.includes(x)&&s.x>=x-85&&s.x<x+10);
-  s=step(s,{...idle,right:!wait,jump:!!close||elevated||wait,fire:wait&&!s.grounded&&s.y<180},stage,.025);
+  s=step(s,bossActive(s)?fight(s,stage):{...idle,right:true,jump:!!close||elevated},stage,.025);
   if(readyForBoss(s,stage))s=receiveCourage(s,stage);
  }
  assert.equal(s.status,'won',JSON.stringify({stage,x:s.x,hearts:s.hearts,items:s.sheep,enemy:s.enemyHP}));
@@ -146,3 +164,36 @@ for(const [target,y] of [[1235,GROUND-45],[1305,GROUND-90],[1380,GROUND-135]]){
 assert.ok(climb.sheep.includes(1380),JSON.stringify({x:climb.x,y:climb.y}));
 assert.equal(mountainLedges(4).length,20);
 console.log('Exploration, wolf rescue gates and three-tier mountain climb verified.');
+
+for(const stage of [0,1,3]){
+ const level=STAGES[stage];
+ const start=receiveCourage({...initial(stage),x:level.gate,sheep:level.sheep.filter(x=>x<level.enemy-100)},stage);
+ assert.equal(start.enemyHP,bossMaxHP(stage));
+ assert.equal(step(start,{...idle,left:true},stage,.025).x,level.gate);
+ assert.equal(step({...start,x:arenaRight(stage)},{...idle,right:true},stage,.025).x,arenaRight(stage));
+ let fightState=start;
+ for(let i=0;i<4000&&fightState.enemyHP>0&&fightState.status==='playing';i++)fightState=step(fightState,fight(fightState,stage),stage,.025);
+ assert.equal(fightState.enemyHP,0);
+ assert.ok(fightState.bossTime>=15);
+ assert.equal(fightState.status,'playing');
+ assert.ok(step({...fightState,x:level.gate},{...idle,left:true},stage,.025).x<level.gate);
+ const retry=retryFromMilestone({...start,status:'lost',hearts:0,enemyHP:1},stage);
+ assert.equal(retry.x,level.gate);assert.equal(retry.enemyHP,bossMaxHP(stage));assert.equal(retry.hearts,3);
+ assert.deepEqual(retry.sheep,start.sheep);
+}
+console.log('All three boss encounters are winnable, locked until victory, and retry at arena.');
+
+for(const stage of [0,1,3]){
+ const level=STAGES[stage];
+ const start=receiveCourage({...initial(stage),x:level.gate,sheep:level.sheep.filter(x=>x<level.enemy-100)},stage);
+ const warning=stage===0?1.05:stage===1?1.35:1.5;
+ const x=level.gate+200;
+ const attack={...start,x,enemyX:x+10,bossTime:warning+.1,shield:0,enemyDir:-1};
+ assert.equal(step(attack,idle,stage,.025).hearts,2);
+ assert.equal(step({...attack,y:GROUND-60,grounded:false,vy:0},idle,stage,.025).hearts,3);
+ const openTime=warning+(stage===0?.85:stage===1?1.05:1.1)+.1;
+ const targetY=stage===3?GROUND-107:GROUND-28;
+ const target={...start,x,enemyX:x+100,bossTime:openTime,shots:[{x:x+100,y:targetY,vx:0},{x:x+100,y:targetY,vx:0}]};
+ assert.equal(step(target,idle,stage,.025).enemyHP,start.enemyHP-1);
+}
+console.log('Jump dodges damage and a vulnerability window accepts at most one hit.');
