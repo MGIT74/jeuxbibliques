@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {initial,step,STAGES,readyForBoss,receiveCourage,bossPhase,bossActive,bossMaxHP,arenaRight} from '../src/games/david/engine.ts';
+import {initial,step,STAGES,readyForBoss,receiveCourage,bossPhase,bossActive,bossMaxHP,arenaRight,goliathHead,goliathRocks} from '../src/games/david/engine.ts';
 const idle={left:false,right:false,jump:false,fire:false};
 function fight(s,stage){
  const phase=bossPhase(s,stage),dx=s.enemyX-s.x,dist=Math.abs(dx),dir=Math.sign(dx)||1;
@@ -193,7 +193,24 @@ for(const stage of [0,1,3]){
  assert.equal(step({...attack,y:GROUND-60,grounded:false,vy:0},idle,stage,.025).hearts,3);
  const openTime=warning+(stage===0?.85:stage===1?1.05:1.1)+.1;
  const targetY=stage===3?GROUND-107:GROUND-28;
- const target={...start,x,enemyX:x+100,bossTime:openTime,shots:[{x:x+100,y:targetY,vx:0},{x:x+100,y:targetY,vx:0}]};
+ const stone=stage===3?{x:x+100-18-10.5,y:targetY,vx:420}:{x:x+100,y:targetY,vx:0};
+ const target={...start,x,enemyX:x+100,bossTime:openTime,shots:[stone,{...stone}]};
  assert.equal(step(target,idle,stage,.025).enemyHP,start.enemyHP-1);
 }
 console.log('Jump dodges damage and a vulnerability window accepts at most one hit.');
+
+const giant=receiveCourage({...initial(3),x:STAGES[3].gate,sheep:[...STAGES[3].sheep]},3);
+const open={...giant,enemyX:STAGES[3].gate+200,enemyDir:-1,bossTime:2.7,shield:0};
+const head=goliathHead(open);
+const hit=(state,x,y,vx)=>step({...state,shots:[{x,y,vx}]},idle,3,.025);
+assert.equal(hit(open,head.x-10.5,head.y,420).enemyHP,giant.enemyHP-1);
+assert.equal(hit(open,head.x-10.5,head.y+25,420).enemyHP,giant.enemyHP);
+assert.equal(hit(open,head.x+10.5,head.y,-420).enemyHP,giant.enemyHP);
+assert.equal(hit({...open,bossTime:.1},head.x-10.5,head.y,420).enemyHP,giant.enemyHP);
+const mirrored={...open,enemyDir:1};const mirrorHead=goliathHead(mirrored);
+assert.equal(hit(mirrored,mirrorHead.x+10.5,mirrorHead.y,-420).enemyHP,giant.enemyHP-1);
+const wave={...open,shockwaves:[{x:open.x+12,vx:-225}]};
+assert.equal(step(wave,idle,3,.025).hearts,2);
+assert.equal(step({...wave,y:GROUND-60,grounded:false,vy:0},idle,3,.025).hearts,3);
+assert.equal(goliathRocks(3).length,3);assert.equal(goliathRocks(0).length,0);
+console.log('Goliath: forehead only, frontal shot, closed guard, mirrored hitbox and jump over shockwave verified.');

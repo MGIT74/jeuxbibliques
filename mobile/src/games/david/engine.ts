@@ -48,17 +48,21 @@ export function bossPhase(s:State,stage:Stage):"warning"|"attack"|"open" {
   return t<warning?"warning":t<warning+attack?"attack":"open";
 }
 const bossCycle=(s:State,stage:Stage)=>Math.floor(s.bossTime/bossTiming(stage).reduce((a,b)=>a+b,0));
+// Goliath's open sprite faces left; its forehead is offset from the torso.
+export const goliathHead=(s:State)=>({x:s.enemyX+s.enemyDir*18,y:GROUND-107});
+export const goliathRocks=(stage:Stage)=>stage===3?[{x:STAGES[3].gate+210,y:GROUND-35,w:72},{x:STAGES[3].gate+480,y:GROUND-35,w:72},{x:STAGES[3].gate+700,y:GROUND-35,w:72}]:[];
+export type Shockwave={x:number;vx:number};
 export type Shot = { x: number; y: number; vx: number };
-export type State = { x: number; y: number; vy: number; direction: 1|-1; grounded: boolean; hearts: number; stars: number[]; sheep: number[]; shots: Shot[]; enemyX: number; enemyHP: number; enemyDir: number; bossTime:number; bossHitCycle:number; cooldown: number; throwTime: number; shield: number; elapsed: number; checkpoint: number; milestone: number; supplies: number[]; resting: number[]; blessed: boolean; wolves:number[]; status: 'playing'|'won'|'lost' };
+export type State = { x: number; y: number; vy: number; direction: 1|-1; grounded: boolean; hearts: number; stars: number[]; sheep: number[]; shots: Shot[]; enemyX: number; enemyHP: number; enemyDir: number; bossTime:number; bossHitCycle:number; shockwaves:Shockwave[]; bossFeedback:string; bossFeedbackTime:number; cooldown: number; throwTime: number; shield: number; elapsed: number; checkpoint: number; milestone: number; supplies: number[]; resting: number[]; blessed: boolean; wolves:number[]; status: 'playing'|'won'|'lost' };
 export function initial(stage: Stage): State {
-  return {x: 55, y: GROUND, vy: 0, direction: 1, grounded: true, hearts: 3, stars: [], sheep: [], shots: [], enemyX: STAGES[stage].enemy, enemyHP: bossMaxHP(stage), enemyDir: -1, bossTime:0,bossHitCycle:-1, cooldown: 0, throwTime: 0, shield: 0, elapsed: 0, checkpoint: 55, milestone: 55, supplies: [], resting: [], blessed: false, wolves:[], status: 'playing'};
+  return {x: 55, y: GROUND, vy: 0, direction: 1, grounded: true, hearts: 3, stars: [], sheep: [], shots: [], enemyX: STAGES[stage].enemy, enemyHP: bossMaxHP(stage), enemyDir: -1, bossTime:0,bossHitCycle:-1, shockwaves:[],bossFeedback:'',bossFeedbackTime:0, cooldown: 0, throwTime: 0, shield: 0, elapsed: 0, checkpoint: 55, milestone: 55, supplies: [], resting: [], blessed: false, wolves:[], status: 'playing'};
 }
 const near = (a: number,b: number,d: number) => Math.abs(a-b)<d;
 export function step(previous: State, input: Controls, stage: Stage, dt: number): State {
   if(previous.status !== 'playing') return previous;
   dt = Math.min(dt, .05);
   const level = STAGES[stage];
-  const s: State = {...previous, elapsed: previous.elapsed+dt, cooldown: Math.max(0,previous.cooldown-dt), throwTime: Math.max(0,previous.throwTime-dt), shield: Math.max(0,previous.shield-dt)};
+  const s: State = {...previous, elapsed: previous.elapsed+dt, cooldown: Math.max(0,previous.cooldown-dt), throwTime: Math.max(0,previous.throwTime-dt), shield: Math.max(0,previous.shield-dt),bossFeedbackTime:Math.max(0,previous.bossFeedbackTime-dt)};
   const dx = Number(input.right)-Number(input.left);
   if(dx) s.direction=dx>0?1:-1;
   const locked=bossActive(s);
@@ -68,7 +72,7 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
   s.y+=s.vy*dt;
   const land=(s.blessed&&s.x>=level.gate&&s.x<=WORLD-18)||level.platforms.some(([x,w])=>s.x>=x+6&&s.x<=x+w-6);
   s.grounded=false;
-  const surfaces=[...mountainLedges(stage).filter(p=>Math.abs(s.x-p.x)<=p.w/2).map(p=>p.y),...level.elevated.filter(x=>Math.abs(s.x-x)<=43).map(()=>GROUND-48),...(land?[GROUND]:[])];
+  const surfaces=[...(locked?goliathRocks(stage):[]).filter(p=>Math.abs(s.x-p.x)<=p.w/2).map(p=>p.y),...mountainLedges(stage).filter(p=>Math.abs(s.x-p.x)<=p.w/2).map(p=>p.y),...level.elevated.filter(x=>Math.abs(s.x-x)<=43).map(()=>GROUND-48),...(land?[GROUND]:[])];
   const landing=surfaces.sort((a,b)=>a-b).find(y=>previous.y<=y+1&&s.y>=y&&s.vy>=0);
   if(landing!==undefined){s.y=landing;s.vy=0;s.grounded=true;if(landing===GROUND)s.checkpoint=s.x; for(const point of level.checkpoints)if(s.x>=point)s.milestone=Math.max(s.milestone,point);}
   if(s.y>HEIGHT+50){
@@ -90,6 +94,19 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
     const margin=stage===3?100:24;
     s.enemyX=Math.max(level.gate+margin,Math.min(arenaRight(stage)-margin,s.enemyX));
   }
+  // The giant strikes the ground once per attack; the two waves force David to jump even at a distance.
+  s.shockwaves=previous.shockwaves.map(w=>({...w,x:w.x+w.vx*dt})).filter(w=>w.x>=level.gate&&w.x<=arenaRight(stage));
+  if(stage===3&&enemyAlive&&phase==="attack"&&bossPhase(previous,stage)!=="attack"){
+    s.shockwaves.push({x:s.enemyX,vx:-225},{x:s.enemyX,vx:225});
+  }
+  if(stage===3&&enemyAlive){
+    s.shockwaves=s.shockwaves.filter(w=>{
+      if(s.shield===0&&near(s.x,w.x,17)&&s.y>GROUND-27){
+        s.hearts--;s.shield=1.5;return false;
+      }
+      return true;
+    });
+  }
   s.shots=previous.shots.map(p=>({...p,x:p.x+p.vx*dt})).filter(p=>p.x>0&&p.x<WORLD&&Math.abs(p.x-s.x)<390);
   // Start the animation once per press/cooldown; release exactly once at the end of windup.
   const releaseAt=THROW_DURATION-THROW_WINDUP;
@@ -99,8 +116,24 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
   if(input.fire&&s.cooldown===0){s.throwTime=THROW_DURATION;s.cooldown=.42;}
   if(enemyAlive){
     s.shots=s.shots.filter(p=>{
-      const targetY=stage===3?GROUND-107:GROUND-28;
-      if(s.enemyHP>0&&phase==="open"&&s.bossHitCycle!==bossCycle(s,stage)&&near(p.x,s.enemyX,stage===3?40:34)&&near(p.y,targetY,stage===3?30:32)){
+      if(stage===3){
+        const head=goliathHead(s);
+        // Swept horizontal collision prevents a fast stone skipping the small weak spot.
+        const crosses=(x:number,r:number)=>Math.min(p.x,p.x-p.vx*dt)<=x+r&&Math.max(p.x,p.x-p.vx*dt)>=x-r;
+        const fromFront=Math.sign(p.vx)===-s.enemyDir;
+        if(s.enemyHP>0&&phase==="open"&&s.bossHitCycle!==bossCycle(s,stage)&&fromFront&&crosses(head.x,11)&&near(p.y,head.y,12)){
+          s.enemyHP--;s.bossHitCycle=bossCycle(s,stage);s.bossFeedback='FRONT TOUCHÉ !';s.bossFeedbackTime=1.1;return false;
+        }
+        if(crosses(s.enemyX,30)&&p.y>=GROUND-126&&p.y<=GROUND-8&&!(phase==='open'&&fromFront&&near(p.y,head.y,12)&&s.bossHitCycle!==bossCycle(s,stage))){
+          if(s.bossFeedback!=='FRONT TOUCHÉ !'||s.bossFeedbackTime===0){
+            s.bossFeedback=phase!=="open"?'GARDE FERMÉE':!fromFront?'VISE DE FACE !':'VISE LE FRONT !';
+            s.bossFeedbackTime=.8;
+          }
+          return false;
+        }
+        return true;
+      }
+      if(s.enemyHP>0&&phase==="open"&&s.bossHitCycle!==bossCycle(s,stage)&&near(p.x,s.enemyX,34)&&near(p.y,GROUND-28,32)){
         s.enemyHP--;s.bossHitCycle=bossCycle(s,stage);return false;
       }return true;
     });
@@ -129,6 +162,7 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
       s.hearts=Math.min(3,s.hearts+1);
     }
   }
+  if(s.enemyHP===0)s.shockwaves=[];
   if(s.hearts<=0)s.status='lost';
   else if(s.x>=WORLD-80&&s.enemyHP===0&&s.sheep.length===level.sheep.length)s.status='won';
   return s;
@@ -145,7 +179,7 @@ export function sheepPosition(anchor:number, elapsed:number){
 export function retryFromMilestone(state:State,stage?:Stage):State {
   if(stage!==undefined&&bossActive(state)){
     const level=STAGES[stage];
-    return {...state,x:level.gate,y:GROUND,vy:0,grounded:true,hearts:3,shield:2,checkpoint:level.gate,enemyX:Math.min(level.enemy,arenaRight(stage)-65),enemyHP:bossMaxHP(stage),enemyDir:-1,bossTime:0,bossHitCycle:-1,shots:[],throwTime:0,cooldown:0,status:'playing'};
+    return {...state,x:level.gate,y:GROUND,vy:0,grounded:true,hearts:3,shield:2,checkpoint:level.gate,enemyX:Math.min(level.enemy,arenaRight(stage)-65),enemyHP:bossMaxHP(stage),enemyDir:-1,bossTime:0,bossHitCycle:-1,shockwaves:[],bossFeedback:'',bossFeedbackTime:0,shots:[],throwTime:0,cooldown:0,status:'playing'};
   }
   return {...state,x:state.milestone,y:GROUND,vy:0,grounded:true,hearts:3,shield:1.5,checkpoint:state.milestone,shots:[],throwTime:0,cooldown:0,status:'playing'};
 }
@@ -166,7 +200,7 @@ export function readyForBoss(state:State,stage:Stage):boolean {
   return level.animal!=="none"&&!state.blessed&&state.status==='playing'&&state.x>=level.gate-2&&state.grounded&&level.sheep.filter(x=>x<level.enemy-100).every(x=>state.sheep.includes(x));
 }
 export function receiveCourage(state:State,stage:Stage):State {
-  return readyForBoss(state,stage)?{...state,blessed:true,hearts:3,shield:2,bossTime:0,bossHitCycle:-1,enemyX:Math.min(STAGES[stage].enemy,arenaRight(stage)-65),shots:[],throwTime:0,cooldown:0}:state;
+  return readyForBoss(state,stage)?{...state,blessed:true,hearts:3,shield:2,bossTime:0,bossHitCycle:-1,shockwaves:[],bossFeedback:'',bossFeedbackTime:0,enemyX:Math.min(STAGES[stage].enemy,arenaRight(stage)-65),shots:[],throwTime:0,cooldown:0}:state;
 }
 export const adventurePoints=(state:State)=>state.sheep.length*100+state.stars.length*10+state.supplies.length*20+state.wolves.length*25;
 

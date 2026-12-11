@@ -7,7 +7,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { Button } from '../../components/ui';
 import { PlayerStats } from '../../components/PlayerStats';
 import { tap } from '../../lib/feedback';
-import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, THROW_DURATION, THROW_WINDUP, retryFromMilestone, restAtRefuge, starY, sheepPosition, sheepGround, readyForBoss, receiveCourage, adventurePoints, goliathPhase, bossPhase, bossActive, bossMaxHP, arenaRight, CHAPTERS, chapterNumber, nextChapter, mountainLedges, WOLF_GUARDS, wolfPosition, type Controls, type Stage } from './engine';
+import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, THROW_DURATION, THROW_WINDUP, retryFromMilestone, restAtRefuge, starY, sheepPosition, sheepGround, readyForBoss, receiveCourage, adventurePoints, goliathPhase, bossPhase, bossActive, bossMaxHP, arenaRight, goliathHead, goliathRocks, CHAPTERS, chapterNumber, nextChapter, mountainLedges, WOLF_GUARDS, wolfPosition, type Controls, type Stage } from './engine';
 const cover = require('../../../assets/david/cover.jpg');
 const sprites = { david: require('../../../assets/david/david.png'), lion: require('../../../assets/david/lion.png'), bear: require('../../../assets/david/bear.png'), sheep: require('../../../assets/david/sheep.png') };
 const runFrames = [require('../../../assets/david/run1.png'), require('../../../assets/david/run2.png'), require('../../../assets/david/run3.png'), require('../../../assets/david/run2.png')];
@@ -116,6 +116,8 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
         {level.platforms.filter(([x,w])=>visible(x,w)).map(([x,w])=><View key={x} style={{position:'absolute',left:x-camera,top:GROUND,width:w,height:HEIGHT-GROUND+12,backgroundColor:stage===1?'#8f7657':zone===1?'#b18b5f':'#b77e45',borderTopWidth:9,borderTopColor:stage===1?'#638b56':'#7cb345',borderBottomColor:'#855b39',borderBottomWidth:10,borderRadius:5}}/>)}
         {state.blessed&&visible(level.gate,WORLD-level.gate)&&<View style={{position:'absolute',left:level.gate-camera,top:GROUND,width:WORLD-level.gate,height:HEIGHT-GROUND+12,backgroundColor:'#a57b50',borderTopWidth:9,borderTopColor:'#88a94e',borderBottomWidth:10,borderBottomColor:'#855b39'}}/>}
         {fighting&&[level.gate,arenaRight(stage)].filter(x=>visible(x)).map(x=><View key={'arena'+x} style={{position:'absolute',left:x-camera-6,top:GROUND-150,width:12,height:150,backgroundColor:'#775148',borderColor:'#ffce83',borderWidth:2,borderRadius:4}}><Text style={{position:'absolute',top:4,left:-29,width:70,textAlign:'center',fontSize:10,fontWeight:'900',color:'#fff',backgroundColor:'#8a312c'}}>🔒 FERMÉ</Text></View>)}
+        {fighting&&goliathRocks(stage).filter(p=>visible(p.x,p.w)).map(p=><View key={'rock'+p.x} style={{position:'absolute',left:p.x-camera-p.w/2,top:p.y,width:p.w,height:GROUND-p.y,backgroundColor:'#8d8176',borderTopColor:'#c6b99a',borderTopWidth:5,borderRightWidth:5,borderRightColor:'#63594d',borderRadius:9}}/>)}
+        {fighting&&stage===3&&state.shockwaves.filter(w=>visible(w.x)).map((w,i)=><View key={i} style={{position:'absolute',left:w.x-camera-17,top:GROUND-23,width:34,height:23,alignItems:'center',justifyContent:'center'}}><View style={{position:'absolute',bottom:1,width:34,height:12,borderRadius:16,backgroundColor:'#ffb34a88'}}/><Text style={{color:'#fff5b0',fontSize:22,fontWeight:'900',transform:[{scaleX:w.vx>0?1:-1}]}}>»</Text></View>)}
         {level.checkpoints.map((x,index)=>visible(x)&&<View key={x} style={{position:'absolute',left:x-camera-72,top:GROUND-105,width:144,height:105,alignItems:'center'}}>
           <Image source={refugeArt[stage%2][index]} contentFit="contain" style={{width:144,height:105,position:'absolute',bottom:0}}/>
           <Text style={{position:'absolute',top:-20,color:'#fff',fontSize:10,fontWeight:'800',backgroundColor:'#243823',padding:4,borderRadius:6}}>{state.milestone>=x?'✓ ':''}{level.refuges[index].name}</Text>
@@ -146,7 +148,8 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
       {fighting&&!mapOpen&&!faithScene&&!paused&&state.status==='playing'&&<View pointerEvents="none" style={{position:'absolute',top:6,alignSelf:'center',paddingHorizontal:12,paddingVertical:5,borderRadius:10,backgroundColor:phase==='open'?'#27633bea':'#752d29ee',minWidth:190}}>
         <Text style={{color:'#fff',textAlign:'center',fontWeight:'900',fontSize:12}}>{level.animal==='lion'?'LE LION':level.animal==='bear'?'L’OURS':'GOLIATH'} · {state.enemyHP}/{bossMaxHP(stage)}</Text>
         <View style={{height:5,backgroundColor:'#ffffff44',borderRadius:3,marginVertical:4}}><View style={{height:5,width:`${state.enemyHP/bossMaxHP(stage)*100}%`,borderRadius:3,backgroundColor:'#ffe29a'}}/></View>
-        <Text style={{color:'#fff',fontSize:11,textAlign:'center',fontWeight:'800'}}>{phase==='warning'?'Attention, il se prépare !':phase==='attack'?'SAUTE POUR ESQUIVER !':stage===3?'SAUTE ET VISE SON FRONT !':'À TOI ! Utilise ta fronde.'}</Text>
+        {stage===3&&state.bossFeedbackTime>0&&<Text style={{color:state.bossFeedback==='FRONT TOUCHÉ !'?'#d7fb9c':'#ffdf9e',fontSize:11,textAlign:'center',fontWeight:'900'}}>{state.bossFeedback}</Text>}
+        <Text style={{color:'#fff',fontSize:11,textAlign:'center',fontWeight:'800'}}>{phase==='warning'?'Attention, il se prépare !':phase==='attack'?(stage===3?'SAUTE PAR-DESSUS L’ONDE !':'SAUTE POUR ESQUIVER !'):stage===3?'VISE LE FRONT DE FACE !':'À TOI ! Utilise ta fronde.'}</Text>
       </View>}
       {activeMission&&!fighting&&!mapOpen&&!faithScene&&refugeDialog===null&&!paused&&state.status==='playing'&&<View pointerEvents="none" style={{position:'absolute',top:7,alignSelf:'center',backgroundColor:'#243823e8',paddingHorizontal:10,paddingVertical:5,borderRadius:12}}><Text style={{color:'#fff5cc',fontSize:12,fontWeight:'800'}}>{activeMission.item} {activeMission.goal} · {activeMission.supplies.filter(x=>state.supplies.includes(x)).length}/3 · +1 ❤️</Text></View>}
       {!mapOpen&&!faithScene&&dialog&&refugeDialog!==null&&<View style={[s.overlay,{flexDirection:landscape?'row':'column',padding:landscape?12:8}]}>
@@ -163,7 +166,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
       {state.status==='won'&&!paused&&lessonAnswer!==null&&<Text style={{color:'#d6f4a8',textAlign:'center',fontSize:12}}>{lessonAnswer===0?'Bravo ! ':'Souviens-toi : '}{stage===3?"David a reconnu que la victoire vient de Dieu. (1 Samuel 17:45–47)":stage===2?"David a obéi à son père et servi ses frères. (1 Samuel 17:17–20)":"David a protégé les brebis et reconnu l’aide de Dieu. (1 Samuel 17:34–37)"}</Text>}
       {(state.status!=='won'||paused||lessonAnswer!==null)&&<Pressable style={s.action} onPress={()=>paused?setPaused(false):state.status==='lost'?retry():reset(nextChapter(stage))}><Text style={s.actionText}>{paused?'Reprendre':state.status==='won'&&stage!==3?`Chapitre ${chapterNumber(stage)+1} →`:state.status==='lost'&&fighting?'Réessayer le combat':state.status==='lost'&&state.milestone>55?'Reprendre au refuge':'Rejouer'}</Text></Pressable>}{state.status==='won'&&stage===3&&lessonAnswer!==null&&<Pressable onPress={onExit}><Text style={s.white}>Retour aux jeux</Text></Pressable>}</View>}
     </View>
-    {!landscape&&<Text style={{color:colors.muted,textAlign:'center',fontSize:12}}>{stage===3?'Saute pour viser le front lorsque Goliath baisse sa garde.':stage===2?'Apporte les provisions au camp.':state.enemyHP>0?'Sauve les brebis et repousse '+(stage===0?'le lion':'l’ours')+'.':state.sheep.length<level.sheep.length?'Retrouve les brebis restantes.':'Rejoins le drapeau !'}</Text>}
+    {!landscape&&<Text style={{color:colors.muted,textAlign:'center',fontSize:12}}>{stage===3?'Saute au-dessus des ondes, utilise les rochers et vise le front de face quand sa garde baisse.':stage===2?'Apporte les provisions au camp.':state.enemyHP>0?'Sauve les brebis et repousse '+(stage===0?'le lion':'l’ours')+'.':state.sheep.length<level.sheep.length?'Retrouve les brebis restantes.':'Rejoins le drapeau !'}</Text>}
     <View style={[s.controls,landscape&&{position:'absolute',left:18,right:18,bottom:13},(paused||mapOpen||faithScene||refugeDialog!==null||state.status!=='playing')&&{opacity:.35}]} key={`${stage}-${paused}-${mapOpen}-${faithScene}-${refugeDialog}-${focused}-${foreground}-${state.status}`} pointerEvents={paused||mapOpen||faithScene||refugeDialog!==null||state.status!=='playing'?'none':'box-none'}>
       <View style={s.controlGroup} pointerEvents="box-none"><Control label="←" name="Gauche" field="left" input={controls} pulses={pulses}/><Control label="→" name="Droite" field="right" input={controls} pulses={pulses}/></View>
       <View style={s.controlGroup} pointerEvents="box-none"><Control label="◎" name="Fronde" field="fire" input={controls} pulses={pulses}/><Control label="↑" name="Saut" field="jump" input={controls} pulses={pulses}/></View>
@@ -180,7 +183,7 @@ function AdventureMap({stage,state,onClose}:{stage:Stage;state:ReturnType<typeof
   return <View style={[s.overlay,{backgroundColor:'#172a20f5',gap:6}]}>
     <Text style={{color:'#d6f4a8',fontSize:12,fontWeight:'800',letterSpacing:1}}>MISSION · CHAPITRE {chapterNumber(stage)}</Text>
     <Text style={s.result}>{level.title}</Text>
-    <Text style={{color:'#fff5cc',fontSize:12,textAlign:'center'}}>{stage===4?"Retrouve les 12 brebis, escalade les montagnes et repousse les loups.":stage===3?"Trouve les cinq pierres, puis affronte Goliath. Saute et vise son front quand sa garde baisse.":stage===2?"Rassemble les six provisions et rejoins le camp d’Israël.":"Retrouve les 8 brebis du chemin, puis délivre la dernière auprès de l’animal."}</Text>
+    <Text style={{color:'#fff5cc',fontSize:12,textAlign:'center'}}>{stage===4?"Retrouve les 12 brebis, escalade les montagnes et repousse les loups.":stage===3?"Trouve les cinq pierres. Esquive les ondes, utilise les rochers et vise le front de Goliath de face quand sa garde baisse.":stage===2?"Rassemble les six provisions et rejoins le camp d’Israël.":"Retrouve les 8 brebis du chemin, puis délivre la dernière auprès de l’animal."}</Text>
     <View onLayout={e=>setMapSize({w:e.nativeEvent.layout.width,h:e.nativeEvent.layout.height})} style={{width:'95%',height:112,backgroundColor:'#b9ca80',borderRadius:15,borderWidth:2,borderColor:'#9d814c',overflow:'hidden'}}>
       {mapSize.w>0&&<>
       {Array.from({length:18},(_,i)=><View key={'land'+i} style={{position:'absolute',left:(i%7)*mapSize.w/7-15,top:((i*37)%95)-15,width:mapSize.w/6,height:38+ i%3*12,borderRadius:40,backgroundColor:i%3===0?'#99ad68':'#a3b675',opacity:.8}}/>)}
@@ -268,6 +271,7 @@ const s=StyleSheet.create({top:{flexDirection:'row',alignItems:'center',justifyC
 
 function Goliath({x,state}:{x:number;state:ReturnType<typeof initial>}){
  const phase=goliathPhase(state),attack=phase==="attack";
+ const head=goliathHead(state);
  return <View style={{position:"absolute",left:x-48,top:GROUND-136,width:96,height:136}}>
  {attack&&<View style={{position:"absolute",left:-86,bottom:0,width:268,height:12,borderRadius:8,backgroundColor:"#e99a5c99"}}/>}
  {[
@@ -275,6 +279,7 @@ function Goliath({x,state}:{x:number;state:ReturnType<typeof initial>}){
  {phase:"attack",source:require('../../../assets/david/goliath-attack.webp'),width:192,left:-87},
  {phase:"open",source:require('../../../assets/david/goliath-open.webp'),width:115,left:-8},
  ].map(frame=><Image key={frame.phase} source={frame.source} contentFit="contain" contentPosition="bottom" style={{position:"absolute",bottom:0,left:state.enemyDir<0?frame.left:96-frame.left-frame.width,width:frame.width,height:136,opacity:phase===frame.phase?1:0,transform:[{scaleX:state.enemyDir<0?1:-1},{translateY:Math.sin(state.elapsed*5)*1.5}]}}/> )}
+ {phase==='open'&&<View style={{position:'absolute',left:48+head.x-state.enemyX-10,top:136+head.y-GROUND-10,width:20,height:20,borderWidth:2,borderColor:'#fff1a5',borderRadius:10,backgroundColor:'#ffe06b35'}}/>}
  <Text style={{position:"absolute",top:-37,left:-45,width:186,textAlign:"center",fontSize:11,fontWeight:"900",color:"#fff",backgroundColor:phase==="open"?"#387345":"#a83c31",borderRadius:8,padding:4}}>{phase==="open"?"VISE SON FRONT !":phase==="attack"?"SAUTE !":"ATTENTION !"}</Text>
  </View>;
 }
