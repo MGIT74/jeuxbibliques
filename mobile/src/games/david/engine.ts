@@ -38,7 +38,7 @@ export const mountainLedges=(stage:Stage):{x:number;y:number;w:number}[]=>stage=
 export const WOLF_GUARDS=[{anchor:680,x:800},{anchor:1860,x:2020},{anchor:2700,x:2800},{anchor:3520,x:3450},{anchor:5300,x:5430},{anchor:5700,x:5800}];
 export const wolfPosition=(x:number,elapsed:number)=>({x:x+Math.sin(elapsed*1.6+x*.01)*48,direction:Math.cos(elapsed*1.6+x*.01)>=0?1:-1});
 export const THROW_WINDUP = .16, THROW_DURATION = .36;
-export const bossMaxHP=(stage:Stage)=>stage===0?5:stage===1?7:stage===3?6:0;
+export const bossMaxHP=(stage:Stage)=>stage===0?5:stage===1?7:stage===3?1:0;
 export const bossActive=(s:State)=>s.blessed&&s.enemyHP>0;
 export const arenaRight=(stage:Stage)=>Math.min(WORLD-18,STAGES[stage].gate+(stage===3?900:660));
 export const bossTiming=(stage:Stage)=>stage===0?[1.05,.85,1.55]:stage===1?[1.35,1.05,1.85]:[1.5,1.1,2.05];
@@ -122,7 +122,7 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
         const crosses=(x:number,r:number)=>Math.min(p.x,p.x-p.vx*dt)<=x+r&&Math.max(p.x,p.x-p.vx*dt)>=x-r;
         const fromFront=Math.sign(p.vx)===-s.enemyDir;
         if(s.enemyHP>0&&phase==="open"&&s.bossHitCycle!==bossCycle(s,stage)&&fromFront&&crosses(head.x,11)&&near(p.y,head.y,12)){
-          s.enemyHP--;s.bossHitCycle=bossCycle(s,stage);s.bossFeedback='FRONT TOUCHÉ !';s.bossFeedbackTime=1.1;return false;
+          s.enemyHP--;s.bossHitCycle=bossCycle(s,stage);s.bossFeedback='FRONT TOUCHÉ !';s.bossFeedbackTime=2.5;return false;
         }
         if(crosses(s.enemyX,30)&&p.y>=GROUND-126&&p.y<=GROUND-8&&!(phase==='open'&&fromFront&&near(p.y,head.y,12)&&s.bossHitCycle!==bossCycle(s,stage))){
           if(s.bossFeedback!=='FRONT TOUCHÉ !'||s.bossFeedbackTime===0){

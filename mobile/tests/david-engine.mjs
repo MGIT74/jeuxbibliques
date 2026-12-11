@@ -174,7 +174,7 @@ for(const stage of [0,1,3]){
  let fightState=start;
  for(let i=0;i<4000&&fightState.enemyHP>0&&fightState.status==='playing';i++)fightState=step(fightState,fight(fightState,stage),stage,.025);
  assert.equal(fightState.enemyHP,0);
- assert.ok(fightState.bossTime>=15);
+ assert.ok(fightState.bossTime>=(stage===3?2.6:15));
  assert.equal(fightState.status,'playing');
  assert.ok(step({...fightState,x:level.gate},{...idle,left:true},stage,.025).x<level.gate);
  const retry=retryFromMilestone({...start,status:'lost',hearts:0,enemyHP:1},stage);
@@ -201,9 +201,13 @@ console.log('Jump dodges damage and a vulnerability window accepts at most one h
 
 const giant=receiveCourage({...initial(3),x:STAGES[3].gate,sheep:[...STAGES[3].sheep]},3);
 const open={...giant,enemyX:STAGES[3].gate+200,enemyDir:-1,bossTime:2.7,shield:0};
+assert.equal(giant.enemyHP,1);
 const head=goliathHead(open);
 const hit=(state,x,y,vx)=>step({...state,shots:[{x,y,vx}]},idle,3,.025);
-assert.equal(hit(open,head.x-10.5,head.y,420).enemyHP,giant.enemyHP-1);
+const defeated=hit(open,head.x-10.5,head.y,420);
+assert.equal(defeated.enemyHP,0);
+assert.equal(bossActive(defeated),false);
+assert.deepEqual(defeated.shockwaves,[]);
 assert.equal(hit(open,head.x-10.5,head.y+25,420).enemyHP,giant.enemyHP);
 assert.equal(hit(open,head.x+10.5,head.y,-420).enemyHP,giant.enemyHP);
 assert.equal(hit({...open,bossTime:.1},head.x-10.5,head.y,420).enemyHP,giant.enemyHP);
