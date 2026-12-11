@@ -1,4 +1,4 @@
-import { ArrowLeft, Moon, Sun, Sparkles } from 'lucide-react';
+import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import { AuthModal } from '../components/auth/AuthModal';
 
 export function LoginPage({ initialMode, darkMode, onToggleDarkMode }: { initialMode: 'signin' | 'signup'; darkMode: boolean; onToggleDarkMode: () => void }) {
@@ -8,7 +8,7 @@ export function LoginPage({ initialMode, darkMode, onToggleDarkMode }: { initial
         <section className="jb-login-art" aria-label="L'aventure Jeux Bibliques">
           <div className="jb-login-brand"><img src="/logo.png" alt="" /> jeuxbibliques.</div>
           <div className="jb-login-art-copy">
-            <span className="jb-login-kicker"><Sparkles size={16}/> L'AVENTURE COMMENCE</span>
+            <span className="jb-login-kicker">L'AVENTURE COMMENCE</span>
             <h1>Joue. Découvre.<br/><span>Grandis dans la foi.</span></h1>
           </div>
           <div className="jb-login-deck" aria-hidden="true">
@@ -27,7 +27,7 @@ export function LoginPage({ initialMode, darkMode, onToggleDarkMode }: { initial
             <button type="button" className="jb-icon-button" onClick={onToggleDarkMode} aria-label={darkMode ? 'Activer le mode clair' : 'Activer le mode sombre'}>{darkMode ? <Sun size={19}/> : <Moon size={19}/>}</button>
           </div>
           <AuthModal isOpen inline initialMode={initialMode}/>
-          <p className="jb-login-note"><Sparkles size={15}/> À toi de jouer, à toi de découvrir !</p>
+          <p className="jb-login-note">À toi de jouer, à toi de découvrir !</p>
         </section>
       </div>
     </main>
