@@ -250,11 +250,13 @@ function Control({label,name,field,input,pulses}:{label:string;name:string;field
 function Animal({kind,x,direction,elapsed,ground=GROUND}:{kind:keyof typeof animalFrames;x:number;direction:number;elapsed:number;ground?:number}){
   const small=kind==='sheep', width=small?50:kind==="wolf"?75:90, height=small?42:kind==="wolf"?46:67;
   const frames=animalFrames[kind];
+  // Wolf frames have different transparent padding below the paws (46px render height).
+  const wolfFootOffsets=[11.8,13.2,11.5];
   const cycle=[0,1,2,1];
   const selected=cycle[Math.floor(elapsed*(kind==='bear'?5:kind==='lion'?8:6))%cycle.length];
   const facing=small?direction:-direction;
   return <View style={{position:'absolute',left:x-width/2,top:ground-height,width,height,transform:[{scaleX:facing}]}}>
-    {frames.map((source,i)=><Image key={i} source={source} contentFit="contain" style={{position:'absolute',width,height,opacity:i===selected?1:0}}/>)}
+    {frames.map((source,i)=><Image key={i} source={source} contentFit="contain" style={{position:'absolute',width,height,top:kind==='wolf'?wolfFootOffsets[i]:0,opacity:i===selected?1:0}}/>)}
   </View>;
 }
 function Scene({camera,viewport,stage,zone}:{camera:number;viewport:number;stage:Stage;zone:number}){
@@ -276,10 +278,10 @@ function Goliath({x,state}:{x:number;state:ReturnType<typeof initial>}){
  return <View style={{position:"absolute",left:x-48,top:GROUND-136,width:96,height:136}}>
  {attack&&<View style={{position:"absolute",left:-86,bottom:0,width:268,height:12,borderRadius:8,backgroundColor:"#e99a5c99"}}/>}
  {[
- {phase:"warning",source:require('../../../assets/david/goliath-guard.webp'),width:110,left:-10},
- {phase:"attack",source:require('../../../assets/david/goliath-attack.webp'),width:192,left:-87},
- {phase:"open",source:require('../../../assets/david/goliath-open.webp'),width:115,left:-8},
- ].map(frame=><Image key={frame.phase} source={frame.source} contentFit="contain" contentPosition="bottom" style={{position:"absolute",bottom:0,left:state.enemyDir<0?frame.left:96-frame.left-frame.width,width:frame.width,height:136,opacity:phase===frame.phase?1:0,transform:[{scaleX:state.enemyDir<0?1:-1},{translateY:Math.sin(state.elapsed*5)*1.5}]}}/> )}
+ {phase:"warning",source:require('../../../assets/david/goliath-guard.webp'),width:110,left:-10,footOffset:6.3},
+ {phase:"attack",source:require('../../../assets/david/goliath-attack.webp'),width:192,left:-87,footOffset:6.2},
+ {phase:"open",source:require('../../../assets/david/goliath-open.webp'),width:115,left:-8,footOffset:6},
+ ].map(frame=><Image key={frame.phase} source={frame.source} contentFit="contain" contentPosition="bottom" style={{position:"absolute",bottom:-frame.footOffset,left:state.enemyDir<0?frame.left:96-frame.left-frame.width,width:frame.width,height:136,opacity:phase===frame.phase?1:0,transform:[{scaleX:state.enemyDir<0?1:-1}]}}/> )}
  {phase==='open'&&<View style={{position:'absolute',left:48+head.x-state.enemyX-10,top:136+head.y-GROUND-10,width:20,height:20,borderWidth:2,borderColor:'#fff1a5',borderRadius:10,backgroundColor:'#ffe06b35'}}/>}
  <Text style={{position:"absolute",top:-37,left:-45,width:186,textAlign:"center",fontSize:11,fontWeight:"900",color:"#fff",backgroundColor:phase==="open"?"#387345":"#a83c31",borderRadius:8,padding:4}}>{phase==="open"?"VISE SON FRONT !":phase==="attack"?"SAUTE !":"ATTENTION !"}</Text>
  </View>;

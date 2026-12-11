@@ -49,7 +49,7 @@ export function bossPhase(s:State,stage:Stage):"warning"|"attack"|"open" {
 }
 const bossCycle=(s:State,stage:Stage)=>Math.floor(s.bossTime/bossTiming(stage).reduce((a,b)=>a+b,0));
 // Goliath's open sprite faces left; its forehead is offset from the torso.
-export const goliathHead=(s:State)=>({x:s.enemyX+s.enemyDir*18,y:GROUND-107});
+export const goliathHead=(s:State)=>({x:s.enemyX+s.enemyDir*18,y:GROUND-101});
 export const goliathRocks=(stage:Stage)=>stage===3?[{x:STAGES[3].gate+210,y:GROUND-35,w:72},{x:STAGES[3].gate+480,y:GROUND-35,w:72},{x:STAGES[3].gate+700,y:GROUND-35,w:72}]:[];
 export type Shockwave={x:number;vx:number};
 export type Shot = { x: number; y: number; vx: number };

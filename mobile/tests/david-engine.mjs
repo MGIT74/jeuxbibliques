@@ -192,7 +192,7 @@ for(const stage of [0,1,3]){
  assert.equal(step(attack,idle,stage,.025).hearts,2);
  assert.equal(step({...attack,y:GROUND-60,grounded:false,vy:0},idle,stage,.025).hearts,3);
  const openTime=warning+(stage===0?.85:stage===1?1.05:1.1)+.1;
- const targetY=stage===3?GROUND-107:GROUND-28;
+ const targetY=stage===3?goliathHead(start).y:GROUND-28;
  const stone=stage===3?{x:x+100-18-10.5,y:targetY,vx:420}:{x:x+100,y:targetY,vx:0};
  const target={...start,x,enemyX:x+100,bossTime:openTime,shots:[stone,{...stone}]};
  assert.equal(step(target,idle,stage,.025).enemyHP,start.enemyHP-1);
