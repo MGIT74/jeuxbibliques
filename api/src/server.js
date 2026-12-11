@@ -41,6 +41,16 @@ const { migrate } = require('./db/migrate');
 const { seed } = require('./db/seed');
 
 const app = express();
+const rateLimit = require('express-rate-limit');
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.set('X-Frame-Options', 'DENY');
+  res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000');
+  if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
+  next();
+});
 
 // Le site est servi derriere un proxy inverse (Nginx) : sans ce reglage,
 // express-rate-limit ne peut pas determiner l'IP reelle du visiteur a
@@ -48,7 +58,7 @@ const app = express();
 // a chaque requete.
 app.set('trust proxy', 1);
 
-const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || '*').split(',').map((o) => o.trim());
+const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || 'https://app.jeuxbibliques.org,https://jeuxbibliques.org,https://www.jeuxbibliques.org').split(',').map((o) => o.trim());
 // Le site vitrine peut consulter les bannières publiques et signaler un clic,
 // même si les autres routes restent soumises à la liste CORS configurée.
 const websiteOrigins = ['https://jeuxbibliques.org', 'https://www.jeuxbibliques.org'];
@@ -59,6 +69,7 @@ app.use(cors((req, callback) => {
     publicBanner ? [...allowedOrigins, ...websiteOrigins] : allowedOrigins });
 }));
 
+app.use('/api', rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: true, legacyHeaders: false }));
 app.use(express.json({ limit: '10mb' }));
 
 // Fichiers uploadés (bannières) servis statiquement
@@ -135,9 +146,6 @@ migrate()
   })
   .catch((err) => {
     console.error('Echec de la migration/synchronisation au demarrage:', err);
-    // On demarre quand meme le serveur : mieux vaut un site fonctionnel
-    // sans la derniere mise a jour de contenu qu'un site totalement hors ligne.
-    app.listen(port, () => {
-      console.log(`Jeux Bibliques API listening on port ${port} (sans migration/sync)`);
-    });
+    // Fail closed rather than serving with missing security migrations.
+    process.exit(1);
   });

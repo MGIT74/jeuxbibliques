@@ -52,6 +52,15 @@ async function migrate() {
   await ensureColumn(connection, 'users', 'password_reset_token', "CHAR(36) NULL");
   await ensureColumn(connection, 'users', 'password_reset_token_expires', "DATETIME NULL");
 
+  await ensureColumnType(connection, 'users', 'verification_token', 'varchar', 'VARCHAR(64) NULL');
+  await ensureColumnType(connection, 'users', 'password_reset_token', 'varchar', 'VARCHAR(64) NULL');
+  const [securityColumns] = await connection.query("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'auth_version'");
+  if (!securityColumns.length) {
+    // Previously exposed recovery tokens must not remain usable.
+    await connection.query('UPDATE users SET verification_token = NULL, verification_token_expires = NULL, password_reset_token = NULL, password_reset_token_expires = NULL');
+    await ensureColumn(connection, 'users', 'auth_version', 'INT UNSIGNED NOT NULL DEFAULT 0');
+  }
+
   // banners.image_url : passe de VARCHAR(500) a LONGTEXT pour stocker les
   // images directement en base64 (simplifie l'upload : plus de fichiers,
   // plus de dossier /uploads, plus de dependance a multer).

@@ -50,9 +50,10 @@ router.post('/push-tokens', pushTokenLimiter, async (req, res) => {
   const header = req.headers.authorization || '';
   if (header.startsWith('Bearer ')) {
     try {
-      const payload = jwt.verify(header.slice(7), JWT_SECRET);
-      const [u] = await pool.query('SELECT id FROM users WHERE id = ?', [payload.sub]);
-      if (u.length) userId = u[0].id;
+      const payload = jwt.verify(header.slice(7), JWT_SECRET, { algorithms: ['HS256'] });
+      if (typeof payload.sub !== 'string') throw new Error('Invalid subject');
+      const [u] = await pool.query('SELECT id, auth_version, is_admin, is_blocked FROM users WHERE id = ?', [payload.sub]);
+      if (u.length && !u[0].is_blocked && Number(payload.ver ?? 0) === Number(u[0].auth_version) && Number.isInteger(payload.iat) && Date.now()/1000 - payload.iat <= (u[0].is_admin ? 86400 : 604800)) userId = u[0].id;
     } catch { /* jeton expire ou invalide : enregistrement anonyme */ }
   }
 

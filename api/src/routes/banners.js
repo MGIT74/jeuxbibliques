@@ -7,6 +7,7 @@ const pool = require('../db/pool');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
+const safeLink = value => value == null || value === '' || (typeof value === 'string' && /^https:\/\//i.test(value));
 
 // Limite raisonnable pour eviter qu'un script ne vienne gonfler
 // artificiellement les statistiques de clics.
@@ -30,6 +31,7 @@ function fixBannerUrl(banner, req) {
     const base = process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
     banner.image_url = banner.image_url.replace(/^undefined/, base);
   }
+  if (banner && !safeLink(banner.link_url)) banner.link_url = null;
   return banner;
 }
 
@@ -153,6 +155,7 @@ router.get('/admin/banners/stats', requireAuth, requireAdmin, async (req, res) =
 
 router.post('/admin/banners', requireAuth, requireAdmin, async (req, res) => {
   const { title, image_url, link_url, is_active, display_order, duration_seconds, start_date, end_date } = req.body;
+  if (!safeLink(link_url)) return res.status(422).json({ message: 'Lien HTTPS requis.' });
 
   if (!title || !image_url) {
     return res.status(422).json({ message: 'title et image_url sont requis.' });
@@ -176,6 +179,7 @@ router.post('/admin/banners', requireAuth, requireAdmin, async (req, res) => {
 
 router.put('/admin/banners/:id', requireAuth, requireAdmin, async (req, res) => {
   const { title, image_url, link_url, is_active, display_order, duration_seconds, start_date, end_date } = req.body;
+  if (!safeLink(link_url)) return res.status(422).json({ message: 'Lien HTTPS requis.' });
 
   if (!title || !image_url) {
     return res.status(422).json({ message: 'title et image_url sont requis.' });

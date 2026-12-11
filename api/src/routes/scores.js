@@ -4,6 +4,8 @@ const pool = require('../db/pool');
 const { requireAuth } = require('../middleware/auth');
 
 const router = express.Router();
+const rateLimit = require('express-rate-limit');
+const scoreLimiter = rateLimit({ windowMs: 60_000, limit: 12, keyGenerator: req => String(req.user.id), standardHeaders: true, legacyHeaders: false });
 
 // GET /scores — historique du joueur connecté
 router.get('/scores', requireAuth, async (req, res) => {
@@ -17,10 +19,10 @@ router.get('/scores', requireAuth, async (req, res) => {
 });
 
 // POST /scores — reproduit la logique de l'ancien hook useScore.ts, côté serveur
-router.post('/scores', requireAuth, async (req, res) => {
+router.post('/scores', requireAuth, scoreLimiter, async (req, res) => {
   const { game_slug, score, max_score, difficulty, time_spent } = req.body;
 
-  if (!game_slug || score == null || !max_score || !difficulty || time_spent == null) {
+  if (typeof game_slug !== 'string' || game_slug.length > 100 || score == null || !max_score || !difficulty || time_spent == null) {
     return res.status(422).json({ message: 'Champs manquants (game_slug, score, max_score, difficulty, time_spent).' });
   }
   if (!['easy', 'medium', 'hard'].includes(difficulty)) {
@@ -33,12 +35,12 @@ router.post('/scores', requireAuth, async (req, res) => {
   if (
     typeof score !== 'number' || typeof max_score !== 'number' ||
     score < 0 || max_score <= 0 || score > max_score ||
-    !Number.isFinite(score) || !Number.isFinite(max_score)
+    !Number.isSafeInteger(score) || !Number.isSafeInteger(max_score) || max_score > 100000 || !Number.isFinite(time_spent) || time_spent < 0 || time_spent > 86400
   ) {
     return res.status(422).json({ message: 'score/max_score invalides.' });
   }
 
-  const [games] = await pool.query('SELECT id FROM games WHERE slug = ?', [game_slug]);
+  const [games] = await pool.query('SELECT id FROM games WHERE slug = ? AND is_active = 1', [game_slug]);
   if (games.length === 0) {
     return res.status(404).json({ message: 'Jeu introuvable.' });
   }
@@ -48,6 +50,16 @@ router.post('/scores', requireAuth, async (req, res) => {
   try {
     await conn.beginTransaction();
 
+    // Serialize submissions for this account and prevent rapid duplicate rewards.
+    await conn.query('SELECT id FROM users WHERE id = ? FOR UPDATE', [req.user.id]);
+    const [duplicate] = await conn.query(
+      'SELECT id FROM scores WHERE user_id = ? AND game_id = ? AND score = ? AND max_score = ? AND difficulty = ? AND time_spent = ? AND created_at >= NOW() - INTERVAL 10 SECOND LIMIT 1',
+      [req.user.id, gameId, score, max_score, difficulty, time_spent]
+    );
+    if (duplicate.length) {
+      await conn.rollback();
+      return res.status(409).json({ message: 'Partie déjà enregistrée.' });
+    }
     const scoreId = uuidv4();
     await conn.query(
       `INSERT INTO scores (id, user_id, game_id, score, max_score, difficulty, time_spent)
@@ -99,13 +111,14 @@ router.post('/scores', requireAuth, async (req, res) => {
       await conn.query('UPDATE users SET hearts = hearts + ? WHERE id = ?', [card.hearts_reward, req.user.id]);
     }
 
+    const [[wallet]] = await conn.query('SELECT total_points, hearts FROM users WHERE id = ?', [req.user.id]);
     await conn.commit();
 
     const [scoreRows] = await pool.query(
       `SELECT s.*, g.name as game_name FROM scores s JOIN games g ON g.id = s.game_id WHERE s.id = ?`,
       [scoreId]
     );
-    res.status(201).json({ ...scoreRows[0], newly_unlocked_cards: newlyUnlocked });
+    res.status(201).json({ ...scoreRows[0], newly_unlocked_cards: newlyUnlocked, ...wallet });
   } catch (err) {
     await conn.rollback();
     throw err;

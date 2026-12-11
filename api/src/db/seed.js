@@ -84,29 +84,25 @@ async function seedBibleCharacters(conn) {
 }
 
 async function seedAdmin(conn) {
-  const [rows] = await conn.query('SELECT id FROM users WHERE email = ?', ['admin@jeuxbibliques.local']);
-  if (rows.length > 0) return;
-
-  const passwordHash = await bcrypt.hash('change-me-please', 10);
-  await conn.query(
-    `INSERT INTO users (id, email, password, username, is_admin, age_group)
-     VALUES (?, ?, ?, ?, 1, 'adult')`,
-    [uuidv4(), 'admin@jeuxbibliques.local', passwordHash, 'Admin']
-  );
-  console.log('  admin user: created (admin@jeuxbibliques.local / change-me-please — a changer !)');
+  const [rows] = await conn.query('SELECT id, password FROM users WHERE email = ?', ['admin@jeuxbibliques.local']);
+  // Neutralize only the known unsafe default, preserving changed credentials.
+  if (rows[0] && await bcrypt.compare('change-me-please', rows[0].password)) {
+    await conn.query('UPDATE users SET is_blocked = 1, auth_version = auth_version + 1 WHERE id = ? AND password = ?', [rows[0].id, rows[0].password]);
+    console.warn('Unsafe legacy administrator disabled; use a separately provisioned administrator.');
+  }
 }
 
 async function seed() {
   const conn = await pool.getConnection();
   try {
     console.log('Synchronisation du contenu (versets, quiz, mots, personnages)...');
+    await seedAdmin(conn);
     await seedGames(conn);
     await seedVerses(conn);
     await seedQuizQuestions(conn);
     await seedBibleWords(conn);
     await seedBibleCharacters(conn);
 
-    await seedAdmin(conn);
     console.log('Seeding complete.');
   } finally {
     conn.release();

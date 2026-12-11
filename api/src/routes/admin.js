@@ -1,13 +1,10 @@
 const express = require('express');
 const pool = require('../db/pool');
-const { requireAuth, requireAdmin } = require('../middleware/auth');
+const { requireAuth, requireAdmin, sanitizeUser } = require('../middleware/auth');
 
 const router = express.Router();
 
-function sanitize(user) {
-  const { password, ...rest } = user;
-  return rest;
-}
+const sanitize = sanitizeUser;
 
 // GET /admin/users
 router.get('/admin/users', requireAuth, requireAdmin, async (req, res) => {
@@ -28,7 +25,7 @@ router.get('/admin/users/marketing', requireAuth, requireAdmin, async (req, res)
 router.post('/admin/users/:id/block', requireAuth, requireAdmin, async (req, res) => {
   const { reason } = req.body;
   await pool.query(
-    'UPDATE users SET is_blocked = 1, blocked_at = NOW(), blocked_reason = ? WHERE id = ?',
+    'UPDATE users SET auth_version = auth_version + 1, is_blocked = 1, blocked_at = NOW(), blocked_reason = ? WHERE id = ?',
     [reason || null, req.params.id]
   );
   const [rows] = await pool.query('SELECT * FROM users WHERE id = ?', [req.params.id]);

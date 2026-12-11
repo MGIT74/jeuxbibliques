@@ -9,7 +9,7 @@ const pool = mysql.createPool({
   database: process.env.DB_DATABASE || 'jeuxbibliques',
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0,
+  queueLimit: 100,
   dateStrings: true,
 });
 

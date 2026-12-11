@@ -22,13 +22,13 @@ const reportLimiter = rateLimit({
 router.post('/bug-reports', requireAuth, reportLimiter, async (req, res) => {
   const { description, screenshot_url, page_url } = req.body;
 
-  if (!description || !description.trim()) {
+  if (typeof description !== 'string' || !description.trim()) {
     return res.status(422).json({ message: 'La description du bug est obligatoire.' });
   }
   if (description.trim().length > 3000) {
     return res.status(422).json({ message: 'La description est trop longue (3000 caractères max).' });
   }
-  if (!screenshot_url) {
+  if (typeof screenshot_url !== 'string' || screenshot_url.length > 8_000_000) {
     return res.status(422).json({ message: 'Une capture d\'écran est obligatoire.' });
   }
   // Verifie que c'est bien une image encodee en base64 (data URI), pas

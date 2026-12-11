@@ -32,6 +32,7 @@ router.get('/games/:slug', async (req, res) => {
 // GET /verses?difficulty=easy
 router.get('/verses', async (req, res) => {
   const { difficulty } = req.query;
+  if (difficulty !== undefined && !['easy','medium','hard'].includes(difficulty)) return res.status(422).json({ message: 'Difficulté invalide.' });
   const query = difficulty
     ? ['SELECT * FROM verses WHERE difficulty = ?', [difficulty]]
     : ['SELECT * FROM verses', []];
@@ -42,6 +43,7 @@ router.get('/verses', async (req, res) => {
 // GET /quiz-questions?game_type=quiz&difficulty=easy
 router.get('/quiz-questions', async (req, res) => {
   const { game_type, difficulty } = req.query;
+  if (difficulty !== undefined && !['easy','medium','hard'].includes(difficulty)) return res.status(422).json({ message: 'Difficulté invalide.' });
   const validTypes = ['quiz', 'true_false', 'who_said', 'character_match'];
 
   if (!game_type || !validTypes.includes(game_type)) {
@@ -62,6 +64,7 @@ router.get('/quiz-questions', async (req, res) => {
 // GET /bible-words?difficulty=easy
 router.get('/bible-words', async (req, res) => {
   const { difficulty } = req.query;
+  if (difficulty !== undefined && !['easy','medium','hard'].includes(difficulty)) return res.status(422).json({ message: 'Difficulté invalide.' });
   const query = difficulty
     ? ['SELECT * FROM bible_words WHERE difficulty = ?', [difficulty]]
     : ['SELECT * FROM bible_words', []];
@@ -72,6 +75,7 @@ router.get('/bible-words', async (req, res) => {
 // GET /bible-characters?difficulty=easy
 router.get('/bible-characters', async (req, res) => {
   const { difficulty } = req.query;
+  if (difficulty !== undefined && !['easy','medium','hard'].includes(difficulty)) return res.status(422).json({ message: 'Difficulté invalide.' });
   const query = difficulty
     ? ['SELECT * FROM bible_characters WHERE difficulty = ?', [difficulty]]
     : ['SELECT * FROM bible_characters', []];
