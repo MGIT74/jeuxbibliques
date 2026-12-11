@@ -98,7 +98,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
           <div className="flex items-center justify-between h-16">
             <a href="/" className="jb-brand flex items-center flex-shrink-0">
               <div className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl overflow-hidden bg-white shadow-tile">
-                <img src="/logo.png" alt="Jeux Bibliques" className="w-full h-full object-contain" />
+                <img src="/logo-centered.png" alt="Jeux Bibliques" className="w-full h-full object-contain" />
               </div>
               <span className="jb-brand-text">jeux<span>bibliques.</span></span>
             </a>
