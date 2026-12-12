@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, AppState, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '../../components/Icon';
+import { TouchInput, type TouchControl } from './touchInput';
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useFocusEffect } from 'expo-router';
@@ -42,6 +43,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
   const [state,setState]=useState(()=>initial(CHAPTERS[0]));
   const controls=useRef(blank());
   const pulses=useRef(blank());
+  const touchBridge=useRef<((event:GestureResponderEvent,kind:'move'|'end'|'cancel')=>void)|null>(null);
   const current=useRef(state);
   const {width,height}=useWindowDimensions();
   const [available,setAvailable]=useState({width:0,height:0});
@@ -130,7 +132,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
     <Button title="Retour aux jeux" variant="ghost" onPress={onExit}/>
     </View>
   </View>;
-  return <View style={{flex:1,overflow:'hidden',backgroundColor:'#83cef0'}} onLayout={e=>{const {width:w,height:h}=e.nativeEvent.layout;setAvailable(old=>old.width===w&&old.height===h?old:{width:w,height:h});}}>
+  return <View style={{flex:1,overflow:'hidden',backgroundColor:'#83cef0'}} onTouchMoveCapture={e=>touchBridge.current?.(e,'move')} onTouchEndCapture={e=>touchBridge.current?.(e,'end')} onTouchCancelCapture={e=>touchBridge.current?.(e,'cancel')} onLayout={e=>{const {width:w,height:h}=e.nativeEvent.layout;setAvailable(old=>old.width===w&&old.height===h?old:{width:w,height:h});}}>
     <StatusBar hidden/>
     <View style={{flex:1,overflow:'hidden',backgroundColor:'#83cef0'}}>
       <View pointerEvents="none" style={{width:viewport,height:HEIGHT,position:'absolute',left:(viewport*scale-viewport)/2,top:(HEIGHT*scale-HEIGHT)/2,transform:[{scale}]}}>
@@ -195,10 +197,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
       {state.status==='won'&&!paused&&lessonAnswer!==null&&<Text style={{color:'#d6f4a8',textAlign:'center',fontSize:12}}>{lessonAnswer===0?'Bravo ! ':'Souviens-toi : '}{stage===3?"David a reconnu que la victoire vient de Dieu. (1 Samuel 17:45–47)":stage===2?"David a obéi à son père et servi ses frères. (1 Samuel 17:17–20)":"David a protégé les brebis et reconnu l’aide de Dieu. (1 Samuel 17:34–37)"}</Text>}
       {(state.status!=='won'||paused||lessonAnswer!==null)&&<Pressable style={s.action} onPress={()=>paused?(setSettings(false),setPaused(false)):state.status==='lost'?retry():reset(nextChapter(stage))}><Text style={s.actionText}>{paused?'Reprendre':state.status==='won'&&stage!==3?`Chapitre ${chapterNumber(stage)+1} →`:state.status==='lost'&&fighting?'Réessayer le combat':state.status==='lost'&&state.milestone>55?'Reprendre au refuge':'Rejouer'}</Text></Pressable>}{state.status==='won'&&stage===3&&lessonAnswer!==null&&<Pressable onPress={onExit}><Text style={s.white}>Retour aux jeux</Text></Pressable>}</View>}
     </View>
-    {!blocked&&<View style={[s.controls,{position:'absolute',left:insets.left+16,right:insets.right+16,bottom:insets.bottom+12}]} pointerEvents="box-none">
-      <Joystick input={controls} size={compact?90:116}/>
-      <View style={s.controlGroup} pointerEvents="box-none"><Control label="◎" name="Fronde" field="fire" input={controls} pulses={pulses} size={compact?54:68}/><Control label="↑" name="Saut" field="jump" input={controls} pulses={pulses} size={compact?68:86}/></View>
-    </View>}
+    {!blocked&&<TouchControls key={`${stage}-${width}-${height}`} input={controls} pulses={pulses} bridge={touchBridge} compact={compact} left={insets.left+16} right={insets.right+16} bottom={insets.bottom+12}/>}
   </View>;
 }
 function AdventureMap({stage,state,onClose}:{stage:Stage;state:ReturnType<typeof initial>;onClose:()=>void}){
@@ -248,55 +247,53 @@ function CourageScene({animal,onContinue}:{animal:'lion'|'bear'|'none'|'goliath'
     <Pressable disabled={!ready} style={[s.action,!ready&&{opacity:.5}]} onPress={onContinue}><Text style={s.actionText}>{ready?'Faire face '+(animal==='lion'?'au lion':animal==='goliath'?'à Goliath':'à l’ours')+' →':'David prend courage…'}</Text></Pressable>
   </View>;
 }
-// Keep each finger independent. Pressable's single responder can cancel a
-// held direction when another finger starts a jump or shot.
-function Control({label,name,field,input,pulses,size}:{label:string;name:string;field:'jump'|'fire';input:{current:Controls};pulses:{current:Controls};size:number}){
-  const fingers=useRef(new Set<number>());
-  const [pressed,setPressed]=useState(false);
-  const start=(event:GestureResponderEvent)=>{
-    for(const touch of event.nativeEvent.changedTouches)fingers.current.add(touch.identifier);
-    input.current[field]=true;
-    pulses.current[field]=true;
-    setPressed(true);
+// One shared ledger for all controls. Root capture receives releases even
+// when a finger has moved off its original button or another finger remains.
+function TouchControls({input,pulses,bridge,compact,left,right,bottom}:{input:{current:Controls};pulses:{current:Controls};bridge:{current:((event:GestureResponderEvent,kind:'move'|'end'|'cancel')=>void)|null};compact:boolean;left:number;right:number;bottom:number}){
+ const tracker=useRef(new TouchInput()).current;
+ const size=compact?90:116;
+ const [visual,setVisual]=useState({x:0,y:0,jump:false,fire:false});
+ const sync=useCallback(()=>{
+  const {axis,offset}=tracker;
+  const jump=tracker.held('jump'),fire=tracker.held('fire');
+  input.current.axis=axis;input.current.left=axis<0;input.current.right=axis>0;
+  input.current.jump=jump;input.current.fire=fire;
+  setVisual(old=>old.x===offset.x&&old.y===offset.y&&old.jump===jump&&old.fire===fire?old:{...offset,jump,fire});
+ },[tracker,input]);
+ useEffect(()=>{
+  const clear=()=>{tracker.clear();sync();pulses.current=blank();};
+  bridge.current=(event,kind)=>{
+   const {touches,changedTouches}=event.nativeEvent;
+   if(kind==='cancel'&&!touches){clear();return;}
+   tracker.reconcile(touches??[],kind==='move'?[]:changedTouches);
+   sync();
   };
-  const end=(event:GestureResponderEvent)=>{
-    for(const touch of event.nativeEvent.changedTouches)fingers.current.delete(touch.identifier);
-    input.current[field]=fingers.current.size>0;
-    setPressed(input.current[field]);
-  };
-  const cancel=()=>{
-    fingers.current.clear();input.current[field]=false;setPressed(false);
-  };
-  return <View accessible accessibilityRole="button" accessibilityLabel={name}
-    onTouchStart={start} onTouchEnd={end} onTouchCancel={cancel}
-    onAccessibilityTap={()=>{pulses.current[field]=true;}}
-    style={[s.control,{width:size,height:size,borderRadius:size/2},pressed&&{backgroundColor:'#ffffff66',transform:[{scale:.92}]}]}>
-    <View pointerEvents="none" style={{alignItems:'center'}}><Icon name={label==='◎'?'locate-outline':'arrow-up'} size={size*.48} color="#fff"/></View>
-  </View>;
+  const sub=AppState.addEventListener('change',status=>{if(status!=='active')clear();});
+  if(Platform.OS==='web'){window.addEventListener('blur',clear);document.addEventListener('visibilitychange',clear);}
+  return()=>{bridge.current=null;tracker.clear();input.current=blank();pulses.current=blank();sub.remove();if(Platform.OS==='web'){window.removeEventListener('blur',clear);document.removeEventListener('visibilitychange',clear);}};
+ },[bridge,tracker,input,pulses,sync]);
+ const start=(kind:TouchControl,e:GestureResponderEvent)=>{
+  // The event's own identifier belongs to this target. changedTouches may
+  // also include a simultaneous joystick or another action button.
+  const t=e.nativeEvent;
+  tracker.reconcile(t.touches??[t]);
+  const center=kind==='joystick'?{x:t.pageX-t.locationX+size/2,y:t.pageY-t.locationY+size/2,travel:size*.28}:undefined;
+  if(tracker.begin(kind,t,center)&&kind!=='joystick')pulses.current[kind]=true;
+  sync();
+ };
+ const action=(kind:'jump'|'fire',diameter:number)=><View accessible accessibilityRole="button" accessibilityLabel={kind==='jump'?'Saut':'Fronde'} onTouchStart={e=>start(kind,e)} onAccessibilityTap={()=>{pulses.current[kind]=true;}} style={[s.control,{width:diameter,height:diameter,borderRadius:diameter/2},visual[kind]&&{backgroundColor:'#ffffff66'}]}>
+  <View pointerEvents="none" style={{transform:[{scale:visual[kind] ? .92 : 1}]}}><Icon name={kind==='fire'?'locate-outline':'arrow-up'} size={diameter*.48} color="#fff"/></View>
+ </View>;
+ return <View style={[s.controls,{position:'absolute',left,right,bottom}]} pointerEvents="box-none">
+  <View accessible accessibilityLabel="Joystick de déplacement" onTouchStart={e=>start('joystick',e)} style={[s.control,{width:size,height:size,borderRadius:size/2}]}>
+   <View pointerEvents="none" style={{position:'absolute',width:size*.84,height:size*.84,borderRadius:size,borderWidth:1,borderColor:'#ffffff55'}}/>
+   <View pointerEvents="none" style={{width:size*.43,height:size*.43,borderRadius:size,backgroundColor:'#ffffff82',borderColor:'#fff',borderWidth:1.5,transform:[{translateX:visual.x},{translateY:visual.y}]}}/>
+  </View>
+  <View style={s.controlGroup} pointerEvents="box-none">{action('fire',compact?54:68)}{action('jump',compact?68:86)}</View>
+ </View>;
 }
 function HudButton({name,label,action}:{name:React.ComponentProps<typeof Icon>['name'];label:string;action:()=>void}){
  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={action} style={s.pause}><Icon name={name} size={19} color="#fff"/></Pressable>;
-}
-function Joystick({input,size}:{input:{current:Controls};size:number}){
- const finger=useRef<number|null>(null);
- const origin=useRef({x:0,y:0});
- const [offset,setOffset]=useState({x:0,y:0});
- const travel=size*.28;
- const move=(e:GestureResponderEvent,start=false)=>{
-  const t=e.nativeEvent.changedTouches.find(t=>start||t.identifier===finger.current);if(!t)return;
-  if(start){if(finger.current!==null)return;finger.current=t.identifier;origin.current={x:t.pageX-t.locationX+size/2,y:t.pageY-t.locationY+size/2};}
-  const dx=t.pageX-origin.current.x,dy=t.pageY-origin.current.y;
-  const factor=Math.min(1,travel/(Math.hypot(dx,dy)||1));
-  setOffset({x:dx*factor,y:dy*factor});
-  const normalized=dx*factor/travel;
-  input.current.axis=Math.abs(normalized)<.22?0:Math.sign(normalized)*Math.min(1,(Math.abs(normalized)-.22)/.78);
-  input.current.left=input.current.axis<0;input.current.right=input.current.axis>0;
- };
- const clear=()=>{finger.current=null;input.current.axis=0;input.current.left=false;input.current.right=false;setOffset({x:0,y:0});};
- return <View accessible accessibilityLabel="Joystick de déplacement" onTouchStart={e=>move(e,true)} onTouchMove={e=>move(e)} onTouchEnd={e=>{if(e.nativeEvent.changedTouches.some(t=>t.identifier===finger.current))clear();}} onTouchCancel={clear} style={[s.control,{width:size,height:size,borderRadius:size/2}]}>
- <View pointerEvents="none" style={{position:'absolute',width:size*.84,height:size*.84,borderRadius:size,borderWidth:1,borderColor:'#ffffff55'}}/>
- <View pointerEvents="none" style={{width:size*.43,height:size*.43,borderRadius:size,backgroundColor:'#ffffff82',borderColor:'#fff',borderWidth:1.5,transform:[{translateX:offset.x},{translateY:offset.y}]}}/>
- </View>;
 }
 function Animal({kind,x,direction,elapsed,ground=GROUND}:{kind:keyof typeof animalFrames;x:number;direction:number;elapsed:number;ground?:number}){
   const small=kind==='sheep', width=small?50:kind==="wolf"?75:90, height=small?42:kind==="wolf"?46:67;
