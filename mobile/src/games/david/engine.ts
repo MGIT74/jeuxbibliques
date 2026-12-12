@@ -1,5 +1,5 @@
 export const WIDTH = 420, HEIGHT = 270, GROUND = 220, WORLD = 6000;
-export type Controls = { left: boolean; right: boolean; jump: boolean; fire: boolean };
+export type Controls = { left: boolean; right: boolean; jump: boolean; fire: boolean; axis?: number };
 export type Stage = 0 | 1 | 2 | 3 | 4;
 export const CHAPTERS:readonly Stage[]=[4,0,1,2,3];
 export const chapterNumber=(stage:Stage)=>CHAPTERS.indexOf(stage)+1;
@@ -63,7 +63,7 @@ export function step(previous: State, input: Controls, stage: Stage, dt: number)
   dt = Math.min(dt, .05);
   const level = STAGES[stage];
   const s: State = {...previous, elapsed: previous.elapsed+dt, cooldown: Math.max(0,previous.cooldown-dt), throwTime: Math.max(0,previous.throwTime-dt), shield: Math.max(0,previous.shield-dt),bossFeedbackTime:Math.max(0,previous.bossFeedbackTime-dt)};
-  const dx = Number(input.right)-Number(input.left);
+  const dx = input.axis === undefined ? Number(input.right)-Number(input.left) : Math.max(-1,Math.min(1,input.axis));
   if(dx) s.direction=dx>0?1:-1;
   const locked=bossActive(s);
   s.x=Math.max(locked?level.gate:18,Math.min(locked?arenaRight(stage):s.blessed||level.animal==="none"?WORLD-18:level.gate,s.x+dx*180*dt));

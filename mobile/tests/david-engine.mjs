@@ -218,3 +218,15 @@ assert.equal(step(wave,idle,3,.025).hearts,2);
 assert.equal(step({...wave,y:GROUND-60,grounded:false,vy:0},idle,3,.025).hearts,3);
 assert.equal(goliathRocks(3).length,3);assert.equal(goliathRocks(0).length,0);
 console.log('Goliath: forehead only, frontal shot, closed guard, mirrored hitbox and jump over shockwave verified.');
+
+{
+ const start=initial(4);
+ const full=step(start,{...idle,right:true},4,1/60);
+ const half=step(start,{...idle,axis:.5},4,1/60);
+ assert.ok(Math.abs((half.x-start.x)*2-(full.x-start.x))<1e-8);
+ assert.equal(step(start,{...idle,axis:0},4,1/60).x,start.x);
+ assert.equal(step(start,{...idle,axis:2},4,1/60).x,full.x);
+ const combo=step(start,{...idle,axis:1,jump:true,fire:true},4,1/60);
+ assert.ok(combo.x>start.x && !combo.grounded && combo.throwTime>0);
+ console.log('Analog joystick speed, dead zone, clamp and multitouch actions verified.');
+}
