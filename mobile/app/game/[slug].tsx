@@ -1,7 +1,7 @@
 import { useTheme } from '../../src/contexts/ThemeContext';
 import type { Palette } from '../../src/theme';
 import { useCallback, useRef } from 'react';
-import { Alert, BackHandler, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, BackHandler, StyleSheet, Text, View } from 'react-native';
 import { DavidAdventure } from '../../src/games/david/DavidAdventure';
 import { GameHeader } from '../../src/components/GameHeader';
 import { RoundScoreProvider } from '../../src/contexts/RoundScoreContext';
@@ -40,8 +40,7 @@ export default function GameScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const {width,height}=useWindowDimensions();
-  const davidLandscape=slug==='david'&&width>height;
+  const davidLandscape=slug==='david';
   const exit = useCallback(() => {
     if (router.canGoBack()) router.back();
     else router.replace('/');
@@ -96,7 +95,7 @@ export default function GameScreen() {
   }
 
   return (
-    <View style={{ flex: 1, paddingTop: insets.top, paddingLeft: slug === 'david' ? insets.left : 0, paddingRight: slug === 'david' ? insets.right : 0, paddingBottom: slug === 'david' ? insets.bottom : 0 }}>
+    <View style={{ flex: 1, paddingTop: slug === 'david' ? 0 : insets.top }}>
       <RoundScoreProvider key={slug}>
         {!davidLandscape&&<GameHeader title={TITLES[slug] ?? 'Jeu'} onExit={confirmExit} />}
         {content()}
