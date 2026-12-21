@@ -56,3 +56,22 @@ html.drawer-open{overflow:hidden}
 }
 @keyframes drawer-slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes drawer-fade{from{opacity:0}to{opacity:1}}
+
+
+/* Home hero: a one-time, staggered entrance without changing the layout. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > .eyebrow,
+  .hero-copy > h1,
+  .hero-copy > .intro,
+  .hero-copy > .app-download > p {
+    animation: hero-text-enter .85s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .hero-copy > .eyebrow { animation-delay: .06s; }
+  .hero-copy > h1 { animation-delay: .18s; }
+  .hero-copy > .intro { animation-delay: .34s; }
+  .hero-copy > .app-download > p { animation-delay: .46s; }
+}
+@keyframes hero-text-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
