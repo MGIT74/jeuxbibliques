@@ -64,14 +64,14 @@ html.drawer-open{overflow:hidden}
   .hero-copy > h1,
   .hero-copy > .intro,
   .hero-copy > .app-download > p {
-    animation: hero-text-enter .85s cubic-bezier(.22, 1, .36, 1) backwards;
+    animation: hero-text-enter 1.15s cubic-bezier(.22, 1, .36, 1) backwards;
   }
   .hero-copy > .eyebrow { animation-delay: .06s; }
-  .hero-copy > h1 { animation-delay: .18s; }
-  .hero-copy > .intro { animation-delay: .34s; }
-  .hero-copy > .app-download > p { animation-delay: .46s; }
+  .hero-copy > h1 { animation-duration: 1.35s; animation-delay: .25s; }
+  .hero-copy > .intro { animation-delay: .55s; }
+  .hero-copy > .app-download > p { animation-delay: .72s; }
 }
 @keyframes hero-text-enter {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(32px); }
   to { opacity: 1; transform: translateY(0); }
 }
