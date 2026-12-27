@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IntroCardFan } from './IntroCardFan';
 import { fonts } from '../theme';
 
-const stars = [[8,19],[91,27],[15,63],[84,69],[44,12],[71,82],[26,81],[94,48]];
 export function LaunchIntro({ onFinish }: { onFinish: () => void }) {
   const t = useRef(new Animated.Value(0)).current;
   const { width, height } = useWindowDimensions();
@@ -28,7 +27,6 @@ export function LaunchIntro({ onFinish }: { onFinish: () => void }) {
   return (
     <View style={[StyleSheet.absoluteFill, { zIndex: 1000, elevation: 1000, overflow: 'hidden' }]} accessibilityViewIsModal>
       <LinearGradient colors={['#11131e', '#0b0b0d', '#171d16']} style={StyleSheet.absoluteFill} />
-      {stars.map(([x,y], i) => <Animated.Text key={i} style={{ position: 'absolute', left: width*x/100, top: height*y/100, color: i%2 ? '#c9e6ff' : '#d5f8a4', fontSize: i%3 ? 15 : 25, opacity: fade }}>✦</Animated.Text>)}
       <Animated.View style={[s.center, { opacity: fade, paddingTop: insets.top, paddingBottom: insets.bottom + 58 }]}>
         <Animated.View style={{ alignItems: 'center', transform: [{ scale: t.interpolate({ inputRange: [0,.16,.35,1], outputRange: [.65,1.08,1,1] }) }] }}>
           <Image source={require('../../assets/icon.png')} style={s.logo} contentFit="contain" />
