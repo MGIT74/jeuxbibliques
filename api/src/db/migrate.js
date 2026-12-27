@@ -77,6 +77,13 @@ async function migrate() {
   // (pour le mettre a jour ou le tester) sans le supprimer.
   await ensureColumn(connection, 'games', 'is_active', "TINYINT(1) NOT NULL DEFAULT 1");
 
+  // David, l'aventure du berger : jeu propre à l'app mobile. La ligne existe pour
+  // enregistrer ses scores, mais reste masquée des menus du site (is_active = 0).
+  await connection.query(
+    `INSERT IGNORE INTO games (id, slug, name, description, icon, color, min_age, difficulty_levels, is_active)
+     VALUES (UUID(), 'david', 'David — L’aventure du berger', 'Aventure biblique en 5 chapitres (app mobile).', 'Crown', 'emerald', 6, '["medium"]', 0)`
+  );
+
   // users.hearts : monnaie persistante (indices) gagnee via les cartes a
   // collectionner, utilisable pour reveler une lettre dans Devine le Mot.
   await ensureColumn(connection, 'users', 'hearts', 'INT UNSIGNED NOT NULL DEFAULT 0');

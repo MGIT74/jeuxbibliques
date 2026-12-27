@@ -7,7 +7,10 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { Button } from '../../components/ui';
 import { PlayerStats } from '../../components/PlayerStats';
 import { tap } from '../../lib/feedback';
-import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, THROW_DURATION, THROW_WINDUP, retryFromMilestone, restAtRefuge, starY, sheepPosition, sheepGround, readyForBoss, receiveCourage, adventurePoints, goliathPhase, bossPhase, bossActive, bossMaxHP, arenaRight, goliathHead, goliathRocks, CHAPTERS, chapterNumber, nextChapter, mountainLedges, WOLF_GUARDS, wolfPosition, type Controls, type Stage } from './engine';
+import * as SecureStore from 'expo-secure-store';
+import { useAuth } from '../../contexts/AuthContext';
+import { Confetti } from '../../components/Confetti';
+import { initial, step, STAGES, WIDTH, HEIGHT, WORLD, GROUND, THROW_DURATION, THROW_WINDUP, retryFromMilestone, restAtRefuge, starY, sheepPosition, sheepGround, readyForBoss, receiveCourage, adventurePoints, goliathPhase, bossPhase, bossActive, bossMaxHP, arenaRight, goliathHead, goliathRocks, CHAPTERS, chapterNumber, nextChapter, mountainLedges, WOLF_GUARDS, wolfPosition, maxAdventurePoints, progressAfterWin, parseProgress, type DavidProgress, type Controls, type Stage } from './engine';
 const cover = require('../../../assets/david/cover.jpg');
 const sprites = { david: require('../../../assets/david/david.png'), lion: require('../../../assets/david/lion.png'), bear: require('../../../assets/david/bear.png'), sheep: require('../../../assets/david/sheep.png') };
 const runFrames = [require('../../../assets/david/run1.png'), require('../../../assets/david/run2.png'), require('../../../assets/david/run3.png'), require('../../../assets/david/run2.png')];
@@ -27,6 +30,22 @@ const refugeArt = [
 const blank = (): Controls => ({left:false,right:false,jump:false,fire:false});
 export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequestExit:()=>void}) {
   const {colors}=useTheme();
+  const {user,saveScore}=useAuth();
+  const progressKey=`david_progress_${String(user?.id??'guest').replace(/[^A-Za-z0-9._-]/g,'')}`;
+  const [saved,setSaved]=useState<DavidProgress>({unlocked:1,completed:false});
+  const savedRef=useRef(saved);
+  const [scoreSave,setScoreSave]=useState<'idle'|'saving'|'ok'|'error'>('idle');
+  const submitted=useRef(false);
+  useEffect(()=>{let live=true;SecureStore.getItemAsync(progressKey).then(raw=>{if(!live)return;const p=parseProgress(raw);savedRef.current=p;setSaved(p);}).catch(()=>{});return()=>{live=false;};},[progressKey]);
+  function chapterWon(won:ReturnType<typeof initial>,chapter:Stage){
+    const next=progressAfterWin(savedRef.current,chapter);
+    savedRef.current=next;setSaved(next);SecureStore.setItemAsync(progressKey,JSON.stringify(next)).catch(()=>{});
+    if(submitted.current||!user)return;
+    submitted.current=true;setScoreSave('saving');
+    const max=maxAdventurePoints(chapter);
+    saveScore({game_slug:'david',score:Math.min(max,adventurePoints(won)),max_score:max,difficulty:'medium',time_spent:Math.max(1,Math.round(won.elapsed))})
+      .then(()=>setScoreSave('ok')).catch(()=>setScoreSave('error'));
+  }
   const [focused,setFocused]=useState(false);
   useFocusEffect(useCallback(()=>{setFocused(true);return()=>{setFocused(false);};},[]));
   const [stage,setStage]=useState<Stage>(CHAPTERS[0]);
@@ -68,7 +87,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
     const fresh=retryFromMilestone(current.current,stage);
     current.current=fresh;setState(fresh);setRefugeDialog(null);setPaused(false);setMapOpen(true);
   }
-  function reset(next:Stage){controls.current=blank();pulses.current=blank();const fresh=initial(next);current.current=fresh;setState(fresh);setStage(next);setRefugeDialog(null);setPaused(false);setMapOpen(true);setFaithScene(false);setLessonAnswer(null);setStarted(true);}
+  function reset(next:Stage){submitted.current=false;setScoreSave('idle');controls.current=blank();pulses.current=blank();const fresh=initial(next);current.current=fresh;setState(fresh);setStage(next);setRefugeDialog(null);setPaused(false);setMapOpen(true);setFaithScene(false);setLessonAnswer(null);setStarted(true);}
   useEffect(()=>{const sub=AppState.addEventListener('change',v=>{controls.current=blank();pulses.current=blank();setForeground(v==='active');});return()=>sub.remove();},[]);
   useEffect(()=>{
     if(!started||paused||mapOpen||faithScene||refugeDialog!==null||!focused||!foreground||state.status!=='playing'){controls.current=blank();pulses.current=blank();return;}
@@ -82,6 +101,7 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
         last=now;current.current=next;setState(next);
         if(next.hearts<old.hearts)tap('error');
         if(next.supplies.length>old.supplies.length||next.sheep.length>old.sheep.length||next.enemyHP<old.enemyHP||next.milestone>old.milestone||next.status==='won')tap('success');
+        if(next.status==='won'&&old.status!=='won')chapterWon(next,stage);
         if(next.status!=='playing'){if(next.status==='won')setMapOpen(true);return;}
         if(readyForBoss(next,stage)){setFaithScene(true);setMapOpen(true);return;}
         if(next.milestone>old.milestone){
@@ -100,10 +120,11 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
   const davidFrame=state.throwTime>0?throwFrames[throwElapsed<THROW_WINDUP/2?0:throwElapsed<THROW_WINDUP?1:2]:!state.grounded?jumpFrame:moving?runFrames[Math.floor(state.elapsed*10)%runFrames.length]:sprites.david;
   if(!started)return <View style={{flex:1,padding:16,gap:12,justifyContent:'center',flexDirection:landscape?'row':'column',alignItems:landscape?'center':'stretch'}}>
     <StatusBar hidden={landscape}/><Image source={cover} style={{width:landscape?'48%':'100%',aspectRatio:16/9,borderRadius:18}} contentFit="cover"/>
-    <View style={{flex:landscape?1:undefined,gap:landscape?5:12}}><Text style={{color:'#85b84b',fontSize:12,fontWeight:'800',letterSpacing:2}}>AVENTURE BIBLIQUE · BÊTA</Text>
+    <View style={{flex:landscape?1:undefined,gap:landscape?5:12}}><Text style={{color:'#85b84b',fontSize:12,fontWeight:'800',letterSpacing:2}}>AVENTURE BIBLIQUE · {CHAPTERS.length} CHAPITRES</Text>
     <Text style={{color:textColor,fontSize:landscape?20:27,fontWeight:'800'}}>David — L’aventure du berger</Text>
     <Text style={{color:colors.muted,fontSize:landscape?12:15,lineHeight:landscape?17:22}}>Ton troupeau s’est dispersé ! Pars à la recherche des brebis, prends soin d’elles et apprends à faire confiance à Dieu. Aventure imaginée à partir de 1 Samuel 17.</Text>
-    <Button title="Voir la carte et commencer" onPress={()=>reset(CHAPTERS[0])}/>
+    {saved.unlocked>1?<Button title={`Continuer · Chapitre ${saved.unlocked}`} onPress={()=>reset(CHAPTERS[saved.unlocked-1])}/>:<Button title="Voir la carte et commencer" onPress={()=>reset(CHAPTERS[0])}/>}
+    {saved.unlocked>1&&<View style={{gap:6}}><Text style={{color:colors.muted,fontSize:12,fontWeight:'700'}}>{saved.completed?'🏆 Aventure terminée · rejoue un chapitre':'Rejouer un chapitre débloqué'}</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{CHAPTERS.map((chapter,i)=>{const open=i<saved.unlocked;return <Pressable key={chapter} accessibilityRole="button" accessibilityLabel={`Chapitre ${i+1} : ${STAGES[chapter].title}${open?'':' (verrouillé)'}`} disabled={!open} onPress={()=>reset(chapter)} style={{paddingHorizontal:12,paddingVertical:7,borderRadius:999,backgroundColor:open?'#2f6b3f':colors.surface,borderWidth:1,borderColor:open?'#2f6b3f':colors.border,opacity:open?1:.55}}><Text style={{color:open?'#fff':colors.muted,fontWeight:'800',fontSize:13}}>{open?'':'🔒 '}{i+1}</Text></Pressable>;})}</View></View>}
     <Button title="Retour aux jeux" variant="ghost" onPress={onExit}/>
     </View>
   </View>;
@@ -164,8 +185,11 @@ export function DavidAdventure({onExit,onRequestExit}:{onExit:()=>void;onRequest
         </View>
       </View>}
       {!mapOpen&&!faithScene&&refugeDialog===null&&(paused||state.status!=='playing')&&<View style={s.overlay}><Text style={s.result}>{paused?'Pause':state.status==='lost'?'Réessaie, David !':stage===4?"Le troupeau est retrouvé !":stage===0?"Le lion est repoussé !":stage===1?"Bravo, courageux berger !":stage===2?"Les provisions sont livrées !":"Goliath est vaincu !"}</Text><Text style={{color:'#f9e9c2',textAlign:'center'}}>{paused?'Prêt à reprendre ?':state.status==='won'?stage===3?'David a fait face au géant avec foi.':stage===2?'David a accompli sa mission.':'Toutes les brebis sont en sécurité.':fighting?'Reprends le combat avec trois cœurs. Tes brebis et tes étoiles sont conservées.':state.milestone>55?'Reprends depuis le dernier refuge, sans perdre tes brebis ni tes étoiles.':'Tu peux recommencer le chapitre.'}</Text>{state.status==='won'&&!paused&&lessonAnswer===null&&<View style={{gap:5,alignItems:'center'}}><Text style={{color:'#fff5cc',fontSize:12,fontWeight:'800'}}>Que nous apprend David ?</Text>{(stage===2?['Obéir et servir sa famille','Ignorer les demandes de sa famille']:stage===3?['Faire confiance à Dieu malgré la peur','Compter uniquement sur sa taille et sa force']:['Aider les autres et faire confiance à Dieu','Être le plus fort pour impressionner les autres']).map((answer,i)=><Pressable key={answer} style={[s.action,{paddingVertical:5}]} onPress={()=>setLessonAnswer(i)}><Text style={s.actionText}>{answer}</Text></Pressable>)}</View>}
+      {state.status==='won'&&!paused&&scoreSave!=='idle'&&<Text style={{color:scoreSave==='error'?'#ffd2b8':'#fff5cc',fontSize:11,fontWeight:'700'}}>{scoreSave==='saving'?'Enregistrement du score…':scoreSave==='ok'?`🏆 ${adventurePoints(state)} points d’aventure enregistrés dans ton profil`:'Score non enregistré (connexion ?)'}</Text>}
+      {state.status==='won'&&!paused&&lessonAnswer!==null&&stage===CHAPTERS[CHAPTERS.length-1]&&<Text style={{color:'#ffe9a8',textAlign:'center',fontSize:15,fontWeight:'900'}}>🎉 Aventure terminée ! Tu as vécu les {CHAPTERS.length} chapitres de David.</Text>}
       {state.status==='won'&&!paused&&lessonAnswer!==null&&<Text style={{color:'#d6f4a8',textAlign:'center',fontSize:12}}>{lessonAnswer===0?'Bravo ! ':'Souviens-toi : '}{stage===3?"David a reconnu que la victoire vient de Dieu. (1 Samuel 17:45–47)":stage===2?"David a obéi à son père et servi ses frères. (1 Samuel 17:17–20)":"David a protégé les brebis et reconnu l’aide de Dieu. (1 Samuel 17:34–37)"}</Text>}
-      {(state.status!=='won'||paused||lessonAnswer!==null)&&<Pressable style={s.action} onPress={()=>paused?setPaused(false):state.status==='lost'?retry():reset(nextChapter(stage))}><Text style={s.actionText}>{paused?'Reprendre':state.status==='won'&&stage!==3?`Chapitre ${chapterNumber(stage)+1} →`:state.status==='lost'&&fighting?'Réessayer le combat':state.status==='lost'&&state.milestone>55?'Reprendre au refuge':'Rejouer'}</Text></Pressable>}{state.status==='won'&&stage===3&&lessonAnswer!==null&&<Pressable onPress={onExit}><Text style={s.white}>Retour aux jeux</Text></Pressable>}</View>}
+      {(state.status!=='won'||paused||lessonAnswer!==null)&&<Pressable style={s.action} onPress={()=>paused?setPaused(false):state.status==='lost'?retry():reset(nextChapter(stage))}><Text style={s.actionText}>{paused?'Reprendre':state.status==='won'&&stage!==3?`Chapitre ${chapterNumber(stage)+1} →`:state.status==='won'?'Rejouer l’aventure':state.status==='lost'&&fighting?'Réessayer le combat':state.status==='lost'&&state.milestone>55?'Reprendre au refuge':'Rejouer'}</Text></Pressable>}{state.status==='won'&&stage===3&&lessonAnswer!==null&&<Pressable onPress={onExit}><Text style={s.white}>Retour aux jeux</Text></Pressable>}</View>}
+      {state.status==='won'&&!mapOpen&&!paused&&<Confetti count={stage===3?60:32}/>}
     </View>
     {!landscape&&<Text style={{color:colors.muted,textAlign:'center',fontSize:12}}>{stage===3?'Saute au-dessus des ondes, utilise les rochers et vise le front de face quand sa garde baisse.':stage===2?'Apporte les provisions au camp.':state.enemyHP>0?'Sauve les brebis et repousse '+(stage===0?'le lion':'l’ours')+'.':state.sheep.length<level.sheep.length?'Retrouve les brebis restantes.':'Rejoins le drapeau !'}</Text>}
     <View style={[s.controls,landscape&&{position:'absolute',left:18,right:18,bottom:13},(paused||mapOpen||faithScene||refugeDialog!==null||state.status!=='playing')&&{opacity:.35}]} key={`${stage}-${paused}-${mapOpen}-${faithScene}-${refugeDialog}-${focused}-${foreground}-${state.status}`} pointerEvents={paused||mapOpen||faithScene||refugeDialog!==null||state.status!=='playing'?'none':'box-none'}>

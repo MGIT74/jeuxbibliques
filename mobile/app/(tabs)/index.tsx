@@ -82,7 +82,7 @@ export default function HomeScreen() {
           <PressableScale accessibilityRole="button" accessibilityLabel="Jouer à David, l’aventure du berger" onPress={() => router.push({ pathname: '/game/[slug]', params: { slug: 'david' } })} style={{margin:16, borderRadius:20, overflow:'hidden', backgroundColor:colors.surface, borderWidth:1,borderColor:colors.border}}>
             <Image source={require('../../assets/david/cover.jpg')} style={{width:'100%',aspectRatio:16/9}} contentFit="cover"/>
             <View style={{padding:14,gap:5}}>
-              <Text style={{color:'#85b84b',fontWeight:'800',fontSize:12,letterSpacing:1}}>NOUVEAU · AVENTURE BIBLIQUE · BÊTA</Text>
+              <Text style={{color:'#85b84b',fontWeight:'800',fontSize:12,letterSpacing:1}}>NOUVEAU · AVENTURE BIBLIQUE</Text>
               <Text style={{color:colors.ink,fontSize:21,fontFamily:fonts.displayBold}}>David — L’aventure du berger</Text>
               <Text style={{color:colors.muted,fontSize:13}}>2 chapitres · 7+ ans · Jouer →</Text>
             </View>

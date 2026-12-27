@@ -203,5 +203,14 @@ export function receiveCourage(state:State,stage:Stage):State {
   return readyForBoss(state,stage)?{...state,blessed:true,hearts:3,shield:2,bossTime:0,bossHitCycle:-1,shockwaves:[],bossFeedback:'',bossFeedbackTime:0,enemyX:Math.min(STAGES[stage].enemy,arenaRight(stage)-65),shots:[],throwTime:0,cooldown:0}:state;
 }
 export const adventurePoints=(state:State)=>state.sheep.length*100+state.stars.length*10+state.supplies.length*20+state.wolves.length*25;
+/** Best possible score of a chapter: every sheep, star, supply and wolf. */
+export const maxAdventurePoints=(stage:Stage)=>{const l=STAGES[stage];return l.sheep.length*100+l.stars.length*10+l.refuges.reduce((n,r)=>n+r.supplies.length,0)*20+(stage===4?WOLF_GUARDS.length*25:0);};
+/** Saved progress: chapters unlocked (1..5) and whether the finale was won. */
+export type DavidProgress={unlocked:number;completed:boolean};
+export const progressAfterWin=(p:DavidProgress,stage:Stage):DavidProgress=>({unlocked:Math.min(CHAPTERS.length,Math.max(p.unlocked,chapterNumber(stage)+1)),completed:p.completed||chapterNumber(stage)===CHAPTERS.length});
+export function parseProgress(raw:string|null):DavidProgress{
+  try{const v=JSON.parse(raw??'');const u=Math.floor(Number(v?.unlocked));return {unlocked:Number.isFinite(u)?Math.min(CHAPTERS.length,Math.max(1,u)):1,completed:v?.completed===true};}
+  catch{return {unlocked:1,completed:false};}
+}
 
 export const goliathPhase=(state:State)=>bossPhase(state,3);

@@ -218,3 +218,21 @@ assert.equal(step(wave,idle,3,.025).hearts,2);
 assert.equal(step({...wave,y:GROUND-60,grounded:false,vy:0},idle,3,.025).hearts,3);
 assert.equal(goliathRocks(3).length,3);assert.equal(goliathRocks(0).length,0);
 console.log('Goliath: forehead only, frontal shot, closed guard, mirrored hitbox and jump over shockwave verified.');
+
+// Progress saving and chapter score bounds.
+{
+  const { progressAfterWin, parseProgress, maxAdventurePoints, adventurePoints, CHAPTERS: CH, STAGES: ST, WOLF_GUARDS: WG } = await import('../src/games/david/engine.ts');
+  let p = parseProgress(null);
+  assert.deepEqual(p, { unlocked: 1, completed: false });
+  assert.deepEqual(parseProgress('{"unlocked":99,"completed":"yes"}'), { unlocked: 5, completed: false });
+  assert.deepEqual(parseProgress('garbage'), { unlocked: 1, completed: false });
+  for (const chapter of CH) p = progressAfterWin(p, chapter);
+  assert.deepEqual(p, { unlocked: 5, completed: true });
+  assert.deepEqual(progressAfterWin({ unlocked: 4, completed: false }, CH[0]), { unlocked: 4, completed: false });
+  for (const chapter of CH) {
+    const l = ST[chapter];
+    const full = { sheep: [...l.sheep], stars: [...l.stars], supplies: l.refuges.flatMap(r => r.supplies), wolves: chapter === 4 ? WG.map(w => w.anchor) : [] };
+    assert.equal(adventurePoints(full), maxAdventurePoints(chapter));
+  }
+  console.log('Progress saving and chapter score bounds verified.');
+}

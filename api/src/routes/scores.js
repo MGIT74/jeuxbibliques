@@ -40,7 +40,8 @@ router.post('/scores', requireAuth, scoreLimiter, async (req, res) => {
     return res.status(422).json({ message: 'score/max_score invalides.' });
   }
 
-  const [games] = await pool.query('SELECT id FROM games WHERE slug = ? AND is_active = 1', [game_slug]);
+  // 'david' (app mobile uniquement) est masqué des menus du site mais accepte des scores.
+  const [games] = await pool.query("SELECT id FROM games WHERE slug = ? AND (is_active = 1 OR slug = 'david')", [game_slug]);
   if (games.length === 0) {
     return res.status(404).json({ message: 'Jeu introuvable.' });
   }
