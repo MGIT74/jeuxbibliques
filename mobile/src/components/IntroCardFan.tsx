@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, PanResponder, Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, PanResponder, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
 import { gameArt } from '../lib/gameArtwork';
-import { fonts } from '../theme';
 
 // Keep the original five-card opening composition, then loop through every game.
 const slides = [
@@ -83,11 +82,6 @@ export function IntroCardFan({ width, cardW }: { width: number; cardW: number })
           );
         })}
       </View>
-      <View style={s.controls}>
-        <Pressable onPress={() => move(-1)} accessibilityRole="button" accessibilityLabel="Jeu précédent" style={s.arrow}><Text style={s.arrowText}>‹</Text></Pressable>
-        <Text style={s.hint}>Glisse pour découvrir les jeux</Text>
-        <Pressable onPress={() => move(1)} accessibilityRole="button" accessibilityLabel="Jeu suivant" style={s.arrow}><Text style={s.arrowText}>›</Text></Pressable>
-      </View>
     </View>
   );
 }
@@ -95,8 +89,4 @@ export function IntroCardFan({ width, cardW }: { width: number; cardW: number })
 const s = StyleSheet.create({
   wrap: { alignItems: 'center' },
   card: { position: 'absolute', borderRadius: 13, overflow: 'hidden', borderWidth: 1, borderColor: '#ffffff40' },
-  controls: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  arrow: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  arrowText: { color: '#d5f8a4', fontSize: 24, lineHeight: 26, fontFamily: fonts.bodyBold },
-  hint: { color: '#b4b4bf', fontSize: 11, fontFamily: fonts.body },
 });
