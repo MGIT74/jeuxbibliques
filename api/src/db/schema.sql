@@ -247,3 +247,9 @@ CREATE TABLE IF NOT EXISTS push_campaigns (
   created_by CHAR(36) NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Tracks one-time content imports, including collectible starter collections.
+CREATE TABLE IF NOT EXISTS content_imports (
+  id VARCHAR(100) PRIMARY KEY,
+  applied_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

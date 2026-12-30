@@ -39,6 +39,7 @@ const bugReportsRoutes = require('./routes/bugReports');
 const adminRoutes = require('./routes/admin');
 const { migrate } = require('./db/migrate');
 const { seed } = require('./db/seed');
+const { ASSETS_DIR, ASSETS_PATH } = require('./db/importFaithCards');
 
 const app = express();
 const rateLimit = require('express-rate-limit');
@@ -74,6 +75,8 @@ app.use(express.json({ limit: '10mb' }));
 
 // Fichiers uploadés (bannières) servis statiquement
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
+// Public versioned artwork for the collectible heroes (web and native app).
+app.use(ASSETS_PATH, express.static(ASSETS_DIR, { maxAge: '1d', index: false, fallthrough: false }));
 
 app.get('/api/status', (req, res) => {
   res.json({ name: 'Jeux Bibliques API', status: 'ok' });

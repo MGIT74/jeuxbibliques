@@ -4,6 +4,7 @@ const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 const bcrypt = require('bcryptjs');
 const pool = require('./pool');
+const { importFaithCards } = require('./importFaithCards');
 
 function loadJson(name) {
   return JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', `${name}.json`), 'utf8'));
@@ -102,6 +103,8 @@ async function seed() {
     await seedQuizQuestions(conn);
     await seedBibleWords(conn);
     await seedBibleCharacters(conn);
+    const cards = await importFaithCards(conn);
+    console.log(`  collectible cards: ${cards.imported} imported, ${cards.granted} awarded`);
 
     console.log('Seeding complete.');
   } finally {
