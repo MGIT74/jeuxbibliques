@@ -1,3 +1,4 @@
+import { loadLocale } from '../src/lib/i18n';
 import { useEffect, useState } from 'react';
 import { Stack, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
@@ -43,6 +44,7 @@ function PushManager() {
 }
 
 export default function RootLayout() {
+  useEffect(()=>{void loadLocale();},[]);
   const [loaded, error] = useFonts({ Manrope_500Medium, Manrope_700Bold });
 
   useEffect(() => {

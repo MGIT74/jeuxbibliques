@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../contexts/ThemeContext';
 import { useRoundScore } from '../contexts/RoundScoreContext';
@@ -13,7 +14,7 @@ export function GameHeader({ title, onExit }: { title: string; onExit: () => voi
   return (
     <View style={s.header}>
       <View style={s.row}>
-        <PressableScale accessibilityRole="button" accessibilityLabel="Retour aux jeux" onPress={onExit} style={s.back} hitSlop={6}>
+        <PressableScale accessibilityRole="button" accessibilityLabel={trUI("Retour aux jeux")} onPress={onExit} style={s.back} hitSlop={6}>
           <Icon name="chevron-back" size={23} color={colors.ink} />
         </PressableScale>
         <Text style={s.title} numberOfLines={2}>{title}</Text>
@@ -21,7 +22,7 @@ export function GameHeader({ title, onExit }: { title: string; onExit: () => voi
       </View>
       {round && (
         <View style={s.progressRow} accessibilityLabel={`Score de la partie : ${round.score} sur ${round.max}`}>
-          <Text style={s.progressLabel}>Score de la partie</Text>
+          <Text style={s.progressLabel}>{trUI("Score de la partie")}</Text>
           <View style={s.track}><View style={[s.fill, { width: `${Math.min(100, Math.max(0, round.score / round.max * 100))}%` }]} /></View>
           <Text style={s.progressValue}>{round.score}/{round.max}</Text>
         </View>

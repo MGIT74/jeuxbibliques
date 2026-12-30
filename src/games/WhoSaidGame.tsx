@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Loader2, Check, X, Quote } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -90,7 +91,7 @@ export function WhoSaidGame({ onBack, darkMode }: WhoSaidGameProps) {
   if (isComplete) {
     return (
       <GameWrapper
-        title="Qui a Dit ?"
+        title={trUI("Qui a Dit ?")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -114,7 +115,7 @@ export function WhoSaidGame({ onBack, darkMode }: WhoSaidGameProps) {
   if (!currentQuestion) {
     return (
       <GameWrapper
-        title="Qui a Dit ?"
+        title={trUI("Qui a Dit ?")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -124,7 +125,7 @@ export function WhoSaidGame({ onBack, darkMode }: WhoSaidGameProps) {
         darkMode={darkMode}
       >
         <div className={`text-center py-12 ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-          Aucune question disponible pour ce niveau.
+          {trUI("Aucune question disponible pour ce niveau.")}
         </div>
       </GameWrapper>
     );
@@ -132,7 +133,7 @@ export function WhoSaidGame({ onBack, darkMode }: WhoSaidGameProps) {
 
   return (
     <GameWrapper
-      title="Qui a Dit ?"
+      title={trUI("Qui a Dit ?")}
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -165,7 +166,7 @@ export function WhoSaidGame({ onBack, darkMode }: WhoSaidGameProps) {
         </div>
 
         <p className={`text-center mb-4 font-medium ${darkMode ? 'text-parchment/80' : 'text-ink/70'}`}>
-          Qui a prononcé ces paroles ?
+          {trUI("Qui a prononcé ces paroles ?")}
         </p>
 
         <div className="grid grid-cols-2 gap-3">

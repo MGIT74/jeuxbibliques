@@ -1,3 +1,4 @@
+import { trUI, getLocale } from '../../src/lib/i18n';
 import { useTheme } from '../../src/contexts/ThemeContext';
 import type { Palette } from '../../src/theme';
 import { useCallback, useRef } from 'react';
@@ -50,9 +51,9 @@ export default function GameScreen() {
     if (confirming.current) return;
     confirming.current = true;
     const dismiss = () => { confirming.current = false; };
-    Alert.alert('Quitter le jeu ?', 'Une partie en cours risque d’être perdue.', [
-      { text: 'Continuer', style: 'cancel', onPress: dismiss },
-      { text: 'Quitter', style: 'destructive', onPress: () => { dismiss(); exit(); } },
+    Alert.alert(trUI('Quitter le jeu ?'), trUI('Une partie en cours risque d’être perdue.'), [
+      { text: trUI('Continuer'), style: 'cancel', onPress: dismiss },
+      { text: trUI('Quitter'), style: 'destructive', onPress: () => { dismiss(); exit(); } },
     ], { cancelable: true, onDismiss: dismiss });
   }, [exit]);
 
@@ -87,8 +88,8 @@ export default function GameScreen() {
         return (
           <View style={s.soon}>
             <Icon name="alert-circle-outline" size={52} color={colors.goldDim} />
-            <Text style={s.soonTitle}>Jeu introuvable</Text>
-            <Button title="Retour aux jeux" onPress={exit} />
+            <Text style={s.soonTitle}>{trUI("Jeu introuvable")}</Text>
+            <Button title={trUI("Retour aux jeux")} onPress={exit} />
           </View>
         );
     }
@@ -97,7 +98,8 @@ export default function GameScreen() {
   return (
     <View style={{ flex: 1, paddingTop: slug === 'david' ? 0 : insets.top }}>
       <RoundScoreProvider key={slug}>
-        {!davidLandscape&&<GameHeader title={TITLES[slug] ?? 'Jeu'} onExit={confirmExit} />}
+        {!davidLandscape&&<GameHeader title={trUI(TITLES[slug] ?? 'Jeu')} onExit={confirmExit} />}
+        {!davidLandscape && getLocale()!=='fr' && <Text style={{color:colors.muted,fontSize:11,paddingHorizontal:12,paddingVertical:4,textAlign:'center'}}>{trUI('Le contenu biblique (questions, mots et versets) reste en français pour le moment.')}</Text>}
         {content()}
       </RoundScoreProvider>
     </View>

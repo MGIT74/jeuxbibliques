@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
@@ -73,9 +74,9 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
-      <Text style={s.info}>Associe chaque mot à son indice · {moves} coups · {matched.size}/{cards.length / 2}</Text>
+      <Text style={s.info}>{trUI('Associe chaque mot à son indice')} · {moves} {trUI('coups')} · {matched.size}/{cards.length / 2}</Text>
       <RoundProgress score={matched.size} max={cards.length / 2} accent="#a8a2ff"/>
-      <Text style={s.info}>{mismatch.length ? "Essaie une autre paire !" : matched.size ? "Bravo ! Paires trouvées : " + matched.size : "Retourne deux cartes."}</Text>
+      <Text style={s.info}>{mismatch.length ? trUI("Essaie une autre paire !") : matched.size ? trUI("Bravo !")+" "+trUI("Paires trouvées :")+" "+matched.size : trUI("Retourne deux cartes.")}</Text>
       <View style={s.grid}>
         {cards.map((c) => {
           const open = flipped.includes(c.id) || matched.has(c.pairId);
@@ -85,7 +86,7 @@ export function MemoryGame({ difficulty, onFinish, onExit }: { difficulty: Diffi
               <Text style={[s.cardText, open ? { color: colors.ink } : { color: colors.goldBright, fontSize: 28 }]} numberOfLines={5}>
                 {open ? c.content : '✦'}
               </Text>
-              {open && <Text style={s.tag}>{c.type === 'word' ? 'MOT' : 'INDICE'}</Text>}
+              {open && <Text style={s.tag}>{c.type === 'word' ? trUI('MOT') : trUI('INDICE')}</Text>}
             </PressableScale></GameMotion>
           );
         })}

@@ -1,3 +1,4 @@
+import { trUI } from '../../lib/i18n';
 import { Sparkles, Zap, Flame } from 'lucide-react';
 import type { Difficulty } from '../../types/database';
 
@@ -14,10 +15,10 @@ const difficulties = [
 
 export function DifficultySelector({ selected, onChange }: DifficultySelectorProps) {
   return (
-    <div className="jb-difficulty" role="group" aria-label="Niveau de difficulté">
-      <span className="jb-difficulty-label">Niveau</span>
+    <div className="jb-difficulty" role="group" aria-label={trUI("Niveau de difficulté")}>
+      <span className="jb-difficulty-label">{trUI("Niveau")}</span>
       <div className="jb-difficulty-options">
-      {difficulties.map(({value, label, Icon}) => <button key={value} type="button" onClick={() => onChange(value)} aria-pressed={selected === value} className={selected === value ? 'is-selected' : ''}><Icon size={18}/>{label}</button>)}
+      {difficulties.map(({value, label, Icon}) => <button key={value} type="button" onClick={() => onChange(value)} aria-pressed={selected === value} className={selected === value ? 'is-selected' : ''}><Icon size={18}/>{trUI(label)}</button>)}
       </div>
     </div>
   );

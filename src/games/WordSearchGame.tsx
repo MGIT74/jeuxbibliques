@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback } from 'react';
 import { Loader2, Check } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -296,7 +297,7 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
   if (isComplete) {
     return (
       <GameWrapper
-        title="Mots Meles Bibliques"
+        title={trUI("Mots Meles Bibliques")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -319,7 +320,7 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
 
   return (
     <GameWrapper
-      title="Mots Meles Bibliques"
+      title={trUI("Mots Meles Bibliques")}
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -330,7 +331,7 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
     >
       <div className={`${darkMode ? 'bg-ink-light' : 'bg-white'} rounded-2xl p-6 shadow-lg`}>
         <p className={`text-center mb-6 ${darkMode ? 'text-parchment/80' : 'text-ink/70'}`}>
-          Trouve tous les mots caches dans la grille
+          {trUI("Trouve tous les mots caches dans la grille")}
         </p>
 
         <div className="jb-round-track"><div style={{width: score / maxScore * 100 + "%"}}/></div>
@@ -397,7 +398,7 @@ export function WordSearchGame({ onBack, darkMode }: WordSearchGameProps) {
         </div>
 
         <p className={`text-center mt-6 text-sm ${darkMode ? 'text-parchment/40' : 'text-ink/40'}`}>
-          Clique (ou touche) et glisse pour sélectionner un mot
+          {trUI("Clique (ou touche) et glisse pour sélectionner un mot")}
         </p>
       </div>
     </GameWrapper>

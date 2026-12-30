@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -145,13 +146,13 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   if (!difficulty) {
     return (
       <View style={s.center}>
-        <Text style={s.h2}>Choisis ton niveau</Text>
+        <Text style={s.h2}>{trUI("Choisis ton niveau")}</Text>
         {slug === 'quiz' && <View style={{alignSelf:'stretch',gap:8}}>
           <Button title={(!timed ? '✓ ' : '') + 'Découverte · sans chrono'} variant={timed ? 'ghost' : 'primary'} onPress={() => setTimed(false)}/>
           <Button title={(timed ? '✓ ' : '') + 'Chrono · 30 / 20 / 15 sec'} variant={timed ? 'primary' : 'ghost'} onPress={() => setTimed(true)}/>
         </View>}
         {LEVELS.map((l) => (
-          <Button key={l.key} title={l.label + (slug === 'quiz' && timed ? ' · ' + DURATIONS[l.key] + ' s' : '')} onPress={() => start(l.key)} style={{ alignSelf: 'stretch' }} />
+          <Button key={l.key} title={trUI(l.label) + (slug === 'quiz' && timed ? ' · ' + DURATIONS[l.key] + ' s' : '')} onPress={() => start(l.key)} style={{ alignSelf: 'stretch' }} />
         ))}
       </View>
     );
@@ -162,9 +163,9 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   if (error || questions.length === 0) {
     return (
       <View style={s.center}>
-        <Text style={s.body}>{error ?? 'Aucune question disponible pour ce niveau.'}</Text>
-        <Button title="Changer de niveau" onPress={() => setDifficulty(null)} />
-        <Button title="Retour" variant="ghost" onPress={onExit} />
+        <Text style={s.body}>{error ?? trUI('Aucune question disponible pour ce niveau.')}</Text>
+        <Button title={trUI("Changer de niveau")} onPress={() => setDifficulty(null)} />
+        <Button title={trUI("Retour")} variant="ghost" onPress={onExit} />
       </View>
     );
   }
@@ -181,16 +182,16 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
         </GameMotion>
         <View style={{flexDirection:"row", gap:8}}>{[1,2,3].map((n) => <GameMotion key={n} delay={n*120} effect="enter"><Icon name={n <= (pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0) ? "star" : "star-outline"} size={29} color={colors.goldBright}/></GameMotion>)}</View>
         <Text style={s.h2}>{score} / {questions.length}</Text>
-        {victory && <Text style={s.victory}>Victoire !</Text>}
-        <Text style={s.body}>{pct}% de réussite</Text>
-        {saving && <Text style={s.body}>Enregistrement des points…</Text>}
-        {saveError && <Text style={[s.body, {color: colors.red}]}>Les points n’ont pas pu être confirmés. Vérifie ta connexion.</Text>}
+        {victory && <Text style={s.victory}>{trUI("Victoire !")}</Text>}
+        <Text style={s.body}>{pct}% {trUI('de réussite')}</Text>
+        {saving && <Text style={s.body}>{trUI("Enregistrement des points…")}</Text>}
+        {saveError && <Text style={[s.body, {color: colors.red}]}>{trUI("Les points n’ont pas pu être confirmés. Vérifie ta connexion.")}</Text>}
         {unlocked.map((c) => (
-          <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
+          <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> {trUI('Nouvelle carte débloquée :')} {c.name}</Text>
         ))}
-        <Button disabled={saving} title="Rejouer" onPress={() => start(difficulty)} style={{ alignSelf: 'stretch' }} />
-        {slug === "quiz" && <Button disabled={saving} title="Changer de mode ou de niveau" variant="ghost" onPress={() => setDifficulty(null)} style={{alignSelf:"stretch"}}/>}
-        <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
+        <Button disabled={saving} title={trUI("Rejouer")} onPress={() => start(difficulty)} style={{ alignSelf: 'stretch' }} />
+        {slug === "quiz" && <Button disabled={saving} title={trUI("Changer de mode ou de niveau")} variant="ghost" onPress={() => setDifficulty(null)} style={{alignSelf:"stretch"}}/>}
+        <Button title={trUI("Retour aux jeux")} variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
       </View>
       {victory && <Confetti />}
       </View>
@@ -200,7 +201,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
   // 2) question en cours
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
-      <Text style={s.progress}>Question {index + 1} / {questions.length} · Score {score}</Text>
+      <Text style={s.progress}>{trUI('Question')} {index + 1} / {questions.length} · {trUI('Score')} {score}</Text>
       <RoundProgress score={index + 1} max={questions.length} accent="#ffce70"/>
       {slug === 'quiz' && timed && <View accessible accessibilityLabel={remaining + ' secondes restantes'} style={{alignSelf:'center',width:100,height:100,alignItems:'center',justifyContent:'center'}}>
         {Array.from({length:60},(_,i) => {
@@ -208,7 +209,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
           const tint = remaining <= 5 ? colors.red : remaining <= 10 ? '#e5a749' : colors.goldDim;
           return <View key={i} style={{position:'absolute',left:47+Math.cos(angle)*44,top:47+Math.sin(angle)*44,width:6,height:6,borderRadius:3,backgroundColor:i < remaining/duration*60 ? tint : colors.border}}/>;
         })}
-        <Text style={{fontFamily:fonts.bodyBold,fontSize:32,color:remaining <= 5 ? colors.red : colors.ink}}>{remaining}</Text><Text style={s.progress}>SEC</Text>
+        <Text style={{fontFamily:fonts.bodyBold,fontSize:32,color:remaining <= 5 ? colors.red : colors.ink}}>{remaining}</Text><Text style={s.progress}>{trUI("SEC")}</Text>
       </View>}
       <GameMotion key={index} style={s.questionBox}>
         <Text style={s.question}>{current.question}</Text>
@@ -222,7 +223,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
         return (
           <GameMotion key={index + a} effect={showState ? isCorrect ? "success" : a === selected ? "error" : "none" : "enter"} delay={showState ? 0 : i * 45}>
           <PressableScale disabled={showState} onPress={() => answer(a)} style={[s.answer, { backgroundColor: bg, borderColor: border }]}>
-            <Text style={s.answerText}>{a} {showState && isCorrect ? "✓" : showState && a === selected ? "×" : ""}</Text>
+            <Text style={s.answerText}>{slug==='true-false'?trUI(a):a} {showState && isCorrect ? "✓" : showState && a === selected ? "×" : ""}</Text>
           </PressableScale></GameMotion>
         );
       })}

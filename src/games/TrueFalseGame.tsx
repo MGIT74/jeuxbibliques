@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback } from 'react';
 import { Loader2, Check, X, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -76,7 +77,7 @@ export function TrueFalseGame({ onBack, darkMode }: TrueFalseGameProps) {
   if (isComplete) {
     return (
       <GameWrapper
-        title="Vrai ou Faux"
+        title={trUI("Vrai ou Faux")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -100,7 +101,7 @@ export function TrueFalseGame({ onBack, darkMode }: TrueFalseGameProps) {
   if (!currentQuestion) {
     return (
       <GameWrapper
-        title="Vrai ou Faux"
+        title={trUI("Vrai ou Faux")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -110,7 +111,7 @@ export function TrueFalseGame({ onBack, darkMode }: TrueFalseGameProps) {
         darkMode={darkMode}
       >
         <div className={`text-center py-12 ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-          Aucune question disponible pour ce niveau.
+          {trUI("Aucune question disponible pour ce niveau.")}
         </div>
       </GameWrapper>
     );
@@ -118,7 +119,7 @@ export function TrueFalseGame({ onBack, darkMode }: TrueFalseGameProps) {
 
   return (
     <GameWrapper
-      title="Vrai ou Faux"
+      title={trUI("Vrai ou Faux")}
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -186,7 +187,7 @@ export function TrueFalseGame({ onBack, darkMode }: TrueFalseGameProps) {
                   }
                 </div>
                 <span className={`text-xl font-bold ${darkMode ? 'text-parchment' : 'text-ink'}`}>
-                  {answer}
+                  {trUI(answer)}
                 </span>
                 {showResult && isCorrect && <Check className="text-green-500" size={24} />}
                 {showResult && isSelected && !isCorrect && <X className="text-red-500" size={24} />}

@@ -1,3 +1,4 @@
+import { trUI, useLocale } from '../../src/lib/i18n';
 import { useTheme } from '../../src/contexts/ThemeContext';
 import { useEffect, useRef } from 'react';
 import { Animated, ColorValue } from 'react-native';
@@ -40,6 +41,7 @@ const icon = (name: IconName, outline: IconName) => ({ focused, color }: { focus
 );
 
 export default function TabsLayout() {
+  useLocale();
   const { colors } = useTheme();
   return (
     <Tabs
@@ -54,9 +56,9 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: colors.parchment, borderTopColor: (colors.goldDim + '4d') },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Jeux', tabBarIcon: icon('game-controller', 'game-controller-outline') }} />
-      <Tabs.Screen name="cards" options={{ title: 'Cartes', tabBarIcon: icon('albums', 'albums-outline') }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profil', tabBarIcon: icon('person-circle', 'person-circle-outline') }} />
+      <Tabs.Screen name="index" options={{ title: trUI('Jeux'), tabBarIcon: icon('game-controller', 'game-controller-outline') }} />
+      <Tabs.Screen name="cards" options={{ title: trUI('Cartes'), tabBarIcon: icon('albums', 'albums-outline') }} />
+      <Tabs.Screen name="profile" options={{ title: trUI('Profil'), tabBarIcon: icon('person-circle', 'person-circle-outline') }} />
     </Tabs>
   );
 }

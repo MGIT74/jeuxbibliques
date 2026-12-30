@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Loader2, RotateCcw } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -150,7 +151,7 @@ export function MemoryGame({ onBack, darkMode }: MemoryGameProps) {
   if (isComplete) {
     return (
       <GameWrapper
-        title="Memory Chretien"
+        title={trUI("Memory Chretien")}
         score={matchedPairs}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -175,7 +176,7 @@ export function MemoryGame({ onBack, darkMode }: MemoryGameProps) {
 
   return (
     <GameWrapper
-      title="Memory Chretien"
+      title={trUI("Memory Chretien")}
       score={matchedPairs}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -187,15 +188,15 @@ export function MemoryGame({ onBack, darkMode }: MemoryGameProps) {
       <div className={`${darkMode ? 'bg-ink-light' : 'bg-white'} rounded-2xl p-6 shadow-lg`}>
         <div className="flex justify-between items-center mb-6">
           <div className={`text-sm ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-            Coups : <span className="font-bold">{moves}</span>
+            {trUI("Coups :")} <span className="font-bold">{moves}</span>
           </div>
           <div className={`text-sm ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-            Paires trouvees : <span className="font-bold text-sky-500">{matchedPairs}/{maxScore}</span>
+            {trUI("Paires trouvees :")} <span className="font-bold text-sky-500">{matchedPairs}/{maxScore}</span>
           </div>
         </div>
 
         <p className={`text-center mb-6 ${darkMode ? 'text-parchment/80' : 'text-ink/70'}`}>
-          Trouve les paires mot / définition
+          {trUI("Trouve les paires mot / définition")}
         </p>
 
         <div className="jb-round-track"><div style={{width: matchedPairs / maxScore * 100 + "%"}}/></div>

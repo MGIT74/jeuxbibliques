@@ -1,0 +1,4 @@
+import { Pressable, Text, View } from 'react-native';
+import { useTheme } from '../contexts/ThemeContext';
+import { locales, languageNames, setLocale, trUI, useLocale } from '../lib/i18n';
+export function LanguagePicker(){const {colors}=useTheme();const locale=useLocale();return <View accessibilityLabel={trUI('Langue')} style={{paddingHorizontal:16,paddingVertical:8,gap:6}}><Text style={{color:colors.muted,fontSize:12}}>{trUI('Langue')}</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{locales.map(lang=><Pressable key={lang} accessibilityRole="button" accessibilityState={{selected:locale===lang}} onPress={()=>setLocale(lang)} style={{paddingHorizontal:10,paddingVertical:7,borderRadius:18,borderWidth:1,borderColor:locale===lang?colors.gold:colors.border,backgroundColor:colors.surface}}><Text style={{color:colors.ink,fontWeight:locale===lang?'700':'400',fontSize:12}}>{languageNames[lang]}</Text></Pressable>)}</View></View>;}

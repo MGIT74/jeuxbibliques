@@ -1,3 +1,5 @@
+import { getLocale, trUI, useLocale } from './lib/i18n';
+import { LanguagePicker } from './components/shared/LanguagePicker';
 import { useState, useEffect } from 'react';
 import { Routes, Route, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Ban, Loader2 } from 'lucide-react';
@@ -60,7 +62,7 @@ function BlockedBanner({ darkMode, onDismiss }: { darkMode: boolean; onDismiss: 
           onClick={onDismiss}
           className={`px-6 py-2 rounded-full font-medium ${darkMode ? 'bg-ink hover:bg-ink/70 text-parchment' : 'bg-parchment-dim hover:bg-parchment-dim/70 text-ink'} transition-colors`}
         >
-          Fermer
+          {trUI("Fermer")}
         </button>
       </div>
     </div>
@@ -87,9 +89,9 @@ function GamePage({ darkMode, onRequestAuth }: { darkMode: boolean; onRequestAut
   if (!selectedGame) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-        <p className={darkMode ? 'text-parchment/70' : 'text-ink/60'}>Jeu introuvable.</p>
+        <p className={darkMode ? 'text-parchment/70' : 'text-ink/60'}>{trUI("Jeu introuvable.")}</p>
         <button onClick={() => navigate('/')} className="btn-primary mt-6">
-          Retour à l'accueil
+          {trUI("Retour à l'accueil")}
         </button>
       </div>
     );
@@ -118,17 +120,19 @@ function GamePage({ darkMode, onRequestAuth }: { darkMode: boolean; onRequestAut
   return (
     <FreeTrialGate
       gameId={selectedGame.id}
-      gameName={selectedGame.name}
+      gameName={trUI(selectedGame.name)}
       darkMode={darkMode}
       onBack={() => navigate('/')}
       onRequestAuth={onRequestAuth}
     >
+      {getLocale()!=='fr' && <p className="text-center text-xs px-4 py-2 opacity-80">{trUI('Le contenu biblique (questions, mots et versets) reste en français pour le moment.')}</p>}
       {gameComponent}
     </FreeTrialGate>
   );
 }
 
 function AppContent() {
+  useLocale();
   const { isBlocked, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -191,6 +195,7 @@ function AppContent() {
         onOpenCollection={() => navigate('/collection')}
       />}
 
+      {(pathname==='/' || waitingForAuth) && <div className="flex justify-end px-4 py-2 max-w-7xl mx-auto"><LanguagePicker /></div>}
       {waitingForAuth ? (
         authLoading ? (
           <main className="min-h-[65vh] flex items-center justify-center" role="status" aria-label="Vérification de la session">
@@ -214,9 +219,9 @@ function AppContent() {
       </Routes>}
 
       <footer className={`text-center text-xs py-6 ${darkMode ? 'text-parchment/50' : 'text-ink/50'}`}>
-        <button onClick={() => navigate('/confidentialite')} className="hover:underline">Politique de confidentialité</button>
+        <button onClick={() => navigate('/confidentialite')} className="hover:underline">{trUI("Politique de confidentialité")}</button>
         <span className="mx-2">·</span>
-        <button onClick={() => navigate('/supprimer-compte')} className="hover:underline">Supprimer mon compte</button>
+        <button onClick={() => navigate('/supprimer-compte')} className="hover:underline">{trUI("Supprimer mon compte")}</button>
       </footer>
 
       <CardRevealModal />

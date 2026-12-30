@@ -1,3 +1,4 @@
+import { trUI } from '../../lib/i18n';
 import { Trophy, Star, RotateCcw, Home } from 'lucide-react';
 
 interface GameCompleteProps {
@@ -20,7 +21,7 @@ export function GameComplete({ score, maxScore, onRestart, onHome, darkMode }: G
           <Trophy className="text-white" size={40} />
         </div>
         <h2 className={`text-2xl font-bold mb-2 ${darkMode ? 'text-parchment' : 'text-ink'}`}>
-          Partie terminée !
+          {trUI("Partie terminée !")}
         </h2>
         <p className={`text-lg ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
           {percentage >= 90 ? 'Excellent travail !' : percentage >= 70 ? 'Très bien !' : percentage >= 50 ? 'Pas mal !' : 'Continue à t\'entraîner !'}
@@ -42,7 +43,7 @@ export function GameComplete({ score, maxScore, onRestart, onHome, darkMode }: G
         {score}/{maxScore}
       </div>
       <p className={`text-lg ${darkMode ? 'text-parchment/60' : 'text-ink/70'} mb-8`}>
-        {percentage}% de réussite
+        {percentage}% {trUI('de réussite')}
       </p>
 
       <div className="flex flex-wrap justify-center gap-4">
@@ -51,14 +52,14 @@ export function GameComplete({ score, maxScore, onRestart, onHome, darkMode }: G
           className="jb-game-primary flex items-center gap-2 px-6 py-3 rounded-full font-bold transition-all"
         >
           <RotateCcw size={20} />
-          Rejouer
+          {trUI("Rejouer")}
         </button>
         <button
           onClick={onHome}
           className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-colors ${darkMode ? 'bg-ink text-parchment hover:bg-ink/70' : 'bg-parchment-dim text-ink hover:bg-parchment-dim/70'}`}
         >
           <Home size={20} />
-          Accueil
+          {trUI("Accueil")}
         </button>
       </div>
     </div>

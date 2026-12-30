@@ -1,0 +1,3 @@
+import { Globe } from 'lucide-react';
+import { locales, languageNames, setLocale, trUI, useLocale, type Locale } from '../../lib/i18n';
+export function LanguagePicker(){const locale=useLocale();return <label className="flex items-center gap-2 text-sm"><Globe size={17} aria-hidden="true"/><select className="rounded-full border border-current/20 px-3 py-1 bg-transparent text-inherit" aria-label={trUI('Langue')} value={locale} onChange={event=>setLocale(event.target.value as Locale)}>{locales.map(lang=><option className="text-black" key={lang} value={lang}>{languageNames[lang]}</option>)}</select></label>;}
