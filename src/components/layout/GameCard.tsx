@@ -20,7 +20,7 @@ export function GameCard({ game, onClick }: GameCardProps) {
         <span className="jb-card-play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>
       </div>
       <div className="jb-card-info">
-        <div><h3>{trUI(game.name)}</h3><p>{trUI(game.description)}</p></div>
+        <div><h3>{trUI(game.name)}</h3><p>{trUI(game.description ?? '')}</p></div>
         <span className="jb-card-arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>
       </div>
       <div className="jb-card-footer"><span>{game.difficulty_levels.length} {trUI('niveaux')}</span><strong>{trUI("Jouer")}</strong></div>
