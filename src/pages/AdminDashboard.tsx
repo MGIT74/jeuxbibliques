@@ -1,3 +1,4 @@
+import { CardStoryButton, CardStoryDialog } from '../components/shared/CardStory';
 import { useState, useEffect } from 'react';
 import {
   Users, Trophy, Gamepad2, TrendingUp, Calendar,
@@ -2624,6 +2625,7 @@ function NotificationsTab({ darkMode }: { darkMode: boolean }) {
 }
 
 function CardsAdminTab({ darkMode }: { darkMode: boolean }) {
+  const [storyCard, setStoryCard] = useState<Card | null>(null);
   const [cards, setCards] = useState<Card[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -2887,8 +2889,9 @@ function CardsAdminTab({ darkMode }: { darkMode: boolean }) {
           cards.map((card) => (
             <div
               key={card.id}
-              className={`${darkMode ? 'bg-ink-light' : 'bg-white'} rounded-2xl overflow-hidden shadow-lg ${!card.is_active ? 'opacity-60' : ''}`}
+              className={`${darkMode ? 'bg-ink-light' : 'bg-white'} relative rounded-2xl overflow-hidden shadow-lg ${!card.is_active ? 'opacity-60' : ''}`}
             >
+              <CardStoryButton onClick={() => setStoryCard(card)} />
               {card.image_url ? (
                 <img src={card.image_url} alt={card.name} className="w-full aspect-[4/5] object-cover" />
               ) : (
@@ -2935,6 +2938,7 @@ function CardsAdminTab({ darkMode }: { darkMode: boolean }) {
           ))
         )}
       </div>
+      {storyCard && <CardStoryDialog card={storyCard} showImage darkMode={darkMode} onClose={() => setStoryCard(null)} />}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { CardStoryButton, CardStoryDialog } from '../../src/components/CardStory';
 import { useTheme } from '../../src/contexts/ThemeContext';
 import type { Palette } from '../../src/theme';
 import { useCallback, useEffect, useState } from 'react';
@@ -21,6 +22,7 @@ export default function CardsScreen() {
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
   const { columns } = useLayout();
+  const [storyCard, setStoryCard] = useState<CardT | null>(null);
   const [all, setAll] = useState<CardT[]>([]);
   const [mine, setMine] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
@@ -41,6 +43,7 @@ export default function CardsScreen() {
   if (loading) return <Loading />;
 
   return (
+    <>
     <FlatList
       data={all}
       keyExtractor={(c) => c.id}
@@ -72,6 +75,7 @@ export default function CardsScreen() {
               <View style={[s.img, { backgroundColor: colors.parchmentDim }]} />
             )}
             {!owned && <View style={s.lock}><Icon name="lock-closed" size={30} color={colors.goldDim} /></View>}
+            <CardStoryButton onPress={() => setStoryCard(item)} />
             <Text style={s.name} numberOfLines={2}>{owned ? item.name : '???'}</Text>
             <Text style={s.threshold}>{owned ? 'Débloquée' : `${item.points_threshold} points`}</Text>
           </View>
@@ -79,6 +83,8 @@ export default function CardsScreen() {
         );
       }}
     />
+    {storyCard && <CardStoryDialog card={storyCard} showImage={mine.has(storyCard.id)} onClose={() => setStoryCard(null)} />}
+    </>
   );
 }
 

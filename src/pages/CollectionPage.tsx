@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { CardStoryButton, CardStoryDialog } from '../components/shared/CardStory';
+import type { Card } from '../types/database';
 import { ArrowLeft, Heart, Lock, Loader2 } from 'lucide-react';
 import { useCards } from '../contexts/CardsContext';
 
@@ -9,6 +12,7 @@ interface CollectionPageProps {
 export function CollectionPage({ onBack, darkMode }: CollectionPageProps) {
   const { allCards, myCards, hearts, loading } = useCards();
 
+  const [storyCard, setStoryCard] = useState<Card | null>(null);
   const ownedIds = new Set(myCards.map((c) => c.id));
 
   if (loading) {
@@ -73,6 +77,7 @@ export function CollectionPage({ onBack, darkMode }: CollectionPageProps) {
                       <Lock className="text-parchment/70" size={28} />
                     </div>
                   )}
+                  <CardStoryButton onClick={() => setStoryCard(card)} />
                 </div>
                 <div className="p-3 text-center">
                   <h3 className={`font-display text-sm font-semibold ${darkMode ? 'text-parchment' : 'text-ink'}`}>
@@ -87,6 +92,7 @@ export function CollectionPage({ onBack, darkMode }: CollectionPageProps) {
           })}
         </div>
       )}
+      {storyCard && <CardStoryDialog card={storyCard} showImage={ownedIds.has(storyCard.id)} darkMode={darkMode} onClose={() => setStoryCard(null)} />}
     </div>
   );
 }

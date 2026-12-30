@@ -1,3 +1,4 @@
+import { CardStoryButton, CardStoryDialog } from '../../src/components/CardStory';
 import { useTheme } from '../../src/contexts/ThemeContext';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
@@ -13,6 +14,7 @@ const EMPTY = { name: '', description: '', image_url: '', points_threshold: '100
 export default function AdminCards() {
   const { colors } = useTheme();
   const a = useAdminStyles();
+  const [storyCard, setStoryCard] = useState<AdminCard | null>(null);
   const [cards, setCards] = useState<AdminCard[] | null>(null);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminCard | null>(null);
@@ -64,6 +66,7 @@ export default function AdminCards() {
             {!c.is_active && <Badge text="Masquée" color={colors.red} />}
           </View>
           <View style={{ gap: 6 }}>
+            <CardStoryButton overlay={false} onPress={() => setStoryCard(c)} />
             <IconButton icon={c.is_active ? 'eye' : 'eye-off'} color={c.is_active ? colors.green : colors.red} loading={busy === c.id} onPress={() => toggle(c)} />
             <IconButton icon="create" onPress={() => edit(c)} />
             <IconButton icon="trash" color={colors.red} onPress={() => confirmDestructive('Supprimer cette carte ?', 'Les joueurs qui l\'ont débloquée la perdront.', async () => {
@@ -84,6 +87,7 @@ export default function AdminCards() {
         <Field label="Ordre d'affichage" value={form.display_order} onChangeText={(v) => setForm({ ...form, display_order: v.replace(/\D/g, '') })} keyboardType="number-pad" />
         <SwitchRow label="Carte active" value={form.is_active} onChange={(v) => setForm({ ...form, is_active: v })} />
       </FormModal>
+      {storyCard && <CardStoryDialog card={storyCard} showImage onClose={() => setStoryCard(null)} />}
     </AdminScreen>
   );
 }
