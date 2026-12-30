@@ -1,0 +1,1402 @@
+[
+  {
+    "source": {
+      "name": "Noé",
+      "story_title": "L'Arche et le Déluge",
+      "story_description": "Il a construit une arche pour sauver sa famille et les animaux du déluge.",
+      "book": "Genèse",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Noah",
+        "story_title": "The Ark and the Flood",
+        "story_description": "He built an ark to save his family and the animals from the flood.",
+        "book": "Genesis"
+      },
+      "mg": {
+        "name": "Noa",
+        "story_title": "Ny sambo sy ny safo-drano",
+        "story_description": "Nanamboatra sambo izy hamonjena ny fianakaviany sy ny biby tamin’ny safo-drano.",
+        "book": "Genesisy"
+      },
+      "es": {
+        "name": "Noé",
+        "story_title": "El arca y el diluvio",
+        "story_description": "Construyó un arca para salvar a su familia y a los animales del diluvio.",
+        "book": "Génesis"
+      },
+      "pt": {
+        "name": "Noé",
+        "story_title": "A arca e o dilúvio",
+        "story_description": "Construiu uma arca para salvar sua família e os animais do dilúvio.",
+        "book": "Gênesis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Moïse",
+      "story_title": "L'Exode d'Égypte",
+      "story_description": "Il a guidé le peuple d'Israël hors d'Égypte et reçu les dix commandements.",
+      "book": "Exode",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Moses",
+        "story_title": "The Exodus from Egypt",
+        "story_description": "He led Israel out of Egypt and received the Ten Commandments.",
+        "book": "Exodus"
+      },
+      "mg": {
+        "name": "Mosesy",
+        "story_title": "Ny fivoahana avy tany Egypta",
+        "story_description": "Nitarika ny Isiraely hivoaka an’i Egypta izy ary nandray ny didy folo.",
+        "book": "Eksodosy"
+      },
+      "es": {
+        "name": "Moisés",
+        "story_title": "El éxodo de Egipto",
+        "story_description": "Guio a Israel fuera de Egipto y recibió los diez mandamientos.",
+        "book": "Éxodo"
+      },
+      "pt": {
+        "name": "Moisés",
+        "story_title": "O êxodo do Egito",
+        "story_description": "Guiou Israel para fora do Egito e recebeu os Dez Mandamentos.",
+        "book": "Êxodo"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "David",
+      "story_title": "David et Goliath",
+      "story_description": "Jeune berger qui a vaincu le géant Goliath et est devenu roi.",
+      "book": "1 Samuel",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "David",
+        "story_title": "David and Goliath",
+        "story_description": "A young shepherd who defeated Goliath and became king.",
+        "book": "1 Samuel"
+      },
+      "mg": {
+        "name": "Davida",
+        "story_title": "Davida sy Goliata",
+        "story_description": "Mpiandry ondry tanora nandresy an’i Goliata ka lasa mpanjaka.",
+        "book": "1 Samoela"
+      },
+      "es": {
+        "name": "David",
+        "story_title": "David y Goliat",
+        "story_description": "Joven pastor que venció al gigante Goliat y se convirtió en rey.",
+        "book": "1 Samuel"
+      },
+      "pt": {
+        "name": "Davi",
+        "story_title": "Davi e Golias",
+        "story_description": "Jovem pastor que venceu o gigante Golias e se tornou rei.",
+        "book": "1 Samuel"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Daniel",
+      "story_title": "La Fosse aux Lions",
+      "story_description": "Il a survécu dans une fosse aux lions grâce à sa foi.",
+      "book": "Daniel",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Daniel",
+        "story_title": "The Lions' Den",
+        "story_description": "He survived in a lions' den through his faith.",
+        "book": "Daniel"
+      },
+      "mg": {
+        "name": "Daniela",
+        "story_title": "Ny lavaky ny liona",
+        "story_description": "Tafavoaka velona tao an-davaky ny liona izy noho ny finoany.",
+        "book": "Daniela"
+      },
+      "es": {
+        "name": "Daniel",
+        "story_title": "El foso de los leones",
+        "story_description": "Sobrevivió en un foso de leones gracias a su fe.",
+        "book": "Daniel"
+      },
+      "pt": {
+        "name": "Daniel",
+        "story_title": "A cova dos leões",
+        "story_description": "Sobreviveu na cova dos leões graças à sua fé.",
+        "book": "Daniel"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Jonas",
+      "story_title": "Jonas et le Grand Poisson",
+      "story_description": "Il a été avalé par un grand poisson après avoir fui Dieu.",
+      "book": "Jonas",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Jonah",
+        "story_title": "Jonah and the Great Fish",
+        "story_description": "A great fish swallowed him after he fled from God.",
+        "book": "Jonah"
+      },
+      "mg": {
+        "name": "Jona",
+        "story_title": "Jona sy ilay hazandrano lehibe",
+        "story_description": "Natelin’ny hazandrano lehibe izy rehefa nandositra an’Andriamanitra.",
+        "book": "Jona"
+      },
+      "es": {
+        "name": "Jonás",
+        "story_title": "Jonás y el gran pez",
+        "story_description": "Un gran pez lo tragó después de huir de Dios.",
+        "book": "Jonás"
+      },
+      "pt": {
+        "name": "Jonas",
+        "story_title": "Jonas e o grande peixe",
+        "story_description": "Um grande peixe o engoliu depois de fugir de Deus.",
+        "book": "Jonas"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Abraham",
+      "story_title": "Le Père des Croyants",
+      "story_description": "Père de la foi qui a quitté son pays sur l'ordre de Dieu.",
+      "book": "Genèse",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Abraham",
+        "story_title": "Father of Believers",
+        "story_description": "A father of faith who left his country at God's command.",
+        "book": "Genesis"
+      },
+      "mg": {
+        "name": "Abrahama",
+        "story_title": "Rain’ny mpino",
+        "story_description": "Rain’ny finoana izay nandao ny taniny araka ny didin’Andriamanitra.",
+        "book": "Genesisy"
+      },
+      "es": {
+        "name": "Abraham",
+        "story_title": "El padre de los creyentes",
+        "story_description": "Padre de la fe que dejó su tierra por orden de Dios.",
+        "book": "Génesis"
+      },
+      "pt": {
+        "name": "Abraão",
+        "story_title": "O pai dos crentes",
+        "story_description": "Pai da fé que deixou sua terra por ordem de Deus.",
+        "book": "Gênesis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Joseph",
+      "story_title": "Les Rêves en Égypte",
+      "story_description": "Vendu par ses frères, il est devenu le second d'Égypte.",
+      "book": "Genèse",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Joseph",
+        "story_title": "Dreams in Egypt",
+        "story_description": "Sold by his brothers, he became second in command in Egypt.",
+        "book": "Genesis"
+      },
+      "mg": {
+        "name": "Josefa",
+        "story_title": "Ny nofy tany Egypta",
+        "story_description": "Namidin’ireo rahalahiny izy ka lasa faharoa teo amin’ny fitondrana an’i Egypta.",
+        "book": "Genesisy"
+      },
+      "es": {
+        "name": "José",
+        "story_title": "Los sueños en Egipto",
+        "story_description": "Vendido por sus hermanos, llegó a ser el segundo al mando en Egipto.",
+        "book": "Génesis"
+      },
+      "pt": {
+        "name": "José",
+        "story_title": "Os sonhos no Egito",
+        "story_description": "Vendido pelos irmãos, tornou-se o segundo no comando do Egito.",
+        "book": "Gênesis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Samson",
+      "story_title": "La Force Divine",
+      "story_description": "Juge d'Israël doté d'une force surhumaine.",
+      "book": "Juges",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Samson",
+        "story_title": "Divine Strength",
+        "story_description": "A judge of Israel with extraordinary strength.",
+        "book": "Judges"
+      },
+      "mg": {
+        "name": "Samsona",
+        "story_title": "Hery avy amin’Andriamanitra",
+        "story_description": "Mpitsaran’Isiraely nanana hery miavaka.",
+        "book": "Mpitsara"
+      },
+      "es": {
+        "name": "Sansón",
+        "story_title": "La fuerza divina",
+        "story_description": "Juez de Israel dotado de una fuerza extraordinaria.",
+        "book": "Jueces"
+      },
+      "pt": {
+        "name": "Sansão",
+        "story_title": "A força divina",
+        "story_description": "Juiz de Israel dotado de força extraordinária.",
+        "book": "Juízes"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Ruth",
+      "story_title": "La Moabite Fidèle",
+      "story_description": "Elle a suivi sa belle-mère Naomi et est devenue l'ancêtre de David.",
+      "book": "Ruth",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Ruth",
+        "story_title": "The Faithful Moabite",
+        "story_description": "She followed her mother-in-law Naomi and became David's ancestor.",
+        "book": "Ruth"
+      },
+      "mg": {
+        "name": "Rota",
+        "story_title": "Ilay Moabita mahatoky",
+        "story_description": "Nanaraka an’i Naomy rafozany izy ary lasa razamben’i Davida.",
+        "book": "Rota"
+      },
+      "es": {
+        "name": "Rut",
+        "story_title": "La moabita fiel",
+        "story_description": "Siguió a su suegra Noemí y fue antepasada de David.",
+        "book": "Rut"
+      },
+      "pt": {
+        "name": "Rute",
+        "story_title": "A moabita fiel",
+        "story_description": "Seguiu sua sogra Noemi e tornou-se antepassada de Davi.",
+        "book": "Rute"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Esther",
+      "story_title": "La Reine Courageuse",
+      "story_description": "Elle a sauvé son peuple de l'extermination.",
+      "book": "Esther",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Esther",
+        "story_title": "The Brave Queen",
+        "story_description": "She saved her people from destruction.",
+        "book": "Esther"
+      },
+      "mg": {
+        "name": "Estera",
+        "story_title": "Ilay mpanjakavavy be herim-po",
+        "story_description": "Namonjy ny fireneny tsy ho ringana izy.",
+        "book": "Estera"
+      },
+      "es": {
+        "name": "Ester",
+        "story_title": "La reina valiente",
+        "story_description": "Salvó a su pueblo de la destrucción.",
+        "book": "Ester"
+      },
+      "pt": {
+        "name": "Ester",
+        "story_title": "A rainha corajosa",
+        "story_description": "Salvou seu povo da destruição.",
+        "book": "Ester"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Pierre",
+      "story_title": "Le Roc de l'Église",
+      "story_description": "Pêcheur devenu apôtre et leader de l'Église primitive.",
+      "book": "Évangiles",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Peter",
+        "story_title": "The Rock of the Church",
+        "story_description": "A fisherman who became an apostle and leader of the early Church.",
+        "book": "Gospels"
+      },
+      "mg": {
+        "name": "Petera",
+        "story_title": "Vatolampin’ny fiangonana",
+        "story_description": "Mpanarato lasa apostoly sy mpitarika ny fiangonana voalohany.",
+        "book": "Filazantsara"
+      },
+      "es": {
+        "name": "Pedro",
+        "story_title": "La roca de la Iglesia",
+        "story_description": "Pescador que se convirtió en apóstol y líder de la Iglesia primitiva.",
+        "book": "Evangelios"
+      },
+      "pt": {
+        "name": "Pedro",
+        "story_title": "A rocha da Igreja",
+        "story_description": "Pescador que se tornou apóstolo e líder da Igreja primitiva.",
+        "book": "Evangelhos"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Paul",
+      "story_title": "L'Apôtre des Nations",
+      "story_description": "Persécuteur converti devenu le plus grand missionnaire.",
+      "book": "Actes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Paul",
+        "story_title": "Apostle to the Nations",
+        "story_description": "A persecutor who converted and became a great missionary.",
+        "book": "Acts"
+      },
+      "mg": {
+        "name": "Paoly",
+        "story_title": "Apostolin’ny firenena",
+        "story_description": "Mpanenjika izay niova fo ka lasa misionera lehibe.",
+        "book": "Asan’ny Apostoly"
+      },
+      "es": {
+        "name": "Pablo",
+        "story_title": "El apóstol de las naciones",
+        "story_description": "Perseguidor convertido que llegó a ser un gran misionero.",
+        "book": "Hechos"
+      },
+      "pt": {
+        "name": "Paulo",
+        "story_title": "O apóstolo das nações",
+        "story_description": "Perseguidor convertido que se tornou um grande missionário.",
+        "book": "Atos"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Marie",
+      "story_title": "La Mère de Jésus",
+      "story_description": "Vierge choisie pour porter le Fils de Dieu.",
+      "book": "Évangiles",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Mary",
+        "story_title": "Mother of Jesus",
+        "story_description": "The virgin chosen to bear the Son of God.",
+        "book": "Gospels"
+      },
+      "mg": {
+        "name": "Maria",
+        "story_title": "Renin’i Jesosy",
+        "story_description": "Virijina voafidy hitondra ny Zanak’Andriamanitra.",
+        "book": "Filazantsara"
+      },
+      "es": {
+        "name": "María",
+        "story_title": "La madre de Jesús",
+        "story_description": "Virgen elegida para dar a luz al Hijo de Dios.",
+        "book": "Evangelios"
+      },
+      "pt": {
+        "name": "Maria",
+        "story_title": "A mãe de Jesus",
+        "story_description": "Virgem escolhida para dar à luz o Filho de Deus.",
+        "book": "Evangelhos"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Jean-Baptiste",
+      "story_title": "Le Précurseur",
+      "story_description": "Il a préparé le chemin pour Jésus et l'a baptisé.",
+      "book": "Évangiles",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "John the Baptist",
+        "story_title": "The Forerunner",
+        "story_description": "He prepared the way for Jesus and baptized him.",
+        "book": "Gospels"
+      },
+      "mg": {
+        "name": "Jaona Mpanao Batisa",
+        "story_title": "Ilay mpialoha lalana",
+        "story_description": "Nanomana ny lalana ho an’i Jesosy izy ary nanao batisa azy.",
+        "book": "Filazantsara"
+      },
+      "es": {
+        "name": "Juan el Bautista",
+        "story_title": "El precursor",
+        "story_description": "Preparó el camino de Jesús y lo bautizó.",
+        "book": "Evangelios"
+      },
+      "pt": {
+        "name": "João Batista",
+        "story_title": "O precursor",
+        "story_description": "Preparou o caminho de Jesus e o batizou.",
+        "book": "Evangelhos"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Élie",
+      "story_title": "Le Prophète de Feu",
+      "story_description": "Prophète qui a affronté les prophètes de Baal sur le mont Carmel.",
+      "book": "1 Rois",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Elijah",
+        "story_title": "The Prophet of Fire",
+        "story_description": "A prophet who confronted Baal's prophets on Mount Carmel.",
+        "book": "1 Kings"
+      },
+      "mg": {
+        "name": "Elia",
+        "story_title": "Ilay mpaminanin’ny afo",
+        "story_description": "Mpaminany nifanehatra tamin’ireo mpaminanin’i Bala teo an-tendrombohitra Karmela.",
+        "book": "1 Mpanjaka"
+      },
+      "es": {
+        "name": "Elías",
+        "story_title": "El profeta de fuego",
+        "story_description": "Profeta que desafió a los profetas de Baal en el monte Carmelo.",
+        "book": "1 Reyes"
+      },
+      "pt": {
+        "name": "Elias",
+        "story_title": "O profeta de fogo",
+        "story_description": "Profeta que enfrentou os profetas de Baal no monte Carmelo.",
+        "book": "1 Reis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Salomon",
+      "story_title": "Le Roi Sage",
+      "story_description": "Fils de David connu pour sa sagesse légendaire.",
+      "book": "1 Rois",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Solomon",
+        "story_title": "The Wise King",
+        "story_description": "David's son, known for his great wisdom.",
+        "book": "1 Kings"
+      },
+      "mg": {
+        "name": "Solomona",
+        "story_title": "Ilay mpanjaka hendry",
+        "story_description": "Zanak’i Davida fantatra tamin’ny fahendreny lehibe.",
+        "book": "1 Mpanjaka"
+      },
+      "es": {
+        "name": "Salomón",
+        "story_title": "El rey sabio",
+        "story_description": "Hijo de David conocido por su gran sabiduría.",
+        "book": "1 Reyes"
+      },
+      "pt": {
+        "name": "Salomão",
+        "story_title": "O rei sábio",
+        "story_description": "Filho de Davi conhecido por sua grande sabedoria.",
+        "book": "1 Reis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Jacob",
+      "story_title": "Le Père des 12 Tribus",
+      "story_description": "Il a lutté avec l'ange et a reçu le nom d'Israël.",
+      "book": "Genèse",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Jacob",
+        "story_title": "Father of the Twelve Tribes",
+        "story_description": "He wrestled with the angel and received the name Israel.",
+        "book": "Genesis"
+      },
+      "mg": {
+        "name": "Jakoba",
+        "story_title": "Rain’ny foko roa ambin’ny folo",
+        "story_description": "Niady tamin’ny anjely izy ary nahazo ny anarana Isiraely.",
+        "book": "Genesisy"
+      },
+      "es": {
+        "name": "Jacob",
+        "story_title": "El padre de las doce tribus",
+        "story_description": "Luchó con el ángel y recibió el nombre de Israel.",
+        "book": "Génesis"
+      },
+      "pt": {
+        "name": "Jacó",
+        "story_title": "O pai das doze tribos",
+        "story_description": "Lutou com o anjo e recebeu o nome de Israel.",
+        "book": "Gênesis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Gédéon",
+      "story_title": "Le Juge Victorieux",
+      "story_description": "Il a vaincu les Madianites avec seulement 300 hommes.",
+      "book": "Juges",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Gideon",
+        "story_title": "The Victorious Judge",
+        "story_description": "He defeated the Midianites with only 300 men.",
+        "book": "Judges"
+      },
+      "mg": {
+        "name": "Gideona",
+        "story_title": "Ilay mpitsara mpandresy",
+        "story_description": "Nandresy ny Midianita tamin’ny lehilahy 300 monja izy.",
+        "book": "Mpitsara"
+      },
+      "es": {
+        "name": "Gedeón",
+        "story_title": "El juez victorioso",
+        "story_description": "Venció a los madianitas con solo 300 hombres.",
+        "book": "Jueces"
+      },
+      "pt": {
+        "name": "Gideão",
+        "story_title": "O juiz vitorioso",
+        "story_description": "Venceu os midianitas com apenas 300 homens.",
+        "book": "Juízes"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Isaac",
+      "story_title": "Le Fils de la Promesse",
+      "story_description": "Fils d'Abraham, il faillit etre sacrifié mais Dieu fournit un belier.",
+      "book": "Genèse",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Isaac",
+        "story_title": "Son of the Promise",
+        "story_description": "Abraham's son nearly sacrificed before God provided a ram.",
+        "book": "Genesis"
+      },
+      "mg": {
+        "name": "Isaka",
+        "story_title": "Zanaky ny fampanantenana",
+        "story_description": "Zanak’i Abrahama saika natao sorona, nefa nanome ondrilahy Andriamanitra.",
+        "book": "Genesisy"
+      },
+      "es": {
+        "name": "Isaac",
+        "story_title": "El hijo de la promesa",
+        "story_description": "Hijo de Abraham que casi fue sacrificado, pero Dios proveyó un carnero.",
+        "book": "Génesis"
+      },
+      "pt": {
+        "name": "Isaque",
+        "story_title": "O filho da promessa",
+        "story_description": "Filho de Abraão que quase foi sacrificado, mas Deus providenciou um carneiro.",
+        "book": "Gênesis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Rebecca",
+      "story_title": "L'Épouse Choisie",
+      "story_description": "Elle fut choisie par le serviteur d'Abraham pour etre la femme d'Isaac.",
+      "book": "Genèse",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Rebekah",
+        "story_title": "The Chosen Bride",
+        "story_description": "Abraham's servant chose her to become Isaac's wife.",
+        "book": "Genesis"
+      },
+      "mg": {
+        "name": "Rebeka",
+        "story_title": "Ilay vady voafidy",
+        "story_description": "Nofidin’ny mpanompon’i Abrahama ho vadin’i Isaka izy.",
+        "book": "Genesisy"
+      },
+      "es": {
+        "name": "Rebeca",
+        "story_title": "La esposa elegida",
+        "story_description": "El siervo de Abraham la eligió para ser esposa de Isaac.",
+        "book": "Génesis"
+      },
+      "pt": {
+        "name": "Rebeca",
+        "story_title": "A esposa escolhida",
+        "story_description": "O servo de Abraão a escolheu para ser esposa de Isaque.",
+        "book": "Gênesis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Lea",
+      "story_title": "La Première Épouse",
+      "story_description": "Première femme de Jacob, mère de six fils d'Israël.",
+      "book": "Genèse",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Leah",
+        "story_title": "The First Wife",
+        "story_description": "Jacob's first wife and mother of six sons of Israel.",
+        "book": "Genesis"
+      },
+      "mg": {
+        "name": "Lea",
+        "story_title": "Ilay vady voalohany",
+        "story_description": "Vadin’i Jakoba voalohany ary renin’ny zanak’Isiraely enina.",
+        "book": "Genesisy"
+      },
+      "es": {
+        "name": "Lía",
+        "story_title": "La primera esposa",
+        "story_description": "Primera esposa de Jacob y madre de seis hijos de Israel.",
+        "book": "Génesis"
+      },
+      "pt": {
+        "name": "Lia",
+        "story_title": "A primeira esposa",
+        "story_description": "Primeira esposa de Jacó e mãe de seis filhos de Israel.",
+        "book": "Gênesis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Rachel",
+      "story_title": "La Bien-Aimee",
+      "story_description": "Femme préférée de Jacob, mère de Joseph et Benjamin.",
+      "book": "Genèse",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Rachel",
+        "story_title": "The Beloved",
+        "story_description": "Jacob's favorite wife and mother of Joseph and Benjamin.",
+        "book": "Genesis"
+      },
+      "mg": {
+        "name": "Rahely",
+        "story_title": "Ilay malala",
+        "story_description": "Vady tena tian’i Jakoba ary renin’i Josefa sy Benjamina.",
+        "book": "Genesisy"
+      },
+      "es": {
+        "name": "Raquel",
+        "story_title": "La amada",
+        "story_description": "Esposa favorita de Jacob y madre de José y Benjamín.",
+        "book": "Génesis"
+      },
+      "pt": {
+        "name": "Raquel",
+        "story_title": "A amada",
+        "story_description": "Esposa favorita de Jacó e mãe de José e Benjamim.",
+        "book": "Gênesis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Josué",
+      "story_title": "Le Conquérant de Canaan",
+      "story_description": "Il succéda à Moïse et fit tomber les murs de Jéricho.",
+      "book": "Josué",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Joshua",
+        "story_title": "Conqueror of Canaan",
+        "story_description": "He succeeded Moses and brought down Jericho's walls.",
+        "book": "Joshua"
+      },
+      "mg": {
+        "name": "Josoa",
+        "story_title": "Mpandresy an’i Kanana",
+        "story_description": "Nandimby an’i Mosesy izy ary nampirodana ny mandan’i Jeriko.",
+        "book": "Josoa"
+      },
+      "es": {
+        "name": "Josué",
+        "story_title": "El conquistador de Canaán",
+        "story_description": "Sucedió a Moisés e hizo caer los muros de Jericó.",
+        "book": "Josué"
+      },
+      "pt": {
+        "name": "Josué",
+        "story_title": "O conquistador de Canaã",
+        "story_description": "Sucedeu Moisés e derrubou as muralhas de Jericó.",
+        "book": "Josué"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Debora",
+      "story_title": "La Juge Prophétesse",
+      "story_description": "Seule femme juge d'Israël, elle guida Barak à la victoire.",
+      "book": "Juges",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Deborah",
+        "story_title": "The Prophetess and Judge",
+        "story_description": "A woman judge of Israel who guided Barak to victory.",
+        "book": "Judges"
+      },
+      "mg": {
+        "name": "Debora",
+        "story_title": "Ilay mpitsara sy mpaminanivavy",
+        "story_description": "Mpitsaravavy teo amin’ny Isiraely izay nitarika an’i Baraka ho amin’ny fandresena.",
+        "book": "Mpitsara"
+      },
+      "es": {
+        "name": "Débora",
+        "story_title": "La jueza profetisa",
+        "story_description": "Jueza de Israel que guio a Barac a la victoria.",
+        "book": "Jueces"
+      },
+      "pt": {
+        "name": "Débora",
+        "story_title": "A juíza profetisa",
+        "story_description": "Juíza de Israel que guiou Baraque à vitória.",
+        "book": "Juízes"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Samuel",
+      "story_title": "Le Dernier Juge",
+      "story_description": "Prophète qui oignit les premiers rois d'Israël, Saul et David.",
+      "book": "1 Samuel",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Samuel",
+        "story_title": "The Last Judge",
+        "story_description": "A prophet who anointed Israel's first kings, Saul and David.",
+        "book": "1 Samuel"
+      },
+      "mg": {
+        "name": "Samoela",
+        "story_title": "Ilay mpitsara farany",
+        "story_description": "Mpaminany nanosotra an’i Saoly sy Davida ho mpanjaka voalohan’Isiraely.",
+        "book": "1 Samoela"
+      },
+      "es": {
+        "name": "Samuel",
+        "story_title": "El último juez",
+        "story_description": "Profeta que ungió a los primeros reyes de Israel, Saúl y David.",
+        "book": "1 Samuel"
+      },
+      "pt": {
+        "name": "Samuel",
+        "story_title": "O último juiz",
+        "story_description": "Profeta que ungiu os primeiros reis de Israel, Saul e Davi.",
+        "book": "1 Samuel"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Saul",
+      "story_title": "Le Premier Roi",
+      "story_description": "Premier roi d'Israël, il désobéit à Dieu et perdit le royaume.",
+      "book": "1 Samuel",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Saul",
+        "story_title": "The First King",
+        "story_description": "Israel's first king, who disobeyed God and lost the kingdom.",
+        "book": "1 Samuel"
+      },
+      "mg": {
+        "name": "Saoly",
+        "story_title": "Ilay mpanjaka voalohany",
+        "story_description": "Mpanjakan’Isiraely voalohany izay tsy nankatò an’Andriamanitra ka very fanjakana.",
+        "book": "1 Samoela"
+      },
+      "es": {
+        "name": "Saúl",
+        "story_title": "El primer rey",
+        "story_description": "Primer rey de Israel, desobedeció a Dios y perdió el reino.",
+        "book": "1 Samuel"
+      },
+      "pt": {
+        "name": "Saul",
+        "story_title": "O primeiro rei",
+        "story_description": "Primeiro rei de Israel, desobedeceu a Deus e perdeu o reino.",
+        "book": "1 Samuel"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Jonathan",
+      "story_title": "L'Ami Fidèle",
+      "story_description": "Fils de Saul et meilleur ami de David.",
+      "book": "1 Samuel",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Jonathan",
+        "story_title": "The Faithful Friend",
+        "story_description": "Saul's son and David's best friend.",
+        "book": "1 Samuel"
+      },
+      "mg": {
+        "name": "Jonatana",
+        "story_title": "Ilay sakaiza mahatoky",
+        "story_description": "Zanak’i Saoly ary sakaizan’i Davida akaiky indrindra.",
+        "book": "1 Samoela"
+      },
+      "es": {
+        "name": "Jonatán",
+        "story_title": "El amigo fiel",
+        "story_description": "Hijo de Saúl y mejor amigo de David.",
+        "book": "1 Samuel"
+      },
+      "pt": {
+        "name": "Jônatas",
+        "story_title": "O amigo fiel",
+        "story_description": "Filho de Saul e melhor amigo de Davi.",
+        "book": "1 Samuel"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Nathan",
+      "story_title": "Le Prophète Courageux",
+      "story_description": "Il confronta David après son péché avec Bath-Shéba.",
+      "book": "2 Samuel",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Nathan",
+        "story_title": "The Brave Prophet",
+        "story_description": "He confronted David after his sin with Bathsheba.",
+        "book": "2 Samuel"
+      },
+      "mg": {
+        "name": "Natana",
+        "story_title": "Ilay mpaminany be herim-po",
+        "story_description": "Nananatra an’i Davida izy taorian’ny fahotany tamin’i Batseba.",
+        "book": "2 Samoela"
+      },
+      "es": {
+        "name": "Natán",
+        "story_title": "El profeta valiente",
+        "story_description": "Confrontó a David después de su pecado con Betsabé.",
+        "book": "2 Samuel"
+      },
+      "pt": {
+        "name": "Natã",
+        "story_title": "O profeta corajoso",
+        "story_description": "Confrontou Davi após seu pecado com Bate-Seba.",
+        "book": "2 Samuel"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Absalom",
+      "story_title": "Le Fils Rebelle",
+      "story_description": "Fils de David qui se révolta contre son père.",
+      "book": "2 Samuel",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Absalom",
+        "story_title": "The Rebellious Son",
+        "story_description": "David's son who rebelled against his father.",
+        "book": "2 Samuel"
+      },
+      "mg": {
+        "name": "Absaloma",
+        "story_title": "Ilay zanaka mpikomy",
+        "story_description": "Zanak’i Davida izay nikomy tamin-drainy.",
+        "book": "2 Samoela"
+      },
+      "es": {
+        "name": "Absalón",
+        "story_title": "El hijo rebelde",
+        "story_description": "Hijo de David que se rebeló contra su padre.",
+        "book": "2 Samuel"
+      },
+      "pt": {
+        "name": "Absalão",
+        "story_title": "O filho rebelde",
+        "story_description": "Filho de Davi que se rebelou contra seu pai.",
+        "book": "2 Samuel"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Élisée",
+      "story_title": "Le Successeur d'Élie",
+      "story_description": "Prophète qui reçut le double de l'esprit d'Élie.",
+      "book": "2 Rois",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Elisha",
+        "story_title": "Elijah's Successor",
+        "story_description": "A prophet who received a double portion of Elijah's spirit.",
+        "book": "2 Kings"
+      },
+      "mg": {
+        "name": "Elisa",
+        "story_title": "Mpandimby an’i Elia",
+        "story_description": "Mpaminany nandray avo roa heny tamin’ny fanahin’i Elia.",
+        "book": "2 Mpanjaka"
+      },
+      "es": {
+        "name": "Eliseo",
+        "story_title": "El sucesor de Elías",
+        "story_description": "Profeta que recibió una doble porción del espíritu de Elías.",
+        "book": "2 Reyes"
+      },
+      "pt": {
+        "name": "Eliseu",
+        "story_title": "O sucessor de Elias",
+        "story_description": "Profeta que recebeu porção dobrada do espírito de Elias.",
+        "book": "2 Reis"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Nehemie",
+      "story_title": "Le Bâtisseur des Murs",
+      "story_description": "Il reconstruisit les murailles de Jérusalem.",
+      "book": "Néhémie",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Nehemiah",
+        "story_title": "The Wall Builder",
+        "story_description": "He rebuilt the walls of Jerusalem.",
+        "book": "Nehemiah"
+      },
+      "mg": {
+        "name": "Nehemia",
+        "story_title": "Mpanao ny manda",
+        "story_description": "Nanorina indray ny mandan’i Jerosalema izy.",
+        "book": "Nehemia"
+      },
+      "es": {
+        "name": "Nehemías",
+        "story_title": "El constructor de los muros",
+        "story_description": "Reconstruyó los muros de Jerusalén.",
+        "book": "Nehemías"
+      },
+      "pt": {
+        "name": "Neemias",
+        "story_title": "O construtor dos muros",
+        "story_description": "Reconstruiu os muros de Jerusalém.",
+        "book": "Neemias"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Esdras",
+      "story_title": "Le Scribe de la Loi",
+      "story_description": "Il restaura le culte et enseigna la Loi au peuple.",
+      "book": "Esdras",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Ezra",
+        "story_title": "The Scribe of the Law",
+        "story_description": "He restored worship and taught the Law to the people.",
+        "book": "Ezra"
+      },
+      "mg": {
+        "name": "Ezra",
+        "story_title": "Ilay mpanora-dalàna",
+        "story_description": "Namerina ny fanompoam-pivavahana ary nampianatra ny Lalàna tamin’ny olona izy.",
+        "book": "Ezra"
+      },
+      "es": {
+        "name": "Esdras",
+        "story_title": "El escriba de la ley",
+        "story_description": "Restauró el culto y enseñó la ley al pueblo.",
+        "book": "Esdras"
+      },
+      "pt": {
+        "name": "Esdras",
+        "story_title": "O escriba da lei",
+        "story_description": "Restaurou o culto e ensinou a lei ao povo.",
+        "book": "Esdras"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Job",
+      "story_title": "L'Homme Patient",
+      "story_description": "Il souffrit énormément mais resta fidèle à Dieu.",
+      "book": "Job",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Job",
+        "story_title": "The Patient Man",
+        "story_description": "He suffered greatly but remained faithful to God.",
+        "book": "Job"
+      },
+      "mg": {
+        "name": "Joba",
+        "story_title": "Ilay lehilahy mahari-po",
+        "story_description": "Nijaly mafy izy nefa nitoetra ho mahatoky amin’Andriamanitra.",
+        "book": "Joba"
+      },
+      "es": {
+        "name": "Job",
+        "story_title": "El hombre paciente",
+        "story_description": "Sufrió mucho pero permaneció fiel a Dios.",
+        "book": "Job"
+      },
+      "pt": {
+        "name": "Jó",
+        "story_title": "O homem paciente",
+        "story_description": "Sofreu muito, mas permaneceu fiel a Deus.",
+        "book": "Jó"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Zachée",
+      "story_title": "Le Collecteur Repentant",
+      "story_description": "Petit de taille, il monta dans un arbre pour voir Jésus.",
+      "book": "Luc",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Zacchaeus",
+        "story_title": "The Repentant Collector",
+        "story_description": "Being short, he climbed a tree to see Jesus.",
+        "book": "Luke"
+      },
+      "mg": {
+        "name": "Zakaisy",
+        "story_title": "Ilay mpamory hetra niova fo",
+        "story_description": "Kely vatana izy ka nihanika hazo mba hahita an’i Jesosy.",
+        "book": "Lioka"
+      },
+      "es": {
+        "name": "Zaqueo",
+        "story_title": "El recaudador arrepentido",
+        "story_description": "De baja estatura, subió a un árbol para ver a Jesús.",
+        "book": "Lucas"
+      },
+      "pt": {
+        "name": "Zaqueu",
+        "story_title": "O cobrador arrependido",
+        "story_description": "De baixa estatura, subiu numa árvore para ver Jesus.",
+        "book": "Lucas"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Nicodème",
+      "story_title": "Le Pharisien Curieux",
+      "story_description": "Il vint voir Jésus de nuit pour l'interroger.",
+      "book": "Jean",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Nicodemus",
+        "story_title": "The Curious Pharisee",
+        "story_description": "He came to question Jesus at night.",
+        "book": "John"
+      },
+      "mg": {
+        "name": "Nikodemosy",
+        "story_title": "Ilay Fariseo te hahalala",
+        "story_description": "Tonga nanontany an’i Jesosy tamin’ny alina izy.",
+        "book": "Jaona"
+      },
+      "es": {
+        "name": "Nicodemo",
+        "story_title": "El fariseo curioso",
+        "story_description": "Vino a conversar con Jesús de noche.",
+        "book": "Juan"
+      },
+      "pt": {
+        "name": "Nicodemos",
+        "story_title": "O fariseu curioso",
+        "story_description": "Foi conversar com Jesus à noite.",
+        "book": "João"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Lazare",
+      "story_title": "Le Ressuscite",
+      "story_description": "Ami de Jésus qu'il ressuscita après quatre jours.",
+      "book": "Jean",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "name": "Lazarus",
+        "story_title": "Raised from the Dead",
+        "story_description": "Jesus brought his friend back to life after four days.",
+        "book": "John"
+      },
+      "mg": {
+        "name": "Lazarosy",
+        "story_title": "Ilay natsangana tamin’ny maty",
+        "story_description": "Natsangan’i Jesosy tamin’ny maty rehefa afaka efatra andro ilay sakaizany.",
+        "book": "Jaona"
+      },
+      "es": {
+        "name": "Lázaro",
+        "story_title": "El resucitado",
+        "story_description": "Jesús devolvió la vida a su amigo después de cuatro días.",
+        "book": "Juan"
+      },
+      "pt": {
+        "name": "Lázaro",
+        "story_title": "O ressuscitado",
+        "story_description": "Jesus devolveu a vida ao amigo depois de quatro dias.",
+        "book": "João"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Marthe",
+      "story_title": "La Servante Active",
+      "story_description": "Sœur de Marie et Lazare, elle s'affairait à servir.",
+      "book": "Luc",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Martha",
+        "story_title": "The Active Servant",
+        "story_description": "Sister of Mary and Lazarus, she busied herself serving.",
+        "book": "Luke"
+      },
+      "mg": {
+        "name": "Marta",
+        "story_title": "Ilay mpanompo mavitrika",
+        "story_description": "Anabavin’i Maria sy Lazarosy izay sahirana tamin’ny fanompoana.",
+        "book": "Lioka"
+      },
+      "es": {
+        "name": "Marta",
+        "story_title": "La servidora activa",
+        "story_description": "Hermana de María y Lázaro, se ocupaba en servir.",
+        "book": "Lucas"
+      },
+      "pt": {
+        "name": "Marta",
+        "story_title": "A serva ativa",
+        "story_description": "Irmã de Maria e Lázaro, ocupava-se em servir.",
+        "book": "Lucas"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Barnabas",
+      "story_title": "Le Fils d'Encouragement",
+      "story_description": "Compagnon de Paul dans ses premiers voyages missionnaires.",
+      "book": "Actes",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Barnabas",
+        "story_title": "Son of Encouragement",
+        "story_description": "Paul's companion on his first missionary journeys.",
+        "book": "Acts"
+      },
+      "mg": {
+        "name": "Barnabasy",
+        "story_title": "Zanaky ny fampaherezana",
+        "story_description": "Niaraka tamin’i Paoly tamin’ireo dia misionera voalohany.",
+        "book": "Asan’ny Apostoly"
+      },
+      "es": {
+        "name": "Bernabé",
+        "story_title": "El hijo de ánimo",
+        "story_description": "Compañero de Pablo en sus primeros viajes misioneros.",
+        "book": "Hechos"
+      },
+      "pt": {
+        "name": "Barnabé",
+        "story_title": "O filho da consolação",
+        "story_description": "Companheiro de Paulo em suas primeiras viagens missionárias.",
+        "book": "Atos"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Timothée",
+      "story_title": "Le Jeune Disciple",
+      "story_description": "Collaborateur fidèle de Paul à qui il adressa deux lettres.",
+      "book": "Actes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "name": "Timothy",
+        "story_title": "The Young Disciple",
+        "story_description": "Paul's faithful coworker, to whom he sent two letters.",
+        "book": "Acts"
+      },
+      "mg": {
+        "name": "Timoty",
+        "story_title": "Ilay mpianatra tanora",
+        "story_description": "Mpiara-miasa mahatoky tamin’i Paoly izay nandefasana taratasy roa.",
+        "book": "Asan’ny Apostoly"
+      },
+      "es": {
+        "name": "Timoteo",
+        "story_title": "El joven discípulo",
+        "story_description": "Colaborador fiel de Pablo, a quien envió dos cartas.",
+        "book": "Hechos"
+      },
+      "pt": {
+        "name": "Timóteo",
+        "story_title": "O jovem discípulo",
+        "story_description": "Colaborador fiel de Paulo, a quem enviou duas cartas.",
+        "book": "Atos"
+      }
+    }
+  },
+  {
+    "source": {
+      "name": "Lydie",
+      "story_title": "La Marchande de Pourpre",
+      "story_description": "Première convertie en Europe, à Philippes.",
+      "book": "Actes",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "name": "Lydia",
+        "story_title": "The Purple Cloth Merchant",
+        "story_description": "She was an early convert in Philippi, Europe.",
+        "book": "Acts"
+      },
+      "mg": {
+        "name": "Lydia",
+        "story_title": "Ilay mpivarotra lamba volomparasy",
+        "story_description": "Anisan’ny olona voalohany niova fo tany Filipy, Eoropa, izy.",
+        "book": "Asan’ny Apostoly"
+      },
+      "es": {
+        "name": "Lidia",
+        "story_title": "La comerciante de púrpura",
+        "story_description": "Fue una de las primeras conversas en Filipos, Europa.",
+        "book": "Hechos"
+      },
+      "pt": {
+        "name": "Lídia",
+        "story_title": "A comerciante de púrpura",
+        "story_description": "Foi uma das primeiras convertidas em Filipos, na Europa.",
+        "book": "Atos"
+      }
+    }
+  }
+]

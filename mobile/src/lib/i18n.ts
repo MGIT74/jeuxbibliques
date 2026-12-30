@@ -287,7 +287,8 @@ const dictionary: Record<Exclude<Locale,'fr'>,Record<string,string>> = {
     "FRONT TOUCHÉ !": "FOREHEAD HIT!",
     "GARDE FERMÉE": "GUARD UP",
     "VISE DE FACE !": "AIM FROM THE FRONT!",
-    "VISE LE FRONT !": "AIM FOR THE FOREHEAD!"
+    "VISE LE FRONT !": "AIM FOR THE FOREHEAD!",
+    "Les versets traduits sont des adaptations pédagogiques. Certains contenus personnalisés peuvent rester en français.": "Translated verses are educational adaptations. Some custom content may remain in French."
   },
   "mg": {
     "Les jeux": "Lalao",
@@ -572,7 +573,8 @@ const dictionary: Record<Exclude<Locale,'fr'>,Record<string,string>> = {
     "FRONT TOUCHÉ !": "VOA NY HANDRINA!",
     "GARDE FERMÉE": "MIARO TENA",
     "VISE DE FACE !": "KENDREO EO ANOLOANA!",
-    "VISE LE FRONT !": "KENDREO NY HANDRINA!"
+    "VISE LE FRONT !": "KENDREO NY HANDRINA!",
+    "Les versets traduits sont des adaptations pédagogiques. Certains contenus personnalisés peuvent rester en français.": "Fandikan-teny ho an’ny fianarana ireo andininy. Mety mbola ho amin’ny teny frantsay ny votoaty manokana sasany."
   },
   "es": {
     "Les jeux": "Juegos",
@@ -857,7 +859,8 @@ const dictionary: Record<Exclude<Locale,'fr'>,Record<string,string>> = {
     "FRONT TOUCHÉ !": "¡FRENTE ALCANZADA!",
     "GARDE FERMÉE": "GUARDIA CERRADA",
     "VISE DE FACE !": "¡APUNTA DE FRENTE!",
-    "VISE LE FRONT !": "¡APUNTA A LA FRENTE!"
+    "VISE LE FRONT !": "¡APUNTA A LA FRENTE!",
+    "Les versets traduits sont des adaptations pédagogiques. Certains contenus personnalisés peuvent rester en français.": "Los versículos traducidos son adaptaciones educativas. Algunos contenidos personalizados pueden seguir en francés."
   },
   "pt": {
     "Les jeux": "Jogos",
@@ -1142,7 +1145,8 @@ const dictionary: Record<Exclude<Locale,'fr'>,Record<string,string>> = {
     "FRONT TOUCHÉ !": "TESTA ATINGIDA!",
     "GARDE FERMÉE": "GUARDA FECHADA",
     "VISE DE FACE !": "MIRE DE FRENTE!",
-    "VISE LE FRONT !": "MIRE NA TESTA!"
+    "VISE LE FRONT !": "MIRE NA TESTA!",
+    "Les versets traduits sont des adaptations pédagogiques. Certains contenus personnalisés peuvent rester en français.": "Os versículos traduzidos são adaptações educativas. Alguns conteúdos personalizados podem permanecer em francês."
   }
 };
 function valid(value:unknown): value is Locale { return typeof value==='string' && (locales as readonly string[]).includes(value); }

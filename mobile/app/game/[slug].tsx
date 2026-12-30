@@ -99,7 +99,7 @@ export default function GameScreen() {
     <View style={{ flex: 1, paddingTop: slug === 'david' ? 0 : insets.top }}>
       <RoundScoreProvider key={slug}>
         {!davidLandscape&&<GameHeader title={trUI(TITLES[slug] ?? 'Jeu')} onExit={confirmExit} />}
-        {!davidLandscape && getLocale()!=='fr' && <Text style={{color:colors.muted,fontSize:11,paddingHorizontal:12,paddingVertical:4,textAlign:'center'}}>{trUI('Le contenu biblique (questions, mots et versets) reste en français pour le moment.')}</Text>}
+        {!davidLandscape && getLocale()!=='fr' && <Text style={{color:colors.muted,fontSize:11,paddingHorizontal:12,paddingVertical:4,textAlign:'center'}}>{trUI('Les versets traduits sont des adaptations pédagogiques. Certains contenus personnalisés peuvent rester en français.')}</Text>}
         {content()}
       </RoundScoreProvider>
     </View>

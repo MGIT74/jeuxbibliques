@@ -125,7 +125,7 @@ function GamePage({ darkMode, onRequestAuth }: { darkMode: boolean; onRequestAut
       onBack={() => navigate('/')}
       onRequestAuth={onRequestAuth}
     >
-      {getLocale()!=='fr' && <p className="text-center text-xs px-4 py-2 opacity-80">{trUI('Le contenu biblique (questions, mots et versets) reste en français pour le moment.')}</p>}
+      {getLocale()!=='fr' && <p className="text-center text-xs px-4 py-2 opacity-80">{trUI('Les versets traduits sont des adaptations pédagogiques. Certains contenus personnalisés peuvent rester en français.')}</p>}
       {gameComponent}
     </FreeTrialGate>
   );

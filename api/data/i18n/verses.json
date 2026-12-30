@@ -1,0 +1,2555 @@
+[
+  {
+    "source": {
+      "reference": "Jean 3:16",
+      "text": "Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.",
+      "book": "Jean",
+      "chapter": 3,
+      "verse_number": 16,
+      "difficulty": "easy",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "John 3:16",
+        "text": "God loved the world so much that he gave his only Son, so that everyone who believes in him should not perish but have eternal life.",
+        "book": "John",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Jaona 3:16",
+        "text": "Fa toy izao no nitiavan’Andriamanitra izao tontolo izao: nomeny ny Zanany lahitokana, mba tsy ho very izay rehetra mino azy, fa hanana fiainana mandrakizay.",
+        "book": "Jaona",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Juan 3:16",
+        "text": "Dios amó tanto al mundo que dio a su único Hijo, para que todo el que crea en él no perezca, sino que tenga vida eterna.",
+        "book": "Juan",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "João 3:16",
+        "text": "Deus amou tanto o mundo que deu seu único Filho, para que todo aquele que nele crê não pereça, mas tenha vida eterna.",
+        "book": "João",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 23:1",
+      "text": "L'Éternel est mon berger: je ne manquerai de rien.",
+      "book": "Psaumes",
+      "chapter": 23,
+      "verse_number": 1,
+      "difficulty": "easy",
+      "speaker": "David"
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 23:1",
+        "text": "The Lord is my shepherd; I will lack nothing.",
+        "book": "Psalms",
+        "speaker": "David"
+      },
+      "mg": {
+        "reference": "Salamo 23:1",
+        "text": "Jehovah no mpiandry ahy; tsy hanan-java-mahory aho.",
+        "book": "Salamo",
+        "speaker": "Davida"
+      },
+      "es": {
+        "reference": "Salmo 23:1",
+        "text": "El Señor es mi pastor; nada me faltará.",
+        "book": "Salmos",
+        "speaker": "David"
+      },
+      "pt": {
+        "reference": "Salmo 23:1",
+        "text": "O Senhor é meu pastor; nada me faltará.",
+        "book": "Salmos",
+        "speaker": "Davi"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Proverbes 3:5",
+      "text": "Confie-toi en l'Éternel de tout ton cœur, et ne t'appuie pas sur ta sagesse.",
+      "book": "Proverbes",
+      "chapter": 3,
+      "verse_number": 5,
+      "difficulty": "easy",
+      "speaker": "Salomon"
+    },
+    "translated": {
+      "en": {
+        "reference": "Proverbs 3:5",
+        "text": "Trust in the Lord with all your heart, and do not rely on your own wisdom.",
+        "book": "Proverbs",
+        "speaker": "Solomon"
+      },
+      "mg": {
+        "reference": "Ohabolana 3:5",
+        "text": "Matokia an’i Jehovah amin’ny fonao rehetra, fa aza miantehitra amin’ny fahendrenao.",
+        "book": "Ohabolana",
+        "speaker": "Solomona"
+      },
+      "es": {
+        "reference": "Proverbios 3:5",
+        "text": "Confía en el Señor con todo tu corazón y no te apoyes en tu propia sabiduría.",
+        "book": "Proverbios",
+        "speaker": "Salomón"
+      },
+      "pt": {
+        "reference": "Provérbios 3:5",
+        "text": "Confie no Senhor de todo o coração e não se apoie na própria sabedoria.",
+        "book": "Provérbios",
+        "speaker": "Salomão"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Matthieu 28:19",
+      "text": "Allez, faites de toutes les nations des disciples, les baptisant au nom du Père, du Fils et du Saint-Esprit.",
+      "book": "Matthieu",
+      "chapter": 28,
+      "verse_number": 19,
+      "difficulty": "medium",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Matthew 28:19",
+        "text": "Go and make disciples of all nations, baptizing them in the name of the Father, the Son and the Holy Spirit.",
+        "book": "Matthew",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Matio 28:19",
+        "text": "Mandehana, ataovy mpianatra ny firenena rehetra, manao batisa azy amin’ny anaran’ny Ray sy ny Zanaka ary ny Fanahy Masina.",
+        "book": "Matio",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Mateo 28:19",
+        "text": "Vayan y hagan discípulos de todas las naciones, bautizándolos en el nombre del Padre, del Hijo y del Espíritu Santo.",
+        "book": "Mateo",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Mateus 28:19",
+        "text": "Vão e façam discípulos de todas as nações, batizando-os em nome do Pai, do Filho e do Espírito Santo.",
+        "book": "Mateus",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Romains 8:28",
+      "text": "Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu.",
+      "book": "Romains",
+      "chapter": 8,
+      "verse_number": 28,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Romans 8:28",
+        "text": "We know that all things work together for the good of those who love God.",
+        "book": "Romans",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Romana 8:28",
+        "text": "Fantatsika fa ny zavatra rehetra dia miara-miasa hahasoa izay tia an’Andriamanitra.",
+        "book": "Romana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Romanos 8:28",
+        "text": "Sabemos que todas las cosas cooperan para el bien de quienes aman a Dios.",
+        "book": "Romanos",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Romanos 8:28",
+        "text": "Sabemos que todas as coisas cooperam para o bem dos que amam a Deus.",
+        "book": "Romanos",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Philippiens 4:13",
+      "text": "Je puis tout par celui qui me fortifie.",
+      "book": "Philippiens",
+      "chapter": 4,
+      "verse_number": 13,
+      "difficulty": "easy",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Philippians 4:13",
+        "text": "I can do all things through the one who strengthens me.",
+        "book": "Philippians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Filipiana 4:13",
+        "text": "Mahay ny zavatra rehetra aho amin’ilay mampahery ahy.",
+        "book": "Filipiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Filipenses 4:13",
+        "text": "Todo lo puedo por medio de quien me fortalece.",
+        "book": "Filipenses",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Filipenses 4:13",
+        "text": "Posso fazer todas as coisas por meio de quem me fortalece.",
+        "book": "Filipenses",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Genèse 1:1",
+      "text": "Au commencement, Dieu créa les cieux et la terre.",
+      "book": "Genèse",
+      "chapter": 1,
+      "verse_number": 1,
+      "difficulty": "easy",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Genesis 1:1",
+        "text": "In the beginning God created the heavens and the earth.",
+        "book": "Genesis",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Genesisy 1:1",
+        "text": "Tany am-piandohana dia nahary ny lanitra sy ny tany Andriamanitra.",
+        "book": "Genesisy",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Génesis 1:1",
+        "text": "En el principio Dios creó los cielos y la tierra.",
+        "book": "Génesis",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Gênesis 1:1",
+        "text": "No princípio, Deus criou os céus e a terra.",
+        "book": "Gênesis",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Josué 1:9",
+      "text": "Ne t'ai-je pas donné cet ordre: Fortifie-toi et prends courage? Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi partout où tu iras.",
+      "book": "Josué",
+      "chapter": 1,
+      "verse_number": 9,
+      "difficulty": "medium",
+      "speaker": "Dieu"
+    },
+    "translated": {
+      "en": {
+        "reference": "Joshua 1:9",
+        "text": "Have I not commanded you to be strong and courageous? Do not be afraid or dismayed, for the Lord your God is with you wherever you go.",
+        "book": "Joshua",
+        "speaker": "God"
+      },
+      "mg": {
+        "reference": "Josoa 1:9",
+        "text": "Tsy efa nandidy anao ve aho mba hahery sy ho be herim-po? Aza matahotra na mivadi-po, fa Jehovah Andriamanitrao dia momba anao na aiza na aiza alehanao.",
+        "book": "Josoa",
+        "speaker": "Andriamanitra"
+      },
+      "es": {
+        "reference": "Josué 1:9",
+        "text": "¿No te he mandado ser fuerte y valiente? No temas ni te desanimes, porque el Señor tu Dios está contigo dondequiera que vayas.",
+        "book": "Josué",
+        "speaker": "Dios"
+      },
+      "pt": {
+        "reference": "Josué 1:9",
+        "text": "Não lhe ordenei que fosse forte e corajoso? Não tenha medo nem desanime, pois o Senhor seu Deus está com você aonde quer que vá.",
+        "book": "Josué",
+        "speaker": "Deus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Esaïe 41:10",
+      "text": "Ne crains rien, car je suis avec toi; ne promène pas des regards inquiets, car je suis ton Dieu.",
+      "book": "Esaïe",
+      "chapter": 41,
+      "verse_number": 10,
+      "difficulty": "medium",
+      "speaker": "Dieu"
+    },
+    "translated": {
+      "en": {
+        "reference": "Isaiah 41:10",
+        "text": "Do not fear, for I am with you; do not look around anxiously, for I am your God.",
+        "book": "Isaiah",
+        "speaker": "God"
+      },
+      "mg": {
+        "reference": "Isaia 41:10",
+        "text": "Aza matahotra fa momba anao Aho; aza mijery amim-panahiana, fa Izaho no Andriamanitrao.",
+        "book": "Isaia",
+        "speaker": "Andriamanitra"
+      },
+      "es": {
+        "reference": "Isaías 41:10",
+        "text": "No temas, porque estoy contigo; no mires con ansiedad, porque soy tu Dios.",
+        "book": "Isaías",
+        "speaker": "Dios"
+      },
+      "pt": {
+        "reference": "Isaías 41:10",
+        "text": "Não tenha medo, pois estou com você; não olhe ao redor com ansiedade, pois sou seu Deus.",
+        "book": "Isaías",
+        "speaker": "Deus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Jérémie 29:11",
+      "text": "Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance.",
+      "book": "Jérémie",
+      "chapter": 29,
+      "verse_number": 11,
+      "difficulty": "medium",
+      "speaker": "Dieu"
+    },
+    "translated": {
+      "en": {
+        "reference": "Jeremiah 29:11",
+        "text": "I know the plans I have made for you, says the Lord, plans for peace and not disaster, to give you a future and hope.",
+        "book": "Jeremiah",
+        "speaker": "God"
+      },
+      "mg": {
+        "reference": "Jeremia 29:11",
+        "text": "Fantatro ny fikasana nataoko ho anareo, hoy Jehovah, fikasana hitondra fiadanana fa tsy loza, mba hanomezana anareo hoavy sy fanantenana.",
+        "book": "Jeremia",
+        "speaker": "Andriamanitra"
+      },
+      "es": {
+        "reference": "Jeremías 29:11",
+        "text": "Conozco los planes que tengo para ustedes, dice el Señor, planes de paz y no de desgracia, para darles un futuro y una esperanza.",
+        "book": "Jeremías",
+        "speaker": "Dios"
+      },
+      "pt": {
+        "reference": "Jeremias 29:11",
+        "text": "Conheço os planos que fiz para vocês, diz o Senhor, planos de paz e não de calamidade, para dar-lhes um futuro e esperança.",
+        "book": "Jeremias",
+        "speaker": "Deus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "1 Corinthiens 13:4",
+      "text": "L'amour est patient, il est plein de bonté; l'amour n'est point envieux; l'amour ne se vante point.",
+      "book": "1 Corinthiens",
+      "chapter": 13,
+      "verse_number": 4,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "1 Corinthians 13:4",
+        "text": "Love is patient and kind; love is not envious; love does not boast.",
+        "book": "1 Corinthians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "1 Korintiana 13:4",
+        "text": "Ny fitiavana dia mahari-po sady tsara fanahy; tsy mialona ny fitiavana, ary tsy mirehareha.",
+        "book": "1 Korintiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "1 Corintios 13:4",
+        "text": "El amor es paciente y bondadoso; no tiene envidia ni presume.",
+        "book": "1 Corintios",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "1 Coríntios 13:4",
+        "text": "O amor é paciente e bondoso; o amor não tem inveja nem se vangloria.",
+        "book": "1 Coríntios",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Hébreux 11:1",
+      "text": "Or la foi est une ferme assurance des choses qu'on espère, une démonstration de celles qu'on ne voit pas.",
+      "book": "Hébreux",
+      "chapter": 11,
+      "verse_number": 1,
+      "difficulty": "hard",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Hebrews 11:1",
+        "text": "Faith is the firm assurance of what we hope for and the evidence of what we do not see.",
+        "book": "Hebrews",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Hebreo 11:1",
+        "text": "Ny finoana dia fahatokiana mafy ny zavatra antenaina sy porofon’ny zavatra tsy hita.",
+        "book": "Hebreo",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Hebreos 11:1",
+        "text": "La fe es la firme certeza de lo que se espera y la prueba de lo que no se ve.",
+        "book": "Hebreos",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Hebreus 11:1",
+        "text": "A fé é a firme certeza do que esperamos e a prova do que não vemos.",
+        "book": "Hebreus",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Jacques 1:2",
+      "text": "Mes frères, regardez comme un sujet de joie complète les diverses épreuves auxquelles vous pouvez être exposés.",
+      "book": "Jacques",
+      "chapter": 1,
+      "verse_number": 2,
+      "difficulty": "hard",
+      "speaker": "Jacques"
+    },
+    "translated": {
+      "en": {
+        "reference": "James 1:2",
+        "text": "My brothers and sisters, consider the various trials you may face a reason for complete joy.",
+        "book": "James",
+        "speaker": "James"
+      },
+      "mg": {
+        "reference": "Jakoba 1:2",
+        "text": "Ry rahalahiko, ataovy fifaliana feno ireo fitsapana samihafa izay mety hihatra aminareo.",
+        "book": "Jakoba",
+        "speaker": "Jakoba"
+      },
+      "es": {
+        "reference": "Santiago 1:2",
+        "text": "Hermanos míos, consideren las diversas pruebas que puedan afrontar un motivo de alegría plena.",
+        "book": "Santiago",
+        "speaker": "Santiago"
+      },
+      "pt": {
+        "reference": "Tiago 1:2",
+        "text": "Meus irmãos, considerem motivo de plena alegria as diversas provações que possam enfrentar.",
+        "book": "Tiago",
+        "speaker": "Tiago"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Apocalypse 21:4",
+      "text": "Il essuiera toute larme de leurs yeux, et la mort ne sera plus, et il n'y aura plus ni deuil, ni cri, ni douleur.",
+      "book": "Apocalypse",
+      "chapter": 21,
+      "verse_number": 4,
+      "difficulty": "hard",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Revelation 21:4",
+        "text": "He will wipe every tear from their eyes; death will be no more, nor mourning, crying or pain.",
+        "book": "Revelation",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Apokalypsy 21:4",
+        "text": "Hofafany ny ranomaso rehetra amin’ny masony; tsy hisy fahafatesana intsony, na fisaonana, na fitarainana, na fanaintainana.",
+        "book": "Apokalypsy",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Apocalipsis 21:4",
+        "text": "Enjugará toda lágrima de sus ojos; ya no habrá muerte, duelo, llanto ni dolor.",
+        "book": "Apocalipsis",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Apocalipse 21:4",
+        "text": "Ele enxugará toda lágrima dos seus olhos; não haverá mais morte, luto, choro ou dor.",
+        "book": "Apocalipse",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Exode 20:12",
+      "text": "Honore ton père et ta mère, afin que tes jours se prolongent dans le pays que l'Éternel, ton Dieu, te donne.",
+      "book": "Exode",
+      "chapter": 20,
+      "verse_number": 12,
+      "difficulty": "easy",
+      "speaker": "Dieu"
+    },
+    "translated": {
+      "en": {
+        "reference": "Exodus 20:12",
+        "text": "Honor your father and mother so that your days may be long in the land the Lord your God gives you.",
+        "book": "Exodus",
+        "speaker": "God"
+      },
+      "mg": {
+        "reference": "Eksodosy 20:12",
+        "text": "Manajà ny rainao sy ny reninao, mba haharitra ny andronao eo amin’ny tany omen’i Jehovah Andriamanitrao anao.",
+        "book": "Eksodosy",
+        "speaker": "Andriamanitra"
+      },
+      "es": {
+        "reference": "Éxodo 20:12",
+        "text": "Honra a tu padre y a tu madre, para que se prolonguen tus días en la tierra que el Señor tu Dios te da.",
+        "book": "Éxodo",
+        "speaker": "Dios"
+      },
+      "pt": {
+        "reference": "Êxodo 20:12",
+        "text": "Honre seu pai e sua mãe, para que seus dias se prolonguem na terra que o Senhor seu Deus lhe dá.",
+        "book": "Êxodo",
+        "speaker": "Deus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Matthieu 5:44",
+      "text": "Mais moi, je vous dis: Aimez vos ennemis, bénissez ceux qui vous maudissent.",
+      "book": "Matthieu",
+      "chapter": 5,
+      "verse_number": 44,
+      "difficulty": "medium",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Matthew 5:44",
+        "text": "But I tell you: love your enemies and bless those who curse you.",
+        "book": "Matthew",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Matio 5:44",
+        "text": "Fa Izaho kosa milaza aminareo hoe: Tiavo ny fahavalonareo, ary tahio izay manozona anareo.",
+        "book": "Matio",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Mateo 5:44",
+        "text": "Pero yo les digo: amen a sus enemigos y bendigan a quienes los maldicen.",
+        "book": "Mateo",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Mateus 5:44",
+        "text": "Mas eu lhes digo: amem os seus inimigos e abençoem os que os amaldiçoam.",
+        "book": "Mateus",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Jean 14:6",
+      "text": "Jésus lui dit: Je suis le chemin, la vérité, et la vie. Nul ne vient au Père que par moi.",
+      "book": "Jean",
+      "chapter": 14,
+      "verse_number": 6,
+      "difficulty": "easy",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "John 14:6",
+        "text": "Jesus told him: I am the way, the truth and the life. No one comes to the Father except through me.",
+        "book": "John",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Jaona 14:6",
+        "text": "Hoy Jesosy taminy: Izaho no lalana sy fahamarinana ary fiainana. Tsy misy mankany amin’ny Ray afa-tsy amin’ny alalako.",
+        "book": "Jaona",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Juan 14:6",
+        "text": "Jesús le dijo: Yo soy el camino, la verdad y la vida. Nadie llega al Padre sino por mí.",
+        "book": "Juan",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "João 14:6",
+        "text": "Jesus lhe disse: Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai a não ser por mim.",
+        "book": "João",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Galates 5:22",
+      "text": "Mais le fruit de l'Esprit, c'est l'amour, la joie, la paix, la patience, la bonté, la bénignité, la fidélité.",
+      "book": "Galates",
+      "chapter": 5,
+      "verse_number": 22,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Galatians 5:22",
+        "text": "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness and faithfulness.",
+        "book": "Galatians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Galatiana 5:22",
+        "text": "Fa ny vokatry ny Fanahy dia fitiavana, fifaliana, fiadanana, fahari-po, fahamoram-panahy, hatsaram-panahy ary fahatokiana.",
+        "book": "Galatiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Gálatas 5:22",
+        "text": "El fruto del Espíritu es amor, alegría, paz, paciencia, amabilidad, bondad y fidelidad.",
+        "book": "Gálatas",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Gálatas 5:22",
+        "text": "O fruto do Espírito é amor, alegria, paz, paciência, amabilidade, bondade e fidelidade.",
+        "book": "Gálatas",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "1 Jean 4:8",
+      "text": "Celui qui n'aime pas n'a pas connu Dieu, car Dieu est amour.",
+      "book": "1 Jean",
+      "chapter": 4,
+      "verse_number": 8,
+      "difficulty": "easy",
+      "speaker": "Jean"
+    },
+    "translated": {
+      "en": {
+        "reference": "1 John 4:8",
+        "text": "Whoever does not love has not known God, because God is love.",
+        "book": "1 John",
+        "speaker": "John"
+      },
+      "mg": {
+        "reference": "1 Jaona 4:8",
+        "text": "Izay tsy tia dia tsy mahalala an’Andriamanitra, satria Andriamanitra dia fitiavana.",
+        "book": "1 Jaona",
+        "speaker": "Jaona"
+      },
+      "es": {
+        "reference": "1 Juan 4:8",
+        "text": "Quien no ama no ha conocido a Dios, porque Dios es amor.",
+        "book": "1 Juan",
+        "speaker": "Juan"
+      },
+      "pt": {
+        "reference": "1 João 4:8",
+        "text": "Quem não ama não conheceu a Deus, porque Deus é amor.",
+        "book": "1 João",
+        "speaker": "João"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Matthieu 6:33",
+      "text": "Cherchez premièrement le royaume et la justice de Dieu; et toutes ces choses vous seront données par-dessus.",
+      "book": "Matthieu",
+      "chapter": 6,
+      "verse_number": 33,
+      "difficulty": "medium",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Matthew 6:33",
+        "text": "Seek first God's kingdom and righteousness, and all these things will be given to you as well.",
+        "book": "Matthew",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Matio 6:33",
+        "text": "Katsaho aloha ny fanjakan’Andriamanitra sy ny fahamarinany, dia homena anareo koa ireo zavatra rehetra ireo.",
+        "book": "Matio",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Mateo 6:33",
+        "text": "Busquen primero el reino y la justicia de Dios, y todas estas cosas también les serán dadas.",
+        "book": "Mateo",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Mateus 6:33",
+        "text": "Busquem primeiro o reino e a justiça de Deus, e todas essas coisas também lhes serão dadas.",
+        "book": "Mateus",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 119:105",
+      "text": "Ta parole est une lampe à mes pieds, et une lumière sur mon sentier.",
+      "book": "Psaumes",
+      "chapter": 119,
+      "verse_number": 105,
+      "difficulty": "easy",
+      "speaker": "David"
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 119:105",
+        "text": "Your word is a lamp for my feet and a light on my path.",
+        "book": "Psalms",
+        "speaker": "David"
+      },
+      "mg": {
+        "reference": "Salamo 119:105",
+        "text": "Jiro ho an’ny tongotro sy fanazavana ny lalako ny teninao.",
+        "book": "Salamo",
+        "speaker": "Davida"
+      },
+      "es": {
+        "reference": "Salmo 119:105",
+        "text": "Tu palabra es una lámpara para mis pies y una luz en mi camino.",
+        "book": "Salmos",
+        "speaker": "David"
+      },
+      "pt": {
+        "reference": "Salmo 119:105",
+        "text": "Tua palavra é lâmpada para os meus pés e luz para o meu caminho.",
+        "book": "Salmos",
+        "speaker": "Davi"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Proverbes 22:6",
+      "text": "Instruis l'enfant selon la voie qu'il doit suivre; et quand il sera vieux, il ne s'en detournera pas.",
+      "book": "Proverbes",
+      "chapter": 22,
+      "verse_number": 6,
+      "difficulty": "easy",
+      "speaker": "Salomon"
+    },
+    "translated": {
+      "en": {
+        "reference": "Proverbs 22:6",
+        "text": "Teach a child the way to follow, and when old the child will not turn from it.",
+        "book": "Proverbs",
+        "speaker": "Solomon"
+      },
+      "mg": {
+        "reference": "Ohabolana 22:6",
+        "text": "Ampianaro ny zaza ny lalana tokony halehany, ary rehefa antitra izy dia tsy hiala amin’izany.",
+        "book": "Ohabolana",
+        "speaker": "Solomona"
+      },
+      "es": {
+        "reference": "Proverbios 22:6",
+        "text": "Enseña al niño el camino que debe seguir, y cuando sea viejo no se apartará de él.",
+        "book": "Proverbios",
+        "speaker": "Salomón"
+      },
+      "pt": {
+        "reference": "Provérbios 22:6",
+        "text": "Ensine à criança o caminho que deve seguir, e quando envelhecer não se afastará dele.",
+        "book": "Provérbios",
+        "speaker": "Salomão"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Matthieu 7:7",
+      "text": "Demandez, et l'on vous donnera; cherchez, et vous trouverez; frappez, et l'on vous ouvrira.",
+      "book": "Matthieu",
+      "chapter": 7,
+      "verse_number": 7,
+      "difficulty": "easy",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Matthew 7:7",
+        "text": "Ask and you will receive; seek and you will find; knock and the door will be opened to you.",
+        "book": "Matthew",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Matio 7:7",
+        "text": "Mangataha dia homena ianareo; mitadiava dia hahita ianareo; dondony dia hovohana ianareo.",
+        "book": "Matio",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Mateo 7:7",
+        "text": "Pidan y recibirán; busquen y encontrarán; llamen y se les abrirá.",
+        "book": "Mateo",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Mateus 7:7",
+        "text": "Peçam e receberão; busquem e encontrarão; batam e a porta lhes será aberta.",
+        "book": "Mateus",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 100:5",
+      "text": "Car l'Éternel est bon; sa bonté dure toujours, et sa fidélité de génération en génération.",
+      "book": "Psaumes",
+      "chapter": 100,
+      "verse_number": 5,
+      "difficulty": "easy",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 100:5",
+        "text": "The Lord is good; his goodness lasts forever and his faithfulness from generation to generation.",
+        "book": "Psalms",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Salamo 100:5",
+        "text": "Fa tsara Jehovah; maharitra mandrakizay ny famindram-pony ary hatramin’ny taranaka fara mandimby ny fahatokiany.",
+        "book": "Salamo",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Salmo 100:5",
+        "text": "El Señor es bueno; su bondad dura para siempre y su fidelidad de generación en generación.",
+        "book": "Salmos",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Salmo 100:5",
+        "text": "O Senhor é bom; sua bondade dura para sempre, e sua fidelidade de geração em geração.",
+        "book": "Salmos",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Jean 1:1",
+      "text": "Au commencement était la Parole, et la Parole était avec Dieu, et la Parole était Dieu.",
+      "book": "Jean",
+      "chapter": 1,
+      "verse_number": 1,
+      "difficulty": "easy",
+      "speaker": "Jean"
+    },
+    "translated": {
+      "en": {
+        "reference": "John 1:1",
+        "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+        "book": "John",
+        "speaker": "John"
+      },
+      "mg": {
+        "reference": "Jaona 1:1",
+        "text": "Tany am-piandohana dia nisy ny Teny, ary ny Teny dia tao amin’Andriamanitra, ary ny Teny dia Andriamanitra.",
+        "book": "Jaona",
+        "speaker": "Jaona"
+      },
+      "es": {
+        "reference": "Juan 1:1",
+        "text": "En el principio existía la Palabra, y la Palabra estaba con Dios, y la Palabra era Dios.",
+        "book": "Juan",
+        "speaker": "Juan"
+      },
+      "pt": {
+        "reference": "João 1:1",
+        "text": "No princípio existia a Palavra, e a Palavra estava com Deus, e a Palavra era Deus.",
+        "book": "João",
+        "speaker": "João"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Matthieu 11:28",
+      "text": "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.",
+      "book": "Matthieu",
+      "chapter": 11,
+      "verse_number": 28,
+      "difficulty": "easy",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Matthew 11:28",
+        "text": "Come to me, all of you who are weary and burdened, and I will give you rest.",
+        "book": "Matthew",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Matio 11:28",
+        "text": "Mankanesa aty amiko ianareo rehetra izay reraka sy mavesatra entana, dia homeko fitsaharana.",
+        "book": "Matio",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Mateo 11:28",
+        "text": "Vengan a mí todos los cansados y cargados, y yo les daré descanso.",
+        "book": "Mateo",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Mateus 11:28",
+        "text": "Venham a mim todos os cansados e sobrecarregados, e eu lhes darei descanso.",
+        "book": "Mateus",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 27:1",
+      "text": "L'Éternel est ma lumière et mon salut: de qui aurais-je crainte?",
+      "book": "Psaumes",
+      "chapter": 27,
+      "verse_number": 1,
+      "difficulty": "easy",
+      "speaker": "David"
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 27:1",
+        "text": "The Lord is my light and my salvation; whom shall I fear?",
+        "book": "Psalms",
+        "speaker": "David"
+      },
+      "mg": {
+        "reference": "Salamo 27:1",
+        "text": "Jehovah no fahazavako sy famonjena ahy; iza no hatahorako?",
+        "book": "Salamo",
+        "speaker": "Davida"
+      },
+      "es": {
+        "reference": "Salmo 27:1",
+        "text": "El Señor es mi luz y mi salvación; ¿a quién temeré?",
+        "book": "Salmos",
+        "speaker": "David"
+      },
+      "pt": {
+        "reference": "Salmo 27:1",
+        "text": "O Senhor é minha luz e minha salvação; a quem temerei?",
+        "book": "Salmos",
+        "speaker": "Davi"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Jean 11:35",
+      "text": "Jésus pleura.",
+      "book": "Jean",
+      "chapter": 11,
+      "verse_number": 35,
+      "difficulty": "easy",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "John 11:35",
+        "text": "Jesus wept.",
+        "book": "John",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Jaona 11:35",
+        "text": "Nitomany Jesosy.",
+        "book": "Jaona",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Juan 11:35",
+        "text": "Jesús lloró.",
+        "book": "Juan",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "João 11:35",
+        "text": "Jesus chorou.",
+        "book": "João",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 46:1",
+      "text": "Dieu est pour nous un refuge et un appui, un secours qui ne manque jamais dans la détresse.",
+      "book": "Psaumes",
+      "chapter": 46,
+      "verse_number": 1,
+      "difficulty": "easy",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 46:1",
+        "text": "God is our refuge and strength, a help that never fails in trouble.",
+        "book": "Psalms",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Salamo 46:1",
+        "text": "Andriamanitra no fialofantsika sy herintsika, famonjena tsy tapaka amin’ny fahoriana.",
+        "book": "Salamo",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Salmo 46:1",
+        "text": "Dios es nuestro refugio y fortaleza, una ayuda que nunca falla en la angustia.",
+        "book": "Salmos",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Salmo 46:1",
+        "text": "Deus é nosso refúgio e força, auxílio que nunca falta na angústia.",
+        "book": "Salmos",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Marc 10:14",
+      "text": "Laissez venir à moi les petits enfants, et ne les en empêchez pas; car le royaume de Dieu est pour ceux qui leur ressemblent.",
+      "book": "Marc",
+      "chapter": 10,
+      "verse_number": 14,
+      "difficulty": "easy",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Mark 10:14",
+        "text": "Let the little children come to me and do not stop them, for God's kingdom belongs to those who are like them.",
+        "book": "Mark",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Marka 10:14",
+        "text": "Avelao hanatona Ahy ny zaza madinika, aza sakanana izy ireo, fa an’ny tahaka azy ny fanjakan’Andriamanitra.",
+        "book": "Marka",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Marcos 10:14",
+        "text": "Dejen que los niños vengan a mí y no se lo impidan, porque el reino de Dios pertenece a quienes son como ellos.",
+        "book": "Marcos",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Marcos 10:14",
+        "text": "Deixem as crianças vir a mim e não as impeçam, pois o reino de Deus pertence aos que são como elas.",
+        "book": "Marcos",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 118:24",
+      "text": "C'est ici la journée que l'Éternel a faite : qu'elle soit pour nous un sujet d'allégresse et de joie !",
+      "book": "Psaumes",
+      "chapter": 118,
+      "verse_number": 24,
+      "difficulty": "easy",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 118:24",
+        "text": "This is the day the Lord has made; let it be a reason for gladness and joy.",
+        "book": "Psalms",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Salamo 118:24",
+        "text": "Ity no andro nataon’i Jehovah; aoka izany ho fifaliana sy firavoravoantsika.",
+        "book": "Salamo",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Salmo 118:24",
+        "text": "Este es el día que hizo el Señor; que sea motivo de alegría y gozo.",
+        "book": "Salmos",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Salmo 118:24",
+        "text": "Este é o dia que o Senhor fez; seja para nós motivo de alegria e júbilo.",
+        "book": "Salmos",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Proverbes 17:22",
+      "text": "Un cœur joyeux est un bon remède, mais un esprit abattu dessèche les os.",
+      "book": "Proverbes",
+      "chapter": 17,
+      "verse_number": 22,
+      "difficulty": "easy",
+      "speaker": "Salomon"
+    },
+    "translated": {
+      "en": {
+        "reference": "Proverbs 17:22",
+        "text": "A joyful heart is good medicine, but a downcast spirit dries the bones.",
+        "book": "Proverbs",
+        "speaker": "Solomon"
+      },
+      "mg": {
+        "reference": "Ohabolana 17:22",
+        "text": "Ny fo falifaly dia fanafody tsara, fa ny fanahy kivy mampamaina ny taolana.",
+        "book": "Ohabolana",
+        "speaker": "Solomona"
+      },
+      "es": {
+        "reference": "Proverbios 17:22",
+        "text": "Un corazón alegre es buena medicina, pero un espíritu abatido seca los huesos.",
+        "book": "Proverbios",
+        "speaker": "Salomón"
+      },
+      "pt": {
+        "reference": "Provérbios 17:22",
+        "text": "Um coração alegre é bom remédio, mas um espírito abatido seca os ossos.",
+        "book": "Provérbios",
+        "speaker": "Salomão"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "1 Jean 4:19",
+      "text": "Pour nous, nous l'aimons, parce qu'il nous a aimés le premier.",
+      "book": "1 Jean",
+      "chapter": 4,
+      "verse_number": 19,
+      "difficulty": "easy",
+      "speaker": "Jean"
+    },
+    "translated": {
+      "en": {
+        "reference": "1 John 4:19",
+        "text": "We love him because he loved us first.",
+        "book": "1 John",
+        "speaker": "John"
+      },
+      "mg": {
+        "reference": "1 Jaona 4:19",
+        "text": "Isika dia tia Azy satria Izy no tia antsika voalohany.",
+        "book": "1 Jaona",
+        "speaker": "Jaona"
+      },
+      "es": {
+        "reference": "1 Juan 4:19",
+        "text": "Nosotros lo amamos porque él nos amó primero.",
+        "book": "1 Juan",
+        "speaker": "Juan"
+      },
+      "pt": {
+        "reference": "1 João 4:19",
+        "text": "Nós o amamos porque ele nos amou primeiro.",
+        "book": "1 João",
+        "speaker": "João"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Colossiens 3:23",
+      "text": "Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur et non pour des hommes.",
+      "book": "Colossiens",
+      "chapter": 3,
+      "verse_number": 23,
+      "difficulty": "easy",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Colossians 3:23",
+        "text": "Whatever you do, do it wholeheartedly, as for the Lord and not for people.",
+        "book": "Colossians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Kolosiana 3:23",
+        "text": "Na inona na inona ataonareo dia ataovy amin’ny fo rehetra, toy ny ho an’ny Tompo fa tsy ho an’ny olona.",
+        "book": "Kolosiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Colosenses 3:23",
+        "text": "Todo lo que hagan, háganlo de corazón, como para el Señor y no para los hombres.",
+        "book": "Colosenses",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Colossenses 3:23",
+        "text": "Tudo o que fizerem, façam de coração, como para o Senhor e não para pessoas.",
+        "book": "Colossenses",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 34:8",
+      "text": "Sentez et voyez combien l'Éternel est bon! Heureux l'homme qui cherche en lui son refuge!",
+      "book": "Psaumes",
+      "chapter": 34,
+      "verse_number": 8,
+      "difficulty": "easy",
+      "speaker": "David"
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 34:8",
+        "text": "Taste and see how good the Lord is! Happy is the person who takes refuge in him!",
+        "book": "Psalms",
+        "speaker": "David"
+      },
+      "mg": {
+        "reference": "Salamo 34:8",
+        "text": "Andramo ka jereo fa tsara Jehovah! Sambatra izay mialoka aminy!",
+        "book": "Salamo",
+        "speaker": "Davida"
+      },
+      "es": {
+        "reference": "Salmo 34:8",
+        "text": "¡Prueben y vean lo bueno que es el Señor! ¡Feliz quien se refugia en él!",
+        "book": "Salmos",
+        "speaker": "David"
+      },
+      "pt": {
+        "reference": "Salmo 34:8",
+        "text": "Provem e vejam como o Senhor é bom! Feliz quem nele se refugia!",
+        "book": "Salmos",
+        "speaker": "Davi"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Esaie 40:31",
+      "text": "Mais ceux qui se confient en l'Éternel renouvellent leur force. Ils prennent leur vol comme les aigles.",
+      "book": "Ésaïe",
+      "chapter": 40,
+      "verse_number": 31,
+      "difficulty": "medium",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Isaiah 40:31",
+        "text": "Those who trust in the Lord renew their strength. They soar like eagles.",
+        "book": "Isaiah",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Isaia 40:31",
+        "text": "Fa izay matoky an’i Jehovah dia mahazo hery vaovao; manidina toy ny voromahery izy ireo.",
+        "book": "Isaia",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Isaías 40:31",
+        "text": "Quienes confían en el Señor renuevan sus fuerzas y vuelan como las águilas.",
+        "book": "Isaías",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Isaías 40:31",
+        "text": "Os que confiam no Senhor renovam suas forças e voam como águias.",
+        "book": "Isaías",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "2 Timothee 1:7",
+      "text": "Car ce n'est pas un esprit de timidité que Dieu nous a donné, mais un esprit de force, d'amour et de sagesse.",
+      "book": "2 Timothée",
+      "chapter": 1,
+      "verse_number": 7,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "2 Timothy 1:7",
+        "text": "God has not given us a spirit of fear, but of power, love and wisdom.",
+        "book": "2 Timothy",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "2 Timoty 1:7",
+        "text": "Fa Andriamanitra tsy nanome antsika fanahy kanosa, fa fanahin’ny hery sy ny fitiavana ary ny fahendrena.",
+        "book": "2 Timoty",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "2 Timoteo 1:7",
+        "text": "Dios no nos ha dado un espíritu de temor, sino de poder, amor y sabiduría.",
+        "book": "2 Timoteo",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "2 Timóteo 1:7",
+        "text": "Deus não nos deu espírito de medo, mas de poder, amor e sabedoria.",
+        "book": "2 Timóteo",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Romains 12:2",
+      "text": "Ne vous conformez pas au siècle présent, mais soyez transformés par le renouvellement de l'intelligence.",
+      "book": "Romains",
+      "chapter": 12,
+      "verse_number": 2,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Romans 12:2",
+        "text": "Do not conform to this world, but be transformed by the renewal of your mind.",
+        "book": "Romans",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Romana 12:2",
+        "text": "Aza manaraka ny fanaon’izao tontolo izao, fa miovà amin’ny fanavaozana ny sainareo.",
+        "book": "Romana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Romanos 12:2",
+        "text": "No se conformen a este mundo, sino sean transformados por la renovación de su mente.",
+        "book": "Romanos",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Romanos 12:2",
+        "text": "Não se conformem com este mundo, mas sejam transformados pela renovação da mente.",
+        "book": "Romanos",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "1 Pierre 5:7",
+      "text": "Decharges-vous sur lui de tous vos soucis, car lui-même prend soin de vous.",
+      "book": "1 Pierre",
+      "chapter": 5,
+      "verse_number": 7,
+      "difficulty": "medium",
+      "speaker": "Pierre"
+    },
+    "translated": {
+      "en": {
+        "reference": "1 Peter 5:7",
+        "text": "Place all your worries on him, because he cares for you.",
+        "book": "1 Peter",
+        "speaker": "Peter"
+      },
+      "mg": {
+        "reference": "1 Petera 5:7",
+        "text": "Apetraho aminy ny fanahianareo rehetra, fa Izy no miahy anareo.",
+        "book": "1 Petera",
+        "speaker": "Petera"
+      },
+      "es": {
+        "reference": "1 Pedro 5:7",
+        "text": "Pongan todas sus preocupaciones en él, porque él cuida de ustedes.",
+        "book": "1 Pedro",
+        "speaker": "Pedro"
+      },
+      "pt": {
+        "reference": "1 Pedro 5:7",
+        "text": "Entreguem a ele todas as suas preocupações, porque ele cuida de vocês.",
+        "book": "1 Pedro",
+        "speaker": "Pedro"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Ephesiens 2:8",
+      "text": "Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous, c'est le don de Dieu.",
+      "book": "Éphésiens",
+      "chapter": 2,
+      "verse_number": 8,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Ephesians 2:8",
+        "text": "By grace you have been saved through faith; this does not come from yourselves, it is God's gift.",
+        "book": "Ephesians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Efesiana 2:8",
+        "text": "Fahasoavana no namonjena anareo tamin’ny finoana; tsy avy aminareo izany, fa fanomezan’Andriamanitra.",
+        "book": "Efesiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Efesios 2:8",
+        "text": "Por gracia han sido salvados mediante la fe; esto no procede de ustedes, es un don de Dios.",
+        "book": "Efesios",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Efésios 2:8",
+        "text": "Pela graça vocês foram salvos mediante a fé; isso não vem de vocês, é dom de Deus.",
+        "book": "Efésios",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Jacques 1:5",
+      "text": "Si quelqu'un d'entre vous manque de sagesse, qu'il la demande à Dieu, qui donne à tous simplement et sans reproche.",
+      "book": "Jacques",
+      "chapter": 1,
+      "verse_number": 5,
+      "difficulty": "medium",
+      "speaker": "Jacques"
+    },
+    "translated": {
+      "en": {
+        "reference": "James 1:5",
+        "text": "If any of you lacks wisdom, let that person ask God, who gives generously to everyone without reproach.",
+        "book": "James",
+        "speaker": "James"
+      },
+      "mg": {
+        "reference": "Jakoba 1:5",
+        "text": "Raha misy aminareo tsy ampy fahendrena, aoka hangataka amin’Andriamanitra izy, izay manome ny rehetra malalaka sady tsy manome tsiny.",
+        "book": "Jakoba",
+        "speaker": "Jakoba"
+      },
+      "es": {
+        "reference": "Santiago 1:5",
+        "text": "Si a alguno le falta sabiduría, pídasela a Dios, que da a todos generosamente y sin reproches.",
+        "book": "Santiago",
+        "speaker": "Santiago"
+      },
+      "pt": {
+        "reference": "Tiago 1:5",
+        "text": "Se alguém tem falta de sabedoria, peça a Deus, que dá a todos generosamente e sem repreensão.",
+        "book": "Tiago",
+        "speaker": "Tiago"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Romains 5:8",
+      "text": "Mais Dieu prouve son amour envers nous, en ce que, lorsque nous étions encore des pécheurs, Christ est mort pour nous.",
+      "book": "Romains",
+      "chapter": 5,
+      "verse_number": 8,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Romans 5:8",
+        "text": "God demonstrates his love for us in that Christ died for us while we were still sinners.",
+        "book": "Romans",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Romana 5:8",
+        "text": "Andriamanitra maneho ny fitiavany antsika: fony mbola mpanota isika dia maty hamonjy antsika Kristy.",
+        "book": "Romana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Romanos 5:8",
+        "text": "Dios demuestra su amor por nosotros en que, cuando aún éramos pecadores, Cristo murió por nosotros.",
+        "book": "Romanos",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Romanos 5:8",
+        "text": "Deus demonstra seu amor por nós: quando ainda éramos pecadores, Cristo morreu por nós.",
+        "book": "Romanos",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "2 Corinthiens 5:17",
+      "text": "Si quelqu'un est en Christ, il est une nouvelle créature. Les choses anciennes sont passees; voici, toutes choses sont devenues nouvelles.",
+      "book": "2 Corinthiens",
+      "chapter": 5,
+      "verse_number": 17,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "2 Corinthians 5:17",
+        "text": "Anyone in Christ is a new creation. Old things have passed away; everything has become new.",
+        "book": "2 Corinthians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "2 Korintiana 5:17",
+        "text": "Raha misy ao amin’i Kristy dia olom-baovao izy; efa lasa ny taloha, ary indro efa vaovao ny zavatra rehetra.",
+        "book": "2 Korintiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "2 Corintios 5:17",
+        "text": "Quien está en Cristo es una nueva criatura; lo antiguo ha pasado y todo se ha hecho nuevo.",
+        "book": "2 Corintios",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "2 Coríntios 5:17",
+        "text": "Quem está em Cristo é nova criatura; as coisas antigas passaram e tudo se tornou novo.",
+        "book": "2 Coríntios",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 37:4",
+      "text": "Fais de l'Éternel tes délices, et il te donnera ce que ton cœur désire.",
+      "book": "Psaumes",
+      "chapter": 37,
+      "verse_number": 4,
+      "difficulty": "medium",
+      "speaker": "David"
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 37:4",
+        "text": "Find your delight in the Lord, and he will give you the desires of your heart.",
+        "book": "Psalms",
+        "speaker": "David"
+      },
+      "mg": {
+        "reference": "Salamo 37:4",
+        "text": "Miravoravoa amin’i Jehovah, dia homeny anao izay irin’ny fonao.",
+        "book": "Salamo",
+        "speaker": "Davida"
+      },
+      "es": {
+        "reference": "Salmo 37:4",
+        "text": "Deléitate en el Señor y él te dará los deseos de tu corazón.",
+        "book": "Salmos",
+        "speaker": "David"
+      },
+      "pt": {
+        "reference": "Salmo 37:4",
+        "text": "Alegre-se no Senhor, e ele lhe dará os desejos do seu coração.",
+        "book": "Salmos",
+        "speaker": "Davi"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Proverbes 16:3",
+      "text": "Recommande à l'Éternel tes œuvres, et tes projets réussiront.",
+      "book": "Proverbes",
+      "chapter": 16,
+      "verse_number": 3,
+      "difficulty": "medium",
+      "speaker": "Salomon"
+    },
+    "translated": {
+      "en": {
+        "reference": "Proverbs 16:3",
+        "text": "Entrust your works to the Lord, and your plans will succeed.",
+        "book": "Proverbs",
+        "speaker": "Solomon"
+      },
+      "mg": {
+        "reference": "Ohabolana 16:3",
+        "text": "Ankino amin’i Jehovah ny asanao, dia hahomby ny fikasanao.",
+        "book": "Ohabolana",
+        "speaker": "Solomona"
+      },
+      "es": {
+        "reference": "Proverbios 16:3",
+        "text": "Encomienda tus obras al Señor y tus planes prosperarán.",
+        "book": "Proverbios",
+        "speaker": "Salomón"
+      },
+      "pt": {
+        "reference": "Provérbios 16:3",
+        "text": "Entregue suas obras ao Senhor, e seus planos prosperarão.",
+        "book": "Provérbios",
+        "speaker": "Salomão"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Matthieu 5:16",
+      "text": "Que votre lumière luise ainsi devant les hommes, afin qu'ils voient vos bonnes œuvres, et qu'ils glorifient votre Père qui est dans les cieux.",
+      "book": "Matthieu",
+      "chapter": 5,
+      "verse_number": 16,
+      "difficulty": "medium",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Matthew 5:16",
+        "text": "Let your light shine before people so that they see your good works and glorify your Father in heaven.",
+        "book": "Matthew",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Matio 5:16",
+        "text": "Aoka hamirapiratra eo anatrehan’ny olona ny fahazavanareo, mba hahitany ny asa tsara ataonareo ka hankalazany ny Rainareo any an-danitra.",
+        "book": "Matio",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Mateo 5:16",
+        "text": "Brille su luz ante los demás, para que vean sus buenas obras y glorifiquen a su Padre celestial.",
+        "book": "Mateo",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Mateus 5:16",
+        "text": "Que a luz de vocês brilhe diante das pessoas, para que vejam suas boas obras e glorifiquem seu Pai celestial.",
+        "book": "Mateus",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "1 Thessaloniciens 5:16-18",
+      "text": "Soyez toujours joyeux. Priez sans cesse. Rendez grâces en toutes choses.",
+      "book": "1 Thessaloniciens",
+      "chapter": 5,
+      "verse_number": 16,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "1 Thessalonians 5:16-18",
+        "text": "Be joyful always. Pray without stopping. Give thanks in all things.",
+        "book": "1 Thessalonians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "1 Tesaloniana 5:16-18",
+        "text": "Mifalia mandrakariva. Mivavaha tsy tapaka. Misaora amin’ny zavatra rehetra.",
+        "book": "1 Tesaloniana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "1 Tesalonicenses 5:16-18",
+        "text": "Estén siempre alegres. Oren sin cesar. Den gracias en todo.",
+        "book": "1 Tesalonicenses",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "1 Tessalonicenses 5:16-18",
+        "text": "Alegrem-se sempre. Orem sem cessar. Deem graças em tudo.",
+        "book": "1 Tessalonicenses",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Luc 6:31",
+      "text": "Ce que vous voulez que les hommes fassent pour vous, faites-le de même pour eux.",
+      "book": "Luc",
+      "chapter": 6,
+      "verse_number": 31,
+      "difficulty": "medium",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Luke 6:31",
+        "text": "Do for others what you want others to do for you.",
+        "book": "Luke",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Lioka 6:31",
+        "text": "Izay tianareo hataon’ny olona aminareo dia ataovy amin’izy ireo koa.",
+        "book": "Lioka",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Lucas 6:31",
+        "text": "Hagan a los demás lo que quieren que ellos hagan por ustedes.",
+        "book": "Lucas",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Lucas 6:31",
+        "text": "Façam aos outros o que desejam que eles façam a vocês.",
+        "book": "Lucas",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Galates 6:9",
+      "text": "Ne nous lassons pas de faire le bien; car nous moissonnerons au temps convenable, si nous ne nous relâchons pas.",
+      "book": "Galates",
+      "chapter": 6,
+      "verse_number": 9,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Galatians 6:9",
+        "text": "Let us not grow tired of doing good, for at the proper time we will reap if we do not give up.",
+        "book": "Galatians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Galatiana 6:9",
+        "text": "Aza ketraka amin’ny fanaovana ny tsara isika, satria hijinja amin’ny fotoana mety raha tsy mitsahatra.",
+        "book": "Galatiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Gálatas 6:9",
+        "text": "No nos cansemos de hacer el bien, pues a su debido tiempo cosecharemos si no desistimos.",
+        "book": "Gálatas",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Gálatas 6:9",
+        "text": "Não nos cansemos de fazer o bem, pois no tempo certo colheremos se não desistirmos.",
+        "book": "Gálatas",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Proverbes 4:23",
+      "text": "Garde ton cœur plus que toute autre chose, car de lui viennent les sources de la vie.",
+      "book": "Proverbes",
+      "chapter": 4,
+      "verse_number": 23,
+      "difficulty": "medium",
+      "speaker": "Salomon"
+    },
+    "translated": {
+      "en": {
+        "reference": "Proverbs 4:23",
+        "text": "Guard your heart above all else, for the springs of life flow from it.",
+        "book": "Proverbs",
+        "speaker": "Solomon"
+      },
+      "mg": {
+        "reference": "Ohabolana 4:23",
+        "text": "Tandremo indrindra ny fonao, fa avy ao no ipoiran’ny loharanon’ny fiainana.",
+        "book": "Ohabolana",
+        "speaker": "Solomona"
+      },
+      "es": {
+        "reference": "Proverbios 4:23",
+        "text": "Guarda tu corazón por encima de todo, porque de él brotan las fuentes de la vida.",
+        "book": "Proverbios",
+        "speaker": "Salomón"
+      },
+      "pt": {
+        "reference": "Provérbios 4:23",
+        "text": "Guarde seu coração acima de tudo, pois dele brotam as fontes da vida.",
+        "book": "Provérbios",
+        "speaker": "Salomão"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Matthieu 6:34",
+      "text": "Ne vous inquiétez donc pas du lendemain; car le lendemain aura soin de lui-même. A chaque jour suffit sa peine.",
+      "book": "Matthieu",
+      "chapter": 6,
+      "verse_number": 34,
+      "difficulty": "medium",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "Matthew 6:34",
+        "text": "Do not worry about tomorrow, for tomorrow will take care of itself. Each day has enough trouble of its own.",
+        "book": "Matthew",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Matio 6:34",
+        "text": "Aza manahy izay ho ampitso, fa ny ampitso hikarakara ny azy; ampy ho an’ny andro iray ny fahoriany.",
+        "book": "Matio",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Mateo 6:34",
+        "text": "No se preocupen por mañana, porque mañana se ocupará de sí mismo. A cada día le basta su propio problema.",
+        "book": "Mateo",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "Mateus 6:34",
+        "text": "Não se preocupem com o amanhã, pois o amanhã cuidará de si mesmo. Basta a cada dia o seu próprio problema.",
+        "book": "Mateus",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Jean 8:32",
+      "text": "Vous connaîtrez la vérité, et la vérité vous affranchira.",
+      "book": "Jean",
+      "chapter": 8,
+      "verse_number": 32,
+      "difficulty": "medium",
+      "speaker": "Jésus"
+    },
+    "translated": {
+      "en": {
+        "reference": "John 8:32",
+        "text": "You will know the truth, and the truth will set you free.",
+        "book": "John",
+        "speaker": "Jesus"
+      },
+      "mg": {
+        "reference": "Jaona 8:32",
+        "text": "Ho fantatrareo ny fahamarinana, ary ny fahamarinana no hanafaka anareo.",
+        "book": "Jaona",
+        "speaker": "Jesosy"
+      },
+      "es": {
+        "reference": "Juan 8:32",
+        "text": "Conocerán la verdad, y la verdad los hará libres.",
+        "book": "Juan",
+        "speaker": "Jesús"
+      },
+      "pt": {
+        "reference": "João 8:32",
+        "text": "Conhecerão a verdade, e a verdade os libertará.",
+        "book": "João",
+        "speaker": "Jesus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Romains 15:13",
+      "text": "Que le Dieu de l'espérance vous remplisse de toute joie et de toute paix dans la foi.",
+      "book": "Romains",
+      "chapter": 15,
+      "verse_number": 13,
+      "difficulty": "medium",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Romans 15:13",
+        "text": "May the God of hope fill you with all joy and peace as you believe.",
+        "book": "Romans",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Romana 15:13",
+        "text": "Andriamanitry ny fanantenana anie hameno anareo amin’ny fifaliana sy ny fiadanana rehetra amin’ny finoana.",
+        "book": "Romana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Romanos 15:13",
+        "text": "Que el Dios de la esperanza los llene de toda alegría y paz en la fe.",
+        "book": "Romanos",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Romanos 15:13",
+        "text": "Que o Deus da esperança os encha de toda alegria e paz na fé.",
+        "book": "Romanos",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Psaume 139:14",
+      "text": "Je te loue de ce que je suis une créature si merveilleuse. Tes œuvres sont admirables.",
+      "book": "Psaumes",
+      "chapter": 139,
+      "verse_number": 14,
+      "difficulty": "medium",
+      "speaker": "David"
+    },
+    "translated": {
+      "en": {
+        "reference": "Psalm 139:14",
+        "text": "I praise you because I am so wonderfully made. Your works are wonderful.",
+        "book": "Psalms",
+        "speaker": "David"
+      },
+      "mg": {
+        "reference": "Salamo 139:14",
+        "text": "Midera Anao aho fa mahagaga ny nanaovanao ahy; mahatalanjona ny asanao.",
+        "book": "Salamo",
+        "speaker": "Davida"
+      },
+      "es": {
+        "reference": "Salmo 139:14",
+        "text": "Te alabo porque fui creado de manera maravillosa; tus obras son admirables.",
+        "book": "Salmos",
+        "speaker": "David"
+      },
+      "pt": {
+        "reference": "Salmo 139:14",
+        "text": "Eu te louvo porque fui criado de modo maravilhoso; tuas obras são admiráveis.",
+        "book": "Salmos",
+        "speaker": "Davi"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Hebreux 12:2",
+      "text": "Ayant les regards sur Jésus, le chef et le consommateur de la foi, qui, en vue de la joie qui lui était réservée, a souffert la croix.",
+      "book": "Hébreux",
+      "chapter": 12,
+      "verse_number": 2,
+      "difficulty": "hard",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Hebrews 12:2",
+        "text": "Let us look to Jesus, the founder and perfecter of faith, who endured the cross for the joy set before him.",
+        "book": "Hebrews",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Hebreo 12:2",
+        "text": "Aoka hibanjina an’i Jesosy isika, ilay mpanomboka sy mpanatanteraka ny finoana, izay niaritra ny hazo fijaliana noho ny fifaliana natokana ho Azy.",
+        "book": "Hebreo",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Hebreos 12:2",
+        "text": "Miremos a Jesús, iniciador y perfeccionador de la fe, quien soportó la cruz por el gozo que le esperaba.",
+        "book": "Hebreos",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Hebreus 12:2",
+        "text": "Olhando para Jesus, autor e aperfeiçoador da fé, que suportou a cruz pela alegria que lhe estava reservada.",
+        "book": "Hebreus",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Romains 8:38-39",
+      "text": "Car j'ai l'assurance que ni la mort ni la vie, ni les anges ni les dominations, ne pourra nous séparer de l'amour de Dieu.",
+      "book": "Romains",
+      "chapter": 8,
+      "verse_number": 38,
+      "difficulty": "hard",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Romans 8:38-39",
+        "text": "I am certain that neither death nor life, neither angels nor rulers, can separate us from God's love.",
+        "book": "Romans",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Romana 8:38-39",
+        "text": "Matoky aho fa na ny fahafatesana na ny fiainana, na ny anjely na ny fanapahana, dia tsy hahasaraka antsika amin’ny fitiavan’Andriamanitra.",
+        "book": "Romana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Romanos 8:38-39",
+        "text": "Estoy seguro de que ni la muerte ni la vida, ni los ángeles ni los poderes podrán separarnos del amor de Dios.",
+        "book": "Romanos",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Romanos 8:38-39",
+        "text": "Estou certo de que nem a morte nem a vida, nem anjos nem poderes poderão nos separar do amor de Deus.",
+        "book": "Romanos",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Ephesiens 6:11",
+      "text": "Revêtez-vous de toutes les armes de Dieu, afin de pouvoir tenir ferme contre les ruses du diable.",
+      "book": "Éphésiens",
+      "chapter": 6,
+      "verse_number": 11,
+      "difficulty": "hard",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Ephesians 6:11",
+        "text": "Put on all God's armor so that you can stand firm against the devil's schemes.",
+        "book": "Ephesians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Efesiana 6:11",
+        "text": "Tafio ny fiadian’Andriamanitra rehetra mba hahafahanareo mijoro manohitra ny hafetsen’ny devoly.",
+        "book": "Efesiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Efesios 6:11",
+        "text": "Vístanse con toda la armadura de Dios para poder mantenerse firmes contra las artimañas del diablo.",
+        "book": "Efesios",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Efésios 6:11",
+        "text": "Vistam toda a armadura de Deus para poderem permanecer firmes contra as ciladas do diabo.",
+        "book": "Efésios",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "2 Corinthiens 12:9",
+      "text": "Ma grâce te suffit, car ma puissance s'accomplit dans la faiblesse.",
+      "book": "2 Corinthiens",
+      "chapter": 12,
+      "verse_number": 9,
+      "difficulty": "hard",
+      "speaker": "Dieu"
+    },
+    "translated": {
+      "en": {
+        "reference": "2 Corinthians 12:9",
+        "text": "My grace is enough for you, because my power is made perfect in weakness.",
+        "book": "2 Corinthians",
+        "speaker": "God"
+      },
+      "mg": {
+        "reference": "2 Korintiana 12:9",
+        "text": "Ampy ho anao ny fahasoavako, satria tanteraka amin’ny fahalemena ny heriko.",
+        "book": "2 Korintiana",
+        "speaker": "Andriamanitra"
+      },
+      "es": {
+        "reference": "2 Corintios 12:9",
+        "text": "Mi gracia te basta, porque mi poder se perfecciona en la debilidad.",
+        "book": "2 Corintios",
+        "speaker": "Dios"
+      },
+      "pt": {
+        "reference": "2 Coríntios 12:9",
+        "text": "Minha graça lhe basta, pois meu poder se aperfeiçoa na fraqueza.",
+        "book": "2 Coríntios",
+        "speaker": "Deus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Colossiens 3:2",
+      "text": "Affectionnez-vous aux choses d'en haut, et non à celles qui sont sur la terre.",
+      "book": "Colossiens",
+      "chapter": 3,
+      "verse_number": 2,
+      "difficulty": "hard",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "Colossians 3:2",
+        "text": "Set your minds on things above, not on things on earth.",
+        "book": "Colossians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "Kolosiana 3:2",
+        "text": "Saino ny zavatra any ambony fa tsy izay etỳ an-tany.",
+        "book": "Kolosiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "Colosenses 3:2",
+        "text": "Pongan su atención en las cosas de arriba y no en las de la tierra.",
+        "book": "Colosenses",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "Colossenses 3:2",
+        "text": "Pensem nas coisas do alto e não nas que estão na terra.",
+        "book": "Colossenses",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "1 Corinthiens 10:13",
+      "text": "Aucune tentation ne vous est survenue qui n'ait été humaine, et Dieu, qui est fidèle, ne permettra pas que vous soyez tentes au-dela de vos forces.",
+      "book": "1 Corinthiens",
+      "chapter": 10,
+      "verse_number": 13,
+      "difficulty": "hard",
+      "speaker": "Paul"
+    },
+    "translated": {
+      "en": {
+        "reference": "1 Corinthians 10:13",
+        "text": "No temptation has come upon you except what is human; God is faithful and will not let you be tempted beyond your strength.",
+        "book": "1 Corinthians",
+        "speaker": "Paul"
+      },
+      "mg": {
+        "reference": "1 Korintiana 10:13",
+        "text": "Tsy nisy fakam-panahy nihatra taminareo afa-tsy izay mahazo ny olombelona; mahatoky Andriamanitra ka tsy hamela anareo halaim-panahy mihoatra ny herinareo.",
+        "book": "1 Korintiana",
+        "speaker": "Paoly"
+      },
+      "es": {
+        "reference": "1 Corintios 10:13",
+        "text": "No les ha sobrevenido ninguna tentación que no sea humana; Dios es fiel y no permitirá que sean tentados más allá de sus fuerzas.",
+        "book": "1 Corintios",
+        "speaker": "Pablo"
+      },
+      "pt": {
+        "reference": "1 Coríntios 10:13",
+        "text": "Nenhuma tentação lhes sobreveio que não seja humana; Deus é fiel e não permitirá que sejam tentados além de suas forças.",
+        "book": "1 Coríntios",
+        "speaker": "Paulo"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Michee 6:8",
+      "text": "On t'a fait connaître, ô homme, ce qui est bien; et ce que l'Éternel demande de toi, c'est que tu pratiques la justice, que tu aimes la miséricorde.",
+      "book": "Michée",
+      "chapter": 6,
+      "verse_number": 8,
+      "difficulty": "hard",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Micah 6:8",
+        "text": "You have been shown what is good: the Lord asks you to practice justice and love mercy.",
+        "book": "Micah",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Mika 6:8",
+        "text": "Efa naseho anao, ry olombelona, izay tsara; izao no takin’i Jehovah aminao: ny hanao ny marina sy ho tia famindram-po.",
+        "book": "Mika",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Miqueas 6:8",
+        "text": "Se te ha mostrado lo que es bueno: el Señor te pide que practiques la justicia y ames la misericordia.",
+        "book": "Miqueas",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Miqueias 6:8",
+        "text": "Foi mostrado a você o que é bom: o Senhor lhe pede que pratique a justiça e ame a misericórdia.",
+        "book": "Miqueias",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Esaie 53:5",
+      "text": "Mais il était blesse pour nos peches, brise pour nos iniquites; le chatiment qui nous donne la paix est tombe sur lui.",
+      "book": "Ésaïe",
+      "chapter": 53,
+      "verse_number": 5,
+      "difficulty": "hard",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Isaiah 53:5",
+        "text": "He was wounded for our sins and crushed for our wrongs; the punishment that brings us peace fell on him.",
+        "book": "Isaiah",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Isaia 53:5",
+        "text": "Nefa naratra noho ny fahotantsika Izy, notorotoroina noho ny helotsika; nihatra taminy ny sazy izay mitondra fiadanana ho antsika.",
+        "book": "Isaia",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Isaías 53:5",
+        "text": "Fue herido por nuestros pecados y quebrantado por nuestras maldades; el castigo que nos da paz cayó sobre él.",
+        "book": "Isaías",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Isaías 53:5",
+        "text": "Foi ferido por nossos pecados e esmagado por nossas iniquidades; o castigo que nos dá paz caiu sobre ele.",
+        "book": "Isaías",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Proverbes 31:30",
+      "text": "La grâce est trompeuse, et la beauté est vaine; la femme qui craint l'Éternel est celle qui sera louee.",
+      "book": "Proverbes",
+      "chapter": 31,
+      "verse_number": 30,
+      "difficulty": "hard",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Proverbs 31:30",
+        "text": "Charm is deceptive and beauty is fleeting; the woman who fears the Lord will be praised.",
+        "book": "Proverbs",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Ohabolana 31:30",
+        "text": "Mamitaka ny hatsaram-bika ary zava-poana ny hatsaran-tarehy; ny vehivavy matahotra an’i Jehovah no hoderaina.",
+        "book": "Ohabolana",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Proverbios 31:30",
+        "text": "El encanto es engañoso y la belleza pasajera; la mujer que teme al Señor será alabada.",
+        "book": "Proverbios",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Provérbios 31:30",
+        "text": "O encanto é enganoso e a beleza passageira; a mulher que teme ao Senhor será louvada.",
+        "book": "Provérbios",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Deuteronome 6:5",
+      "text": "Tu aimeras l'Éternel, ton Dieu, de tout ton cœur, de toute ton ame et de toute ta force.",
+      "book": "Deutéronome",
+      "chapter": 6,
+      "verse_number": 5,
+      "difficulty": "hard",
+      "speaker": "Moïse"
+    },
+    "translated": {
+      "en": {
+        "reference": "Deuteronomy 6:5",
+        "text": "Love the Lord your God with all your heart, all your soul and all your strength.",
+        "book": "Deuteronomy",
+        "speaker": "Moses"
+      },
+      "mg": {
+        "reference": "Deoteronomia 6:5",
+        "text": "Tiava an’i Jehovah Andriamanitrao amin’ny fonao rehetra sy ny fanahinao rehetra ary ny herinao rehetra.",
+        "book": "Deoteronomia",
+        "speaker": "Mosesy"
+      },
+      "es": {
+        "reference": "Deuteronomio 6:5",
+        "text": "Ama al Señor tu Dios con todo tu corazón, toda tu alma y todas tus fuerzas.",
+        "book": "Deuteronomio",
+        "speaker": "Moisés"
+      },
+      "pt": {
+        "reference": "Deuteronômio 6:5",
+        "text": "Ame o Senhor seu Deus de todo o coração, de toda a alma e de toda a força.",
+        "book": "Deuteronômio",
+        "speaker": "Moisés"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Osee 6:6",
+      "text": "Car j'aime la piété et non les sacrifices, et la connaissance de Dieu plus que les holocaustes.",
+      "book": "Osée",
+      "chapter": 6,
+      "verse_number": 6,
+      "difficulty": "hard",
+      "speaker": "Dieu"
+    },
+    "translated": {
+      "en": {
+        "reference": "Hosea 6:6",
+        "text": "I desire devotion rather than sacrifices, and knowledge of God rather than burnt offerings.",
+        "book": "Hosea",
+        "speaker": "God"
+      },
+      "mg": {
+        "reference": "Hosea 6:6",
+        "text": "Fa ny fitiavam-pivavahana no sitrako fa tsy ny sorona, ary ny fahalalana an’Andriamanitra noho ny fanatitra dorana.",
+        "book": "Hosea",
+        "speaker": "Andriamanitra"
+      },
+      "es": {
+        "reference": "Oseas 6:6",
+        "text": "Deseo la devoción y no los sacrificios, y el conocimiento de Dios más que las ofrendas quemadas.",
+        "book": "Oseas",
+        "speaker": "Dios"
+      },
+      "pt": {
+        "reference": "Oseias 6:6",
+        "text": "Desejo devoção e não sacrifícios, e conhecimento de Deus mais que ofertas queimadas.",
+        "book": "Oseias",
+        "speaker": "Deus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Habakuk 2:4",
+      "text": "Voici, son ame s'est enflée, elle n'est pas droite en lui; mais le juste vivra par sa foi.",
+      "book": "Habakuk",
+      "chapter": 2,
+      "verse_number": 4,
+      "difficulty": "hard",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Habakkuk 2:4",
+        "text": "Look, his soul is proud and not upright within him; but the righteous person will live by faith.",
+        "book": "Habakkuk",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Habakoka 2:4",
+        "text": "Indro, miavonavona ny fanahiny ka tsy mahitsy ao anatiny; fa ny marina ho velona amin’ny finoany.",
+        "book": "Habakoka",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Habacuc 2:4",
+        "text": "Mira, su alma es orgullosa y no es recta en él; pero el justo vivirá por su fe.",
+        "book": "Habacuc",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Habacuque 2:4",
+        "text": "Veja, sua alma é arrogante e não é reta nele; mas o justo viverá pela sua fé.",
+        "book": "Habacuque",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Sophonie 3:17",
+      "text": "L'Éternel, ton Dieu, est au milieu de toi, comme un heros qui sauve; il fera de toi sa plus grande joie.",
+      "book": "Sophonie",
+      "chapter": 3,
+      "verse_number": 17,
+      "difficulty": "hard",
+      "speaker": null
+    },
+    "translated": {
+      "en": {
+        "reference": "Zephaniah 3:17",
+        "text": "The Lord your God is among you as a warrior who saves; he will find great joy in you.",
+        "book": "Zephaniah",
+        "speaker": null
+      },
+      "mg": {
+        "reference": "Zefania 3:17",
+        "text": "Jehovah Andriamanitrao eo afovoanao, toy ny mahery mamonjy; hifaly indrindra aminao Izy.",
+        "book": "Zefania",
+        "speaker": null
+      },
+      "es": {
+        "reference": "Sofonías 3:17",
+        "text": "El Señor tu Dios está en medio de ti como un héroe que salva; se alegrará grandemente por ti.",
+        "book": "Sofonías",
+        "speaker": null
+      },
+      "pt": {
+        "reference": "Sofonias 3:17",
+        "text": "O Senhor seu Deus está no meio de você como um guerreiro que salva; ele se alegrará muito por você.",
+        "book": "Sofonias",
+        "speaker": null
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Zacharie 4:6",
+      "text": "Ce n'est ni par la puissance ni par la force, mais c'est par mon Esprit, dit l'Éternel des armees.",
+      "book": "Zacharie",
+      "chapter": 4,
+      "verse_number": 6,
+      "difficulty": "hard",
+      "speaker": "Dieu"
+    },
+    "translated": {
+      "en": {
+        "reference": "Zechariah 4:6",
+        "text": "Not by might nor by power, but by my Spirit, says the Lord of hosts.",
+        "book": "Zechariah",
+        "speaker": "God"
+      },
+      "mg": {
+        "reference": "Zakaria 4:6",
+        "text": "Tsy amin’ny hery na amin’ny tanjaka, fa amin’ny Fanahiko, hoy Jehovah Tompon’ny maro.",
+        "book": "Zakaria",
+        "speaker": "Andriamanitra"
+      },
+      "es": {
+        "reference": "Zacarías 4:6",
+        "text": "No por poder ni por fuerza, sino por mi Espíritu, dice el Señor de los ejércitos.",
+        "book": "Zacarías",
+        "speaker": "Dios"
+      },
+      "pt": {
+        "reference": "Zacarias 4:6",
+        "text": "Não por poder nem por força, mas pelo meu Espírito, diz o Senhor dos Exércitos.",
+        "book": "Zacarias",
+        "speaker": "Deus"
+      }
+    }
+  },
+  {
+    "source": {
+      "reference": "Malachie 3:10",
+      "text": "Apportez à la maison du trésor toutes les dîmes, afin qu'il y ait de la nourriture dans ma maison.",
+      "book": "Malachie",
+      "chapter": 3,
+      "verse_number": 10,
+      "difficulty": "hard",
+      "speaker": "Dieu"
+    },
+    "translated": {
+      "en": {
+        "reference": "Malachi 3:10",
+        "text": "Bring all the tithes to the storehouse so that there may be food in my house.",
+        "book": "Malachi",
+        "speaker": "God"
+      },
+      "mg": {
+        "reference": "Malakia 3:10",
+        "text": "Ento ao amin’ny trano firaketana ny fahafolon-karena rehetra, mba hisy hanina ao an-tranoko.",
+        "book": "Malakia",
+        "speaker": "Andriamanitra"
+      },
+      "es": {
+        "reference": "Malaquías 3:10",
+        "text": "Traigan todos los diezmos al depósito para que haya alimento en mi casa.",
+        "book": "Malaquías",
+        "speaker": "Dios"
+      },
+      "pt": {
+        "reference": "Malaquias 3:10",
+        "text": "Tragam todos os dízimos ao depósito, para que haja alimento na minha casa.",
+        "book": "Malaquias",
+        "speaker": "Deus"
+      }
+    }
+  }
+]

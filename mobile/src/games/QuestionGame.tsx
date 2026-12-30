@@ -1,4 +1,4 @@
-import { trUI } from '../lib/i18n';
+import { trUI, getLocale } from '../lib/i18n';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -69,7 +69,7 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
     setLoading(true);
     setError(null); setSaveError(false);
     try {
-      const data = await api.get<QuizQuestion[]>(`/quiz-questions?game_type=${GAME_TYPE[slug]}&difficulty=${level}`);
+      const data = await api.get<QuizQuestion[]>(`/quiz-questions?game_type=${GAME_TYPE[slug]}&difficulty=${level}&lang=${getLocale()}`);
       setQuestions(shuffle(data).slice(0, 10));
       setIndex(0); setScore(0); setSelected(null); setDone(false); setUnlocked([]);
       startedAt.current = Date.now();
@@ -81,8 +81,8 @@ export function QuestionGame({ slug, onExit }: { slug: string; onExit: () => voi
 
   const current = questions[index];
   const answers = useMemo(
-    () => (current ? shuffle([current.correct_answer, ...current.wrong_answers]) : []),
-    [current],
+    () => (current ? shuffle(slug==='true-false'?['Vrai','Faux']:[current.correct_answer, ...current.wrong_answers]) : []),
+    [current,slug],
   );
 
   async function finish(finalScore: number) {

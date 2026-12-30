@@ -30,7 +30,7 @@ export function HomePage({ onSelectGame }: HomePageProps) {
         <BannerSlider />
         <section id="tous-les-jeux" className="jb-catalog">
           <div className="jb-section-heading"><div><div className="jb-eyebrow"><span/> {trUI("À TOI DE JOUER")}</div><h1 className="jb-catalog-title">{profile?.username ? `Salut, ${profile.username} !` : trUI('Choisis ton aventure.')}</h1>{profile?.username && <p className="jb-catalog-subtitle">{trUI("Choisis ton jeu")} <Sparkles size={16} aria-hidden="true"/></p>}</div><p>{games.length} jeux bibliques · Explore les histoires, les personnages et les versets.</p></div>
-          {getLocale()!=='fr' && <p className="jb-muted py-2">{trUI('Le contenu biblique (questions, mots et versets) reste en français pour le moment.')}</p>}
+          {getLocale()!=='fr' && <p className="jb-muted py-2">{trUI('Les versets traduits sont des adaptations pédagogiques. Certains contenus personnalisés peuvent rester en français.')}</p>}
           <div className="jb-catalog-grid">{ordered.map(game => <GameCard key={game.id} game={game} onClick={() => onSelectGame(game)}/>)}</div>
           {!ordered.length && <p className="jb-muted py-8">{trUI("Aucun jeu disponible pour le moment.")}</p>}
         </section>
