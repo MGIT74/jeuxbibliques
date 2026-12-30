@@ -6,7 +6,8 @@ for(const [kind,count] of Object.entries(counts)){
  assert.equal(source.length,count);
  assert.deepEqual(localizeRows(kind,source,'fr'),source);
  assert.deepEqual(localizeRows(kind,source,'invalid'),source);
- for(const lang of ['en','mg','es','pt']){
+ assert.deepEqual(localizeRows(kind,source,'mg'),source);
+ for(const lang of ['en','es','pt']){
    const localized=localizeRows(kind,source,lang);
    assert.equal(localized.length,count);
    for(let i=0;i<count;i++){
@@ -29,4 +30,4 @@ for(const [kind,count] of Object.entries(counts)){
 const q=require('../data/quiz_questions.json')[0];
 const edited={...q,correct_answer:'CUSTOM'};
 assert.deepEqual(localizeRows('quiz_questions',[edited],'en'),[{...edited,content_locale:'fr'}]);
-console.log('271 records across 4 new locales; unchanged IDs, difficulty, answer cardinality, French fallback and playable word grids verified.');
+console.log('271 records across 3 active translated locales; unchanged IDs, difficulty, answer cardinality, French fallback and playable word grids verified.');

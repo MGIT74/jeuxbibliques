@@ -1,7 +1,7 @@
 'use strict';
 // Match the complete French source record, rather than a generated database
 // ID. If an editor updates a question or answer, never serve a stale translation.
-const locales = new Set(['en','mg','es','pt']);
+const locales = new Set(['en','es','pt']);
 const fields = {
   bible_words: ['word','hint','category','difficulty'],
   bible_characters: ['name','story_title','story_description','book','difficulty'],
