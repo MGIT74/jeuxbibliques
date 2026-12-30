@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
+import { useLocale, type Locale } from './i18n';
 
 export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -15,22 +16,29 @@ export function stripAccents(text: string): string {
   return text.normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
 
+export function contentPath(path:string, locale:Locale){
+  if (!/^\/(?:bible-words|bible-characters|verses|quiz-questions)(?:\?|$)/.test(path)) return path;
+  return path+(path.includes('?')?'&':'?')+'lang='+locale;
+}
+
 export function useFetch<T>(path: string | null) {
+  const locale=useLocale();
+  const requestPath=path?contentPath(path,locale):null;
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!path) return;
+    if (!requestPath) return;
     let cancelled = false;
     setLoading(true);
     setError(null);
-    api.get<T>(path)
+    api.get<T>(requestPath)
       .then((d) => { if (!cancelled) setData(d); })
       .catch((e) => { if (!cancelled) setError((e as Error).message); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [path]);
+  }, [requestPath]);
 
   return { data, loading, error };
 }

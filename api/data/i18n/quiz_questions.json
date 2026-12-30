@@ -1,0 +1,5710 @@
+[
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui a construit l'arche selon la Bible?",
+      "correct_answer": "Noé",
+      "wrong_answers": [
+        "Abraham",
+        "Moïse",
+        "David"
+      ],
+      "explanation": "Dieu a demandé à Noé de construire une arche pour survivre au déluge.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Genèse 6:14"
+    },
+    "translated": {
+      "en": {
+        "question": "Who built the ark according to the Bible?",
+        "explanation": "God asked Noah to build an ark to survive the flood.",
+        "correct_answer": "Noah",
+        "wrong_answers": [
+          "Abraham",
+          "Moses",
+          "David"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 6:14"
+      },
+      "mg": {
+        "question": "Iza no nanao ny sambo araka ny Baiboly?",
+        "explanation": "Nasain’Andriamanitra nanao sambo i Noa mba ho velona tamin’ny safo-drano.",
+        "correct_answer": "Noa",
+        "wrong_answers": [
+          "Abrahama",
+          "Mosesy",
+          "Davida"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 6:14"
+      },
+      "es": {
+        "question": "¿Quién construyó el arca según la Biblia?",
+        "explanation": "Dios pidió a Noé que construyera un arca para sobrevivir al diluvio.",
+        "correct_answer": "Noé",
+        "wrong_answers": [
+          "Abraham",
+          "Moisés",
+          "David"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 6:14"
+      },
+      "pt": {
+        "question": "Quem construiu a arca segundo a Bíblia?",
+        "explanation": "Deus pediu a Noé que construísse uma arca para sobreviver ao dilúvio.",
+        "correct_answer": "Noé",
+        "wrong_answers": [
+          "Abraão",
+          "Moisés",
+          "Davi"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 6:14"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de jours Jésus a-t-il passé dans le désert?",
+      "correct_answer": "40 jours",
+      "wrong_answers": [
+        "7 jours",
+        "30 jours",
+        "12 jours"
+      ],
+      "explanation": "Jésus a jeûné 40 jours et 40 nuits dans le désert.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 4:2"
+    },
+    "translated": {
+      "en": {
+        "question": "How many days did Jesus spend in the desert?",
+        "explanation": "Jesus fasted for 40 days and nights in the desert.",
+        "correct_answer": "40 days",
+        "wrong_answers": [
+          "7 days",
+          "30 days",
+          "12 days"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 4:2"
+      },
+      "mg": {
+        "question": "Firy andro no nijanonan’i Jesosy tany an’efitra?",
+        "explanation": "Nifady hanina 40 andro sy 40 alina tany an’efitra i Jesosy.",
+        "correct_answer": "40 andro",
+        "wrong_answers": [
+          "7 andro",
+          "30 andro",
+          "12 andro"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 4:2"
+      },
+      "es": {
+        "question": "¿Cuántos días pasó Jesús en el desierto?",
+        "explanation": "Jesús ayunó 40 días y 40 noches en el desierto.",
+        "correct_answer": "40 días",
+        "wrong_answers": [
+          "7 días",
+          "30 días",
+          "12 días"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 4:2"
+      },
+      "pt": {
+        "question": "Quantos dias Jesus passou no deserto?",
+        "explanation": "Jesus jejuou 40 dias e 40 noites no deserto.",
+        "correct_answer": "40 dias",
+        "wrong_answers": [
+          "7 dias",
+          "30 dias",
+          "12 dias"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 4:2"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui a été le premier homme créé par Dieu?",
+      "correct_answer": "Adam",
+      "wrong_answers": [
+        "Noé",
+        "Abraham",
+        "Moïse"
+      ],
+      "explanation": "Adam fut le premier homme, créé par Dieu à partir de la poussière.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Genèse 2:7"
+    },
+    "translated": {
+      "en": {
+        "question": "Who was the first man God created?",
+        "explanation": "Adam was the first man, formed by God from dust.",
+        "correct_answer": "Adam",
+        "wrong_answers": [
+          "Noah",
+          "Abraham",
+          "Moses"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 2:7"
+      },
+      "mg": {
+        "question": "Iza no olombelona voalohany noharian’Andriamanitra?",
+        "explanation": "Adama no lehilahy voalohany, noharian’Andriamanitra tamin’ny vovoka.",
+        "correct_answer": "Adama",
+        "wrong_answers": [
+          "Noa",
+          "Abrahama",
+          "Mosesy"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 2:7"
+      },
+      "es": {
+        "question": "¿Quién fue el primer hombre creado por Dios?",
+        "explanation": "Adán fue el primer hombre, creado por Dios del polvo.",
+        "correct_answer": "Adán",
+        "wrong_answers": [
+          "Noé",
+          "Abraham",
+          "Moisés"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 2:7"
+      },
+      "pt": {
+        "question": "Quem foi o primeiro homem criado por Deus?",
+        "explanation": "Adão foi o primeiro homem, criado por Deus do pó.",
+        "correct_answer": "Adão",
+        "wrong_answers": [
+          "Noé",
+          "Abraão",
+          "Moisés"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 2:7"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien d'apôtres Jésus avait-il?",
+      "correct_answer": "12",
+      "wrong_answers": [
+        "7",
+        "10",
+        "14"
+      ],
+      "explanation": "Jésus a choisi 12 apôtres pour le suivre.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 10:1"
+    },
+    "translated": {
+      "en": {
+        "question": "How many apostles did Jesus have?",
+        "explanation": "Jesus chose 12 apostles to follow him.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "7",
+          "10",
+          "14"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 10:1"
+      },
+      "mg": {
+        "question": "Firy ny apostolin’i Jesosy?",
+        "explanation": "Nifidy apostoly 12 hanaraka Azy i Jesosy.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "7",
+          "10",
+          "14"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 10:1"
+      },
+      "es": {
+        "question": "¿Cuántos apóstoles tenía Jesús?",
+        "explanation": "Jesús escogió a 12 apóstoles para seguirlo.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "7",
+          "10",
+          "14"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 10:1"
+      },
+      "pt": {
+        "question": "Quantos apóstolos Jesus tinha?",
+        "explanation": "Jesus escolheu 12 apóstolos para segui-lo.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "7",
+          "10",
+          "14"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 10:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui a trahi Jésus?",
+      "correct_answer": "Judas",
+      "wrong_answers": [
+        "Pierre",
+        "Jean",
+        "Thomas"
+      ],
+      "explanation": "Judas Iscariot a trahi Jésus pour 30 pièces d'argent.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 26:14-16"
+    },
+    "translated": {
+      "en": {
+        "question": "Who betrayed Jesus?",
+        "explanation": "Judas Iscariot betrayed Jesus for 30 silver coins.",
+        "correct_answer": "Judas",
+        "wrong_answers": [
+          "Peter",
+          "John",
+          "Thomas"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 26:14-16"
+      },
+      "mg": {
+        "question": "Iza no namadika an’i Jesosy?",
+        "explanation": "Jodasy Iskariota no namadika an’i Jesosy tamin’ny vola volafotsy 30.",
+        "correct_answer": "Jodasy",
+        "wrong_answers": [
+          "Petera",
+          "Jaona",
+          "Tomasy"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 26:14-16"
+      },
+      "es": {
+        "question": "¿Quién traicionó a Jesús?",
+        "explanation": "Judas Iscariote traicionó a Jesús por 30 monedas de plata.",
+        "correct_answer": "Judas",
+        "wrong_answers": [
+          "Pedro",
+          "Juan",
+          "Tomás"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 26:14-16"
+      },
+      "pt": {
+        "question": "Quem traiu Jesus?",
+        "explanation": "Judas Iscariotes traiu Jesus por 30 moedas de prata.",
+        "correct_answer": "Judas",
+        "wrong_answers": [
+          "Pedro",
+          "João",
+          "Tomé"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 26:14-16"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Dans quelle ville Jésus est-il né?",
+      "correct_answer": "Bethléhem",
+      "wrong_answers": [
+        "Jérusalem",
+        "Nazareth",
+        "Capernaüm"
+      ],
+      "explanation": "Jésus est né à Bethléhem de Judée.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 2:1"
+    },
+    "translated": {
+      "en": {
+        "question": "In which town was Jesus born?",
+        "explanation": "Jesus was born in Bethlehem of Judea.",
+        "correct_answer": "Bethlehem",
+        "wrong_answers": [
+          "Jerusalem",
+          "Nazareth",
+          "Capernaum"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 2:1"
+      },
+      "mg": {
+        "question": "Tao amin’ny tanàna aiza no nahaterahan’i Jesosy?",
+        "explanation": "Teraka tao Betlehema any Jodia i Jesosy.",
+        "correct_answer": "Betlehema",
+        "wrong_answers": [
+          "Jerosalema",
+          "Nazareta",
+          "Kapernaomy"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 2:1"
+      },
+      "es": {
+        "question": "¿En qué ciudad nació Jesús?",
+        "explanation": "Jesús nació en Belén de Judea.",
+        "correct_answer": "Belén",
+        "wrong_answers": [
+          "Jerusalén",
+          "Nazaret",
+          "Capernaúm"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 2:1"
+      },
+      "pt": {
+        "question": "Em qual cidade Jesus nasceu?",
+        "explanation": "Jesus nasceu em Belém da Judeia.",
+        "correct_answer": "Belém",
+        "wrong_answers": [
+          "Jerusalém",
+          "Nazaré",
+          "Cafarnaum"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 2:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui a tué le géant Goliath?",
+      "correct_answer": "David",
+      "wrong_answers": [
+        "Saül",
+        "Samson",
+        "Josué"
+      ],
+      "explanation": "David a tué Goliath avec une pierre et une fronde.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "1 Samuel 17:50"
+    },
+    "translated": {
+      "en": {
+        "question": "Who defeated the giant Goliath?",
+        "explanation": "David defeated Goliath with a stone and sling.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Saul",
+          "Samson",
+          "Joshua"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "1 Samuel 17:50"
+      },
+      "mg": {
+        "question": "Iza no nandresy an’i Goliata, ilay goavana?",
+        "explanation": "Davida no nandresy an’i Goliata tamin’ny vato sy pilotra.",
+        "correct_answer": "Davida",
+        "wrong_answers": [
+          "Saoly",
+          "Samsona",
+          "Josoa"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "1 Samoela 17:50"
+      },
+      "es": {
+        "question": "¿Quién venció al gigante Goliat?",
+        "explanation": "David venció a Goliat con una piedra y una honda.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Saúl",
+          "Sansón",
+          "Josué"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "1 Samuel 17:50"
+      },
+      "pt": {
+        "question": "Quem venceu o gigante Golias?",
+        "explanation": "Davi venceu Golias com uma pedra e uma funda.",
+        "correct_answer": "Davi",
+        "wrong_answers": [
+          "Saul",
+          "Sansão",
+          "Josué"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "1 Samuel 17:50"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de livres y a-t-il dans la Bible?",
+      "correct_answer": "66",
+      "wrong_answers": [
+        "72",
+        "50",
+        "80"
+      ],
+      "explanation": "La Bible contient 66 livres: 39 dans l'AT et 27 dans le NT.",
+      "difficulty": "medium",
+      "category": "Général",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "How many books are in the Protestant Bible?",
+        "explanation": "It contains 66 books: 39 in the Old Testament and 27 in the New Testament.",
+        "correct_answer": "66",
+        "wrong_answers": [
+          "72",
+          "50",
+          "80"
+        ],
+        "category": "General",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Firy ny boky ao amin’ny Baiboly protestanta?",
+        "explanation": "Misy boky 66: 39 ao amin’ny Testamenta Taloha sy 27 ao amin’ny Vaovao.",
+        "correct_answer": "66",
+        "wrong_answers": [
+          "72",
+          "50",
+          "80"
+        ],
+        "category": "Ankapobeny",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "¿Cuántos libros tiene la Biblia protestante?",
+        "explanation": "Contiene 66 libros: 39 del Antiguo Testamento y 27 del Nuevo Testamento.",
+        "correct_answer": "66",
+        "wrong_answers": [
+          "72",
+          "50",
+          "80"
+        ],
+        "category": "General",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "Quantos livros há na Bíblia protestante?",
+        "explanation": "Tem 66 livros: 39 do Antigo Testamento e 27 do Novo Testamento.",
+        "correct_answer": "66",
+        "wrong_answers": [
+          "72",
+          "50",
+          "80"
+        ],
+        "category": "Geral",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel est le plus long livre de la Bible?",
+      "correct_answer": "Psaumes",
+      "wrong_answers": [
+        "Genèse",
+        "Esaïe",
+        "Jérémie"
+      ],
+      "explanation": "Le livre des Psaumes compte 150 chapitres.",
+      "difficulty": "medium",
+      "category": "Général",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "Which Bible book has the most chapters?",
+        "explanation": "The Psalms has 150 chapters.",
+        "correct_answer": "Psalms",
+        "wrong_answers": [
+          "Genesis",
+          "Isaiah",
+          "Jeremiah"
+        ],
+        "category": "General",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Boky iza ao amin’ny Baiboly no manana toko betsaka indrindra?",
+        "explanation": "Ny Salamo dia misy toko 150.",
+        "correct_answer": "Salamo",
+        "wrong_answers": [
+          "Genesisy",
+          "Isaia",
+          "Jeremia"
+        ],
+        "category": "Ankapobeny",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "¿Qué libro de la Biblia tiene más capítulos?",
+        "explanation": "El libro de Salmos tiene 150 capítulos.",
+        "correct_answer": "Salmos",
+        "wrong_answers": [
+          "Génesis",
+          "Isaías",
+          "Jeremías"
+        ],
+        "category": "General",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "Qual livro da Bíblia tem mais capítulos?",
+        "explanation": "O livro de Salmos tem 150 capítulos.",
+        "correct_answer": "Salmos",
+        "wrong_answers": [
+          "Gênesis",
+          "Isaías",
+          "Jeremias"
+        ],
+        "category": "Geral",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui était le père de Salomon?",
+      "correct_answer": "David",
+      "wrong_answers": [
+        "Abraham",
+        "Jacob",
+        "Saül"
+      ],
+      "explanation": "Salomon était le fils du roi David.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "2 Samuel 12:24"
+    },
+    "translated": {
+      "en": {
+        "question": "Who was Solomon's father?",
+        "explanation": "Solomon was the son of King David.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Abraham",
+          "Jacob",
+          "Saul"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "2 Samuel 12:24"
+      },
+      "mg": {
+        "question": "Iza no rain’i Solomona?",
+        "explanation": "Zanak’i Davida mpanjaka i Solomona.",
+        "correct_answer": "Davida",
+        "wrong_answers": [
+          "Abrahama",
+          "Jakoba",
+          "Saoly"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "2 Samoela 12:24"
+      },
+      "es": {
+        "question": "¿Quién era el padre de Salomón?",
+        "explanation": "Salomón era hijo del rey David.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Abraham",
+          "Jacob",
+          "Saúl"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "2 Samuel 12:24"
+      },
+      "pt": {
+        "question": "Quem era o pai de Salomão?",
+        "explanation": "Salomão era filho do rei Davi.",
+        "correct_answer": "Davi",
+        "wrong_answers": [
+          "Abraão",
+          "Jacó",
+          "Saul"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "2 Samuel 12:24"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jonas a été avalé par un requin.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Jonas a été avalé par un grand poisson, pas un requin.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Jonas 1:17"
+    },
+    "translated": {
+      "en": {
+        "question": "Jonah was swallowed by a shark.",
+        "explanation": "Jonah was swallowed by a great fish; its species is not specified.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Jonah 1:17"
+      },
+      "mg": {
+        "question": "Natelin’ny antsantsa i Jona.",
+        "explanation": "Hazandrano lehibe no nitelina an’i Jona; tsy voalaza ny karazany.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Jona 1:17"
+      },
+      "es": {
+        "question": "Jonás fue tragado por un tiburón.",
+        "explanation": "Jonás fue tragado por un gran pez; no se especifica su especie.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Jonás 1:17"
+      },
+      "pt": {
+        "question": "Jonas foi engolido por um tubarão.",
+        "explanation": "Jonas foi engolido por um grande peixe; a espécie não é especificada.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Jonas 1:17"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jésus a transformé l'eau en vin.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "C'était le premier miracle de Jésus aux noces de Cana.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 2:1-11"
+    },
+    "translated": {
+      "en": {
+        "question": "Jesus turned water into wine.",
+        "explanation": "It was Jesus' first miracle at the wedding in Cana.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "John 2:1-11"
+      },
+      "mg": {
+        "question": "Nanova rano ho divay i Jesosy.",
+        "explanation": "Izany no fahagagana voalohany nataon’i Jesosy tamin’ny fampakaram-bady tao Kana.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 2:1-11"
+      },
+      "es": {
+        "question": "Jesús convirtió el agua en vino.",
+        "explanation": "Fue su primer milagro en la boda de Caná.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 2:1-11"
+      },
+      "pt": {
+        "question": "Jesus transformou água em vinho.",
+        "explanation": "Foi seu primeiro milagre nas bodas de Caná.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "João 2:1-11"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Moïse a reçu les 10 commandements sur le mont Sinaï.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Dieu a donné les dix commandements à Moïse sur le mont Sinaï.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Exode 20"
+    },
+    "translated": {
+      "en": {
+        "question": "Moses received the Ten Commandments on Mount Sinai.",
+        "explanation": "God gave the Ten Commandments to Moses on Mount Sinai.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Exodus 20"
+      },
+      "mg": {
+        "question": "Nandray ny didy folo teo an-tendrombohitra Sinay i Mosesy.",
+        "explanation": "Nomen’Andriamanitra an’i Mosesy teo an-tendrombohitra Sinay ny didy folo.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Eksodosy 20"
+      },
+      "es": {
+        "question": "Moisés recibió los diez mandamientos en el monte Sinaí.",
+        "explanation": "Dios dio los diez mandamientos a Moisés en el monte Sinaí.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Éxodo 20"
+      },
+      "pt": {
+        "question": "Moisés recebeu os Dez Mandamentos no monte Sinai.",
+        "explanation": "Deus deu os Dez Mandamentos a Moisés no monte Sinai.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Êxodo 20"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Pierre a marché sur l'eau avec Jésus.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Pierre a marché sur l'eau vers Jésus avant de couler.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 14:29"
+    },
+    "translated": {
+      "en": {
+        "question": "Peter walked on water with Jesus.",
+        "explanation": "Peter walked toward Jesus on the water before sinking.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Matthew 14:29"
+      },
+      "mg": {
+        "question": "Nandeha teo ambonin’ny rano niaraka tamin’i Jesosy i Petera.",
+        "explanation": "Nandeha teo ambonin’ny rano hankany amin’i Jesosy i Petera, talohan’ny nilentikany.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 14:29"
+      },
+      "es": {
+        "question": "Pedro caminó sobre el agua con Jesús.",
+        "explanation": "Pedro caminó sobre el agua hacia Jesús antes de hundirse.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 14:29"
+      },
+      "pt": {
+        "question": "Pedro andou sobre a água com Jesus.",
+        "explanation": "Pedro andou sobre a água em direção a Jesus antes de afundar.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 14:29"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Abraham avait 3 fils.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Abraham avait 2 fils principaux: Ismaël et Isaac.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "Genèse 16-21"
+    },
+    "translated": {
+      "en": {
+        "question": "Abraham had three sons in total.",
+        "explanation": "Genesis names more than three sons of Abraham.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 16-21"
+      },
+      "mg": {
+        "question": "Telo ihany ny zanakalahin’i Abrahama.",
+        "explanation": "Milaza zanakalahy mihoatra ny telo ny Genesisy.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 16-21"
+      },
+      "es": {
+        "question": "Abraham tuvo tres hijos varones en total.",
+        "explanation": "Génesis menciona más de tres hijos de Abraham.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 16-21"
+      },
+      "pt": {
+        "question": "Abraão teve três filhos homens ao todo.",
+        "explanation": "Gênesis menciona mais de três filhos de Abraão.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 16-21"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Le serpent a tenté Ève avec une pomme.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "La Bible parle d'un \"fruit\" sans préciser que c'était une pomme.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Genèse 3:6"
+    },
+    "translated": {
+      "en": {
+        "question": "The serpent tempted Eve with an apple.",
+        "explanation": "The Bible mentions a fruit without identifying it as an apple.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 3:6"
+      },
+      "mg": {
+        "question": "Naka fanahy an’i Eva tamin’ny paoma ny menarana.",
+        "explanation": "Voankazo no lazain’ny Baiboly fa tsy voalaza hoe paoma izany.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 3:6"
+      },
+      "es": {
+        "question": "La serpiente tentó a Eva con una manzana.",
+        "explanation": "La Biblia menciona un fruto sin decir que fuera una manzana.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 3:6"
+      },
+      "pt": {
+        "question": "A serpente tentou Eva com uma maçã.",
+        "explanation": "A Bíblia menciona um fruto sem identificar que fosse uma maçã.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 3:6"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Paul s'appelait Saul avant sa conversion.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Paul portait le nom hébraïque Saul avant sa conversion.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Actes 13:9"
+    },
+    "translated": {
+      "en": {
+        "question": "Paul was known as Saul before his conversion.",
+        "explanation": "Paul also bore the Hebrew name Saul.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Acts 13:9"
+      },
+      "mg": {
+        "question": "Saoly no anaran’i Paoly talohan’ny fiovam-pony.",
+        "explanation": "Saoly koa no anarany hebreo.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Asan’ny Apostoly 13:9"
+      },
+      "es": {
+        "question": "Pablo era conocido como Saulo antes de su conversión.",
+        "explanation": "Pablo también llevaba el nombre hebreo Saulo.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Hechos 13:9"
+      },
+      "pt": {
+        "question": "Paulo era conhecido como Saulo antes de sua conversão.",
+        "explanation": "Paulo também tinha o nome hebraico Saulo.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Atos 13:9"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Lazare a été ressuscité par Jésus après 4 jours.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Jésus a ressuscité Lazare qui était mort depuis 4 jours.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 11:39"
+    },
+    "translated": {
+      "en": {
+        "question": "Jesus raised Lazarus after four days.",
+        "explanation": "Jesus raised Lazarus, who had been dead for four days.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "John 11:39"
+      },
+      "mg": {
+        "question": "Natsangan’i Jesosy tamin’ny maty i Lazarosy rehefa afaka efatra andro.",
+        "explanation": "Efa maty efatra andro i Lazarosy rehefa natsangan’i Jesosy.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 11:39"
+      },
+      "es": {
+        "question": "Jesús resucitó a Lázaro después de cuatro días.",
+        "explanation": "Lázaro llevaba cuatro días muerto cuando Jesús lo resucitó.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 11:39"
+      },
+      "pt": {
+        "question": "Jesus ressuscitou Lázaro após quatro dias.",
+        "explanation": "Lázaro estava morto havia quatro dias quando Jesus o ressuscitou.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "João 11:39"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Je suis le chemin, la vérité, et la vie.",
+      "correct_answer": "Jésus",
+      "wrong_answers": [
+        "Paul",
+        "Pierre",
+        "Jean"
+      ],
+      "explanation": "Jésus a dit cela à Thomas dans Jean 14:6.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 14:6"
+    },
+    "translated": {
+      "en": {
+        "question": "I am the way, the truth and the life.",
+        "explanation": "Jesus said this to Thomas in John 14:6.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Paul",
+          "Peter",
+          "John"
+        ],
+        "category": "New Testament",
+        "verse_reference": "John 14:6"
+      },
+      "mg": {
+        "question": "Izaho no lalana sy fahamarinana ary fiainana.",
+        "explanation": "Jesosy no nilaza izany tamin’i Tomasy ao amin’ny Jaona 14:6.",
+        "correct_answer": "Jesosy",
+        "wrong_answers": [
+          "Paoly",
+          "Petera",
+          "Jaona"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 14:6"
+      },
+      "es": {
+        "question": "Yo soy el camino, la verdad y la vida.",
+        "explanation": "Jesús se lo dijo a Tomás en Juan 14:6.",
+        "correct_answer": "Jesús",
+        "wrong_answers": [
+          "Pablo",
+          "Pedro",
+          "Juan"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 14:6"
+      },
+      "pt": {
+        "question": "Eu sou o caminho, a verdade e a vida.",
+        "explanation": "Jesus disse isso a Tomé em João 14:6.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Paulo",
+          "Pedro",
+          "João"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "João 14:6"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "L'Éternel est mon berger: je ne manquerai de rien.",
+      "correct_answer": "David",
+      "wrong_answers": [
+        "Salomon",
+        "Moïse",
+        "Abraham"
+      ],
+      "explanation": "David a écrit le Psaume 23.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Psaume 23:1"
+    },
+    "translated": {
+      "en": {
+        "question": "The Lord is my shepherd; I will lack nothing.",
+        "explanation": "David is traditionally credited with Psalm 23.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Solomon",
+          "Moses",
+          "Abraham"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Psalm 23:1"
+      },
+      "mg": {
+        "question": "Jehovah no mpiandry ahy; tsy hanan-java-mahory aho.",
+        "explanation": "Davida no voalaza ho nanoratra ny Salamo 23.",
+        "correct_answer": "Davida",
+        "wrong_answers": [
+          "Solomona",
+          "Mosesy",
+          "Abrahama"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Salamo 23:1"
+      },
+      "es": {
+        "question": "El Señor es mi pastor; nada me faltará.",
+        "explanation": "El Salmo 23 se atribuye a David.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Salomón",
+          "Moisés",
+          "Abraham"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Salmo 23:1"
+      },
+      "pt": {
+        "question": "O Senhor é meu pastor; nada me faltará.",
+        "explanation": "O Salmo 23 é atribuído a Davi.",
+        "correct_answer": "Davi",
+        "wrong_answers": [
+          "Salomão",
+          "Moisés",
+          "Abraão"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Salmo 23:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Que la lumière soit!",
+      "correct_answer": "Dieu",
+      "wrong_answers": [
+        "Moïse",
+        "Jésus",
+        "Gabriel"
+      ],
+      "explanation": "Dieu a prononcé ces paroles lors de la création.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Genèse 1:3"
+    },
+    "translated": {
+      "en": {
+        "question": "Let there be light!",
+        "explanation": "God spoke these words at creation.",
+        "correct_answer": "God",
+        "wrong_answers": [
+          "Moses",
+          "Jesus",
+          "Gabriel"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 1:3"
+      },
+      "mg": {
+        "question": "Misia mazava!",
+        "explanation": "Andriamanitra no nilaza ireo teny ireo tamin’ny famoronana.",
+        "correct_answer": "Andriamanitra",
+        "wrong_answers": [
+          "Mosesy",
+          "Jesosy",
+          "Gabriela"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 1:3"
+      },
+      "es": {
+        "question": "¡Que haya luz!",
+        "explanation": "Dios pronunció estas palabras durante la creación.",
+        "correct_answer": "Dios",
+        "wrong_answers": [
+          "Moisés",
+          "Jesús",
+          "Gabriel"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 1:3"
+      },
+      "pt": {
+        "question": "Haja luz!",
+        "explanation": "Deus pronunciou estas palavras na criação.",
+        "correct_answer": "Deus",
+        "wrong_answers": [
+          "Moisés",
+          "Jesus",
+          "Gabriel"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 1:3"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Je puis tout par celui qui me fortifie.",
+      "correct_answer": "Paul",
+      "wrong_answers": [
+        "Pierre",
+        "Jacques",
+        "Jean"
+      ],
+      "explanation": "Paul a écrit cela aux Philippiens.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Philippiens 4:13"
+    },
+    "translated": {
+      "en": {
+        "question": "I can do all things through the one who strengthens me.",
+        "explanation": "Paul wrote these words to the Philippians.",
+        "correct_answer": "Paul",
+        "wrong_answers": [
+          "Peter",
+          "James",
+          "John"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Philippians 4:13"
+      },
+      "mg": {
+        "question": "Mahay ny zavatra rehetra aho amin’ilay mampahery ahy.",
+        "explanation": "Paoly no nanoratra izany ho an’ny Filipiana.",
+        "correct_answer": "Paoly",
+        "wrong_answers": [
+          "Petera",
+          "Jakoba",
+          "Jaona"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Filipiana 4:13"
+      },
+      "es": {
+        "question": "Todo lo puedo por medio de quien me fortalece.",
+        "explanation": "Pablo escribió esto a los filipenses.",
+        "correct_answer": "Pablo",
+        "wrong_answers": [
+          "Pedro",
+          "Santiago",
+          "Juan"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Filipenses 4:13"
+      },
+      "pt": {
+        "question": "Posso fazer todas as coisas por meio de quem me fortalece.",
+        "explanation": "Paulo escreveu isso aos filipenses.",
+        "correct_answer": "Paulo",
+        "wrong_answers": [
+          "Pedro",
+          "Tiago",
+          "João"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Filipenses 4:13"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Suis-je le gardien de mon frère?",
+      "correct_answer": "Caïn",
+      "wrong_answers": [
+        "Abel",
+        "Seth",
+        "Adam"
+      ],
+      "explanation": "Caïn a dit cela à Dieu après avoir tué Abel.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Genèse 4:9"
+    },
+    "translated": {
+      "en": {
+        "question": "Am I my brother's keeper?",
+        "explanation": "Cain said this to God after killing Abel.",
+        "correct_answer": "Cain",
+        "wrong_answers": [
+          "Abel",
+          "Seth",
+          "Adam"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 4:9"
+      },
+      "mg": {
+        "question": "Mpiambina ny rahalahiko va aho?",
+        "explanation": "Kaina no nilaza izany tamin’Andriamanitra rehefa avy namono an’i Abela.",
+        "correct_answer": "Kaina",
+        "wrong_answers": [
+          "Abela",
+          "Seta",
+          "Adama"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 4:9"
+      },
+      "es": {
+        "question": "¿Soy yo el guardián de mi hermano?",
+        "explanation": "Caín le dijo esto a Dios después de matar a Abel.",
+        "correct_answer": "Caín",
+        "wrong_answers": [
+          "Abel",
+          "Set",
+          "Adán"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 4:9"
+      },
+      "pt": {
+        "question": "Sou eu o guardador do meu irmão?",
+        "explanation": "Caim disse isso a Deus depois de matar Abel.",
+        "correct_answer": "Caim",
+        "wrong_answers": [
+          "Abel",
+          "Sete",
+          "Adão"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 4:9"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel animal a parlé à Balaam ?",
+      "correct_answer": "Une anesse",
+      "wrong_answers": [
+        "Un serpent",
+        "Un lion",
+        "Un corbeau"
+      ],
+      "explanation": "L'ânesse de Balaam a parlé pour avertir le prophète de l'ange.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Nombres 22:28"
+    },
+    "translated": {
+      "en": {
+        "question": "What animal spoke to Balaam?",
+        "explanation": "Balaam's donkey spoke to warn him of the angel.",
+        "correct_answer": "A female donkey",
+        "wrong_answers": [
+          "A serpent",
+          "A lion",
+          "A raven"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Numbers 22:28"
+      },
+      "mg": {
+        "question": "Biby inona no niteny tamin’i Balama?",
+        "explanation": "Ny ampondran’i Balama no niteny hampitandrina azy ny amin’ilay anjely.",
+        "correct_answer": "Ampondra vavy",
+        "wrong_answers": [
+          "Menarana",
+          "Liona",
+          "Goaika"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Nomery 22:28"
+      },
+      "es": {
+        "question": "¿Qué animal habló a Balaam?",
+        "explanation": "La burra de Balaam habló para advertirle del ángel.",
+        "correct_answer": "Una burra",
+        "wrong_answers": [
+          "Una serpiente",
+          "Un león",
+          "Un cuervo"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Números 22:28"
+      },
+      "pt": {
+        "question": "Que animal falou com Balaão?",
+        "explanation": "A jumenta de Balaão falou para alertá-lo sobre o anjo.",
+        "correct_answer": "Uma jumenta",
+        "wrong_answers": [
+          "Uma serpente",
+          "Um leão",
+          "Um corvo"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Números 22:28"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de fils Jacob avait-il?",
+      "correct_answer": "12",
+      "wrong_answers": [
+        "10",
+        "7",
+        "14"
+      ],
+      "explanation": "Jacob eut 12 fils qui formerent les 12 tribus d'Israël.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Genese 35:22"
+    },
+    "translated": {
+      "en": {
+        "question": "How many sons did Jacob have?",
+        "explanation": "Jacob had 12 sons, who became the tribes of Israel.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "10",
+          "7",
+          "14"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 35:22"
+      },
+      "mg": {
+        "question": "Firy ny zanakalahin’i Jakoba?",
+        "explanation": "Nanan-janakalahy 12 i Jakoba, izay lasa fokon’Isiraely.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "10",
+          "7",
+          "14"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 35:22"
+      },
+      "es": {
+        "question": "¿Cuántos hijos varones tuvo Jacob?",
+        "explanation": "Jacob tuvo 12 hijos, que dieron origen a las tribus de Israel.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "10",
+          "7",
+          "14"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 35:22"
+      },
+      "pt": {
+        "question": "Quantos filhos homens Jacó teve?",
+        "explanation": "Jacó teve 12 filhos, que deram origem às tribos de Israel.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "10",
+          "7",
+          "14"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 35:22"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel disciple a douté de la résurrection de Jésus ?",
+      "correct_answer": "Thomas",
+      "wrong_answers": [
+        "Pierre",
+        "Jean",
+        "André"
+      ],
+      "explanation": "Thomas voulait voir les marques des clous avant de croire.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 20:25"
+    },
+    "translated": {
+      "en": {
+        "question": "Which disciple doubted Jesus' resurrection?",
+        "explanation": "Thomas wanted to see the nail marks before believing.",
+        "correct_answer": "Thomas",
+        "wrong_answers": [
+          "Peter",
+          "John",
+          "Andrew"
+        ],
+        "category": "New Testament",
+        "verse_reference": "John 20:25"
+      },
+      "mg": {
+        "question": "Iza tamin’ny mpianatra no nisalasala ny amin’ny nitsanganan’i Jesosy tamin’ny maty?",
+        "explanation": "Naniry hahita ny dian’ny fantsika i Tomasy vao hino.",
+        "correct_answer": "Tomasy",
+        "wrong_answers": [
+          "Petera",
+          "Jaona",
+          "Andrea"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 20:25"
+      },
+      "es": {
+        "question": "¿Qué discípulo dudó de la resurrección de Jesús?",
+        "explanation": "Tomás quería ver las marcas de los clavos antes de creer.",
+        "correct_answer": "Tomás",
+        "wrong_answers": [
+          "Pedro",
+          "Juan",
+          "Andrés"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 20:25"
+      },
+      "pt": {
+        "question": "Qual discípulo duvidou da ressurreição de Jesus?",
+        "explanation": "Tomé queria ver as marcas dos pregos antes de crer.",
+        "correct_answer": "Tomé",
+        "wrong_answers": [
+          "Pedro",
+          "João",
+          "André"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "João 20:25"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel fruit est mentionné dans le jardin d'Eden?",
+      "correct_answer": "Un fruit de l'arbre de la connaissance",
+      "wrong_answers": [
+        "Une pomme rouge",
+        "Une orange",
+        "Un raisin"
+      ],
+      "explanation": "La Bible ne précise pas quel type de fruit c'était.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Genese 3:6"
+    },
+    "translated": {
+      "en": {
+        "question": "What fruit is mentioned in the Garden of Eden?",
+        "explanation": "The Bible does not specify the type of fruit.",
+        "correct_answer": "Fruit from the tree of knowledge",
+        "wrong_answers": [
+          "A red apple",
+          "An orange",
+          "A grape"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 3:6"
+      },
+      "mg": {
+        "question": "Voankazo inona no voalaza tao amin’ny saha Edena?",
+        "explanation": "Tsy voalazan’ny Baiboly ny karazan’ilay voankazo.",
+        "correct_answer": "Voan’ny hazo fahalalana",
+        "wrong_answers": [
+          "Paoma mena",
+          "Voasary",
+          "Voaloboka"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 3:6"
+      },
+      "es": {
+        "question": "¿Qué fruto se menciona en el jardín del Edén?",
+        "explanation": "La Biblia no especifica el tipo de fruto.",
+        "correct_answer": "Un fruto del árbol del conocimiento",
+        "wrong_answers": [
+          "Una manzana roja",
+          "Una naranja",
+          "Una uva"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 3:6"
+      },
+      "pt": {
+        "question": "Que fruto é mencionado no jardim do Éden?",
+        "explanation": "A Bíblia não especifica o tipo de fruto.",
+        "correct_answer": "Um fruto da árvore do conhecimento",
+        "wrong_answers": [
+          "Uma maçã vermelha",
+          "Uma laranja",
+          "Uma uva"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 3:6"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui était le frère de Moïse?",
+      "correct_answer": "Aaron",
+      "wrong_answers": [
+        "Josué",
+        "Caleb",
+        "Samuel"
+      ],
+      "explanation": "Aaron était le frère aîné de Moïse et le premier grand prêtre.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Exode 4:14"
+    },
+    "translated": {
+      "en": {
+        "question": "Who was Moses' brother?",
+        "explanation": "Aaron was Moses' older brother and the first high priest.",
+        "correct_answer": "Aaron",
+        "wrong_answers": [
+          "Joshua",
+          "Caleb",
+          "Samuel"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Exodus 4:14"
+      },
+      "mg": {
+        "question": "Iza no rahalahin’i Mosesy?",
+        "explanation": "Arona no zokin’i Mosesy sy mpisoronabe voalohany.",
+        "correct_answer": "Arona",
+        "wrong_answers": [
+          "Josoa",
+          "Kaleba",
+          "Samoela"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Eksodosy 4:14"
+      },
+      "es": {
+        "question": "¿Quién era el hermano de Moisés?",
+        "explanation": "Aarón era su hermano mayor y el primer sumo sacerdote.",
+        "correct_answer": "Aarón",
+        "wrong_answers": [
+          "Josué",
+          "Caleb",
+          "Samuel"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Éxodo 4:14"
+      },
+      "pt": {
+        "question": "Quem era o irmão de Moisés?",
+        "explanation": "Arão era seu irmão mais velho e o primeiro sumo sacerdote.",
+        "correct_answer": "Arão",
+        "wrong_answers": [
+          "Josué",
+          "Calebe",
+          "Samuel"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Êxodo 4:14"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Dans quelle mer les Israélites ont-ils traversé à pied sec ?",
+      "correct_answer": "La mer Rouge",
+      "wrong_answers": [
+        "La mer Morte",
+        "La mer Mediterranee",
+        "Le lac de Galilée"
+      ],
+      "explanation": "Dieu a ouvert la mer Rouge pour laisser passer son peuple.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Exode 14:21"
+    },
+    "translated": {
+      "en": {
+        "question": "Which sea did the Israelites cross on dry ground?",
+        "explanation": "God opened the Red Sea for his people to pass.",
+        "correct_answer": "The Red Sea",
+        "wrong_answers": [
+          "The Dead Sea",
+          "The Mediterranean Sea",
+          "The Sea of Galilee"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Exodus 14:21"
+      },
+      "mg": {
+        "question": "Ranomasina inona no niampitan’ny Isiraely tamin’ny tany maina?",
+        "explanation": "Nosokafan’Andriamanitra ny Ranomasina Mena mba handalovan’ny olony.",
+        "correct_answer": "Ranomasina Mena",
+        "wrong_answers": [
+          "Ranomasina Maty",
+          "Ranomasina Mediterane",
+          "Farihin’i Galilia"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Eksodosy 14:21"
+      },
+      "es": {
+        "question": "¿Qué mar cruzaron los israelitas por tierra seca?",
+        "explanation": "Dios abrió el mar Rojo para que pasara su pueblo.",
+        "correct_answer": "El mar Rojo",
+        "wrong_answers": [
+          "El mar Muerto",
+          "El mar Mediterráneo",
+          "El lago de Galilea"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Éxodo 14:21"
+      },
+      "pt": {
+        "question": "Qual mar os israelitas atravessaram em terra seca?",
+        "explanation": "Deus abriu o mar Vermelho para seu povo passar.",
+        "correct_answer": "O mar Vermelho",
+        "wrong_answers": [
+          "O mar Morto",
+          "O mar Mediterrâneo",
+          "O mar da Galileia"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Êxodo 14:21"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui a été jeté dans la fosse aux lions ?",
+      "correct_answer": "Daniel",
+      "wrong_answers": [
+        "David",
+        "Élie",
+        "Jonas"
+      ],
+      "explanation": "Daniel fut jete aux lions mais Dieu ferma leur gueule.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Daniel 6:16"
+    },
+    "translated": {
+      "en": {
+        "question": "Who was thrown into the lions' den?",
+        "explanation": "Daniel was thrown to the lions, but God shut their mouths.",
+        "correct_answer": "Daniel",
+        "wrong_answers": [
+          "David",
+          "Elijah",
+          "Jonah"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Daniel 6:16"
+      },
+      "mg": {
+        "question": "Iza no natsipy tao an-davaky ny liona?",
+        "explanation": "Natsipy tao amin’ny liona i Daniela, nefa nakaton’Andriamanitra ny vavany.",
+        "correct_answer": "Daniela",
+        "wrong_answers": [
+          "Davida",
+          "Elia",
+          "Jona"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Daniela 6:16"
+      },
+      "es": {
+        "question": "¿Quién fue arrojado al foso de los leones?",
+        "explanation": "Daniel fue arrojado a los leones, pero Dios cerró sus bocas.",
+        "correct_answer": "Daniel",
+        "wrong_answers": [
+          "David",
+          "Elías",
+          "Jonás"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Daniel 6:16"
+      },
+      "pt": {
+        "question": "Quem foi lançado na cova dos leões?",
+        "explanation": "Daniel foi lançado aos leões, mas Deus fechou suas bocas.",
+        "correct_answer": "Daniel",
+        "wrong_answers": [
+          "Davi",
+          "Elias",
+          "Jonas"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Daniel 6:16"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel est le premier livre du Nouveau Testament?",
+      "correct_answer": "Matthieu",
+      "wrong_answers": [
+        "Marc",
+        "Luc",
+        "Actes"
+      ],
+      "explanation": "L'Evangile selon Matthieu ouvre le Nouveau Testament.",
+      "difficulty": "easy",
+      "category": "Général",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "What is the first book of the New Testament?",
+        "explanation": "Matthew's Gospel opens the New Testament.",
+        "correct_answer": "Matthew",
+        "wrong_answers": [
+          "Mark",
+          "Luke",
+          "Acts"
+        ],
+        "category": "General",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Inona no boky voalohany ao amin’ny Testamenta Vaovao?",
+        "explanation": "Ny Filazantsaran’i Matio no manomboka ny Testamenta Vaovao.",
+        "correct_answer": "Matio",
+        "wrong_answers": [
+          "Marka",
+          "Lioka",
+          "Asan’ny Apostoly"
+        ],
+        "category": "Ankapobeny",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "¿Cuál es el primer libro del Nuevo Testamento?",
+        "explanation": "El Evangelio de Mateo abre el Nuevo Testamento.",
+        "correct_answer": "Mateo",
+        "wrong_answers": [
+          "Marcos",
+          "Lucas",
+          "Hechos"
+        ],
+        "category": "General",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "Qual é o primeiro livro do Novo Testamento?",
+        "explanation": "O Evangelho de Mateus abre o Novo Testamento.",
+        "correct_answer": "Mateus",
+        "wrong_answers": [
+          "Marcos",
+          "Lucas",
+          "Atos"
+        ],
+        "category": "Geral",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de pains Jésus a-t-il multipliés pour nourrir 5000 personnes ?",
+      "correct_answer": "5",
+      "wrong_answers": [
+        "7",
+        "3",
+        "2"
+      ],
+      "explanation": "Jésus a pris 5 pains et 2 poissons pour ce miracle.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 14:17"
+    },
+    "translated": {
+      "en": {
+        "question": "How many loaves did Jesus multiply to feed 5,000 people?",
+        "explanation": "Jesus used five loaves and two fish for this miracle.",
+        "correct_answer": "5",
+        "wrong_answers": [
+          "7",
+          "3",
+          "2"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 14:17"
+      },
+      "mg": {
+        "question": "Firy ny mofo nampitomboin’i Jesosy hamahanana olona 5000?",
+        "explanation": "Mofo dimy sy hazandrano roa no nampiasain’i Jesosy tamin’izany fahagagana izany.",
+        "correct_answer": "5",
+        "wrong_answers": [
+          "7",
+          "3",
+          "2"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 14:17"
+      },
+      "es": {
+        "question": "¿Cuántos panes multiplicó Jesús para alimentar a 5.000 personas?",
+        "explanation": "Jesús utilizó cinco panes y dos peces para este milagro.",
+        "correct_answer": "5",
+        "wrong_answers": [
+          "7",
+          "3",
+          "2"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 14:17"
+      },
+      "pt": {
+        "question": "Quantos pães Jesus multiplicou para alimentar 5.000 pessoas?",
+        "explanation": "Jesus usou cinco pães e dois peixes neste milagre.",
+        "correct_answer": "5",
+        "wrong_answers": [
+          "7",
+          "3",
+          "2"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 14:17"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui a baptisé Jésus ?",
+      "correct_answer": "Jean-Baptiste",
+      "wrong_answers": [
+        "Pierre",
+        "Paul",
+        "André"
+      ],
+      "explanation": "Jean-Baptiste a baptisé Jésus dans le Jourdain.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 3:13"
+    },
+    "translated": {
+      "en": {
+        "question": "Who baptized Jesus?",
+        "explanation": "John the Baptist baptized Jesus in the Jordan.",
+        "correct_answer": "John the Baptist",
+        "wrong_answers": [
+          "Peter",
+          "Paul",
+          "Andrew"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 3:13"
+      },
+      "mg": {
+        "question": "Iza no nanao batisa an’i Jesosy?",
+        "explanation": "Jaona Mpanao Batisa no nanao batisa an’i Jesosy tao Jordana.",
+        "correct_answer": "Jaona Mpanao Batisa",
+        "wrong_answers": [
+          "Petera",
+          "Paoly",
+          "Andrea"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 3:13"
+      },
+      "es": {
+        "question": "¿Quién bautizó a Jesús?",
+        "explanation": "Juan el Bautista bautizó a Jesús en el Jordán.",
+        "correct_answer": "Juan el Bautista",
+        "wrong_answers": [
+          "Pedro",
+          "Pablo",
+          "Andrés"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 3:13"
+      },
+      "pt": {
+        "question": "Quem batizou Jesus?",
+        "explanation": "João Batista batizou Jesus no Jordão.",
+        "correct_answer": "João Batista",
+        "wrong_answers": [
+          "Pedro",
+          "Paulo",
+          "André"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 3:13"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel roi a demandé la sagesse à Dieu ?",
+      "correct_answer": "Salomon",
+      "wrong_answers": [
+        "David",
+        "Saul",
+        "Ezechias"
+      ],
+      "explanation": "Salomon demanda la sagesse et Dieu lui accorda aussi richesse et gloire.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "1 Rois 3:9"
+    },
+    "translated": {
+      "en": {
+        "question": "Which king asked God for wisdom?",
+        "explanation": "Solomon asked for wisdom, and God also gave him wealth and honor.",
+        "correct_answer": "Solomon",
+        "wrong_answers": [
+          "David",
+          "Saul",
+          "Hezekiah"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "1 Kings 3:9"
+      },
+      "mg": {
+        "question": "Mpanjaka iza no nangataka fahendrena tamin’Andriamanitra?",
+        "explanation": "Nangataka fahendrena i Solomona, ary nomen’Andriamanitra harena sy voninahitra koa.",
+        "correct_answer": "Solomona",
+        "wrong_answers": [
+          "Davida",
+          "Saoly",
+          "Hezekia"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "1 Mpanjaka 3:9"
+      },
+      "es": {
+        "question": "¿Qué rey pidió sabiduría a Dios?",
+        "explanation": "Salomón pidió sabiduría, y Dios también le concedió riquezas y honor.",
+        "correct_answer": "Salomón",
+        "wrong_answers": [
+          "David",
+          "Saúl",
+          "Ezequías"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "1 Reyes 3:9"
+      },
+      "pt": {
+        "question": "Qual rei pediu sabedoria a Deus?",
+        "explanation": "Salomão pediu sabedoria, e Deus também lhe concedeu riquezas e honra.",
+        "correct_answer": "Salomão",
+        "wrong_answers": [
+          "Davi",
+          "Saul",
+          "Ezequias"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "1 Reis 3:9"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de fois Pierre a-t-il renié Jésus ?",
+      "correct_answer": "3 fois",
+      "wrong_answers": [
+        "2 fois",
+        "4 fois",
+        "1 fois"
+      ],
+      "explanation": "Pierre renia Jésus trois fois avant le chant du coq.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 26:34"
+    },
+    "translated": {
+      "en": {
+        "question": "How many times did Peter deny Jesus?",
+        "explanation": "Peter denied Jesus three times before the rooster crowed.",
+        "correct_answer": "3 times",
+        "wrong_answers": [
+          "2 times",
+          "4 times",
+          "1 time"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 26:34"
+      },
+      "mg": {
+        "question": "Impiry i Petera no nandà an’i Jesosy?",
+        "explanation": "Intelo i Petera no nandà an’i Jesosy talohan’ny nikikian’ny akoho.",
+        "correct_answer": "Intelo",
+        "wrong_answers": [
+          "Indroa",
+          "Inefatra",
+          "Indray mandeha"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 26:34"
+      },
+      "es": {
+        "question": "¿Cuántas veces negó Pedro a Jesús?",
+        "explanation": "Pedro negó a Jesús tres veces antes de que cantara el gallo.",
+        "correct_answer": "3 veces",
+        "wrong_answers": [
+          "2 veces",
+          "4 veces",
+          "1 vez"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 26:34"
+      },
+      "pt": {
+        "question": "Quantas vezes Pedro negou Jesus?",
+        "explanation": "Pedro negou Jesus três vezes antes de o galo cantar.",
+        "correct_answer": "3 vezes",
+        "wrong_answers": [
+          "2 vezes",
+          "4 vezes",
+          "1 vez"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 26:34"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel prophète a été enlevé au ciel dans un char de feu ?",
+      "correct_answer": "Élie",
+      "wrong_answers": [
+        "Élisée",
+        "Enoch",
+        "Moïse"
+      ],
+      "explanation": "Élie fut enleve au ciel dans un tourbillon avec un char de feu.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "2 Rois 2:11"
+    },
+    "translated": {
+      "en": {
+        "question": "Which prophet went up to heaven in a whirlwind accompanied by a chariot of fire?",
+        "explanation": "Elijah went up to heaven in a whirlwind as a chariot of fire appeared.",
+        "correct_answer": "Elijah",
+        "wrong_answers": [
+          "Elisha",
+          "Enoch",
+          "Moses"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "2 Kings 2:11"
+      },
+      "mg": {
+        "question": "Mpaminany iza no niakatra tany an-danitra tamin’ny tafio-drivotra niaraka tamin’ny kalesy afo?",
+        "explanation": "Elia no niakatra tany an-danitra tamin’ny tafio-drivotra raha niseho ny kalesy afo.",
+        "correct_answer": "Elia",
+        "wrong_answers": [
+          "Elisa",
+          "Enoka",
+          "Mosesy"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "2 Mpanjaka 2:11"
+      },
+      "es": {
+        "question": "¿Qué profeta subió al cielo en un torbellino acompañado de un carro de fuego?",
+        "explanation": "Elías subió al cielo en un torbellino mientras aparecía un carro de fuego.",
+        "correct_answer": "Elías",
+        "wrong_answers": [
+          "Eliseo",
+          "Enoc",
+          "Moisés"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "2 Reyes 2:11"
+      },
+      "pt": {
+        "question": "Qual profeta subiu ao céu num redemoinho acompanhado de um carro de fogo?",
+        "explanation": "Elias subiu ao céu num redemoinho quando apareceu um carro de fogo.",
+        "correct_answer": "Elias",
+        "wrong_answers": [
+          "Eliseu",
+          "Enoque",
+          "Moisés"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "2 Reis 2:11"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quelle femme a caché les espions israélites à Jéricho ?",
+      "correct_answer": "Rahab",
+      "wrong_answers": [
+        "Ruth",
+        "Debora",
+        "Esther"
+      ],
+      "explanation": "Rahab cacha les espions et fut épargnée lors de la chute de Jéricho.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "Josue 2:4"
+    },
+    "translated": {
+      "en": {
+        "question": "Which woman hid the Israelite spies in Jericho?",
+        "explanation": "Rahab hid the spies and was spared when Jericho fell.",
+        "correct_answer": "Rahab",
+        "wrong_answers": [
+          "Ruth",
+          "Deborah",
+          "Esther"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Joshua 2:4"
+      },
+      "mg": {
+        "question": "Vehivavy iza no nanafina ny mpisafo tany Isiraely tao Jeriko?",
+        "explanation": "Rahaba no nanafina ireo mpisafo tany ka voavonjy rehefa rava Jeriko.",
+        "correct_answer": "Rahaba",
+        "wrong_answers": [
+          "Rota",
+          "Debora",
+          "Estera"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Josoa 2:4"
+      },
+      "es": {
+        "question": "¿Qué mujer escondió a los espías israelitas en Jericó?",
+        "explanation": "Rahab escondió a los espías y fue perdonada cuando cayó Jericó.",
+        "correct_answer": "Rahab",
+        "wrong_answers": [
+          "Rut",
+          "Débora",
+          "Ester"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Josué 2:4"
+      },
+      "pt": {
+        "question": "Qual mulher escondeu os espias israelitas em Jericó?",
+        "explanation": "Raabe escondeu os espias e foi poupada quando Jericó caiu.",
+        "correct_answer": "Raabe",
+        "wrong_answers": [
+          "Rute",
+          "Débora",
+          "Ester"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Josué 2:4"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de jours Lazare était-il mort avant que Jésus le ressuscite ?",
+      "correct_answer": "4 jours",
+      "wrong_answers": [
+        "3 jours",
+        "2 jours",
+        "7 jours"
+      ],
+      "explanation": "Lazare était dans le tombeau depuis quatre jours.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 11:39"
+    },
+    "translated": {
+      "en": {
+        "question": "How many days had Lazarus been dead before Jesus raised him?",
+        "explanation": "Lazarus had been in the tomb for four days.",
+        "correct_answer": "4 days",
+        "wrong_answers": [
+          "3 days",
+          "2 days",
+          "7 days"
+        ],
+        "category": "New Testament",
+        "verse_reference": "John 11:39"
+      },
+      "mg": {
+        "question": "Firy andro no efa nahafatesan’i Lazarosy vao natsangan’i Jesosy izy?",
+        "explanation": "Efa tao am-pasana efatra andro i Lazarosy.",
+        "correct_answer": "4 andro",
+        "wrong_answers": [
+          "3 andro",
+          "2 andro",
+          "7 andro"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 11:39"
+      },
+      "es": {
+        "question": "¿Cuántos días llevaba muerto Lázaro antes de que Jesús lo resucitara?",
+        "explanation": "Lázaro llevaba cuatro días en la tumba.",
+        "correct_answer": "4 días",
+        "wrong_answers": [
+          "3 días",
+          "2 días",
+          "7 días"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 11:39"
+      },
+      "pt": {
+        "question": "Quantos dias Lázaro estava morto antes de Jesus ressuscitá-lo?",
+        "explanation": "Lázaro estava no túmulo havia quatro dias.",
+        "correct_answer": "4 dias",
+        "wrong_answers": [
+          "3 dias",
+          "2 dias",
+          "7 dias"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "João 11:39"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel apôtre a écrit le plus de lettres dans le Nouveau Testament ?",
+      "correct_answer": "Paul",
+      "wrong_answers": [
+        "Pierre",
+        "Jean",
+        "Jacques"
+      ],
+      "explanation": "Paul a écrit 13 épîtres du Nouveau Testament.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "Which apostle is credited with the most New Testament letters?",
+        "explanation": "Thirteen New Testament letters are traditionally attributed to Paul.",
+        "correct_answer": "Paul",
+        "wrong_answers": [
+          "Peter",
+          "John",
+          "James"
+        ],
+        "category": "New Testament",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Apostoly iza no voalaza fa nanoratra taratasy betsaka indrindra ao amin’ny Testamenta Vaovao?",
+        "explanation": "Taratasy telo ambin’ny folo no ampitondraina an’i Paoly ao amin’ny Testamenta Vaovao.",
+        "correct_answer": "Paoly",
+        "wrong_answers": [
+          "Petera",
+          "Jaona",
+          "Jakoba"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "¿A qué apóstol se atribuyen más cartas del Nuevo Testamento?",
+        "explanation": "Trece cartas del Nuevo Testamento se atribuyen tradicionalmente a Pablo.",
+        "correct_answer": "Pablo",
+        "wrong_answers": [
+          "Pedro",
+          "Juan",
+          "Santiago"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "A qual apóstolo se atribui a maior quantidade de cartas do Novo Testamento?",
+        "explanation": "Treze cartas do Novo Testamento são tradicionalmente atribuídas a Paulo.",
+        "correct_answer": "Paulo",
+        "wrong_answers": [
+          "Pedro",
+          "João",
+          "Tiago"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quelle ville était la capitale du royaume du nord (Israël)?",
+      "correct_answer": "Samarie",
+      "wrong_answers": [
+        "Jérusalem",
+        "Bethel",
+        "Dan"
+      ],
+      "explanation": "Samarie devint la capitale d'Israël sous Omri.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "1 Rois 16:24"
+    },
+    "translated": {
+      "en": {
+        "question": "Which city was the capital of the northern kingdom of Israel?",
+        "explanation": "Samaria became Israel's capital under Omri.",
+        "correct_answer": "Samaria",
+        "wrong_answers": [
+          "Jerusalem",
+          "Bethel",
+          "Dan"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "1 Kings 16:24"
+      },
+      "mg": {
+        "question": "Tanàna iza no renivohitry ny fanjakana avaratra, Isiraely?",
+        "explanation": "Samaria no lasa renivohitr’Isiraely tamin’ny andron’i Omry.",
+        "correct_answer": "Samaria",
+        "wrong_answers": [
+          "Jerosalema",
+          "Betela",
+          "Dana"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "1 Mpanjaka 16:24"
+      },
+      "es": {
+        "question": "¿Qué ciudad fue capital del reino del norte de Israel?",
+        "explanation": "Samaria se convirtió en la capital de Israel bajo Omrí.",
+        "correct_answer": "Samaria",
+        "wrong_answers": [
+          "Jerusalén",
+          "Betel",
+          "Dan"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "1 Reyes 16:24"
+      },
+      "pt": {
+        "question": "Qual cidade foi a capital do reino do norte de Israel?",
+        "explanation": "Samaria tornou-se capital de Israel no reinado de Onri.",
+        "correct_answer": "Samaria",
+        "wrong_answers": [
+          "Jerusalém",
+          "Betel",
+          "Dã"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "1 Reis 16:24"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui était le père de Jean-Baptiste?",
+      "correct_answer": "Zacharie",
+      "wrong_answers": [
+        "Joseph",
+        "Simeon",
+        "Eli"
+      ],
+      "explanation": "Zacharie était prêtre et père de Jean-Baptiste.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Luc 1:13"
+    },
+    "translated": {
+      "en": {
+        "question": "Who was the father of John the Baptist?",
+        "explanation": "Zechariah was a priest and the father of John the Baptist.",
+        "correct_answer": "Zechariah",
+        "wrong_answers": [
+          "Joseph",
+          "Simeon",
+          "Eli"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Luke 1:13"
+      },
+      "mg": {
+        "question": "Iza no rain’i Jaona Mpanao Batisa?",
+        "explanation": "Zakaria dia mpisorona sady rain’i Jaona Mpanao Batisa.",
+        "correct_answer": "Zakaria",
+        "wrong_answers": [
+          "Josefa",
+          "Simeona",
+          "Ely"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Lioka 1:13"
+      },
+      "es": {
+        "question": "¿Quién era el padre de Juan el Bautista?",
+        "explanation": "Zacarías era sacerdote y padre de Juan el Bautista.",
+        "correct_answer": "Zacarías",
+        "wrong_answers": [
+          "José",
+          "Simeón",
+          "Elí"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Lucas 1:13"
+      },
+      "pt": {
+        "question": "Quem era o pai de João Batista?",
+        "explanation": "Zacarias era sacerdote e pai de João Batista.",
+        "correct_answer": "Zacarias",
+        "wrong_answers": [
+          "José",
+          "Simeão",
+          "Eli"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Lucas 1:13"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien d'années les Israélites ont-ils erré dans le désert ?",
+      "correct_answer": "40 ans",
+      "wrong_answers": [
+        "20 ans",
+        "30 ans",
+        "50 ans"
+      ],
+      "explanation": "A cause de leur incrédulité, ils errerent 40 ans.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "Nombres 14:33"
+    },
+    "translated": {
+      "en": {
+        "question": "How many years did the Israelites wander in the desert?",
+        "explanation": "Because of their unbelief they wandered for 40 years.",
+        "correct_answer": "40 years",
+        "wrong_answers": [
+          "20 years",
+          "30 years",
+          "50 years"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Numbers 14:33"
+      },
+      "mg": {
+        "question": "Firy taona ny Isiraely no nirenireny tany an’efitra?",
+        "explanation": "Noho ny tsy finoany dia nirenireny 40 taona izy ireo.",
+        "correct_answer": "40 taona",
+        "wrong_answers": [
+          "20 taona",
+          "30 taona",
+          "50 taona"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Nomery 14:33"
+      },
+      "es": {
+        "question": "¿Cuántos años vagaron los israelitas por el desierto?",
+        "explanation": "Por su incredulidad vagaron 40 años.",
+        "correct_answer": "40 años",
+        "wrong_answers": [
+          "20 años",
+          "30 años",
+          "50 años"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Números 14:33"
+      },
+      "pt": {
+        "question": "Quantos anos os israelitas vagaram pelo deserto?",
+        "explanation": "Por causa da incredulidade, vagaram 40 anos.",
+        "correct_answer": "40 anos",
+        "wrong_answers": [
+          "20 anos",
+          "30 anos",
+          "50 anos"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Números 14:33"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel était le métier de Pierre avant de suivre Jésus?",
+      "correct_answer": "Pecheur",
+      "wrong_answers": [
+        "Charpentier",
+        "Berger",
+        "Collecteur d'impôts"
+      ],
+      "explanation": "Pierre et André étaient pêcheurs sur le lac de Galilée.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 4:18"
+    },
+    "translated": {
+      "en": {
+        "question": "What was Peter's profession before following Jesus?",
+        "explanation": "Peter and Andrew were fishermen on the Sea of Galilee.",
+        "correct_answer": "Fisherman",
+        "wrong_answers": [
+          "Carpenter",
+          "Shepherd",
+          "Tax collector"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 4:18"
+      },
+      "mg": {
+        "question": "Inona ny asan’i Petera talohan’ny nanarahany an’i Jesosy?",
+        "explanation": "Mpanarato tao amin’ny farihin’i Galilia i Petera sy Andrea.",
+        "correct_answer": "Mpanarato",
+        "wrong_answers": [
+          "Mpandrafitra",
+          "Mpiandry ondry",
+          "Mpamory hetra"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 4:18"
+      },
+      "es": {
+        "question": "¿Cuál era el oficio de Pedro antes de seguir a Jesús?",
+        "explanation": "Pedro y Andrés eran pescadores en el lago de Galilea.",
+        "correct_answer": "Pescador",
+        "wrong_answers": [
+          "Carpintero",
+          "Pastor",
+          "Recaudador de impuestos"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 4:18"
+      },
+      "pt": {
+        "question": "Qual era a profissão de Pedro antes de seguir Jesus?",
+        "explanation": "Pedro e André eram pescadores no mar da Galileia.",
+        "correct_answer": "Pescador",
+        "wrong_answers": [
+          "Carpinteiro",
+          "Pastor",
+          "Cobrador de impostos"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 4:18"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel est le verset le plus court de la Bible en français?",
+      "correct_answer": "Jésus pleura (Jean 11:35)",
+      "wrong_answers": [
+        "Priez sans cesse",
+        "Dieu est amour",
+        "Soyez joyeux"
+      ],
+      "explanation": "Jean 11:35 contient seulement deux mots.",
+      "difficulty": "hard",
+      "category": "Général",
+      "verse_reference": "Jean 11:35"
+    },
+    "translated": {
+      "en": {
+        "question": "Which verse is traditionally cited as the shortest in French?",
+        "explanation": "John 11:35 has two words in French.",
+        "correct_answer": "Jesus wept (John 11:35)",
+        "wrong_answers": [
+          "Pray without stopping",
+          "God is love",
+          "Be joyful"
+        ],
+        "category": "General",
+        "verse_reference": "John 11:35"
+      },
+      "mg": {
+        "question": "Andininy inona no lazaina ho fohy indrindra amin’ny Baiboly frantsay?",
+        "explanation": "Misy teny roa amin’ny teny frantsay ny Jaona 11:35.",
+        "correct_answer": "Nitomany Jesosy (Jaona 11:35)",
+        "wrong_answers": [
+          "Mivavaha tsy tapaka",
+          "Andriamanitra dia fitiavana",
+          "Mifalia"
+        ],
+        "category": "Ankapobeny",
+        "verse_reference": "Jaona 11:35"
+      },
+      "es": {
+        "question": "¿Qué versículo se suele citar como el más corto en francés?",
+        "explanation": "Juan 11:35 contiene dos palabras en francés.",
+        "correct_answer": "Jesús lloró (Juan 11:35)",
+        "wrong_answers": [
+          "Oren sin cesar",
+          "Dios es amor",
+          "Estén alegres"
+        ],
+        "category": "General",
+        "verse_reference": "Juan 11:35"
+      },
+      "pt": {
+        "question": "Qual versículo costuma ser citado como o mais curto em francês?",
+        "explanation": "João 11:35 contém duas palavras em francês.",
+        "correct_answer": "Jesus chorou (João 11:35)",
+        "wrong_answers": [
+          "Orem sem cessar",
+          "Deus é amor",
+          "Alegrem-se"
+        ],
+        "category": "Geral",
+        "verse_reference": "João 11:35"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui était Melchisedek?",
+      "correct_answer": "Roi de Salem et prêtre du Dieu Tres-Haut",
+      "wrong_answers": [
+        "Un prophète",
+        "Un juge d'Israël",
+        "Un roi d'Égypte"
+      ],
+      "explanation": "Melchisedek bénit Abraham et reçut sa dime.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Genese 14:18"
+    },
+    "translated": {
+      "en": {
+        "question": "Who was Melchizedek?",
+        "explanation": "Melchizedek blessed Abraham and received his tithe.",
+        "correct_answer": "King of Salem and priest of God Most High",
+        "wrong_answers": [
+          "A prophet",
+          "A judge of Israel",
+          "A king of Egypt"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 14:18"
+      },
+      "mg": {
+        "question": "Iza i Melkizedeka?",
+        "explanation": "Nitahy an’i Abrahama i Melkizedeka ary nandray ny fahafolon-karenany.",
+        "correct_answer": "Mpanjakan’i Salema sy mpisoron’Andriamanitra Avo Indrindra",
+        "wrong_answers": [
+          "Mpaminany",
+          "Mpitsaran’Isiraely",
+          "Mpanjakan’i Egypta"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 14:18"
+      },
+      "es": {
+        "question": "¿Quién era Melquisedec?",
+        "explanation": "Melquisedec bendijo a Abraham y recibió su diezmo.",
+        "correct_answer": "Rey de Salem y sacerdote del Dios Altísimo",
+        "wrong_answers": [
+          "Un profeta",
+          "Un juez de Israel",
+          "Un rey de Egipto"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 14:18"
+      },
+      "pt": {
+        "question": "Quem era Melquisedeque?",
+        "explanation": "Melquisedeque abençoou Abraão e recebeu seu dízimo.",
+        "correct_answer": "Rei de Salém e sacerdote do Deus Altíssimo",
+        "wrong_answers": [
+          "Um profeta",
+          "Um juiz de Israel",
+          "Um rei do Egito"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 14:18"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de personnes étaient dans l'arche de Noé?",
+      "correct_answer": "8",
+      "wrong_answers": [
+        "6",
+        "10",
+        "12"
+      ],
+      "explanation": "Noé, sa femme, leurs trois fils et leurs femmes.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "1 Pierre 3:20"
+    },
+    "translated": {
+      "en": {
+        "question": "How many people were in Noah's ark?",
+        "explanation": "Noah, his wife, their three sons and their wives.",
+        "correct_answer": "8",
+        "wrong_answers": [
+          "6",
+          "10",
+          "12"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "1 Peter 3:20"
+      },
+      "mg": {
+        "question": "Firy ny olona tao amin’ny sambon’i Noa?",
+        "explanation": "Noa, ny vadiny, ny zanakalahiny telo ary ny vadin’ireo.",
+        "correct_answer": "8",
+        "wrong_answers": [
+          "6",
+          "10",
+          "12"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "1 Petera 3:20"
+      },
+      "es": {
+        "question": "¿Cuántas personas había en el arca de Noé?",
+        "explanation": "Noé, su esposa, sus tres hijos y sus esposas.",
+        "correct_answer": "8",
+        "wrong_answers": [
+          "6",
+          "10",
+          "12"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "1 Pedro 3:20"
+      },
+      "pt": {
+        "question": "Quantas pessoas estavam na arca de Noé?",
+        "explanation": "Noé, sua esposa, seus três filhos e suas esposas.",
+        "correct_answer": "8",
+        "wrong_answers": [
+          "6",
+          "10",
+          "12"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "1 Pedro 3:20"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel roi a fait construire le premier Temple de Jérusalem ?",
+      "correct_answer": "Salomon",
+      "wrong_answers": [
+        "David",
+        "Ezechias",
+        "Josias"
+      ],
+      "explanation": "David prépara les materiaux, mais Salomon construisit le Temple.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "1 Rois 6:1"
+    },
+    "translated": {
+      "en": {
+        "question": "Which king built the first temple in Jerusalem?",
+        "explanation": "David prepared the materials, but Solomon built the temple.",
+        "correct_answer": "Solomon",
+        "wrong_answers": [
+          "David",
+          "Hezekiah",
+          "Josiah"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "1 Kings 6:1"
+      },
+      "mg": {
+        "question": "Mpanjaka iza no nanorina ny tempoly voalohany tao Jerosalema?",
+        "explanation": "Davida no nanomana ny fitaovana, fa Solomona no nanorina ny tempoly.",
+        "correct_answer": "Solomona",
+        "wrong_answers": [
+          "Davida",
+          "Hezekia",
+          "Josia"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "1 Mpanjaka 6:1"
+      },
+      "es": {
+        "question": "¿Qué rey construyó el primer templo de Jerusalén?",
+        "explanation": "David preparó los materiales, pero Salomón construyó el templo.",
+        "correct_answer": "Salomón",
+        "wrong_answers": [
+          "David",
+          "Ezequías",
+          "Josías"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "1 Reyes 6:1"
+      },
+      "pt": {
+        "question": "Qual rei construiu o primeiro templo de Jerusalém?",
+        "explanation": "Davi preparou os materiais, mas Salomão construiu o templo.",
+        "correct_answer": "Salomão",
+        "wrong_answers": [
+          "Davi",
+          "Ezequias",
+          "Josias"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "1 Reis 6:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel prophète a mangé un rouleau ?",
+      "correct_answer": "Ezechiel",
+      "wrong_answers": [
+        "Jeremie",
+        "Ésaïe",
+        "Daniel"
+      ],
+      "explanation": "Dieu ordonna à Ézéchiel de manger le rouleau qui était doux.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Ezechiel 3:3"
+    },
+    "translated": {
+      "en": {
+        "question": "Which prophet ate a scroll?",
+        "explanation": "God told Ezekiel to eat the scroll, which tasted sweet.",
+        "correct_answer": "Ezekiel",
+        "wrong_answers": [
+          "Jeremiah",
+          "Isaiah",
+          "Daniel"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Ezekiel 3:3"
+      },
+      "mg": {
+        "question": "Mpaminany iza no nihinana horonam-boky?",
+        "explanation": "Nasain’Andriamanitra nihinana ilay horonam-boky mamy i Ezekiela.",
+        "correct_answer": "Ezekiela",
+        "wrong_answers": [
+          "Jeremia",
+          "Isaia",
+          "Daniela"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Ezekiela 3:3"
+      },
+      "es": {
+        "question": "¿Qué profeta comió un rollo?",
+        "explanation": "Dios ordenó a Ezequiel comer el rollo, que era dulce.",
+        "correct_answer": "Ezequiel",
+        "wrong_answers": [
+          "Jeremías",
+          "Isaías",
+          "Daniel"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Ezequiel 3:3"
+      },
+      "pt": {
+        "question": "Qual profeta comeu um rolo?",
+        "explanation": "Deus mandou Ezequiel comer o rolo, que era doce.",
+        "correct_answer": "Ezequiel",
+        "wrong_answers": [
+          "Jeremias",
+          "Isaías",
+          "Daniel"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Ezequiel 3:3"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de plaies Dieu a-t-il envoyées sur l'Égypte ?",
+      "correct_answer": "10",
+      "wrong_answers": [
+        "7",
+        "9",
+        "12"
+      ],
+      "explanation": "Dieu envoya 10 plaies pour convaincre Pharaon.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Exode 7-12"
+    },
+    "translated": {
+      "en": {
+        "question": "How many plagues did God send on Egypt?",
+        "explanation": "God sent ten plagues to persuade Pharaoh.",
+        "correct_answer": "10",
+        "wrong_answers": [
+          "7",
+          "9",
+          "12"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Exodus 7-12"
+      },
+      "mg": {
+        "question": "Firy ny loza nalefan’Andriamanitra tany Egypta?",
+        "explanation": "Nandefa loza folo Andriamanitra handresena lahatra an’i Farao.",
+        "correct_answer": "10",
+        "wrong_answers": [
+          "7",
+          "9",
+          "12"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Eksodosy 7-12"
+      },
+      "es": {
+        "question": "¿Cuántas plagas envió Dios a Egipto?",
+        "explanation": "Dios envió diez plagas para persuadir al faraón.",
+        "correct_answer": "10",
+        "wrong_answers": [
+          "7",
+          "9",
+          "12"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Éxodo 7-12"
+      },
+      "pt": {
+        "question": "Quantas pragas Deus enviou ao Egito?",
+        "explanation": "Deus enviou dez pragas para convencer Faraó.",
+        "correct_answer": "10",
+        "wrong_answers": [
+          "7",
+          "9",
+          "12"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Êxodo 7-12"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Qui a succédé à Moïse pour diriger Israël ?",
+      "correct_answer": "Josué",
+      "wrong_answers": [
+        "Aaron",
+        "Caleb",
+        "Eleazar"
+      ],
+      "explanation": "Josué fut choisi pour faire entrer le peuple en Canaan.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Deuteronome 31:7"
+    },
+    "translated": {
+      "en": {
+        "question": "Who succeeded Moses as leader of Israel?",
+        "explanation": "Joshua was chosen to lead the people into Canaan.",
+        "correct_answer": "Joshua",
+        "wrong_answers": [
+          "Aaron",
+          "Caleb",
+          "Eleazar"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Deuteronomy 31:7"
+      },
+      "mg": {
+        "question": "Iza no nandimby an’i Mosesy hitondra an’Isiraely?",
+        "explanation": "Josoa no voafidy hampiditra ny olona ao Kanana.",
+        "correct_answer": "Josoa",
+        "wrong_answers": [
+          "Arona",
+          "Kaleba",
+          "Eleazara"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Deoteronomia 31:7"
+      },
+      "es": {
+        "question": "¿Quién sucedió a Moisés como líder de Israel?",
+        "explanation": "Josué fue elegido para conducir al pueblo a Canaán.",
+        "correct_answer": "Josué",
+        "wrong_answers": [
+          "Aarón",
+          "Caleb",
+          "Eleazar"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Deuteronomio 31:7"
+      },
+      "pt": {
+        "question": "Quem sucedeu Moisés na liderança de Israel?",
+        "explanation": "Josué foi escolhido para conduzir o povo a Canaã.",
+        "correct_answer": "Josué",
+        "wrong_answers": [
+          "Arão",
+          "Calebe",
+          "Eleazar"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Deuteronômio 31:7"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quelle était la profession de Luc?",
+      "correct_answer": "Medecin",
+      "wrong_answers": [
+        "Pecheur",
+        "Collecteur d'impôts",
+        "Tentier"
+      ],
+      "explanation": "Paul appelle Luc le medecin bien-aime.",
+      "difficulty": "hard",
+      "category": "Nouveau Testament",
+      "verse_reference": "Colossiens 4:14"
+    },
+    "translated": {
+      "en": {
+        "question": "What was Luke's profession?",
+        "explanation": "Paul called Luke the beloved physician.",
+        "correct_answer": "Doctor",
+        "wrong_answers": [
+          "Fisherman",
+          "Tax collector",
+          "Tentmaker"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Colossians 4:14"
+      },
+      "mg": {
+        "question": "Inona ny asan’i Lioka?",
+        "explanation": "Nantsoin’i Paoly hoe dokotera malala i Lioka.",
+        "correct_answer": "Dokotera",
+        "wrong_answers": [
+          "Mpanarato",
+          "Mpamory hetra",
+          "Mpanao tranolay"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Kolosiana 4:14"
+      },
+      "es": {
+        "question": "¿Cuál era la profesión de Lucas?",
+        "explanation": "Pablo llamó a Lucas el médico amado.",
+        "correct_answer": "Médico",
+        "wrong_answers": [
+          "Pescador",
+          "Recaudador de impuestos",
+          "Fabricante de tiendas"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Colosenses 4:14"
+      },
+      "pt": {
+        "question": "Qual era a profissão de Lucas?",
+        "explanation": "Paulo chamou Lucas de médico amado.",
+        "correct_answer": "Médico",
+        "wrong_answers": [
+          "Pescador",
+          "Cobrador de impostos",
+          "Fabricante de tendas"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Colossenses 4:14"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Quel ange a annoncé la naissance de Jésus à Marie ?",
+      "correct_answer": "Gabriel",
+      "wrong_answers": [
+        "Michel",
+        "Raphael",
+        "Uriel"
+      ],
+      "explanation": "L'ange Gabriel fut envoyé à Nazareth vers Marie.",
+      "difficulty": "hard",
+      "category": "Nouveau Testament",
+      "verse_reference": "Luc 1:26"
+    },
+    "translated": {
+      "en": {
+        "question": "Which angel announced Jesus' birth to Mary?",
+        "explanation": "Gabriel was sent to Mary in Nazareth.",
+        "correct_answer": "Gabriel",
+        "wrong_answers": [
+          "Michael",
+          "Raphael",
+          "Uriel"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Luke 1:26"
+      },
+      "mg": {
+        "question": "Anjely iza no nanambara tamin’i Maria ny hahaterahan’i Jesosy?",
+        "explanation": "Gabriela no nirahina tany amin’i Maria tao Nazareta.",
+        "correct_answer": "Gabriela",
+        "wrong_answers": [
+          "Mikaela",
+          "Rafaela",
+          "Oriela"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Lioka 1:26"
+      },
+      "es": {
+        "question": "¿Qué ángel anunció a María el nacimiento de Jesús?",
+        "explanation": "Gabriel fue enviado a María en Nazaret.",
+        "correct_answer": "Gabriel",
+        "wrong_answers": [
+          "Miguel",
+          "Rafael",
+          "Uriel"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Lucas 1:26"
+      },
+      "pt": {
+        "question": "Qual anjo anunciou a Maria o nascimento de Jesus?",
+        "explanation": "Gabriel foi enviado a Maria em Nazaré.",
+        "correct_answer": "Gabriel",
+        "wrong_answers": [
+          "Miguel",
+          "Rafael",
+          "Uriel"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Lucas 1:26"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "quiz",
+      "question": "Combien de livres y a-t-il dans l'Ancien Testament?",
+      "correct_answer": "39",
+      "wrong_answers": [
+        "36",
+        "42",
+        "46"
+      ],
+      "explanation": "L'Ancien Testament protestant contient 39 livres.",
+      "difficulty": "hard",
+      "category": "Général",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "How many books are in the Protestant Old Testament?",
+        "explanation": "The Protestant Old Testament contains 39 books.",
+        "correct_answer": "39",
+        "wrong_answers": [
+          "36",
+          "42",
+          "46"
+        ],
+        "category": "General",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Firy ny boky ao amin’ny Testamenta Taloha protestanta?",
+        "explanation": "Misy boky 39 ny Testamenta Taloha protestanta.",
+        "correct_answer": "39",
+        "wrong_answers": [
+          "36",
+          "42",
+          "46"
+        ],
+        "category": "Ankapobeny",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "¿Cuántos libros tiene el Antiguo Testamento protestante?",
+        "explanation": "El Antiguo Testamento protestante contiene 39 libros.",
+        "correct_answer": "39",
+        "wrong_answers": [
+          "36",
+          "42",
+          "46"
+        ],
+        "category": "General",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "Quantos livros há no Antigo Testamento protestante?",
+        "explanation": "O Antigo Testamento protestante contém 39 livros.",
+        "correct_answer": "39",
+        "wrong_answers": [
+          "36",
+          "42",
+          "46"
+        ],
+        "category": "Geral",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "David a tué Goliath avec une épée.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "David a tué Goliath avec une fronde et une pierre.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "1 Samuel 17:50"
+    },
+    "translated": {
+      "en": {
+        "question": "David defeated Goliath using a sword.",
+        "explanation": "David defeated Goliath with a sling and a stone.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "1 Samuel 17:50"
+      },
+      "mg": {
+        "question": "Sabatra no nampiasain’i Davida nandresena an’i Goliata.",
+        "explanation": "Pilotra sy vato no nandresen’i Davida an’i Goliata.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "1 Samoela 17:50"
+      },
+      "es": {
+        "question": "David venció a Goliat con una espada.",
+        "explanation": "David venció a Goliat con una honda y una piedra.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "1 Samuel 17:50"
+      },
+      "pt": {
+        "question": "Davi venceu Golias com uma espada.",
+        "explanation": "Davi venceu Golias com uma funda e uma pedra.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "1 Samuel 17:50"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jésus est né à Nazareth.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Jésus est né à Bethléem mais a grandi à Nazareth.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 2:1"
+    },
+    "translated": {
+      "en": {
+        "question": "Jesus was born in Nazareth.",
+        "explanation": "Jesus was born in Bethlehem but grew up in Nazareth.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Matthew 2:1"
+      },
+      "mg": {
+        "question": "Teraka tany Nazareta i Jesosy.",
+        "explanation": "Teraka tao Betlehema i Jesosy fa nitombo tany Nazareta.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 2:1"
+      },
+      "es": {
+        "question": "Jesús nació en Nazaret.",
+        "explanation": "Jesús nació en Belén pero creció en Nazaret.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 2:1"
+      },
+      "pt": {
+        "question": "Jesus nasceu em Nazaré.",
+        "explanation": "Jesus nasceu em Belém, mas cresceu em Nazaré.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 2:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Moïse a écrit les cinq premiers livres de la Bible.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Moïse est traditionnellement considéré comme l'auteur du Pentateuque.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "Moses is traditionally credited with writing the first five books of the Bible.",
+        "explanation": "Moses is traditionally considered the author of the Pentateuch.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Mosesy no lazaina araka ny lovantsofina fa nanoratra ny boky dimy voalohany amin’ny Baiboly.",
+        "explanation": "Araka ny lovantsofina dia Mosesy no mpanoratra ny Pentateoka.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "Tradicionalmente se atribuyen a Moisés los cinco primeros libros de la Biblia.",
+        "explanation": "Tradicionalmente se considera a Moisés autor del Pentateuco.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "Tradicionalmente, atribui-se a Moisés a autoria dos cinco primeiros livros da Bíblia.",
+        "explanation": "Tradicionalmente, Moisés é considerado autor do Pentateuco.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jésus avait 10 apôtres.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Jésus a choisi 12 apôtres.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 10:1"
+    },
+    "translated": {
+      "en": {
+        "question": "Jesus had ten apostles.",
+        "explanation": "Jesus chose twelve apostles.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Matthew 10:1"
+      },
+      "mg": {
+        "question": "Nanana apostoly folo i Jesosy.",
+        "explanation": "Nifidy apostoly 12 i Jesosy.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 10:1"
+      },
+      "es": {
+        "question": "Jesús tenía diez apóstoles.",
+        "explanation": "Jesús escogió doce apóstoles.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 10:1"
+      },
+      "pt": {
+        "question": "Jesus tinha dez apóstolos.",
+        "explanation": "Jesus escolheu doze apóstolos.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 10:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Le premier miracle de Jésus fut la multiplication des pains.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Le premier miracle fut de changer l'eau en vin à Cana.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 2:11"
+    },
+    "translated": {
+      "en": {
+        "question": "Jesus' first miracle was multiplying bread.",
+        "explanation": "The first miracle was changing water into wine at Cana.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "John 2:11"
+      },
+      "mg": {
+        "question": "Ny fampitomboana mofo no fahagagana voalohany nataon’i Jesosy.",
+        "explanation": "Ny fanovana rano ho divay tao Kana no fahagagana voalohany.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 2:11"
+      },
+      "es": {
+        "question": "El primer milagro de Jesús fue multiplicar los panes.",
+        "explanation": "El primer milagro fue convertir agua en vino en Caná.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 2:11"
+      },
+      "pt": {
+        "question": "O primeiro milagre de Jesus foi multiplicar pães.",
+        "explanation": "O primeiro milagre foi transformar água em vinho em Caná.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "João 2:11"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Noé avait trois fils.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Noé avait Sem, Cham et Japhet.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Genese 6:10"
+    },
+    "translated": {
+      "en": {
+        "question": "Noah had three sons.",
+        "explanation": "Noah had Shem, Ham and Japheth.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 6:10"
+      },
+      "mg": {
+        "question": "Nanan-janakalahy telo i Noa.",
+        "explanation": "Sema sy Hama ary Jafeta no zanak’i Noa.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 6:10"
+      },
+      "es": {
+        "question": "Noé tenía tres hijos.",
+        "explanation": "Noé tuvo a Sem, Cam y Jafet.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 6:10"
+      },
+      "pt": {
+        "question": "Noé tinha três filhos.",
+        "explanation": "Noé teve Sem, Cam e Jafé.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 6:10"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jean-Baptiste était le cousin de Jésus.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Marie et Élisabeth étaient parentes.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Luc 1:36"
+    },
+    "translated": {
+      "en": {
+        "question": "John the Baptist was related to Jesus.",
+        "explanation": "Mary and Elizabeth were relatives.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Luke 1:36"
+      },
+      "mg": {
+        "question": "Havana amin’i Jesosy i Jaona Mpanao Batisa.",
+        "explanation": "Havan’i Maria i Elizabeta.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Lioka 1:36"
+      },
+      "es": {
+        "question": "Juan el Bautista era pariente de Jesús.",
+        "explanation": "María e Isabel eran parientes.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Lucas 1:36"
+      },
+      "pt": {
+        "question": "João Batista era parente de Jesus.",
+        "explanation": "Maria e Isabel eram parentes.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Lucas 1:36"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Les dix commandements ont été donnes sur le mont Sion.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Ils ont été donnes sur le mont Sinaï.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Exode 19:20"
+    },
+    "translated": {
+      "en": {
+        "question": "The Ten Commandments were given on Mount Zion.",
+        "explanation": "They were given on Mount Sinai.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Exodus 19:20"
+      },
+      "mg": {
+        "question": "Teo an-tendrombohitra Ziona no nomena ny didy folo.",
+        "explanation": "Teo an-tendrombohitra Sinay no nanomezana izany.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Eksodosy 19:20"
+      },
+      "es": {
+        "question": "Los diez mandamientos fueron dados en el monte Sion.",
+        "explanation": "Fueron dados en el monte Sinaí.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Éxodo 19:20"
+      },
+      "pt": {
+        "question": "Os Dez Mandamentos foram dados no monte Sião.",
+        "explanation": "Foram dados no monte Sinai.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Êxodo 19:20"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jésus a ressuscité le troisième jour.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Jésus est ressuscité le troisième jour selon les Écritures.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "1 Corinthiens 15:4"
+    },
+    "translated": {
+      "en": {
+        "question": "Jesus rose on the third day.",
+        "explanation": "Jesus rose on the third day according to Scripture.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "1 Corinthians 15:4"
+      },
+      "mg": {
+        "question": "Nitsangana tamin’ny maty tamin’ny andro fahatelo i Jesosy.",
+        "explanation": "Araka ny Soratra Masina dia nitsangana tamin’ny andro fahatelo i Jesosy.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "1 Korintiana 15:4"
+      },
+      "es": {
+        "question": "Jesús resucitó al tercer día.",
+        "explanation": "Jesús resucitó al tercer día según las Escrituras.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "1 Corintios 15:4"
+      },
+      "pt": {
+        "question": "Jesus ressuscitou no terceiro dia.",
+        "explanation": "Jesus ressuscitou no terceiro dia segundo as Escrituras.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "1 Coríntios 15:4"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Abraham était le père d'Isaac.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Isaac naquit d'Abraham et Sara.",
+      "difficulty": "easy",
+      "category": "Ancien Testament",
+      "verse_reference": "Genese 21:3"
+    },
+    "translated": {
+      "en": {
+        "question": "Abraham was Isaac's father.",
+        "explanation": "Isaac was born to Abraham and Sarah.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 21:3"
+      },
+      "mg": {
+        "question": "Abrahama no rain’i Isaka.",
+        "explanation": "Zanak’i Abrahama sy Saraha i Isaka.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 21:3"
+      },
+      "es": {
+        "question": "Abraham era el padre de Isaac.",
+        "explanation": "Isaac nació de Abraham y Sara.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 21:3"
+      },
+      "pt": {
+        "question": "Abraão era o pai de Isaque.",
+        "explanation": "Isaque nasceu de Abraão e Sara.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 21:3"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Judas s'est pendu après avoir trahi Jésus.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Judas, pris de remords, alla se pendre.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 27:5"
+    },
+    "translated": {
+      "en": {
+        "question": "Judas died after betraying Jesus.",
+        "explanation": "Matthew describes Judas' death following his betrayal and remorse.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Matthew 27:5"
+      },
+      "mg": {
+        "question": "Maty i Jodasy rehefa avy namadika an’i Jesosy.",
+        "explanation": "Matio no mitantara ny fahafatesan’i Jodasy taorian’ny namadihany sy ny neniny.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 27:5"
+      },
+      "es": {
+        "question": "Judas murió después de traicionar a Jesús.",
+        "explanation": "Mateo relata la muerte de Judas tras su traición y arrepentimiento.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 27:5"
+      },
+      "pt": {
+        "question": "Judas morreu depois de trair Jesus.",
+        "explanation": "Mateus relata a morte de Judas após sua traição e remorso.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 27:5"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Joseph a été vendu par ses frères pour 30 pièces d'argent.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Joseph fut vendu pour 20 pieces d'argent.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "Genese 37:28"
+    },
+    "translated": {
+      "en": {
+        "question": "Joseph was sold by his brothers for 30 silver coins.",
+        "explanation": "Joseph was sold for 20 silver coins.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 37:28"
+      },
+      "mg": {
+        "question": "Namidin’ny rahalahiny tamin’ny vola volafotsy 30 i Josefa.",
+        "explanation": "Vola volafotsy 20 no namidy an’i Josefa.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 37:28"
+      },
+      "es": {
+        "question": "José fue vendido por sus hermanos por 30 monedas de plata.",
+        "explanation": "José fue vendido por 20 monedas de plata.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 37:28"
+      },
+      "pt": {
+        "question": "José foi vendido pelos irmãos por 30 moedas de prata.",
+        "explanation": "José foi vendido por 20 moedas de prata.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 37:28"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Ruth était une Moabite.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Ruth était originaire de Moab.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "Ruth 1:4"
+    },
+    "translated": {
+      "en": {
+        "question": "Ruth was a Moabite.",
+        "explanation": "Ruth came from Moab.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Ruth 1:4"
+      },
+      "mg": {
+        "question": "Moabita i Rota.",
+        "explanation": "Avy tany Moaba i Rota.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Rota 1:4"
+      },
+      "es": {
+        "question": "Rut era moabita.",
+        "explanation": "Rut procedía de Moab.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Rut 1:4"
+      },
+      "pt": {
+        "question": "Rute era moabita.",
+        "explanation": "Rute era de Moabe.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Rute 1:4"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Le livre des Psaumes contient 100 psaumes.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Le livre des Psaumes contient 150 psaumes.",
+      "difficulty": "medium",
+      "category": "Général",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "The book of Psalms contains 100 psalms.",
+        "explanation": "The book contains 150 psalms.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "General",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Misy salamo zato ny bokin’ny Salamo.",
+        "explanation": "Misy salamo 150 io boky io.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Ankapobeny",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "El libro de Salmos contiene 100 salmos.",
+        "explanation": "Contiene 150 salmos.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "General",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "O livro de Salmos contém 100 salmos.",
+        "explanation": "Contém 150 salmos.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Geral",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Paul a écrit l'Épître aux Hébreux.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "L'auteur de l'Épître aux Hébreux est inconnu.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "Paul is certainly known to be the author of Hebrews.",
+        "explanation": "The author of Hebrews is unknown.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Fantatra mazava fa Paoly no nanoratra ny Hebreo.",
+        "explanation": "Tsy fantatra izay nanoratra ny Hebreo.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "Se sabe con certeza que Pablo escribió Hebreos.",
+        "explanation": "Se desconoce el autor de Hebreos.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "Sabe-se com certeza que Paulo escreveu Hebreus.",
+        "explanation": "O autor de Hebreus é desconhecido.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Salomon a eu 700 femmes.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Salomon eut 700 princesses et 300 concubines.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "1 Rois 11:3"
+    },
+    "translated": {
+      "en": {
+        "question": "Solomon had 700 wives.",
+        "explanation": "Solomon had 700 royal wives and 300 concubines.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "1 Kings 11:3"
+      },
+      "mg": {
+        "question": "Nanana vady 700 i Solomona.",
+        "explanation": "Nanana vady andriambavy 700 sy vaditsindrano 300 i Solomona.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "1 Mpanjaka 11:3"
+      },
+      "es": {
+        "question": "Salomón tuvo 700 esposas.",
+        "explanation": "Salomón tuvo 700 esposas reales y 300 concubinas.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "1 Reyes 11:3"
+      },
+      "pt": {
+        "question": "Salomão teve 700 esposas.",
+        "explanation": "Salomão teve 700 esposas reais e 300 concubinas.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "1 Reis 11:3"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Marie-Madeleine fut la première à voir Jésus ressuscité.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Jésus apparut d'abord à Marie de Magdala.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Marc 16:9"
+    },
+    "translated": {
+      "en": {
+        "question": "Mary Magdalene was the first to see the risen Jesus.",
+        "explanation": "Jesus first appeared to Mary Magdalene in Mark 16:9.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Mark 16:9"
+      },
+      "mg": {
+        "question": "Maria Magdalena no voalohany nahita an’i Jesosy nitsangana tamin’ny maty.",
+        "explanation": "Araka ny Marka 16:9 dia niseho voalohany tamin’i Maria Magdalena i Jesosy.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Marka 16:9"
+      },
+      "es": {
+        "question": "María Magdalena fue la primera en ver a Jesús resucitado.",
+        "explanation": "Según Marcos 16:9, Jesús se apareció primero a María Magdalena.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Marcos 16:9"
+      },
+      "pt": {
+        "question": "Maria Madalena foi a primeira a ver Jesus ressuscitado.",
+        "explanation": "Em Marcos 16:9, Jesus apareceu primeiro a Maria Madalena.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Marcos 16:9"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Josué a fait tomber les murs de Jérusalem.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Josué a fait tomber les murs de Jéricho.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "Josue 6:20"
+    },
+    "translated": {
+      "en": {
+        "question": "Joshua brought down the walls of Jerusalem.",
+        "explanation": "Joshua brought down the walls of Jericho.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Joshua 6:20"
+      },
+      "mg": {
+        "question": "Nampirodana ny mandan’i Jerosalema i Josoa.",
+        "explanation": "Ny mandan’i Jeriko no nampirodanin’i Josoa.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Josoa 6:20"
+      },
+      "es": {
+        "question": "Josué derribó los muros de Jerusalén.",
+        "explanation": "Josué derribó los muros de Jericó.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Josué 6:20"
+      },
+      "pt": {
+        "question": "Josué derrubou as muralhas de Jerusalém.",
+        "explanation": "Josué derrubou as muralhas de Jericó.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Josué 6:20"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Le Jourdain est le fleuve où Jésus a été baptisé.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Jean baptisait dans le fleuve Jourdain.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 3:13"
+    },
+    "translated": {
+      "en": {
+        "question": "The Jordan is the river where Jesus was baptized.",
+        "explanation": "John baptized in the Jordan River.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Matthew 3:13"
+      },
+      "mg": {
+        "question": "Jordana no renirano nanaovana batisa an’i Jesosy.",
+        "explanation": "Nanao batisa tao amin’ny renirano Jordana i Jaona.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 3:13"
+      },
+      "es": {
+        "question": "El Jordán es el río en el que fue bautizado Jesús.",
+        "explanation": "Juan bautizaba en el río Jordán.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 3:13"
+      },
+      "pt": {
+        "question": "O Jordão é o rio onde Jesus foi batizado.",
+        "explanation": "João batizava no rio Jordão.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 3:13"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Samson a perdu sa force quand on lui a coupé les cheveux.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Dalila fit couper les sept tresses de Samson.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "Juges 16:19"
+    },
+    "translated": {
+      "en": {
+        "question": "Samson lost his strength when his hair was cut.",
+        "explanation": "Delilah had Samson's seven locks of hair cut off.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Judges 16:19"
+      },
+      "mg": {
+        "question": "Very ny herin’i Samsona rehefa notapahina ny volony.",
+        "explanation": "Nasain’i Delila notapahina ny volon’i Samsona fito randrana.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Mpitsara 16:19"
+      },
+      "es": {
+        "question": "Sansón perdió su fuerza cuando le cortaron el cabello.",
+        "explanation": "Dalila hizo cortar las siete trenzas de Sansón.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Jueces 16:19"
+      },
+      "pt": {
+        "question": "Sansão perdeu sua força quando lhe cortaram o cabelo.",
+        "explanation": "Dalila mandou cortar as sete tranças de Sansão.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Juízes 16:19"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Methuselah est l'homme qui a vécu le plus longtemps selon la Bible.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Methuselah vécut 969 ans.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Genese 5:27"
+    },
+    "translated": {
+      "en": {
+        "question": "Methuselah lived the longest according to the Bible.",
+        "explanation": "Methuselah lived for 969 years.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 5:27"
+      },
+      "mg": {
+        "question": "Metosela no olona ela velona indrindra araka ny Baiboly.",
+        "explanation": "Velona 969 taona i Metosela.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 5:27"
+      },
+      "es": {
+        "question": "Matusalén fue el hombre que más vivió según la Biblia.",
+        "explanation": "Matusalén vivió 969 años.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 5:27"
+      },
+      "pt": {
+        "question": "Matusalém foi o homem que mais viveu segundo a Bíblia.",
+        "explanation": "Matusalém viveu 969 anos.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 5:27"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Le mot \"Bible\" apparaît dans la Bible.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Le mot Bible vient du grec biblia (livres) et n'apparaît pas dans le texte.",
+      "difficulty": "hard",
+      "category": "Général",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "The word Bible appears as the title within the original biblical texts.",
+        "explanation": "The name Bible comes from the Greek word for books; it is not the title within those texts.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "General",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Hita ao amin’ny lahatsoratra ara-baiboly tany am-boalohany ny hoe Baiboly ho lohateniny.",
+        "explanation": "Avy amin’ny teny grika midika hoe boky ny anarana Baiboly; tsy lohateny ao amin’ireo lahatsoratra ireo izany.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Ankapobeny",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "La palabra Biblia aparece como título dentro de los textos bíblicos originales.",
+        "explanation": "El nombre Biblia viene del griego, que significa libros; no es el título dentro de esos textos.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "General",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "A palavra Bíblia aparece como título nos textos bíblicos originais.",
+        "explanation": "O nome Bíblia vem do grego, que significa livros; não é o título dentro desses textos.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Geral",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jésus a été crucifié un vendredi.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Jésus fut crucifie le jour de la Préparation, avant le sabbat.",
+      "difficulty": "hard",
+      "category": "Nouveau Testament",
+      "verse_reference": "Marc 15:42"
+    },
+    "translated": {
+      "en": {
+        "question": "Jesus was crucified on a Friday according to the traditional chronology.",
+        "explanation": "Jesus was crucified on the day of preparation before the Sabbath.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Mark 15:42"
+      },
+      "mg": {
+        "question": "Araka ny lovantsofina dia tamin’ny zoma no nanomboana an’i Jesosy.",
+        "explanation": "Tamin’ny andro fiomanana talohan’ny Sabata no nanomboana an’i Jesosy.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Marka 15:42"
+      },
+      "es": {
+        "question": "Según la cronología tradicional, Jesús fue crucificado un viernes.",
+        "explanation": "Jesús fue crucificado el día de la Preparación, antes del sábado.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Marcos 15:42"
+      },
+      "pt": {
+        "question": "Segundo a cronologia tradicional, Jesus foi crucificado numa sexta-feira.",
+        "explanation": "Jesus foi crucificado no dia da preparação, antes do sábado.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Marcos 15:42"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "L'arche d'alliance contenait trois objets.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Les tables de la loi, la manne et le baton d'Aaron.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Hebreux 9:4"
+    },
+    "translated": {
+      "en": {
+        "question": "The Ark of the Covenant contained three items according to Hebrews.",
+        "explanation": "The tablets of the law, manna and Aaron's staff are listed.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Hebrews 9:4"
+      },
+      "mg": {
+        "question": "Nisy zavatra telo tao amin’ny fiaran’ny fanekena araka ny Hebreo.",
+        "explanation": "Voatanisa ny takela-dalàna, ny mana ary ny tehin’i Arona.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Hebreo 9:4"
+      },
+      "es": {
+        "question": "Según Hebreos, el arca del pacto contenía tres objetos.",
+        "explanation": "Se enumeran las tablas de la ley, el maná y la vara de Aarón.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Hebreos 9:4"
+      },
+      "pt": {
+        "question": "Segundo Hebreus, a arca da aliança continha três objetos.",
+        "explanation": "São citadas as tábuas da lei, o maná e a vara de Arão.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Hebreus 9:4"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Enoch n'est pas mort mais a été enlevé par Dieu.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Enoch marcha avec Dieu puis disparut car Dieu le prit.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Genese 5:24"
+    },
+    "translated": {
+      "en": {
+        "question": "Enoch did not die but was taken by God.",
+        "explanation": "Enoch walked with God and then disappeared because God took him.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Old Testament",
+        "verse_reference": "Genesis 5:24"
+      },
+      "mg": {
+        "question": "Tsy maty i Enoka fa nalain’Andriamanitra.",
+        "explanation": "Niara-nandeha tamin’Andriamanitra i Enoka ka tsy hita intsony satria nalain’Andriamanitra.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Genesisy 5:24"
+      },
+      "es": {
+        "question": "Enoc no murió, sino que Dios se lo llevó.",
+        "explanation": "Enoc anduvo con Dios y desapareció porque Dios se lo llevó.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Génesis 5:24"
+      },
+      "pt": {
+        "question": "Enoque não morreu, mas foi levado por Deus.",
+        "explanation": "Enoque andou com Deus e desapareceu porque Deus o levou.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Antigo Testamento",
+        "verse_reference": "Gênesis 5:24"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "La Pentecôte est arrivée 40 jours après Pâques.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "La Pentecôte est arrivée 50 jours après Pâques.",
+      "difficulty": "hard",
+      "category": "Nouveau Testament",
+      "verse_reference": "Actes 2:1"
+    },
+    "translated": {
+      "en": {
+        "question": "Pentecost came 40 days after Easter.",
+        "explanation": "Pentecost is celebrated on the fiftieth day.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Acts 2:1"
+      },
+      "mg": {
+        "question": "Tonga 40 andro taorian’ny Paska ny Pentekosta.",
+        "explanation": "Amin’ny andro fahadimampolo no ankalazana ny Pentekosta.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Asan’ny Apostoly 2:1"
+      },
+      "es": {
+        "question": "Pentecostés llegó 40 días después de Pascua.",
+        "explanation": "Pentecostés se celebra el día cincuenta.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Hechos 2:1"
+      },
+      "pt": {
+        "question": "Pentecostes ocorreu 40 dias depois da Páscoa.",
+        "explanation": "Pentecostes é celebrado no quinquagésimo dia.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Atos 2:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Le livre le plus court de la Bible est 3 Jean.",
+      "correct_answer": "Faux",
+      "wrong_answers": [],
+      "explanation": "Le livre le plus court est 2 Jean avec 13 versets.",
+      "difficulty": "hard",
+      "category": "Général",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "Third John has fewer verses than Second John.",
+        "explanation": "Second John has 13 verses; Third John has more, depending on numbering.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "General",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Vitsy kokoa ny andinin’ny Jaona fahatelo noho ny Jaona faharoa.",
+        "explanation": "Misy andininy 13 ny Jaona faharoa; betsaka kokoa ny an’ny Jaona fahatelo arakaraka ny fanisana.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Ankapobeny",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "Tercera de Juan tiene menos versículos que Segunda de Juan.",
+        "explanation": "Segunda de Juan tiene 13 versículos; Tercera tiene más según la numeración.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "General",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "Terceira João tem menos versículos que Segunda João.",
+        "explanation": "Segunda João tem 13 versículos; Terceira João tem mais, conforme a numeração.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Geral",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jésus a chassé les marchands du Temple deux fois.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Une fois au début de son ministère (Jean) et une fois à la fin (Synoptiques).",
+      "difficulty": "hard",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 2:15"
+    },
+    "translated": {
+      "en": {
+        "question": "The Gospels describe Jesus driving merchants from the temple at two different points in his ministry.",
+        "explanation": "John places it early in his ministry; the Synoptic Gospels place it near the end.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "John 2:15"
+      },
+      "mg": {
+        "question": "Mitantara ny nandroahan’i Jesosy ny mpivarotra tao amin’ny tempoly tamin’ny fotoana roa samy hafa ny Filazantsara.",
+        "explanation": "Any am-piandohan’ny fanompoany no ametrahan’i Jaona izany, fa any amin’ny farany kosa ny Filazantsara hafa.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 2:15"
+      },
+      "es": {
+        "question": "Los Evangelios sitúan la expulsión de los mercaderes del templo en dos momentos distintos de su ministerio.",
+        "explanation": "Juan la sitúa al inicio del ministerio; los sinópticos, al final.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 2:15"
+      },
+      "pt": {
+        "question": "Os Evangelhos situam a expulsão dos comerciantes do templo em dois momentos distintos de seu ministério.",
+        "explanation": "João a situa no início do ministério; os sinóticos, perto do fim.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "João 2:15"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Le dernier livre de l'Ancien Testament est Malachie.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Malachie cloture l'Ancien Testament.",
+      "difficulty": "hard",
+      "category": "Général",
+      "verse_reference": null
+    },
+    "translated": {
+      "en": {
+        "question": "Malachi is the last book of the Protestant Old Testament.",
+        "explanation": "Malachi concludes the Protestant Old Testament.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "General",
+        "verse_reference": null
+      },
+      "mg": {
+        "question": "Malakia no boky farany amin’ny Testamenta Taloha protestanta.",
+        "explanation": "Malakia no mamarana ny Testamenta Taloha protestanta.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Ankapobeny",
+        "verse_reference": null
+      },
+      "es": {
+        "question": "Malaquías es el último libro del Antiguo Testamento protestante.",
+        "explanation": "Malaquías cierra el Antiguo Testamento protestante.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "General",
+        "verse_reference": null
+      },
+      "pt": {
+        "question": "Malaquias é o último livro do Antigo Testamento protestante.",
+        "explanation": "Malaquias encerra o Antigo Testamento protestante.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Geral",
+        "verse_reference": null
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "true_false",
+      "question": "Jésus a été tenté trois fois par Satan dans le désert.",
+      "correct_answer": "Vrai",
+      "wrong_answers": [],
+      "explanation": "Satan tenta Jésus trois fois différentes.",
+      "difficulty": "hard",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 4:1-11"
+    },
+    "translated": {
+      "en": {
+        "question": "Satan tempted Jesus three times in the desert.",
+        "explanation": "Matthew describes three temptations.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "New Testament",
+        "verse_reference": "Matthew 4:1-11"
+      },
+      "mg": {
+        "question": "Intelo Satana no naka fanahy an’i Jesosy tany an’efitra.",
+        "explanation": "Nitantara fakam-panahy telo i Matio.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 4:1-11"
+      },
+      "es": {
+        "question": "Satanás tentó a Jesús tres veces en el desierto.",
+        "explanation": "Mateo relata tres tentaciones.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 4:1-11"
+      },
+      "pt": {
+        "question": "Satanás tentou Jesus três vezes no deserto.",
+        "explanation": "Mateus relata três tentações.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 4:1-11"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Voici, je suis la servante du Seigneur; qu'il me soit fait selon ta parole.",
+      "correct_answer": "Marie",
+      "wrong_answers": [
+        "Élisabeth",
+        "Anne",
+        "Ruth"
+      ],
+      "explanation": "Marie répondit ainsi à l'ange Gabriel.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Luc 1:38"
+    },
+    "translated": {
+      "en": {
+        "question": "Here I am, the servant of the Lord; let it happen to me according to your word.",
+        "explanation": "Mary answered the angel Gabriel in this way.",
+        "correct_answer": "Mary",
+        "wrong_answers": [
+          "Elizabeth",
+          "Hannah",
+          "Ruth"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Luke 1:38"
+      },
+      "mg": {
+        "question": "Indro, mpanompovavin’ny Tompo aho; aoka ho tanteraka amiko araka ny teninao.",
+        "explanation": "Izany no navalin’i Maria ny anjely Gabriela.",
+        "correct_answer": "Maria",
+        "wrong_answers": [
+          "Elizabeta",
+          "Hana",
+          "Rota"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Lioka 1:38"
+      },
+      "es": {
+        "question": "Aquí está la sierva del Señor; hágase en mí según tu palabra.",
+        "explanation": "María respondió así al ángel Gabriel.",
+        "correct_answer": "María",
+        "wrong_answers": [
+          "Isabel",
+          "Ana",
+          "Rut"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Lucas 1:38"
+      },
+      "pt": {
+        "question": "Aqui está a serva do Senhor; aconteça comigo segundo a tua palavra.",
+        "explanation": "Maria respondeu assim ao anjo Gabriel.",
+        "correct_answer": "Maria",
+        "wrong_answers": [
+          "Isabel",
+          "Ana",
+          "Rute"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Lucas 1:38"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Ne crains point, car je t'ai racheté, je t'ai appelé par ton nom : tu es à moi !",
+      "correct_answer": "Dieu",
+      "wrong_answers": [
+        "Jésus",
+        "Moïse",
+        "David"
+      ],
+      "explanation": "Dieu parle à son peuple par le prophète Ésaïe.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "Esaie 43:1"
+    },
+    "translated": {
+      "en": {
+        "question": "Do not fear, for I have redeemed you; I have called you by name: you are mine!",
+        "explanation": "God spoke to his people through the prophet Isaiah.",
+        "correct_answer": "God",
+        "wrong_answers": [
+          "Jesus",
+          "Moses",
+          "David"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Isaiah 43:1"
+      },
+      "mg": {
+        "question": "Aza matahotra fa efa navotako ianao; nantsoiko tamin’ny anaranao ianao: Ahy ianao!",
+        "explanation": "Andriamanitra no niteny tamin’ny olony tamin’ny alalan’i Isaia mpaminany.",
+        "correct_answer": "Andriamanitra",
+        "wrong_answers": [
+          "Jesosy",
+          "Mosesy",
+          "Davida"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Isaia 43:1"
+      },
+      "es": {
+        "question": "No temas, porque te he redimido; te he llamado por tu nombre: ¡eres mío!",
+        "explanation": "Dios habló a su pueblo por medio del profeta Isaías.",
+        "correct_answer": "Dios",
+        "wrong_answers": [
+          "Jesús",
+          "Moisés",
+          "David"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Isaías 43:1"
+      },
+      "pt": {
+        "question": "Não tenha medo, pois eu o resgatei; eu o chamei pelo nome: você é meu!",
+        "explanation": "Deus falou ao seu povo por meio do profeta Isaías.",
+        "correct_answer": "Deus",
+        "wrong_answers": [
+          "Jesus",
+          "Moisés",
+          "Davi"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Isaías 43:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Qu'est-ce que la vérité?",
+      "correct_answer": "Pilate",
+      "wrong_answers": [
+        "Herode",
+        "Caiphe",
+        "Thomas"
+      ],
+      "explanation": "Pilate posa cette question à Jésus lors de son procès.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 18:38"
+    },
+    "translated": {
+      "en": {
+        "question": "What is truth?",
+        "explanation": "Pilate asked Jesus this during his trial.",
+        "correct_answer": "Pilate",
+        "wrong_answers": [
+          "Herod",
+          "Caiaphas",
+          "Thomas"
+        ],
+        "category": "New Testament",
+        "verse_reference": "John 18:38"
+      },
+      "mg": {
+        "question": "Inona no marina?",
+        "explanation": "Pilato no nanontany an’i Jesosy izany nandritra ny fitsarana.",
+        "correct_answer": "Pilato",
+        "wrong_answers": [
+          "Heroda",
+          "Kaiafa",
+          "Tomasy"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 18:38"
+      },
+      "es": {
+        "question": "¿Qué es la verdad?",
+        "explanation": "Pilato hizo esta pregunta a Jesús durante su juicio.",
+        "correct_answer": "Pilato",
+        "wrong_answers": [
+          "Herodes",
+          "Caifás",
+          "Tomás"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 18:38"
+      },
+      "pt": {
+        "question": "O que é a verdade?",
+        "explanation": "Pilatos fez essa pergunta a Jesus durante seu julgamento.",
+        "correct_answer": "Pilatos",
+        "wrong_answers": [
+          "Herodes",
+          "Caifás",
+          "Tomé"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "João 18:38"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Femme, où sont ceux qui t'accusaient ? Personne ne t'a-t-il condamnée ?",
+      "correct_answer": "Jésus",
+      "wrong_answers": [
+        "Pierre",
+        "Jean",
+        "Paul"
+      ],
+      "explanation": "Jésus dit cela à la femme adultère après avoir écrit dans le sable.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 8:10"
+    },
+    "translated": {
+      "en": {
+        "question": "Woman, where are your accusers? Has no one condemned you?",
+        "explanation": "Jesus said this to the woman accused of adultery.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Peter",
+          "John",
+          "Paul"
+        ],
+        "category": "New Testament",
+        "verse_reference": "John 8:10"
+      },
+      "mg": {
+        "question": "Ravehivavy, aiza ireo mpiampanga anao? Tsy nisy nanameloka anao va?",
+        "explanation": "Jesosy no nilaza izany tamin’ilay vehivavy voampanga ho nijangajanga.",
+        "correct_answer": "Jesosy",
+        "wrong_answers": [
+          "Petera",
+          "Jaona",
+          "Paoly"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 8:10"
+      },
+      "es": {
+        "question": "Mujer, ¿dónde están tus acusadores? ¿Nadie te ha condenado?",
+        "explanation": "Jesús se lo dijo a la mujer acusada de adulterio.",
+        "correct_answer": "Jesús",
+        "wrong_answers": [
+          "Pedro",
+          "Juan",
+          "Pablo"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 8:10"
+      },
+      "pt": {
+        "question": "Mulher, onde estão os seus acusadores? Ninguém a condenou?",
+        "explanation": "Jesus disse isso à mulher acusada de adultério.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Pedro",
+          "João",
+          "Paulo"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "João 8:10"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Mon Dieu, mon Dieu, pourquoi m'as-tu abandonné?",
+      "correct_answer": "Jésus",
+      "wrong_answers": [
+        "David",
+        "Job",
+        "Jeremie"
+      ],
+      "explanation": "Jésus cria ces mots sur la croix.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 27:46"
+    },
+    "translated": {
+      "en": {
+        "question": "My God, my God, why have you forsaken me?",
+        "explanation": "Jesus cried out these words on the cross.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "David",
+          "Job",
+          "Jeremiah"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 27:46"
+      },
+      "mg": {
+        "question": "Andriamanitro ô, Andriamanitro ô, nahoana no dia nahafoy Ahy Ianao?",
+        "explanation": "Jesosy no niantso ireo teny ireo teo amin’ny hazo fijaliana.",
+        "correct_answer": "Jesosy",
+        "wrong_answers": [
+          "Davida",
+          "Joba",
+          "Jeremia"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 27:46"
+      },
+      "es": {
+        "question": "Dios mío, Dios mío, ¿por qué me has abandonado?",
+        "explanation": "Jesús clamó estas palabras en la cruz.",
+        "correct_answer": "Jesús",
+        "wrong_answers": [
+          "David",
+          "Job",
+          "Jeremías"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 27:46"
+      },
+      "pt": {
+        "question": "Meu Deus, meu Deus, por que me abandonaste?",
+        "explanation": "Jesus clamou essas palavras na cruz.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Davi",
+          "Jó",
+          "Jeremias"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 27:46"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Que me donnerez-vous, et je vous le livrerai?",
+      "correct_answer": "Judas",
+      "wrong_answers": [
+        "Pierre",
+        "Caiphe",
+        "Herode"
+      ],
+      "explanation": "Judas demanda cela aux chefs des prêtres.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 26:15"
+    },
+    "translated": {
+      "en": {
+        "question": "What will you give me if I hand him over to you?",
+        "explanation": "Judas asked the chief priests this question.",
+        "correct_answer": "Judas",
+        "wrong_answers": [
+          "Peter",
+          "Caiaphas",
+          "Herod"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 26:15"
+      },
+      "mg": {
+        "question": "Inona no homenareo ahy raha atolotro anareo Izy?",
+        "explanation": "Jodasy no nanontany ny lohan’ny mpisorona izany.",
+        "correct_answer": "Jodasy",
+        "wrong_answers": [
+          "Petera",
+          "Kaiafa",
+          "Heroda"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 26:15"
+      },
+      "es": {
+        "question": "¿Qué me darán si se lo entrego?",
+        "explanation": "Judas preguntó esto a los principales sacerdotes.",
+        "correct_answer": "Judas",
+        "wrong_answers": [
+          "Pedro",
+          "Caifás",
+          "Herodes"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 26:15"
+      },
+      "pt": {
+        "question": "O que me darão se eu o entregar a vocês?",
+        "explanation": "Judas perguntou isso aos chefes dos sacerdotes.",
+        "correct_answer": "Judas",
+        "wrong_answers": [
+          "Pedro",
+          "Caifás",
+          "Herodes"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 26:15"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Va, et ne pèche plus.",
+      "correct_answer": "Jésus",
+      "wrong_answers": [
+        "Jean-Baptiste",
+        "Pierre",
+        "Paul"
+      ],
+      "explanation": "Jésus dit cela à plusieurs personnes qu'il pardonna.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 8:11"
+    },
+    "translated": {
+      "en": {
+        "question": "Go, and sin no more.",
+        "explanation": "Jesus spoke these words when he forgave the woman.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "John the Baptist",
+          "Peter",
+          "Paul"
+        ],
+        "category": "New Testament",
+        "verse_reference": "John 8:11"
+      },
+      "mg": {
+        "question": "Mandehana, ary aza manota intsony.",
+        "explanation": "Jesosy no nilaza ireo teny ireo rehefa namela heloka ilay vehivavy.",
+        "correct_answer": "Jesosy",
+        "wrong_answers": [
+          "Jaona Mpanao Batisa",
+          "Petera",
+          "Paoly"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 8:11"
+      },
+      "es": {
+        "question": "Ve y no peques más.",
+        "explanation": "Jesús dijo estas palabras al perdonar a la mujer.",
+        "correct_answer": "Jesús",
+        "wrong_answers": [
+          "Juan el Bautista",
+          "Pedro",
+          "Pablo"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 8:11"
+      },
+      "pt": {
+        "question": "Vá e não peque mais.",
+        "explanation": "Jesus disse essas palavras ao perdoar a mulher.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "João Batista",
+          "Pedro",
+          "Paulo"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "João 8:11"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Même si tous sont scandalisés, moi je ne le serai pas!",
+      "correct_answer": "Pierre",
+      "wrong_answers": [
+        "Jean",
+        "Jacques",
+        "Thomas"
+      ],
+      "explanation": "Pierre affirma sa loyauté avant de renier Jésus.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Marc 14:29"
+    },
+    "translated": {
+      "en": {
+        "question": "Even if everyone falls away, I will not!",
+        "explanation": "Peter declared his loyalty before denying Jesus.",
+        "correct_answer": "Peter",
+        "wrong_answers": [
+          "John",
+          "James",
+          "Thomas"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Mark 14:29"
+      },
+      "mg": {
+        "question": "Na dia ho tafintohina aza ny rehetra, izaho tsy ho tafintohina!",
+        "explanation": "Petera no nanambara ny fahatokiany talohan’ny nandavany an’i Jesosy.",
+        "correct_answer": "Petera",
+        "wrong_answers": [
+          "Jaona",
+          "Jakoba",
+          "Tomasy"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Marka 14:29"
+      },
+      "es": {
+        "question": "Aunque todos tropiecen, ¡yo no!",
+        "explanation": "Pedro afirmó su lealtad antes de negar a Jesús.",
+        "correct_answer": "Pedro",
+        "wrong_answers": [
+          "Juan",
+          "Santiago",
+          "Tomás"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Marcos 14:29"
+      },
+      "pt": {
+        "question": "Mesmo que todos tropecem, eu não!",
+        "explanation": "Pedro afirmou sua lealdade antes de negar Jesus.",
+        "correct_answer": "Pedro",
+        "wrong_answers": [
+          "João",
+          "Tiago",
+          "Tomé"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Marcos 14:29"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Où tu iras j'irai, où tu demeureras je demeurerai.",
+      "correct_answer": "Ruth",
+      "wrong_answers": [
+        "Naomi",
+        "Orpa",
+        "Esther"
+      ],
+      "explanation": "Ruth déclara sa fidélité à sa belle-mère Naomi.",
+      "difficulty": "hard",
+      "category": "Ancien Testament",
+      "verse_reference": "Ruth 1:16"
+    },
+    "translated": {
+      "en": {
+        "question": "Where you go I will go, and where you stay I will stay.",
+        "explanation": "Ruth declared her loyalty to her mother-in-law Naomi.",
+        "correct_answer": "Ruth",
+        "wrong_answers": [
+          "Naomi",
+          "Orpah",
+          "Esther"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "Ruth 1:16"
+      },
+      "mg": {
+        "question": "Izay halehanao no halehako ary izay hitoeranao no hitoerako.",
+        "explanation": "Rota no nanambara ny fahatokiany tamin’i Naomy rafozany.",
+        "correct_answer": "Rota",
+        "wrong_answers": [
+          "Naomy",
+          "Orpa",
+          "Estera"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "Rota 1:16"
+      },
+      "es": {
+        "question": "Adonde vayas iré, y donde vivas viviré.",
+        "explanation": "Rut declaró su fidelidad a su suegra Noemí.",
+        "correct_answer": "Rut",
+        "wrong_answers": [
+          "Noemí",
+          "Orfa",
+          "Ester"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "Rut 1:16"
+      },
+      "pt": {
+        "question": "Aonde você for, irei; onde ficar, ficarei.",
+        "explanation": "Rute declarou fidelidade à sua sogra Noemi.",
+        "correct_answer": "Rute",
+        "wrong_answers": [
+          "Noemi",
+          "Orfa",
+          "Ester"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "Rute 1:16"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Parle, car ton serviteur écoute.",
+      "correct_answer": "Samuel",
+      "wrong_answers": [
+        "David",
+        "Moïse",
+        "Élie"
+      ],
+      "explanation": "Le jeune Samuel répondit ainsi à l'appel de Dieu.",
+      "difficulty": "medium",
+      "category": "Ancien Testament",
+      "verse_reference": "1 Samuel 3:10"
+    },
+    "translated": {
+      "en": {
+        "question": "Speak, for your servant is listening.",
+        "explanation": "Young Samuel answered God's call in this way.",
+        "correct_answer": "Samuel",
+        "wrong_answers": [
+          "David",
+          "Moses",
+          "Elijah"
+        ],
+        "category": "Old Testament",
+        "verse_reference": "1 Samuel 3:10"
+      },
+      "mg": {
+        "question": "Mitenena, fa mihaino ny mpanomponao.",
+        "explanation": "Izany no navalin’i Samoela tanora ny antson’Andriamanitra.",
+        "correct_answer": "Samoela",
+        "wrong_answers": [
+          "Davida",
+          "Mosesy",
+          "Elia"
+        ],
+        "category": "Testamenta Taloha",
+        "verse_reference": "1 Samoela 3:10"
+      },
+      "es": {
+        "question": "Habla, porque tu siervo escucha.",
+        "explanation": "El joven Samuel respondió así al llamado de Dios.",
+        "correct_answer": "Samuel",
+        "wrong_answers": [
+          "David",
+          "Moisés",
+          "Elías"
+        ],
+        "category": "Antiguo Testamento",
+        "verse_reference": "1 Samuel 3:10"
+      },
+      "pt": {
+        "question": "Fala, porque teu servo ouve.",
+        "explanation": "O jovem Samuel respondeu assim ao chamado de Deus.",
+        "correct_answer": "Samuel",
+        "wrong_answers": [
+          "Davi",
+          "Moisés",
+          "Elias"
+        ],
+        "category": "Antigo Testamento",
+        "verse_reference": "1 Samuel 3:10"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Vous êtes le sel de la terre.",
+      "correct_answer": "Jésus",
+      "wrong_answers": [
+        "Paul",
+        "Pierre",
+        "Jacques"
+      ],
+      "explanation": "Jésus enseigna cela dans le Sermon sur la Montagne.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Matthieu 5:13"
+    },
+    "translated": {
+      "en": {
+        "question": "You are the salt of the earth.",
+        "explanation": "Jesus taught this in the Sermon on the Mount.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Paul",
+          "Peter",
+          "James"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Matthew 5:13"
+      },
+      "mg": {
+        "question": "Ianareo no fanasin’ny tany.",
+        "explanation": "Jesosy no nampianatra izany tamin’ny toriteny teo an-tendrombohitra.",
+        "correct_answer": "Jesosy",
+        "wrong_answers": [
+          "Paoly",
+          "Petera",
+          "Jakoba"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Matio 5:13"
+      },
+      "es": {
+        "question": "Ustedes son la sal de la tierra.",
+        "explanation": "Jesús enseñó esto en el Sermón del Monte.",
+        "correct_answer": "Jesús",
+        "wrong_answers": [
+          "Pablo",
+          "Pedro",
+          "Santiago"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Mateo 5:13"
+      },
+      "pt": {
+        "question": "Vocês são o sal da terra.",
+        "explanation": "Jesus ensinou isso no Sermão do Monte.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Paulo",
+          "Pedro",
+          "Tiago"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Mateus 5:13"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Je crois! Viens au secours de mon incrédulité!",
+      "correct_answer": "Le père d'un enfant possède",
+      "wrong_answers": [
+        "Thomas",
+        "Pierre",
+        "Zacharie"
+      ],
+      "explanation": "Ce père supplia Jésus de guérir son fils.",
+      "difficulty": "hard",
+      "category": "Nouveau Testament",
+      "verse_reference": "Marc 9:24"
+    },
+    "translated": {
+      "en": {
+        "question": "I believe! Help my unbelief!",
+        "explanation": "The father begged Jesus to heal his son.",
+        "correct_answer": "The father of a possessed child",
+        "wrong_answers": [
+          "Thomas",
+          "Peter",
+          "Zechariah"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Mark 9:24"
+      },
+      "mg": {
+        "question": "Mino aho! Vonjeo ny tsy finoako!",
+        "explanation": "Nangataka tamin’i Jesosy ilay ray mba hanasitrana ny zanany.",
+        "correct_answer": "Rain’ny zaza azon’ny fanahy ratsy",
+        "wrong_answers": [
+          "Tomasy",
+          "Petera",
+          "Zakaria"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Marka 9:24"
+      },
+      "es": {
+        "question": "¡Creo! ¡Ayuda mi incredulidad!",
+        "explanation": "El padre suplicó a Jesús que sanara a su hijo.",
+        "correct_answer": "El padre de un niño poseído",
+        "wrong_answers": [
+          "Tomás",
+          "Pedro",
+          "Zacarías"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Marcos 9:24"
+      },
+      "pt": {
+        "question": "Eu creio! Ajuda a minha incredulidade!",
+        "explanation": "O pai suplicou a Jesus que curasse seu filho.",
+        "correct_answer": "O pai de uma criança possuída",
+        "wrong_answers": [
+          "Tomé",
+          "Pedro",
+          "Zacarias"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Marcos 9:24"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Celui qui n'a pas péché lui jette la première pierre.",
+      "correct_answer": "Jésus",
+      "wrong_answers": [
+        "Jean-Baptiste",
+        "Paul",
+        "Moïse"
+      ],
+      "explanation": "Jésus dit cela à ceux qui voulaient lapider la femme adultère.",
+      "difficulty": "easy",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 8:7"
+    },
+    "translated": {
+      "en": {
+        "question": "Whoever is without sin may throw the first stone at her.",
+        "explanation": "Jesus told this to those accusing the woman.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "John the Baptist",
+          "Paul",
+          "Moses"
+        ],
+        "category": "New Testament",
+        "verse_reference": "John 8:7"
+      },
+      "mg": {
+        "question": "Izay tsy nanota no aoka hitora-bato azy voalohany.",
+        "explanation": "Jesosy no nilaza izany tamin’ireo mpiampanga ilay vehivavy.",
+        "correct_answer": "Jesosy",
+        "wrong_answers": [
+          "Jaona Mpanao Batisa",
+          "Paoly",
+          "Mosesy"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 8:7"
+      },
+      "es": {
+        "question": "Quien esté libre de pecado que le tire la primera piedra.",
+        "explanation": "Jesús dijo esto a quienes acusaban a la mujer.",
+        "correct_answer": "Jesús",
+        "wrong_answers": [
+          "Juan el Bautista",
+          "Pablo",
+          "Moisés"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 8:7"
+      },
+      "pt": {
+        "question": "Quem estiver sem pecado que atire nela a primeira pedra.",
+        "explanation": "Jesus disse isso aos que acusavam a mulher.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "João Batista",
+          "Paulo",
+          "Moisés"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "João 8:7"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Seigneur, enseigne-nous à prier.",
+      "correct_answer": "Un des disciples",
+      "wrong_answers": [
+        "Pierre",
+        "Jean",
+        "Thomas"
+      ],
+      "explanation": "Un disciple demanda cela à Jésus, qui enseigna le Notre Père.",
+      "difficulty": "medium",
+      "category": "Nouveau Testament",
+      "verse_reference": "Luc 11:1"
+    },
+    "translated": {
+      "en": {
+        "question": "Lord, teach us to pray.",
+        "explanation": "A disciple asked Jesus this, and he taught them the Lord's Prayer.",
+        "correct_answer": "One of the disciples",
+        "wrong_answers": [
+          "Peter",
+          "John",
+          "Thomas"
+        ],
+        "category": "New Testament",
+        "verse_reference": "Luke 11:1"
+      },
+      "mg": {
+        "question": "Tompo ô, ampianaro hivavaka izahay.",
+        "explanation": "Mpianatra iray no nangataka izany tamin’i Jesosy, ka nampianariny ny Vavaky ny Tompo.",
+        "correct_answer": "Iray amin’ireo mpianatra",
+        "wrong_answers": [
+          "Petera",
+          "Jaona",
+          "Tomasy"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Lioka 11:1"
+      },
+      "es": {
+        "question": "Señor, enséñanos a orar.",
+        "explanation": "Un discípulo se lo pidió a Jesús, y él enseñó el padrenuestro.",
+        "correct_answer": "Uno de los discípulos",
+        "wrong_answers": [
+          "Pedro",
+          "Juan",
+          "Tomás"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Lucas 11:1"
+      },
+      "pt": {
+        "question": "Senhor, ensina-nos a orar.",
+        "explanation": "Um discípulo pediu isso a Jesus, e ele ensinou o Pai Nosso.",
+        "correct_answer": "Um dos discípulos",
+        "wrong_answers": [
+          "Pedro",
+          "João",
+          "Tomé"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "Lucas 11:1"
+      }
+    }
+  },
+  {
+    "source": {
+      "game_type": "who_said",
+      "question": "Il faut qu'il croisse, et que je diminue.",
+      "correct_answer": "Jean-Baptiste",
+      "wrong_answers": [
+        "Pierre",
+        "Paul",
+        "Moïse"
+      ],
+      "explanation": "Jean-Baptiste parlait de Jésus.",
+      "difficulty": "hard",
+      "category": "Nouveau Testament",
+      "verse_reference": "Jean 3:30"
+    },
+    "translated": {
+      "en": {
+        "question": "He must increase, and I must decrease.",
+        "explanation": "John the Baptist was speaking about Jesus.",
+        "correct_answer": "John the Baptist",
+        "wrong_answers": [
+          "Peter",
+          "Paul",
+          "Moses"
+        ],
+        "category": "New Testament",
+        "verse_reference": "John 3:30"
+      },
+      "mg": {
+        "question": "Tsy maintsy mitombo Izy, fa izaho tsy maintsy mihena.",
+        "explanation": "Jaona Mpanao Batisa no niresaka momba an’i Jesosy.",
+        "correct_answer": "Jaona Mpanao Batisa",
+        "wrong_answers": [
+          "Petera",
+          "Paoly",
+          "Mosesy"
+        ],
+        "category": "Testamenta Vaovao",
+        "verse_reference": "Jaona 3:30"
+      },
+      "es": {
+        "question": "Él debe crecer y yo debo disminuir.",
+        "explanation": "Juan el Bautista hablaba de Jesús.",
+        "correct_answer": "Juan el Bautista",
+        "wrong_answers": [
+          "Pedro",
+          "Pablo",
+          "Moisés"
+        ],
+        "category": "Nuevo Testamento",
+        "verse_reference": "Juan 3:30"
+      },
+      "pt": {
+        "question": "É necessário que ele cresça e que eu diminua.",
+        "explanation": "João Batista falava de Jesus.",
+        "correct_answer": "João Batista",
+        "wrong_answers": [
+          "Pedro",
+          "Paulo",
+          "Moisés"
+        ],
+        "category": "Novo Testamento",
+        "verse_reference": "João 3:30"
+      }
+    }
+  }
+]

@@ -1,0 +1,1922 @@
+[
+  {
+    "source": {
+      "word": "AMOUR",
+      "hint": "Le plus grand des commandements",
+      "category": "Vertus",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "LOVE",
+        "hint": "The greatest commandment",
+        "category": "Virtues"
+      },
+      "mg": {
+        "word": "FITIAVANA",
+        "hint": "Ny didy lehibe indrindra",
+        "category": "Toetra tsara"
+      },
+      "es": {
+        "word": "AMOR",
+        "hint": "El mandamiento más grande",
+        "category": "Virtudes"
+      },
+      "pt": {
+        "word": "AMOR",
+        "hint": "O maior mandamento",
+        "category": "Virtudes"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "FOI",
+      "hint": "Croire sans voir",
+      "category": "Vertus",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "FAITH",
+        "hint": "Believing without seeing",
+        "category": "Virtues"
+      },
+      "mg": {
+        "word": "FINOANA",
+        "hint": "Mino na tsy mahita aza",
+        "category": "Toetra tsara"
+      },
+      "es": {
+        "word": "FE",
+        "hint": "Creer sin ver",
+        "category": "Virtudes"
+      },
+      "pt": {
+        "word": "FÉ",
+        "hint": "Crer sem ver",
+        "category": "Virtudes"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PAIX",
+      "hint": "Fruit de l'Esprit",
+      "category": "Vertus",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "PEACE",
+        "hint": "Fruit of the Spirit",
+        "category": "Virtues"
+      },
+      "mg": {
+        "word": "FIADANANA",
+        "hint": "Vokatry ny Fanahy",
+        "category": "Toetra tsara"
+      },
+      "es": {
+        "word": "PAZ",
+        "hint": "Fruto del Espíritu",
+        "category": "Virtudes"
+      },
+      "pt": {
+        "word": "PAZ",
+        "hint": "Fruto do Espírito",
+        "category": "Virtudes"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "JÉSUS",
+      "hint": "Le Fils de Dieu",
+      "category": "Personnages",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "JESUS",
+        "hint": "The Son of God",
+        "category": "Characters"
+      },
+      "mg": {
+        "word": "JESOSY",
+        "hint": "Zanak’Andriamanitra",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "JESÚS",
+        "hint": "El Hijo de Dios",
+        "category": "Personajes"
+      },
+      "pt": {
+        "word": "JESUS",
+        "hint": "O Filho de Deus",
+        "category": "Personagens"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "DAVID",
+      "hint": "Roi berger",
+      "category": "Personnages",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "DAVID",
+        "hint": "Shepherd king",
+        "category": "Characters"
+      },
+      "mg": {
+        "word": "DAVIDA",
+        "hint": "Mpanjaka mpiandry ondry",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "DAVID",
+        "hint": "Rey pastor",
+        "category": "Personajes"
+      },
+      "pt": {
+        "word": "DAVI",
+        "hint": "Rei pastor",
+        "category": "Personagens"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "ANGE",
+      "hint": "Messager céleste",
+      "category": "Êtres",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "ANGEL",
+        "hint": "Heavenly messenger",
+        "category": "Beings"
+      },
+      "mg": {
+        "word": "ANJELY",
+        "hint": "Iraka avy any an-danitra",
+        "category": "Zavamananaina"
+      },
+      "es": {
+        "word": "ÁNGEL",
+        "hint": "Mensajero celestial",
+        "category": "Seres"
+      },
+      "pt": {
+        "word": "ANJO",
+        "hint": "Mensageiro celestial",
+        "category": "Seres"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "CROIX",
+      "hint": "Symbole du sacrifice",
+      "category": "Objets",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "CROSS",
+        "hint": "Symbol of sacrifice",
+        "category": "Objects"
+      },
+      "mg": {
+        "word": "HAZOFIJALIANA",
+        "hint": "Mariky ny sorona",
+        "category": "Zavatra"
+      },
+      "es": {
+        "word": "CRUZ",
+        "hint": "Símbolo del sacrificio",
+        "category": "Objetos"
+      },
+      "pt": {
+        "word": "CRUZ",
+        "hint": "Símbolo do sacrifício",
+        "category": "Objetos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "ARCHE",
+      "hint": "Bateau de Noé",
+      "category": "Objets",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "ARK",
+        "hint": "Noah's boat",
+        "category": "Objects"
+      },
+      "mg": {
+        "word": "SAMBO",
+        "hint": "Sambon’i Noa",
+        "category": "Zavatra"
+      },
+      "es": {
+        "word": "ARCA",
+        "hint": "Barco de Noé",
+        "category": "Objetos"
+      },
+      "pt": {
+        "word": "ARCA",
+        "hint": "Barco de Noé",
+        "category": "Objetos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PRIÈRE",
+      "hint": "Communication avec Dieu",
+      "category": "Actions",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "PRAYER",
+        "hint": "Speaking with God",
+        "category": "Actions"
+      },
+      "mg": {
+        "word": "VAVAKA",
+        "hint": "Firesahana amin’Andriamanitra",
+        "category": "Asa"
+      },
+      "es": {
+        "word": "ORACIÓN",
+        "hint": "Comunicación con Dios",
+        "category": "Acciones"
+      },
+      "pt": {
+        "word": "ORAÇÃO",
+        "hint": "Comunicação com Deus",
+        "category": "Ações"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "GRÂCE",
+      "hint": "Don immérité de Dieu",
+      "category": "Concepts",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "GRACE",
+        "hint": "God's undeserved gift",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FAHASOAVANA",
+        "hint": "Fanomezana maimaim-poana avy amin’Andriamanitra",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "GRACIA",
+        "hint": "Don inmerecido de Dios",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "GRAÇA",
+        "hint": "Dom imerecido de Deus",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "ESPÉRANCE",
+      "hint": "Attente confiante",
+      "category": "Vertus",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "HOPE",
+        "hint": "Confident expectation",
+        "category": "Virtues"
+      },
+      "mg": {
+        "word": "FANANTENANA",
+        "hint": "Fiandrasana amim-pahatokiana",
+        "category": "Toetra tsara"
+      },
+      "es": {
+        "word": "ESPERANZA",
+        "hint": "Espera confiada",
+        "category": "Virtudes"
+      },
+      "pt": {
+        "word": "ESPERANÇA",
+        "hint": "Espera confiante",
+        "category": "Virtudes"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "RÉSURRECTION",
+      "hint": "Retour à la vie",
+      "category": "Concepts",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "RESURRECTION",
+        "hint": "Return to life",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FITSOANGANANA",
+        "hint": "Fiverenana amin’ny fiainana",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "RESURRECCIÓN",
+        "hint": "Regreso a la vida",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "RESSURREIÇÃO",
+        "hint": "Retorno à vida",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "BAPTEME",
+      "hint": "Sacrement d'entrée",
+      "category": "Sacrements",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "BAPTISM",
+        "hint": "Rite of initiation",
+        "category": "Sacraments"
+      },
+      "mg": {
+        "word": "BATISA",
+        "hint": "Fombam-pidirana amin’ny finoana",
+        "category": "Sakramenta"
+      },
+      "es": {
+        "word": "BAUTISMO",
+        "hint": "Rito de iniciación",
+        "category": "Sacramentos"
+      },
+      "pt": {
+        "word": "BATISMO",
+        "hint": "Rito de iniciação",
+        "category": "Sacramentos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "EVANGILE",
+      "hint": "Bonne nouvelle",
+      "category": "Livres",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "GOSPEL",
+        "hint": "Good news",
+        "category": "Books"
+      },
+      "mg": {
+        "word": "FILAZANTSARA",
+        "hint": "Vaovao mahafaly",
+        "category": "Boky"
+      },
+      "es": {
+        "word": "EVANGELIO",
+        "hint": "Buena noticia",
+        "category": "Libros"
+      },
+      "pt": {
+        "word": "EVANGELHO",
+        "hint": "Boa notícia",
+        "category": "Livros"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "JÉRUSALEM",
+      "hint": "Ville sainte",
+      "category": "Lieux",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "JERUSALEM",
+        "hint": "Holy city",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "JEROSALEMA",
+        "hint": "Tanàna masina",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "JERUSALÉN",
+        "hint": "Ciudad santa",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "JERUSALÉM",
+        "hint": "Cidade santa",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "BETHLEHEM",
+      "hint": "Lieu de naissance de Jésus",
+      "category": "Lieux",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "BETHLEHEM",
+        "hint": "Birthplace of Jesus",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "BETLEHEMA",
+        "hint": "Toerana nahaterahan’i Jesosy",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "BELÉN",
+        "hint": "Lugar de nacimiento de Jesús",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "BELÉM",
+        "hint": "Local de nascimento de Jesus",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "APOCALYPSE",
+      "hint": "Dernier livre de la Bible",
+      "category": "Livres",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "REVELATION",
+        "hint": "Last book of the Bible",
+        "category": "Books"
+      },
+      "mg": {
+        "word": "APOKALYPSY",
+        "hint": "Boky farany amin’ny Baiboly",
+        "category": "Boky"
+      },
+      "es": {
+        "word": "APOCALIPSIS",
+        "hint": "Último libro de la Biblia",
+        "category": "Libros"
+      },
+      "pt": {
+        "word": "APOCALIPSE",
+        "hint": "Último livro da Bíblia",
+        "category": "Livros"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "REDEMPTION",
+      "hint": "Rachat des péchés",
+      "category": "Concepts",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "REDEMPTION",
+        "hint": "Deliverance from sins",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FANAVOTANA",
+        "hint": "Fanafahana amin’ny ota",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "REDENCIÓN",
+        "hint": "Rescate del pecado",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "REDENÇÃO",
+        "hint": "Resgate dos pecados",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "SANCTIFICATION",
+      "hint": "Processus de sainteté",
+      "category": "Concepts",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "SANCTIFICATION",
+        "hint": "Process of becoming holy",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FANAMASINANA",
+        "hint": "Dingana hahatongavana ho masina",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "SANTIFICACIÓN",
+        "hint": "Proceso de llegar a ser santo",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "SANTIFICAÇÃO",
+        "hint": "Processo de se tornar santo",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "TRANSFIGURATION",
+      "hint": "Transformation de Jésus sur la montagne",
+      "category": "Événements",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "TRANSFIGURATION",
+        "hint": "Jesus' transformation on the mountain",
+        "category": "Events"
+      },
+      "mg": {
+        "word": "FIOVANTAREHY",
+        "hint": "Niova endrika teo an-tendrombohitra i Jesosy",
+        "category": "Zava-nitranga"
+      },
+      "es": {
+        "word": "TRANSFIGURACIÓN",
+        "hint": "Transformación de Jesús en el monte",
+        "category": "Eventos"
+      },
+      "pt": {
+        "word": "TRANSFIGURAÇÃO",
+        "hint": "Transformação de Jesus no monte",
+        "category": "Eventos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "BIBLE",
+      "hint": "Le livre sacré",
+      "category": "Livres",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "BIBLE",
+        "hint": "The sacred book",
+        "category": "Books"
+      },
+      "mg": {
+        "word": "BAIBOLY",
+        "hint": "Boky masina",
+        "category": "Boky"
+      },
+      "es": {
+        "word": "BIBLIA",
+        "hint": "El libro sagrado",
+        "category": "Libros"
+      },
+      "pt": {
+        "word": "BÍBLIA",
+        "hint": "O livro sagrado",
+        "category": "Livros"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "DIEU",
+      "hint": "Le Créateur",
+      "category": "Concepts",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "GOD",
+        "hint": "The Creator",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "ANDRIAMANITRA",
+        "hint": "Mpahary",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "DIOS",
+        "hint": "El Creador",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "DEUS",
+        "hint": "O Criador",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "CIEL",
+      "hint": "Le royaume éternel",
+      "category": "Lieux",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "HEAVEN",
+        "hint": "The eternal kingdom",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "LANITRA",
+        "hint": "Fanjakana mandrakizay",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "CIELO",
+        "hint": "El reino eterno",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "CÉU",
+        "hint": "O reino eterno",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PAIN",
+      "hint": "Nourriture multipliée",
+      "category": "Objets",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "BREAD",
+        "hint": "Food that was multiplied",
+        "category": "Objects"
+      },
+      "mg": {
+        "word": "MOFO",
+        "hint": "Sakafo nampitomboina",
+        "category": "Zavatra"
+      },
+      "es": {
+        "word": "PAN",
+        "hint": "Alimento multiplicado",
+        "category": "Objetos"
+      },
+      "pt": {
+        "word": "PÃO",
+        "hint": "Alimento multiplicado",
+        "category": "Objetos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "MÈRE",
+      "hint": "Marie pour Jésus",
+      "category": "Famille",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "MOTHER",
+        "hint": "Mary to Jesus",
+        "category": "Family"
+      },
+      "mg": {
+        "word": "RENY",
+        "hint": "Maria ho an’i Jesosy",
+        "category": "Fianakaviana"
+      },
+      "es": {
+        "word": "MADRE",
+        "hint": "María para Jesús",
+        "category": "Familia"
+      },
+      "pt": {
+        "word": "MÃE",
+        "hint": "Maria para Jesus",
+        "category": "Família"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PÈRE",
+      "hint": "Dieu pour nous",
+      "category": "Famille",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "FATHER",
+        "hint": "God to us",
+        "category": "Family"
+      },
+      "mg": {
+        "word": "RAY",
+        "hint": "Andriamanitra ho antsika",
+        "category": "Fianakaviana"
+      },
+      "es": {
+        "word": "PADRE",
+        "hint": "Dios para nosotros",
+        "category": "Familia"
+      },
+      "pt": {
+        "word": "PAI",
+        "hint": "Deus para nós",
+        "category": "Família"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "FILS",
+      "hint": "Jésus pour Dieu",
+      "category": "Famille",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "SON",
+        "hint": "Jesus to God",
+        "category": "Family"
+      },
+      "mg": {
+        "word": "ZANAKA",
+        "hint": "Jesosy ho an’Andriamanitra",
+        "category": "Fianakaviana"
+      },
+      "es": {
+        "word": "HIJO",
+        "hint": "Jesús para Dios",
+        "category": "Familia"
+      },
+      "pt": {
+        "word": "FILHO",
+        "hint": "Jesus para Deus",
+        "category": "Família"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "SANG",
+      "hint": "Alliance nouvelle",
+      "category": "Concepts",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "BLOOD",
+        "hint": "New covenant",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "RA",
+        "hint": "Fanekena vaovao",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "SANGRE",
+        "hint": "Nueva alianza",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "SANGUE",
+        "hint": "Nova aliança",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "MIEL",
+      "hint": "Douceur promise",
+      "category": "Nourriture",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "HONEY",
+        "hint": "Promised sweetness",
+        "category": "Food"
+      },
+      "mg": {
+        "word": "TANTELY",
+        "hint": "Hamy nampanantenaina",
+        "category": "Sakafo"
+      },
+      "es": {
+        "word": "MIEL",
+        "hint": "Dulzura prometida",
+        "category": "Alimentos"
+      },
+      "pt": {
+        "word": "MEL",
+        "hint": "Doçura prometida",
+        "category": "Alimentos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "LAIT",
+      "hint": "Terre de lait et...",
+      "category": "Nourriture",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "MILK",
+        "hint": "Land flowing with this and honey",
+        "category": "Food"
+      },
+      "mg": {
+        "word": "RONONO",
+        "hint": "Tany misy tantely sy ity",
+        "category": "Sakafo"
+      },
+      "es": {
+        "word": "LECHE",
+        "hint": "Tierra que mana miel y este alimento",
+        "category": "Alimentos"
+      },
+      "pt": {
+        "word": "LEITE",
+        "hint": "Terra que mana mel e este alimento",
+        "category": "Alimentos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "BIEN",
+      "hint": "Oppose au mal",
+      "category": "Vertus",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "GOOD",
+        "hint": "Opposite of evil",
+        "category": "Virtues"
+      },
+      "mg": {
+        "word": "TSARA",
+        "hint": "Mifanohitra amin’ny ratsy",
+        "category": "Toetra tsara"
+      },
+      "es": {
+        "word": "BIEN",
+        "hint": "Opuesto al mal",
+        "category": "Virtudes"
+      },
+      "pt": {
+        "word": "BEM",
+        "hint": "Oposto do mal",
+        "category": "Virtudes"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "JOIE",
+      "hint": "Fruit de l'Esprit",
+      "category": "Vertus",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "JOY",
+        "hint": "Fruit of the Spirit",
+        "category": "Virtues"
+      },
+      "mg": {
+        "word": "FIFALIANA",
+        "hint": "Vokatry ny Fanahy",
+        "category": "Toetra tsara"
+      },
+      "es": {
+        "word": "GOZO",
+        "hint": "Fruto del Espíritu",
+        "category": "Virtudes"
+      },
+      "pt": {
+        "word": "ALEGRIA",
+        "hint": "Fruto do Espírito",
+        "category": "Virtudes"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "NOEL",
+      "hint": "Fete de la naissance",
+      "category": "Fêtes",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "CHRISTMAS",
+        "hint": "Celebration of the birth",
+        "category": "Celebrations"
+      },
+      "mg": {
+        "word": "NOELY",
+        "hint": "Fetin’ny fahaterahana",
+        "category": "Fety"
+      },
+      "es": {
+        "word": "NAVIDAD",
+        "hint": "Fiesta del nacimiento",
+        "category": "Fiestas"
+      },
+      "pt": {
+        "word": "NATAL",
+        "hint": "Festa do nascimento",
+        "category": "Festas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PAQUE",
+      "hint": "Fete de la libération",
+      "category": "Fêtes",
+      "difficulty": "easy"
+    },
+    "translated": {
+      "en": {
+        "word": "PASSOVER",
+        "hint": "Celebration of liberation",
+        "category": "Celebrations"
+      },
+      "mg": {
+        "word": "PASKA",
+        "hint": "Fetin’ny fanafahana",
+        "category": "Fety"
+      },
+      "es": {
+        "word": "PASCUA",
+        "hint": "Fiesta de la liberación",
+        "category": "Fiestas"
+      },
+      "pt": {
+        "word": "PÁSCOA",
+        "hint": "Festa da libertação",
+        "category": "Festas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "ALLIANCE",
+      "hint": "Promesse divine",
+      "category": "Concepts",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "COVENANT",
+        "hint": "Divine promise",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FANEKENA",
+        "hint": "Fampanantenan’Andriamanitra",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "ALIANZA",
+        "hint": "Promesa divina",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "ALIANÇA",
+        "hint": "Promessa divina",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PROPHÉTIE",
+      "hint": "Message divin",
+      "category": "Concepts",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "PROPHECY",
+        "hint": "Divine message",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FAMINANIANA",
+        "hint": "Hafatra avy amin’Andriamanitra",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "PROFECÍA",
+        "hint": "Mensaje divino",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "PROFECIA",
+        "hint": "Mensagem divina",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "MIRACLE",
+      "hint": "Acte surnaturel",
+      "category": "Concepts",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "MIRACLE",
+        "hint": "Supernatural act",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FAHAGAGANA",
+        "hint": "Zavatra mihoatra ny voajanahary",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "MILAGRO",
+        "hint": "Acto sobrenatural",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "MILAGRE",
+        "hint": "Ato sobrenatural",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "DISCIPLE",
+      "hint": "Suiveur de Jésus",
+      "category": "Personnes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "DISCIPLE",
+        "hint": "Follower of Jesus",
+        "category": "People"
+      },
+      "mg": {
+        "word": "MPANARADIA",
+        "hint": "Mpanaraka an’i Jesosy",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "DISCÍPULO",
+        "hint": "Seguidor de Jesús",
+        "category": "Personas"
+      },
+      "pt": {
+        "word": "DISCÍPULO",
+        "hint": "Seguidor de Jesus",
+        "category": "Pessoas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "APÔTRE",
+      "hint": "Envoyé de Christ",
+      "category": "Personnes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "APOSTLE",
+        "hint": "One sent by Christ",
+        "category": "People"
+      },
+      "mg": {
+        "word": "APOSTOLY",
+        "hint": "Irak’i Kristy",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "APÓSTOL",
+        "hint": "Enviado de Cristo",
+        "category": "Personas"
+      },
+      "pt": {
+        "word": "APÓSTOLO",
+        "hint": "Enviado de Cristo",
+        "category": "Pessoas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PHARISIEN",
+      "hint": "Groupe religieux",
+      "category": "Personnes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "PHARISEE",
+        "hint": "Religious group member",
+        "category": "People"
+      },
+      "mg": {
+        "word": "FARISEO",
+        "hint": "Mpikambana amin’ny antokom-pivavahana",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "FARISEO",
+        "hint": "Miembro de un grupo religioso",
+        "category": "Personas"
+      },
+      "pt": {
+        "word": "FARISEU",
+        "hint": "Membro de um grupo religioso",
+        "category": "Pessoas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "TABERNACLE",
+      "hint": "Tente sacrée",
+      "category": "Lieux",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "TABERNACLE",
+        "hint": "Sacred tent",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "TABERNAKELY",
+        "hint": "Tranolay masina",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "TABERNÁCULO",
+        "hint": "Tienda sagrada",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "TABERNÁCULO",
+        "hint": "Tenda sagrada",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "GALILÉE",
+      "hint": "Région de Jésus",
+      "category": "Lieux",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "GALILEE",
+        "hint": "Region of Jesus",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "GALILIA",
+        "hint": "Faritra niainan’i Jesosy",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "GALILEA",
+        "hint": "Región de Jesús",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "GALILEIA",
+        "hint": "Região de Jesus",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "NAZARETH",
+      "hint": "Ville de l'enfance",
+      "category": "Lieux",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "NAZARETH",
+        "hint": "Town of his childhood",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "NAZARETA",
+        "hint": "Tanàna nahazazany",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "NAZARET",
+        "hint": "Ciudad de su infancia",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "NAZARÉ",
+        "hint": "Cidade de sua infância",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "SAMARITAIN",
+      "hint": "Voisin compatissant",
+      "category": "Personnes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "SAMARITAN",
+        "hint": "Compassionate neighbor",
+        "category": "People"
+      },
+      "mg": {
+        "word": "SAMARITANA",
+        "hint": "Namana be famindram-po",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "SAMARITANO",
+        "hint": "Prójimo compasivo",
+        "category": "Personas"
+      },
+      "pt": {
+        "word": "SAMARITANO",
+        "hint": "Próximo compassivo",
+        "category": "Pessoas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "CENTURION",
+      "hint": "Officier romain",
+      "category": "Personnes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "CENTURION",
+        "hint": "Roman officer",
+        "category": "People"
+      },
+      "mg": {
+        "word": "KAPITENY",
+        "hint": "Manamboninahitra romana",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "CENTURIÓN",
+        "hint": "Oficial romano",
+        "category": "Personas"
+      },
+      "pt": {
+        "word": "CENTURIÃO",
+        "hint": "Oficial romano",
+        "category": "Pessoas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "LEPREUX",
+      "hint": "Malade guéri",
+      "category": "Personnes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "LEPER",
+        "hint": "Person healed of leprosy",
+        "category": "People"
+      },
+      "mg": {
+        "word": "BOKA",
+        "hint": "Olona sitrana tamin’ny habokana",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "LEPROSO",
+        "hint": "Enfermo sanado de lepra",
+        "category": "Personas"
+      },
+      "pt": {
+        "word": "LEPROSO",
+        "hint": "Doente curado de lepra",
+        "category": "Pessoas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "AVEUGLE",
+      "hint": "Guérison miraculeuse",
+      "category": "Personnes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "BLIND",
+        "hint": "Person miraculously healed",
+        "category": "People"
+      },
+      "mg": {
+        "word": "JAMBA",
+        "hint": "Olona nahazo fanasitranana mahagaga",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "CIEGO",
+        "hint": "Persona sanada milagrosamente",
+        "category": "Personas"
+      },
+      "pt": {
+        "word": "CEGO",
+        "hint": "Pessoa curada milagrosamente",
+        "category": "Pessoas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PARALYTIQUE",
+      "hint": "Descendu par le toit",
+      "category": "Personnes",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "PARALYTIC",
+        "hint": "Lowered through the roof",
+        "category": "People"
+      },
+      "mg": {
+        "word": "MALEMY",
+        "hint": "Olona tsy afaka nihetsika, nampidinina avy teo amin’ny tafo",
+        "category": "Olona"
+      },
+      "es": {
+        "word": "PARALÍTICO",
+        "hint": "Bajado por el techo",
+        "category": "Personas"
+      },
+      "pt": {
+        "word": "PARALÍTICO",
+        "hint": "Descido pelo telhado",
+        "category": "Pessoas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "SYNAGOGUE",
+      "hint": "Lieu de culte juif",
+      "category": "Lieux",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "SYNAGOGUE",
+        "hint": "Jewish place of worship",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "SYNAGOGA",
+        "hint": "Toerana fivavahan’ny Jiosy",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "SINAGOGA",
+        "hint": "Lugar de culto judío",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "SINAGOGA",
+        "hint": "Lugar de culto judaico",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "SACRIFIER",
+      "hint": "Offrir à Dieu",
+      "category": "Actions",
+      "difficulty": "medium"
+    },
+    "translated": {
+      "en": {
+        "word": "SACRIFICE",
+        "hint": "Offer to God",
+        "category": "Actions"
+      },
+      "mg": {
+        "word": "SORONA",
+        "hint": "Fanatitra ho an’Andriamanitra",
+        "category": "Asa"
+      },
+      "es": {
+        "word": "SACRIFICAR",
+        "hint": "Ofrecer a Dios",
+        "category": "Acciones"
+      },
+      "pt": {
+        "word": "SACRIFICAR",
+        "hint": "Oferecer a Deus",
+        "category": "Ações"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "RÉSURRECTION",
+      "hint": "Retour à la vie",
+      "category": "Concepts",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "RESURRECTION",
+        "hint": "Return to life",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FITSOANGANANA",
+        "hint": "Fiverenana amin’ny fiainana",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "RESURRECCIÓN",
+        "hint": "Regreso a la vida",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "RESSURREIÇÃO",
+        "hint": "Retorno à vida",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "CRUCIFIXION",
+      "hint": "Mort sur la croix",
+      "category": "Concepts",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "CRUCIFIXION",
+        "hint": "Death on the cross",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FANOMBOANA",
+        "hint": "Fahafatesana teo amin’ny hazo fijaliana",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "CRUCIFIXIÓN",
+        "hint": "Muerte en la cruz",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "CRUCIFICAÇÃO",
+        "hint": "Morte na cruz",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "BÉNÉDICTION",
+      "hint": "Parole de bien",
+      "category": "Concepts",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "BLESSING",
+        "hint": "Words of goodwill",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "TSODRANO",
+        "hint": "Teny mirary soa",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "BENDICIÓN",
+        "hint": "Palabra de bien",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "BÊNÇÃO",
+        "hint": "Palavra de bem",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "MALÉDICTION",
+      "hint": "Parole de mal",
+      "category": "Concepts",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "CURSE",
+        "hint": "Words of ill will",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "OZONA",
+        "hint": "Teny mirary ratsy",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "MALDICIÓN",
+        "hint": "Palabra de mal",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "MALDIÇÃO",
+        "hint": "Palavra de mal",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PERSECUTION",
+      "hint": "Souffrance pour la foi",
+      "category": "Concepts",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "PERSECUTION",
+        "hint": "Suffering for the faith",
+        "category": "Concepts"
+      },
+      "mg": {
+        "word": "FANENJEHANA",
+        "hint": "Fijaliana noho ny finoana",
+        "category": "Hevitra"
+      },
+      "es": {
+        "word": "PERSECUCIÓN",
+        "hint": "Sufrimiento por la fe",
+        "category": "Conceptos"
+      },
+      "pt": {
+        "word": "PERSEGUIÇÃO",
+        "hint": "Sofrimento pela fé",
+        "category": "Conceitos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "SANCTUAIRE",
+      "hint": "Lieu tres saint",
+      "category": "Lieux",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "SANCTUARY",
+        "hint": "Very holy place",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "FITOERANA",
+        "hint": "Toerana tena masina",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "SANTUARIO",
+        "hint": "Lugar muy santo",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "SANTUÁRIO",
+        "hint": "Lugar muito santo",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "ARMAGEDDON",
+      "hint": "Bataille finale",
+      "category": "Lieux",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "ARMAGEDDON",
+        "hint": "Final battle",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "HARMAGEDONA",
+        "hint": "Ady farany",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "ARMAGEDÓN",
+        "hint": "Batalla final",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "ARMAGEDOM",
+        "hint": "Batalha final",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "GETHSÉMANÉ",
+      "hint": "Jardin de prière",
+      "category": "Lieux",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "GETHSEMANE",
+        "hint": "Garden of prayer",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "GETSEMANE",
+        "hint": "Zaridaina nivavahana",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "GETSEMANÍ",
+        "hint": "Jardín de oración",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "GETSÊMANI",
+        "hint": "Jardim de oração",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "GOLGOTHA",
+      "hint": "Lieu du crâne",
+      "category": "Lieux",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "GOLGOTHA",
+        "hint": "Place of the skull",
+        "category": "Places"
+      },
+      "mg": {
+        "word": "GOLGOTA",
+        "hint": "Toeran’ny karandoha",
+        "category": "Toerana"
+      },
+      "es": {
+        "word": "GÓLGOTA",
+        "hint": "Lugar de la calavera",
+        "category": "Lugares"
+      },
+      "pt": {
+        "word": "GÓLGOTA",
+        "hint": "Lugar da caveira",
+        "category": "Lugares"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "CHERUBINS",
+      "hint": "Anges gardiens",
+      "category": "Êtres",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "CHERUBIM",
+        "hint": "Guardian angels",
+        "category": "Beings"
+      },
+      "mg": {
+        "word": "KEROBIMA",
+        "hint": "Anjely mpiambina",
+        "category": "Zavamananaina"
+      },
+      "es": {
+        "word": "QUERUBINES",
+        "hint": "Ángeles guardianes",
+        "category": "Seres"
+      },
+      "pt": {
+        "word": "QUERUBINS",
+        "hint": "Anjos guardiões",
+        "category": "Seres"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "SERAPHINS",
+      "hint": "Anges de louange",
+      "category": "Êtres",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "SERAPHIM",
+        "hint": "Angels of praise",
+        "category": "Beings"
+      },
+      "mg": {
+        "word": "SERAFIMA",
+        "hint": "Anjely mpidera",
+        "category": "Zavamananaina"
+      },
+      "es": {
+        "word": "SERAFINES",
+        "hint": "Ángeles de alabanza",
+        "category": "Seres"
+      },
+      "pt": {
+        "word": "SERAFINS",
+        "hint": "Anjos de louvor",
+        "category": "Seres"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "PENTECÔTE",
+      "hint": "Venue de l'Esprit",
+      "category": "Fêtes",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "PENTECOST",
+        "hint": "Coming of the Spirit",
+        "category": "Celebrations"
+      },
+      "mg": {
+        "word": "PENTEKOSTA",
+        "hint": "Fiavian’ny Fanahy",
+        "category": "Fety"
+      },
+      "es": {
+        "word": "PENTECOSTÉS",
+        "hint": "Venida del Espíritu",
+        "category": "Fiestas"
+      },
+      "pt": {
+        "word": "PENTECOSTES",
+        "hint": "Vinda do Espírito",
+        "category": "Festas"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "ASCENSION",
+      "hint": "Montée au ciel",
+      "category": "Événements",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "ASCENSION",
+        "hint": "Ascent to heaven",
+        "category": "Events"
+      },
+      "mg": {
+        "word": "FIHAKARANA",
+        "hint": "Fiakarana any an-danitra",
+        "category": "Zava-nitranga"
+      },
+      "es": {
+        "word": "ASCENSIÓN",
+        "hint": "Subida al cielo",
+        "category": "Eventos"
+      },
+      "pt": {
+        "word": "ASCENSÃO",
+        "hint": "Subida ao céu",
+        "category": "Eventos"
+      }
+    }
+  },
+  {
+    "source": {
+      "word": "EUCHARISTIE",
+      "hint": "Repas du Seigneur",
+      "category": "Sacrements",
+      "difficulty": "hard"
+    },
+    "translated": {
+      "en": {
+        "word": "EUCHARIST",
+        "hint": "The Lord's Supper",
+        "category": "Sacraments"
+      },
+      "mg": {
+        "word": "FANASANA",
+        "hint": "Fanasan’ny Tompo",
+        "category": "Sakramenta"
+      },
+      "es": {
+        "word": "EUCARISTÍA",
+        "hint": "Cena del Señor",
+        "category": "Sacramentos"
+      },
+      "pt": {
+        "word": "EUCARISTIA",
+        "hint": "Ceia do Senhor",
+        "category": "Sacramentos"
+      }
+    }
+  }
+]

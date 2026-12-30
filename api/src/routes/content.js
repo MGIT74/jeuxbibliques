@@ -1,5 +1,6 @@
 const express = require('express');
 const pool = require('../db/pool');
+const { localizeRows } = require('../lib/localized-content');
 
 const router = express.Router();
 
@@ -37,7 +38,7 @@ router.get('/verses', async (req, res) => {
     ? ['SELECT * FROM verses WHERE difficulty = ?', [difficulty]]
     : ['SELECT * FROM verses', []];
   const [rows] = await pool.query(...query);
-  res.json(rows);
+  res.json(localizeRows('verses', rows, req.query.lang));
 });
 
 // GET /quiz-questions?game_type=quiz&difficulty=easy
@@ -58,7 +59,7 @@ router.get('/quiz-questions', async (req, res) => {
   }
 
   const [rows] = await pool.query(sql, params);
-  res.json(rows.map((r) => parseJsonField(r, 'wrong_answers')));
+  res.json(localizeRows('quiz_questions', rows.map((r) => parseJsonField(r, 'wrong_answers')), req.query.lang));
 });
 
 // GET /bible-words?difficulty=easy
@@ -69,7 +70,7 @@ router.get('/bible-words', async (req, res) => {
     ? ['SELECT * FROM bible_words WHERE difficulty = ?', [difficulty]]
     : ['SELECT * FROM bible_words', []];
   const [rows] = await pool.query(...query);
-  res.json(rows);
+  res.json(localizeRows('bible_words', rows, req.query.lang));
 });
 
 // GET /bible-characters?difficulty=easy
@@ -80,7 +81,7 @@ router.get('/bible-characters', async (req, res) => {
     ? ['SELECT * FROM bible_characters WHERE difficulty = ?', [difficulty]]
     : ['SELECT * FROM bible_characters', []];
   const [rows] = await pool.query(...query);
-  res.json(rows);
+  res.json(localizeRows('bible_characters', rows, req.query.lang));
 });
 
 module.exports = router;

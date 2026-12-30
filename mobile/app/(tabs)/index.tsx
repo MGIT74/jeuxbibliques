@@ -83,7 +83,7 @@ export default function HomeScreen() {
       ListHeaderComponent={
         <View>
           <BannerSlider />
-          {locale!=='fr' && <Text style={{color:colors.muted,fontSize:12,paddingHorizontal:16,paddingVertical:6}}>{trUI('Le contenu biblique (questions, mots et versets) reste en français pour le moment.')}</Text>}
+          {locale!=='fr' && <Text style={{color:colors.muted,fontSize:12,paddingHorizontal:16,paddingVertical:6}}>{trUI('Les versets traduits sont des adaptations pédagogiques. Certains contenus personnalisés peuvent rester en français.')}</Text>}
           <PressableScale accessibilityRole="button" accessibilityLabel="Jouer à David, l’aventure du berger" onPress={() => router.push({ pathname: '/game/[slug]', params: { slug: 'david' } })} style={{margin:16, borderRadius:20, overflow:'hidden', backgroundColor:colors.surface, borderWidth:1,borderColor:colors.border}}>
             <Image source={require('../../assets/david/cover.jpg')} style={{width:'100%',aspectRatio:16/9}} contentFit="cover"/>
             <View style={{padding:14,gap:5}}>
