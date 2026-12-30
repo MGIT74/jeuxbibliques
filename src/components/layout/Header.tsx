@@ -1,18 +1,18 @@
 import { trUI } from '../../lib/i18n';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, LogOut, Trophy, Moon, Sun, Settings, Heart, Users, Sparkles, Bug } from 'lucide-react';
+import { User, LogOut, Trophy, Moon, Sun, Settings, Heart, Sparkles, Bug } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import { useOnlineUsers } from '../../contexts/OnlineUsersContext';
 import { useCards } from '../../contexts/CardsContext';
 import { AuthModal } from '../auth/AuthModal';
 import { NotificationBell } from './NotificationBell';
 import { ReportBugModal } from './ReportBugModal';
-import { api } from '../../lib/api';
+import { LanguagePicker } from '../shared/LanguagePicker';
 
 interface HeaderProps {
   darkMode: boolean;
   hideLogin?: boolean;
+  showLanguage?: boolean;
   onToggleDarkMode: () => void;
   onOpenAdmin?: () => void;
   onOpenProfile?: () => void;
@@ -20,17 +20,13 @@ interface HeaderProps {
   onOpenCollection?: () => void;
 }
 
-export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAdmin, onOpenProfile, onOpenDonation, onOpenCollection }: HeaderProps) {
+export function Header({ darkMode, hideLogin = false, showLanguage = true, onToggleDarkMode, onOpenAdmin, onOpenProfile, onOpenDonation, onOpenCollection }: HeaderProps) {
   const { user, profile, signOut } = useAuth();
-  const { onlineCount } = useOnlineUsers();
   const { hearts } = useCards();
   const navigate = useNavigate();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showReportBug, setShowReportBug] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
-  const [prevOnlineCount, setPrevOnlineCount] = useState(0);
-  const [showUserCounter, setShowUserCounter] = useState(false);
-  const [countAnimating, setCountAnimating] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -48,54 +44,13 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
     }
   }, [showMenu]);
 
-  useEffect(() => {
-    fetchUserCounterSettings();
-    const settingsInterval = setInterval(fetchUserCounterSettings, 5000);
-
-    return () => {
-      clearInterval(settingsInterval);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (onlineCount !== prevOnlineCount) {
-      setPrevOnlineCount(onlineCount);
-      setCountAnimating(true);
-      const timer = setTimeout(() => setCountAnimating(false), 600);
-      return () => clearTimeout(timer);
-    }
-  }, [onlineCount, prevOnlineCount]);
-
-  async function fetchUserCounterSettings() {
-    try {
-      const data = await api.get<{ show_user_counter: boolean }>('/donation-settings/user-counter');
-      setShowUserCounter(data.show_user_counter);
-    } catch (err) {
-      console.error('Error fetching user counter setting:', err);
-    }
-  }
-
-  async function toggleUserCounter() {
-    const newValue = !showUserCounter;
-    setShowUserCounter(newValue);
-
-    try {
-      // Admin\DonationSettingController::update crée la ligne si elle
-      // n'existe pas encore, comme le faisait le insert/update Supabase.
-      await api.put('/admin/donation-settings', { show_user_counter: newValue });
-    } catch (err) {
-      console.error('Error toggling user counter:', err);
-      setShowUserCounter(!newValue); // rollback optimiste en cas d'échec
-    }
-  }
-
   return (
     <>
       <header
         className="jb-header sticky top-0 z-40 backdrop-blur transition-colors"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="jb-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <a href="/" className="jb-brand flex items-center flex-shrink-0">
               <div className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl overflow-hidden bg-white shadow-tile">
@@ -104,54 +59,8 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
               <span className="jb-brand-text">jeux<span>bibliques.</span></span>
             </a>
 
-            <div className="flex items-center gap-2 sm:gap-4">
-              {showUserCounter && (
-                <div
-                  className={`hidden sm:flex relative items-center gap-2 px-3 py-2 rounded-full transition-all duration-300 ${
-                    darkMode ? 'bg-ink-light text-parchment/70' : 'bg-white text-ink/70'
-                  } ${countAnimating ? 'scale-110 ring-2 ring-gold/50' : 'scale-100'}`}
-                  title="Utilisateurs en ligne"
-                >
-                  <div className="relative">
-                    <Users
-                      size={18}
-                      className={`transition-all duration-300 ${countAnimating ? 'text-gold rotate-12' : ''}`}
-                    />
-                    <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-gold rounded-full border border-white dark:border-ink-light" />
-                  </div>
-                  <span
-                    className={`text-sm font-semibold tabular-nums transition-all duration-300 ${
-                      countAnimating ? 'text-gold scale-125' : ''
-                    }`}
-                  >
-                    {onlineCount}
-                  </span>
-                  {countAnimating && onlineCount > prevOnlineCount && (
-                    <>
-                      <span className="absolute -top-1 -right-1 w-3 h-3 bg-gold rounded-full animate-ping" />
-                      <span className="absolute -top-1 -right-1 w-3 h-3 bg-gold rounded-full" />
-                    </>
-                  )}
-                </div>
-              )}
-
-              {profile?.is_admin && (
-                <button
-                  onClick={toggleUserCounter}
-                  className={`hidden sm:block p-2 rounded-full ${
-                    showUserCounter
-                      ? darkMode
-                        ? 'bg-lapis/30 text-lapis-bright hover:bg-lapis/40'
-                        : 'bg-lapis/10 text-lapis hover:bg-lapis/20'
-                      : darkMode
-                      ? 'bg-ink-light text-parchment/40 hover:bg-ink-light/70'
-                      : 'bg-parchment-dim text-ink/40 hover:bg-parchment-dim/70'
-                  } transition-colors`}
-                  title={showUserCounter ? 'Masquer le compteur en ligne' : 'Afficher le compteur en ligne'}
-                >
-                  <Users size={20} />
-                </button>
-              )}
+            <div className="jb-header-actions flex items-center gap-2 sm:gap-4">
+              {showLanguage && <LanguagePicker />}
 
               <button
                 onClick={onToggleDarkMode}
@@ -168,7 +77,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                 <div className="relative" ref={menuRef}>
                   <button
                     onClick={() => setShowMenu(!showMenu)}
-                    className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2 rounded-full ${darkMode ? 'bg-ink-light hover:bg-ink-light/70' : 'bg-white hover:bg-parchment-dim'} transition-colors border border-gold/15`}
+                    className={`jb-header-profile flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2 rounded-full ${darkMode ? 'bg-ink-light hover:bg-ink-light/70' : 'bg-white hover:bg-parchment-dim'} transition-colors border border-gold/15`}
                   >
                     <div className="seal w-8 h-8 flex-shrink-0">
                       <User size={14} />

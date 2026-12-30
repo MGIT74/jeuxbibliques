@@ -54,3 +54,19 @@
 .dark .jb-locale-selector .jb-locale-menu-title{color:#a7a7b0}
 .dark .jb-locale-selector .jb-locale-check,.dark .jb-locale-selector[open] .jb-locale-chevron{color:#d8f8a0}
 @media(max-width:480px){.jb-locale-selector .jb-locale-menu{right:0}.jb-locale-selector .jb-locale-current{display:inline}.jb-locale-selector .jb-locale-short{display:none}}
+
+/* Header placement: keep a compact flag-only trigger on narrow screens. */
+@media(max-width:700px){
+  .jb-header .jb-locale-current,.jb-header .jb-locale-short,.jb-login-tools .jb-locale-current,.jb-login-tools .jb-locale-short{display:none}
+  .jb-header .jb-locale-trigger,.jb-login-tools .jb-locale-trigger{height:36px;padding:0 7px;gap:4px}
+  .jb-header .jb-locale-chevron,.jb-login-tools .jb-locale-chevron{width:12px;height:12px}
+  .jb-header .jb-locale-selector{position:static}
+  .jb-header .jb-locale-menu{top:calc(100% + 6px);right:12px;left:auto;width:230px;max-width:calc(100vw - 24px)}
+  .jb-login-tools .jb-locale-menu{right:-35px}
+}
+@media(max-width:380px){
+  .jb-header-inner{padding-left:8px;padding-right:8px}
+  .jb-header-actions{gap:4px}
+  .jb-header-profile{padding-left:5px;padding-right:5px;gap:4px}
+  .jb-header-profile .seal{width:25px;height:25px}
+}

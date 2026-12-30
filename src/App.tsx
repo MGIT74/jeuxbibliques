@@ -1,5 +1,4 @@
 import { getLocale, trUI, useLocale } from './lib/i18n';
-import { LanguagePicker } from './components/shared/LanguagePicker';
 import { useState, useEffect } from 'react';
 import { Routes, Route, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Ban, Loader2 } from 'lucide-react';
@@ -188,6 +187,7 @@ function AppContent() {
       {!waitingForAuth && <Header
         darkMode={darkMode}
         hideLogin={waitingForAuth}
+        showLanguage={!pathname.startsWith('/jeux/')}
         onToggleDarkMode={() => setDarkMode(!darkMode)}
         onOpenAdmin={() => navigate('/admin')}
         onOpenProfile={() => setShowProfileSettings(true)}
@@ -195,7 +195,6 @@ function AppContent() {
         onOpenCollection={() => navigate('/collection')}
       />}
 
-      {(pathname==='/' || waitingForAuth) && <div className="flex justify-end px-4 py-2 max-w-7xl mx-auto"><LanguagePicker /></div>}
       {waitingForAuth ? (
         authLoading ? (
           <main className="min-h-[65vh] flex items-center justify-center" role="status" aria-label="Vérification de la session">

@@ -1,6 +1,7 @@
 import { trUI, getLocale } from '../lib/i18n';
 import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import { AuthModal } from '../components/auth/AuthModal';
+import { LanguagePicker } from '../components/shared/LanguagePicker';
 
 export function LoginPage({ initialMode, darkMode, onToggleDarkMode }: { initialMode: 'signin' | 'signup'; darkMode: boolean; onToggleDarkMode: () => void }) {
   return (
@@ -25,7 +26,10 @@ export function LoginPage({ initialMode, darkMode, onToggleDarkMode }: { initial
         <section className="jb-login-form-panel" aria-label={trUI("Accès à ton compte")}>
           <div className="jb-login-tools">
             <a href={getLocale()==='fr'?'https://jeuxbibliques.org/':'https://jeuxbibliques.org/'+getLocale()+'/'} className="jb-login-back"><ArrowLeft size={16}/> {trUI("Retour au site")}</a>
+            <div className="flex items-center gap-2">
+              <LanguagePicker />
             <button type="button" className="jb-icon-button" onClick={onToggleDarkMode} aria-label={darkMode ? 'Activer le mode clair' : 'Activer le mode sombre'}>{darkMode ? <Sun size={19}/> : <Moon size={19}/>}</button>
+            </div>
           </div>
           <AuthModal isOpen inline initialMode={initialMode}/>
           <p className="jb-login-note">{trUI("À toi de jouer, à toi de découvrir !")}</p>
