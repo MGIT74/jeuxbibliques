@@ -14,21 +14,35 @@ const FAITH_CARDS = [
   { id: '60148bdf-f05a-43da-8e61-a5c342175b06', name: 'Josué', image: 'josue.jpg', points: 2000, hearts: 10, description: 'Josué conduit le peuple avec courage et confiance en Dieu. Son exemple nous invite à avancer avec foi. Josué 1 et 6.' },
 ];
 
-function cardImageUrl(image, appUrl = process.env.APP_URL || 'https://app.jeuxbibliques.org') {
-  return new URL(ASSETS_PATH + image, appUrl).href;
+// Same data-URI storage as cards uploaded manually via the admin panel.
+function cardImageData(image) {
+  const bytes = fs.readFileSync(path.join(ASSETS_DIR, image));
+  if (bytes.length < 4 || bytes.readUInt16BE(0) !== 0xffd8 || bytes.readUInt16BE(bytes.length - 2) !== 0xffd9) {
+    throw new Error('Invalid collectible artwork: ' + image);
+  }
+  return 'data:image/jpeg;base64,' + bytes.toString('base64');
+}
+
+// Repair just the six original imported records whose URLs still point to
+// the old asset route. Never overwrite an image edited by an administrator.
+async function repairFaithCardImages(conn, images) {
+  let repaired = 0;
+  for (const card of FAITH_CARDS) {
+    const [result] = await conn.query(
+      'UPDATE cards SET image_url = ? WHERE id = ? AND image_url LIKE ?',
+      [images.get(card.id), card.id, '%' + ASSETS_PATH + card.image]
+    );
+    repaired += result.affectedRows;
+  }
+  return repaired;
 }
 
 // Applied once, transactionally. Admin edits and deletions are respected on
 // future restarts. Already-qualified players receive each NEW card and its
 // hearts once, matching the normal admin-create behaviour.
 async function importFaithCards(conn) {
-  // Ensure a partial deployment cannot register broken image references.
-  for (const card of FAITH_CARDS) {
-    if (!fs.statSync(path.join(ASSETS_DIR, card.image)).isFile()) {
-      throw new Error('Missing collectible artwork: ' + card.image);
-    }
-    cardImageUrl(card.image);
-  }
+  // Validate all six assets before making any database changes.
+  const images = new Map(FAITH_CARDS.map(card => [card.id, cardImageData(card.image)]));
 
   await conn.beginTransaction();
   try {
@@ -36,8 +50,9 @@ async function importFaithCards(conn) {
       'INSERT IGNORE INTO content_imports (id) VALUES (?)', [IMPORT_ID]
     );
     if (!claimed.affectedRows) {
+      const repaired = await repairFaithCardImages(conn, images);
       await conn.commit();
-      return { imported: 0, granted: 0, alreadyApplied: true };
+      return { imported: 0, granted: 0, repaired, alreadyApplied: true };
     }
 
     let imported = 0, granted = 0;
@@ -50,7 +65,7 @@ async function importFaithCards(conn) {
       await conn.query(
         `INSERT INTO cards (id, name, description, image_url, points_threshold, hearts_reward, is_active, display_order)
          VALUES (?, ?, ?, ?, ?, ?, 1, ?)`,
-        [card.id, card.name, card.description, cardImageUrl(card.image), card.points, card.hearts, index + 3]
+        [card.id, card.name, card.description, images.get(card.id), card.points, card.hearts, index + 3]
       );
       const [ownership] = await conn.query(
         `INSERT INTO user_cards (id, user_id, card_id, seen)
@@ -70,12 +85,13 @@ async function importFaithCards(conn) {
       imported++;
       granted += ownership.affectedRows;
     }
+    const repaired = await repairFaithCardImages(conn, images);
     await conn.commit();
-    return { imported, granted, alreadyApplied: false };
+    return { imported, granted, repaired, alreadyApplied: false };
   } catch (error) {
     await conn.rollback();
     throw error;
   }
 }
 
-module.exports = { FAITH_CARDS, ASSETS_DIR, ASSETS_PATH, cardImageUrl, importFaithCards };
+module.exports = { FAITH_CARDS, ASSETS_DIR, ASSETS_PATH, cardImageData, importFaithCards };

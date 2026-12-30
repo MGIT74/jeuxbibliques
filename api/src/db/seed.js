@@ -104,7 +104,7 @@ async function seed() {
     await seedBibleWords(conn);
     await seedBibleCharacters(conn);
     const cards = await importFaithCards(conn);
-    console.log(`  collectible cards: ${cards.imported} imported, ${cards.granted} awarded`);
+    console.log(`  collectible cards: ${cards.imported} imported, ${cards.granted} awarded, ${cards.repaired} images repaired`);
 
     console.log('Seeding complete.');
   } finally {

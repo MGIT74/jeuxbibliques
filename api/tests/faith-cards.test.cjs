@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { FAITH_CARDS, ASSETS_DIR, cardImageUrl, importFaithCards } = require('../src/db/importFaithCards');
+const { FAITH_CARDS, ASSETS_DIR, cardImageData, importFaithCards } = require('../src/db/importFaithCards');
 
 function fixture({ failWallet = false } = {}) {
   let db = {
@@ -37,6 +37,12 @@ function fixture({ failWallet = false } = {}) {
         eligible.forEach(user => db.owned.push({ user: user.id, cardId }));
         return [{ affectedRows: eligible.length }];
       }
+      if (sql.startsWith('UPDATE cards SET image_url')) {
+        const [image, id, suffix] = values;
+        const matching = db.cards.filter(c => c.id === id && typeof c.image === 'string' && c.image.endsWith(suffix.slice(1)));
+        for (const card of matching) card.image = image;
+        return [{ affectedRows: matching.length }];
+      }
       if (sql.startsWith('UPDATE users')) {
         if (failWallet) throw new Error('simulated wallet failure');
         const [cardId, hearts] = values;
@@ -59,14 +65,14 @@ test('six optimized card images are valid JPEGs and milestones are unique', () =
     assert.equal(bytes.readUInt16BE(0), 0xffd8);
     assert.equal(bytes.readUInt16BE(bytes.length - 2), 0xffd9);
     assert.ok(bytes.length < 300000);
-    assert.equal(cardImageUrl(card.image, 'https://app.example.org'), 'https://app.example.org/card-assets/heros-foi-v1/' + card.image);
+    assert.deepEqual(Buffer.from(cardImageData(card.image).split(',')[1], 'base64'), bytes);
   }
 });
 
 test('one-time import preserves original cards and grants exactly earned hearts', async () => {
   const conn = fixture();
   const result = await importFaithCards(conn);
-  assert.deepEqual(result, { imported: 6, granted: 11, alreadyApplied: false });
+  assert.deepEqual(result, { imported: 6, granted: 11, repaired: 0, alreadyApplied: false });
   assert.equal(conn.db.cards.length, 8);
   assert.equal(conn.db.cards[0].name, 'David');
   assert.equal(conn.db.cards[1].name, "L’arche de Noé");
@@ -75,7 +81,7 @@ test('one-time import preserves original cards and grants exactly earned hearts'
   conn.db.cards.find(c => c.name === 'Moïse').name = 'Moïse – héros';
   conn.db.cards = conn.db.cards.filter(c => c.name !== 'Ruth');
   const before = structuredClone(conn.db);
-  assert.deepEqual(await importFaithCards(conn), { imported: 0, granted: 0, alreadyApplied: true });
+  assert.deepEqual(await importFaithCards(conn), { imported: 0, granted: 0, repaired: 0, alreadyApplied: true });
   assert.deepEqual(conn.db, before);
 });
 
@@ -94,4 +100,25 @@ test('wallet failure rolls back the import ledger, new cards and rewards', async
   const before = structuredClone(conn.db);
   await assert.rejects(importFaithCards(conn), /simulated wallet failure/);
   assert.deepEqual(conn.db, before);
+});
+
+test('repair existing deployment without touching rewards, IDs, manual pictures or deleted cards', async () => {
+  const conn = fixture();
+  await importFaithCards(conn);
+  for (const card of FAITH_CARDS) {
+    const row = conn.db.cards.find(c => c.id === card.id);
+    row.image = 'https://wrong-host.example/card-assets/heros-foi-v1/' + card.image;
+  }
+  const manual = conn.db.cards.find(c => c.name === 'Esther');
+  manual.image = 'data:image/png;base64,custom';
+  conn.db.cards = conn.db.cards.filter(c => c.name !== 'Ruth');
+  const owned = structuredClone(conn.db.owned);
+  const users = structuredClone(conn.db.users);
+  assert.deepEqual(await importFaithCards(conn), { imported: 0, granted: 0, repaired: 4, alreadyApplied: true });
+  assert.equal(conn.db.cards.find(c => c.name === 'Esther').image, 'data:image/png;base64,custom');
+  assert.equal(conn.db.cards.find(c => c.name === 'Moïse').image, cardImageData('moise.jpg'));
+  assert.equal(conn.db.cards.filter(c => c.name === 'Ruth').length, 0);
+  assert.deepEqual(conn.db.owned, owned);
+  assert.deepEqual(conn.db.users, users);
+  assert.deepEqual(await importFaithCards(conn), { imported: 0, granted: 0, repaired: 0, alreadyApplied: true });
 });
