@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { GameMotion, RoundProgress } from '../components/GameMotion';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -96,7 +97,7 @@ export function CompleteVerseGame({ difficulty, onFinish, onExit }: { difficulty
           <PressableScale key={`${o}-${i}`} onPress={() => pick(o)} style={s.option}><Text style={s.optionText}>{o}</Text></PressableScale>
         ))}
       </View>
-      {allFilled && !checked && <Button title="Vérifier" onPress={check} />}
+      {allFilled && !checked && <Button title={trUI("Vérifier")} onPress={check} />}
     </ScrollView>
   );
 }

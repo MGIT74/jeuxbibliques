@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback } from 'react';
 import { Loader2, Check, X } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -219,7 +220,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
   if (isComplete) {
     return (
       <GameWrapper
-        title="Complete le Verset"
+        title={trUI("Complete le Verset")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -243,7 +244,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
   if (!currentVerse) {
     return (
       <GameWrapper
-        title="Complete le Verset"
+        title={trUI("Complete le Verset")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -253,7 +254,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
         darkMode={darkMode}
       >
         <div className={`text-center py-12 ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-          Aucun verset disponible pour ce niveau.
+          {trUI("Aucun verset disponible pour ce niveau.")}
         </div>
       </GameWrapper>
     );
@@ -263,7 +264,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
 
   return (
     <GameWrapper
-      title="Complete le Verset"
+      title={trUI("Complete le Verset")}
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -296,7 +297,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
 
         <div className="mb-6">
           <p className={`text-sm mb-3 ${darkMode ? 'text-parchment/60' : 'text-ink/50'}`}>
-            Mots disponibles :
+            {trUI("Mots disponibles :")}
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
             {wordOptions.map((word, idx) => {
@@ -326,7 +327,7 @@ export function CompleteVerseGame({ onBack, darkMode }: CompleteVerseGameProps) 
             className="w-full py-3 jb-game-primary rounded-xl font-semibold transition-all flex items-center justify-center gap-2"
           >
             <Check size={20} />
-            Verifier ma reponse
+            {trUI("Verifier ma reponse")}
           </button>
         )}
 

@@ -1,3 +1,5 @@
+import { trUI, useLocale } from '../../src/lib/i18n';
+import { LanguagePicker } from '../../src/components/LanguagePicker';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -20,6 +22,7 @@ import { PlayerStats } from '../../src/components/PlayerStats';
 import { getGameArtwork, gameArt } from '../../src/lib/gameArtwork';
 
 export default function HomeScreen() {
+  const locale=useLocale();
   const { colors } = useTheme();
   const s = styles(colors);
   const router = useRouter();
@@ -58,16 +61,17 @@ export default function HomeScreen() {
           <Image source={require('../../assets/icon.png')} style={s.logo} />
           <Text style={s.title} numberOfLines={1}>jeuxbibliques.</Text>
           <ThemeToggle size={38} />
-          <PressableScale accessibilityRole="button" accessibilityLabel="Notifications" onPress={() => router.push('/notifications')} style={s.bell} hitSlop={4}>
+          <PressableScale accessibilityRole="button" accessibilityLabel={trUI("Notifications")} onPress={() => router.push('/notifications')} style={s.bell} hitSlop={4}>
             <Icon name="notifications-outline" size={21} color={colors.ink} />
             {unread > 0 && <View style={s.bellBadge}><Text style={s.bellBadgeText}>{unread > 9 ? '9+' : unread}</Text></View>}
           </PressableScale>
         </View>
         <View style={s.playerRow}>
-          <Text style={[s.subtitle, { flex: 1 }]} numberOfLines={1}>{user ? `Shalom, ${user.username ?? ''}` : 'Bienvenue'}</Text>
+          <Text style={[s.subtitle, { flex: 1 }]} numberOfLines={1}>{user ? `Shalom, ${user.username ?? ''}` : trUI('Bienvenue')}</Text>
           <PlayerStats />
         </View>
       </View>
+      <LanguagePicker />
       {loading ? <Loading /> : <FlatList
       data={games}
       keyExtractor={(g) => g.id}
@@ -79,17 +83,18 @@ export default function HomeScreen() {
       ListHeaderComponent={
         <View>
           <BannerSlider />
+          {locale!=='fr' && <Text style={{color:colors.muted,fontSize:12,paddingHorizontal:16,paddingVertical:6}}>{trUI('Le contenu biblique (questions, mots et versets) reste en français pour le moment.')}</Text>}
           <PressableScale accessibilityRole="button" accessibilityLabel="Jouer à David, l’aventure du berger" onPress={() => router.push({ pathname: '/game/[slug]', params: { slug: 'david' } })} style={{margin:16, borderRadius:20, overflow:'hidden', backgroundColor:colors.surface, borderWidth:1,borderColor:colors.border}}>
             <Image source={require('../../assets/david/cover.jpg')} style={{width:'100%',aspectRatio:16/9}} contentFit="cover"/>
             <View style={{padding:14,gap:5}}>
-              <Text style={{color:'#85b84b',fontWeight:'800',fontSize:12,letterSpacing:1}}>NOUVEAU · AVENTURE BIBLIQUE</Text>
-              <Text style={{color:colors.ink,fontSize:21,fontFamily:fonts.displayBold}}>David — L’aventure du berger</Text>
-              <Text style={{color:colors.muted,fontSize:13}}>2 chapitres · 7+ ans · Jouer →</Text>
+              <Text style={{color:'#85b84b',fontWeight:'800',fontSize:12,letterSpacing:1}}>{trUI("NOUVEAU · AVENTURE BIBLIQUE")}</Text>
+              <Text style={{color:colors.ink,fontSize:21,fontFamily:fonts.displayBold}}>{trUI("David — L’aventure du berger")}</Text>
+              <Text style={{color:colors.muted,fontSize:13}}>{trUI("2 chapitres · 7+ ans · Jouer →")}</Text>
             </View>
           </PressableScale>
           <View style={s.section}>
-            <Text style={s.heading}>Choisis ton aventure</Text>
-            <Text style={s.subtitle}>À toi de jouer !</Text>
+            <Text style={s.heading}>{trUI("Choisis ton aventure")}</Text>
+            <Text style={s.subtitle}>{trUI("À toi de jouer !")}</Text>
           </View>
           {error && <Text style={s.error}>{error} Tire vers le bas pour réessayer.</Text>}
         </View>
@@ -99,16 +104,16 @@ export default function HomeScreen() {
         const accent = gameArt[item.slug]?.accent ?? colors.gold;
         return (
           <FadeIn delay={Math.min(index, 9) * 55} style={{ flex: 1 }}>
-            <PressableScale accessibilityRole="button" accessibilityLabel={`Jouer à ${item.name}`} onPress={() => openGame(item)} style={s.tile} scaleTo={0.96}>
+            <PressableScale accessibilityRole="button" accessibilityLabel={`${trUI('Jouer à')} ${trUI(item.name)}`} onPress={() => openGame(item)} style={s.tile} scaleTo={0.96}>
               {artwork ? <Image source={artwork} style={s.cover} contentFit="cover" /> : (
                 <View style={[s.cover, s.coverFallback, { backgroundColor: accent }]}>
                   <Icon name={GAME_ICONS[item.icon ?? ''] ?? 'book'} size={42} color="#1a2333" />
                 </View>
               )}
               <View style={s.details}>
-                <Text style={s.tileName} numberOfLines={2}>{item.name}</Text>
+                <Text style={s.tileName} numberOfLines={2}>{trUI(item.name)}</Text>
                 <View style={s.meta}>
-                  <Text style={s.age}>{item.min_age}+ ans</Text>
+                  <Text style={s.age}>{item.min_age}+ {trUI('ans')}</Text>
                   <View style={[s.play, {backgroundColor: accent}]}><Icon name="play" size={16} color="#18181c" /></View>
                 </View>
               </View>

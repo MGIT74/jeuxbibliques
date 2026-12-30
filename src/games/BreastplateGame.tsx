@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useRef, useCallback, type CSSProperties } from 'react';
 import { Info, Sparkles, Clock, Move, Trophy, X } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -341,7 +342,7 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
 
   return (
     <GameWrapper
-      title="Le Pectoral du Grand Prêtre"
+      title={trUI("Le Pectoral du Grand Prêtre")}
       score={isWon ? 12 : SOLVED_ORDER.filter((id, i) => board[i] === id).length}
       maxScore={12}
       difficulty={difficulty}
@@ -464,18 +465,18 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
                 <Trophy size={28} />
               </div>
               <h3 className={`font-display text-2xl font-semibold mb-2 ${darkMode ? 'text-parchment' : 'text-ink'}`}>
-                Félicitations !
+                {trUI("Félicitations !")}
               </h3>
               <p className={`mb-6 ${darkMode ? 'text-parchment/70' : 'text-ink/70'}`}>
-                Tu as reconstitué le pectoral du Grand Prêtre.
+                {trUI("Tu as reconstitué le pectoral du Grand Prêtre.")}
               </p>
               <div className="grid grid-cols-2 gap-3 mb-6 text-sm">
                 <div className={`rounded-xl p-3 ${darkMode ? 'bg-ink' : 'bg-parchment-dim'}`}>
-                  <p className={darkMode ? 'text-parchment/50' : 'text-ink/50'}>Temps</p>
+                  <p className={darkMode ? 'text-parchment/50' : 'text-ink/50'}>{trUI("Temps")}</p>
                   <p className={`font-bold ${darkMode ? 'text-parchment' : 'text-ink'}`}>{formatTime(seconds)}</p>
                 </div>
                 <div className={`rounded-xl p-3 ${darkMode ? 'bg-ink' : 'bg-parchment-dim'}`}>
-                  <p className={darkMode ? 'text-parchment/50' : 'text-ink/50'}>Déplacements</p>
+                  <p className={darkMode ? 'text-parchment/50' : 'text-ink/50'}>{trUI("Déplacements")}</p>
                   <p className={`font-bold ${darkMode ? 'text-parchment' : 'text-ink'}`}>{moves}</p>
                 </div>
               </div>
@@ -484,10 +485,10 @@ export function BreastplateGame({ onBack, darkMode }: BreastplateGameProps) {
                   onClick={handleRestart}
                   className={`flex-1 px-4 py-2.5 rounded-xl font-medium ${darkMode ? 'bg-ink hover:bg-ink/70 text-parchment' : 'bg-parchment-dim hover:bg-parchment-dim/70 text-ink'} transition-colors`}
                 >
-                  Rejouer
+                  {trUI("Rejouer")}
                 </button>
                 <button onClick={onBack} className="flex-1 btn-primary">
-                  Accueil
+                  {trUI("Accueil")}
                 </button>
               </div>
             </div>

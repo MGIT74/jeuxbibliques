@@ -1,3 +1,4 @@
+import { trUI, getLocale } from '../lib/i18n';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
@@ -119,9 +120,9 @@ export function WordSearchGame({ difficulty, onFinish, onExit }: { difficulty: D
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 14, alignItems: 'center' }} scrollEnabled={false}>
-      <Text style={s.info}>Mots trouvés : {found.length} / {game.placed.length}</Text>
+      <Text style={s.info}>{trUI('Mots trouvés :')} {found.length} / {game.placed.length}</Text>
       <RoundProgress score={found.length} max={game.placed.length} accent="#76edb7"/>
-      <Text style={s.info}>{found.length ? "Bravo ! " + found[found.length - 1].word + " trouvé" : "Glisse sur les lettres."}</Text>
+      <Text style={s.info}>{found.length ? trUI("Bravo !")+" "+found[found.length - 1].word+(getLocale()==="fr"?" trouvé":"") : trUI("Glisse sur les lettres.")}</Text>
       <View
         style={{ width: boardPx, height: boardPx, backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1.5, borderColor: colors.gold, overflow: 'hidden' }}
         onStartShouldSetResponder={() => true}

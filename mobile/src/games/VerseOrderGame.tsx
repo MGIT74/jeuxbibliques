@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { GameMotion, RoundProgress } from '../components/GameMotion';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -61,7 +62,7 @@ export function VerseOrderGame({ difficulty, onFinish, onExit }: { difficulty: D
       <Text style={s.help}>Remets les mots dans l'ordre : {verse.reference}</Text>
       <RoundProgress score={index+1} max={verses.length} accent="#ffac72"/>
       <GameMotion effect={result === true ? "success" : result === false ? "error" : "none"} style={[s.zone, result === true && s.ok, result === false && s.ko]}>
-        {ordered.length === 0 && <Text style={s.placeholder}>Touche les mots ci-dessous…</Text>}
+        {ordered.length === 0 && <Text style={s.placeholder}>{trUI("Touche les mots ci-dessous…")}</Text>}
         {ordered.map((w) => (
           <GameMotion key={w.id} effect="success"><PressableScale disabled={result !== null} onPress={() => { setOrdered((o) => o.filter((x) => x.id !== w.id)); setPool((p) => [...p, w]); }} style={s.chipOrdered}>
             <Text style={[s.chipText, { color: colors.accentText }]}>{w.word}</Text>
@@ -76,7 +77,7 @@ export function VerseOrderGame({ difficulty, onFinish, onExit }: { difficulty: D
           </PressableScale>
         ))}
       </View>
-      {pool.length === 0 && result === null && <Button title="Vérifier" onPress={check} />}
+      {pool.length === 0 && result === null && <Button title={trUI("Vérifier")} onPress={check} />}
     </ScrollView>
   );
 }

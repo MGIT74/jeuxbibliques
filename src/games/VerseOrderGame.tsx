@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback } from 'react';
 import { Loader2, Check, ArrowRight, GripVertical } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -143,7 +144,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
   if (isComplete) {
     return (
       <GameWrapper
-        title="Remets dans l'Ordre"
+        title={trUI("Remets dans l'Ordre")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -167,7 +168,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
   if (!currentVerse) {
     return (
       <GameWrapper
-        title="Remets dans l'Ordre"
+        title={trUI("Remets dans l'Ordre")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -177,7 +178,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
         darkMode={darkMode}
       >
         <div className={`text-center py-12 ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-          Aucun verset disponible pour ce niveau.
+          {trUI("Aucun verset disponible pour ce niveau.")}
         </div>
       </GameWrapper>
     );
@@ -185,7 +186,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
 
   return (
     <GameWrapper
-      title="Remets dans l'Ordre"
+      title={trUI("Remets dans l'Ordre")}
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -213,7 +214,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
         </div>
 
         <p className={`text-center mb-6 ${darkMode ? 'text-parchment/80' : 'text-ink/70'}`}>
-          Remets les mots dans le bon ordre pour reconstituer le verset
+          {trUI("Remets les mots dans le bon ordre pour reconstituer le verset")}
         </p>
 
         <div
@@ -230,7 +231,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
           onDrop={handleDropToOrdered}
         >
           <p className={`text-sm mb-3 ${darkMode ? 'text-parchment/60' : 'text-ink/50'}`}>
-            Ta réponse :
+            {trUI("Ta réponse :")}
           </p>
           <div className="flex flex-wrap gap-2">
             {orderedWords.map((word, index) => (
@@ -256,7 +257,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
             ))}
             {orderedWords.length === 0 && (
               <span className={`text-sm italic ${darkMode ? 'text-parchment/40' : 'text-ink/40'}`}>
-                Clique ou glisse les mots ici...
+                {trUI("Clique ou glisse les mots ici...")}
               </span>
             )}
           </div>
@@ -268,7 +269,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
           onDrop={handleDropToWords}
         >
           <p className={`text-sm mb-3 ${darkMode ? 'text-parchment/60' : 'text-ink/50'}`}>
-            Mots disponibles :
+            {trUI("Mots disponibles :")}
           </p>
           <div className="flex flex-wrap gap-2">
             {words.map((word) => (
@@ -295,7 +296,7 @@ export function VerseOrderGame({ onBack, darkMode }: VerseOrderGameProps) {
             className="w-full mt-6 py-3 jb-game-primary rounded-xl font-semibold transition-all flex items-center justify-center gap-2"
           >
             <Check size={20} />
-            Vérifier ma réponse
+            {trUI("Vérifier ma réponse")}
           </button>
         )}
 

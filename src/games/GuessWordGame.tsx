@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback } from 'react';
 import { Loader2, HelpCircle, Heart, Check, Sparkles } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -184,7 +185,7 @@ export function GuessWordGame({ onBack, darkMode }: GuessWordGameProps) {
   if (isComplete) {
     return (
       <GameWrapper
-        title="Devine le Mot"
+        title={trUI("Devine le Mot")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -208,7 +209,7 @@ export function GuessWordGame({ onBack, darkMode }: GuessWordGameProps) {
   if (!currentWord) {
     return (
       <GameWrapper
-        title="Devine le Mot"
+        title={trUI("Devine le Mot")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -218,7 +219,7 @@ export function GuessWordGame({ onBack, darkMode }: GuessWordGameProps) {
         darkMode={darkMode}
       >
         <div className={`text-center py-12 ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-          Aucun mot disponible pour ce niveau.
+          {trUI("Aucun mot disponible pour ce niveau.")}
         </div>
       </GameWrapper>
     );
@@ -226,7 +227,7 @@ export function GuessWordGame({ onBack, darkMode }: GuessWordGameProps) {
 
   return (
     <GameWrapper
-      title="Devine le Mot"
+      title={trUI("Devine le Mot")}
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -277,7 +278,7 @@ export function GuessWordGame({ onBack, darkMode }: GuessWordGameProps) {
           <div className={`mb-6 p-4 rounded-xl flex items-center justify-center gap-2 ${darkMode ? 'bg-green-900/20' : 'bg-green-50'}`}>
             <Check className="text-green-500" size={24} />
             <span className={`font-medium ${darkMode ? 'text-green-300' : 'text-green-700'}`}>
-              Bravo !
+              {trUI("Bravo !")}
             </span>
           </div>
         )}
@@ -310,7 +311,7 @@ export function GuessWordGame({ onBack, darkMode }: GuessWordGameProps) {
             title={hearts <= 0 ? 'Gagne des cœurs bonus en débloquant des cartes dans ta collection' : 'Révèle une lettre au hasard'}
           >
             <Sparkles size={18} />
-            Révéler une lettre
+            {trUI("Révéler une lettre")}
             <span className="flex items-center gap-1 font-semibold">
               <Heart size={14} className="fill-coral" />
               {hearts}

@@ -1,3 +1,4 @@
+import { trUI } from '../../lib/i18n';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, LogOut, Trophy, Moon, Sun, Settings, Heart, Users, Sparkles, Bug } from 'lucide-react';
@@ -196,7 +197,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                           className={`w-full flex items-center gap-2 px-4 py-2 ${darkMode ? 'text-parchment/80 hover:bg-ink/40' : 'text-ink/80 hover:bg-parchment-dim'} transition-colors`}
                         >
                           <User size={18} />
-                          Mon profil
+                          {trUI("Mon profil")}
                         </button>
                       )}
                       {onOpenCollection && (
@@ -208,7 +209,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                           className={`w-full flex items-center gap-2 px-4 py-2 ${darkMode ? 'text-parchment/80 hover:bg-ink/40' : 'text-ink/80 hover:bg-parchment-dim'} transition-colors`}
                         >
                           <Sparkles size={18} />
-                          Ma collection
+                          {trUI("Ma collection")}
                         </button>
                       )}
                       <button
@@ -219,7 +220,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                         className={`w-full flex items-center gap-2 px-4 py-2 ${darkMode ? 'text-parchment/80 hover:bg-ink/40' : 'text-ink/80 hover:bg-parchment-dim'} transition-colors`}
                       >
                         <Bug size={18} />
-                        Signaler un bug
+                        {trUI("Signaler un bug")}
                       </button>
                       {profile?.is_admin && onOpenAdmin && (
                         <button
@@ -230,7 +231,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                           className={`w-full flex items-center gap-2 px-4 py-2 ${darkMode ? 'text-gold hover:bg-ink/40' : 'text-gold-dim hover:bg-parchment-dim'} transition-colors`}
                         >
                           <Settings size={18} />
-                          Paramètres
+                          {trUI("Paramètres")}
                         </button>
                       )}
                       {onOpenDonation && (
@@ -242,7 +243,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                           className={`w-full flex items-center gap-2 px-4 py-2 ${darkMode ? 'text-coral hover:bg-ink/40' : 'text-coral-dim hover:bg-parchment-dim'} transition-colors`}
                         >
                           <Heart size={18} />
-                          Faire un don
+                          {trUI("Faire un don")}
                         </button>
                       )}
                       <button
@@ -254,7 +255,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                         className={`w-full flex items-center gap-2 px-4 py-2 ${darkMode ? 'text-parchment/80 hover:bg-ink/40' : 'text-ink/80 hover:bg-parchment-dim'} transition-colors`}
                       >
                         <LogOut size={18} />
-                        Deconnexion
+                        {trUI("Deconnexion")}
                       </button>
                     </div>
                   )}
@@ -264,7 +265,7 @@ export function Header({ darkMode, hideLogin = false, onToggleDarkMode, onOpenAd
                   onClick={() => setShowAuthModal(true)}
                   className="btn-primary text-sm sm:text-base px-4 sm:px-6 py-2"
                 >
-                  Connexion
+                  {trUI("Connexion")}
                 </button>
               ) : null}
             </div>

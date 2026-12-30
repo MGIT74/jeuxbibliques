@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
@@ -106,7 +107,7 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
     <ScrollView contentContainerStyle={{ padding: 16, gap: 14 }}>
       <View style={s.intro}>
         <Text style={s.introText}>
-          <Text style={{ fontFamily: fonts.bodyBold }}>Exode 28:17-20</Text> — Reconstitue le pectoral du grand prêtre en replaçant les 12 pierres précieuses, chacune représentant l'une des douze tribus d'Israël.
+          <Text style={{ fontFamily: fonts.bodyBold }}>Exode 28:17-20</Text> {trUI("— Reconstitue le pectoral du grand prêtre en replaçant les 12 pierres précieuses, chacune représentant l'une des douze tribus d'Israël.")}
         </Text>
       </View>
       <View style={s.stats}>
@@ -141,7 +142,7 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
       </View>
       {won && <Text style={s.win}>Pectoral reconstitué en {moves} déplacements, {fmt(seconds)} !</Text>}
       {!discovery && !won && (
-        <Button title="Recommencer" variant="ghost" onPress={() => { if (timer.current) clearTimeout(timer.current); lock.current = false; setMotion({}); setFeedback(""); setBoard(newBoard()); setSelected(null); setMoves(0); setSeconds(0); startedAt.current = Date.now(); }} />
+        <Button title={trUI("Recommencer")} variant="ghost" onPress={() => { if (timer.current) clearTimeout(timer.current); lock.current = false; setMotion({}); setFeedback(""); setBoard(newBoard()); setSelected(null); setMoves(0); setSeconds(0); startedAt.current = Date.now(); }} />
       )}
       <Modal visible={!!info} transparent animationType="fade" onRequestClose={() => setInfo(null)}>
         <PressableScale style={s.modalBg} onPress={() => setInfo(null)} scaleTo={1} haptic={false}>
@@ -149,7 +150,7 @@ export function BreastplateGame({ difficulty, onFinish }: { difficulty: Difficul
             <View style={s.modal}>
               <Text style={s.modalTitle}>{info.name} — {info.tribe}</Text>
               <Text style={s.modalText}>{info.description}</Text>
-              <Button title="Fermer" onPress={() => setInfo(null)} style={{ marginTop: 14 }} />
+              <Button title={trUI("Fermer")} onPress={() => setInfo(null)} style={{ marginTop: 14 }} />
             </View>
           )}
         </PressableScale>

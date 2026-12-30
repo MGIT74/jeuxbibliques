@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { GameMotion } from '../components/GameMotion';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -48,7 +49,7 @@ export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficult
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }}>
-      <Text style={s.info}>Touche un personnage, puis l'histoire qui lui correspond.</Text>
+      <Text style={s.info}>{trUI("Touche un personnage, puis l'histoire qui lui correspond.")}</Text>
       {items.map((i) => {
         const story = chosen[i.id];
         const correct = checked ? story === i.story_title : null;
@@ -63,7 +64,7 @@ export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficult
           </PressableScale></GameMotion>
         );
       })}
-      <Text style={[s.info, { marginTop: 8 }]}>Histoires</Text>
+      <Text style={[s.info, { marginTop: 8 }]}>{trUI("Histoires")}</Text>
       <View style={{ gap: 8 }}>
         {available.map((st) => (
           <PressableScale key={st} onPress={() => pickStory(st)} style={[s.story2, !active && { opacity: 0.6 }]}>
@@ -71,7 +72,7 @@ export function CharacterMatchGame({ difficulty, onFinish, onExit }: { difficult
           </PressableScale>
         ))}
       </View>
-      {allChosen && !checked && <Button title="Vérifier mes réponses" onPress={check} style={{ marginTop: 8 }} />}
+      {allChosen && !checked && <Button title={trUI("Vérifier mes réponses")} onPress={check} style={{ marginTop: 8 }} />}
     </ScrollView>
   );
 }

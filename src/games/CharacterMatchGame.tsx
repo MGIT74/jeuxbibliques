@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback } from 'react';
 import { Loader2, Check, X, Link2 } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -109,7 +110,7 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
   if (isComplete) {
     return (
       <GameWrapper
-        title="Associe le Personnage"
+        title={trUI("Associe le Personnage")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -134,7 +135,7 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
 
   return (
     <GameWrapper
-      title="Associe le Personnage"
+      title={trUI("Associe le Personnage")}
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -145,13 +146,13 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
     >
       <div className={`${darkMode ? 'bg-ink-light' : 'bg-white'} rounded-2xl p-6 shadow-lg`}>
         <p className={`text-center mb-6 ${darkMode ? 'text-parchment/80' : 'text-ink/70'}`}>
-          Relie chaque personnage biblique a son histoire
+          {trUI("Relie chaque personnage biblique a son histoire")}
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">
           <div>
             <h3 className={`text-sm font-semibold mb-3 ${darkMode ? 'text-parchment/60' : 'text-ink/50'}`}>
-              Personnages
+              {trUI("Personnages")}
             </h3>
             <div className="space-y-3">
               {matchItems.map((item, index) => (
@@ -215,7 +216,7 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
 
           <div>
             <h3 className={`text-sm font-semibold mb-3 ${darkMode ? 'text-parchment/60' : 'text-ink/50'}`}>
-              Histoires
+              {trUI("Histoires")}
             </h3>
             <div className="space-y-3">
               {availableStories.map((story) => (
@@ -240,7 +241,7 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
               ))}
               {availableStories.length === 0 && !showResults && (
                 <p className={`text-center py-4 ${darkMode ? 'text-parchment/40' : 'text-ink/40'}`}>
-                  Toutes les histoires ont ete associees
+                  {trUI("Toutes les histoires ont ete associees")}
                 </p>
               )}
             </div>
@@ -253,7 +254,7 @@ export function CharacterMatchGame({ onBack, darkMode }: CharacterMatchGameProps
             className="w-full mt-6 py-3 jb-game-primary rounded-xl font-semibold transition-all flex items-center justify-center gap-2"
           >
             <Check size={20} />
-            Verifier mes reponses
+            {trUI("Verifier mes reponses")}
           </button>
         )}
 

@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Palette } from '../theme';
 import { ReactNode, useEffect, useRef, useState } from 'react';
@@ -70,9 +71,9 @@ export function GameShell({
   if (!difficulty) {
     return (
       <View style={s.center}>
-        <Text style={s.h2}>Choisis ton niveau</Text>
+        <Text style={s.h2}>{trUI("Choisis ton niveau")}</Text>
         {LEVELS.map((l) => (
-          <Button key={l.key} title={l.label} onPress={() => setDifficulty(l.key)} style={{ alignSelf: 'stretch' }} />
+          <Button key={l.key} title={trUI(l.label)} onPress={() => setDifficulty(l.key)} style={{ alignSelf: 'stretch' }} />
         ))}
       </View>
     );
@@ -90,16 +91,16 @@ export function GameShell({
         </GameMotion>
         <View style={{flexDirection:"row", gap:8}}>{[1,2,3].map((n) => <GameMotion key={n} delay={n*120} effect="enter"><Icon name={n <= (pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0) ? "star" : "star-outline"} size={29} color={colors.goldBright}/></GameMotion>)}</View>
         <Text style={s.h2}>{result.score} / {result.max}</Text>
-        {victory && <Text style={s.victory}>Victoire !</Text>}
-        <Text style={s.body}>{pct}% de réussite</Text>
-        {saving && <Text style={s.body}>Enregistrement des points…</Text>}
-        {saveError && <Text style={[s.body, { color: colors.red }]}>Les points n’ont pas pu être confirmés. Vérifie ta connexion.</Text>}
+        {victory && <Text style={s.victory}>{trUI("Victoire !")}</Text>}
+        <Text style={s.body}>{pct}% {trUI('de réussite')}</Text>
+        {saving && <Text style={s.body}>{trUI("Enregistrement des points…")}</Text>}
+        {saveError && <Text style={[s.body, { color: colors.red }]}>{trUI("Les points n’ont pas pu être confirmés. Vérifie ta connexion.")}</Text>}
         {unlocked.map((c) => (
-          <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> Nouvelle carte débloquée : {c.name}</Text>
+          <Text key={c.id} style={s.unlock}><Icon name="albums" size={15} color={colors.goldDim} /> {trUI('Nouvelle carte débloquée :')} {c.name}</Text>
         ))}
-        <Button disabled={saving} title="Rejouer" onPress={() => { setResult(null); setUnlocked([]); setRunKey((k) => k + 1); }} style={{ alignSelf: 'stretch' }} />
-        {!skipDifficulty && <Button disabled={saving} title="Changer de niveau" variant="ghost" onPress={() => { setResult(null); setUnlocked([]); setDifficulty(null); }} style={{ alignSelf: 'stretch' }} />}
-        <Button title="Retour aux jeux" variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
+        <Button disabled={saving} title={trUI("Rejouer")} onPress={() => { setResult(null); setUnlocked([]); setRunKey((k) => k + 1); }} style={{ alignSelf: 'stretch' }} />
+        {!skipDifficulty && <Button disabled={saving} title={trUI("Changer de niveau")} variant="ghost" onPress={() => { setResult(null); setUnlocked([]); setDifficulty(null); }} style={{ alignSelf: 'stretch' }} />}
+        <Button title={trUI("Retour aux jeux")} variant="ghost" onPress={onExit} style={{ alignSelf: 'stretch' }} />
       </View>
       {victory && <Confetti />}
       </View>
@@ -119,8 +120,8 @@ export function GameMessage({ text, onExit }: { text: string; onExit: () => void
   const s = make_s(colors);
   return (
     <View style={s.center}>
-      <Text style={s.body}>{text}</Text>
-      <Button title="Retour" onPress={onExit} />
+      <Text style={s.body}>{trUI(text)}</Text>
+      <Button title={trUI("Retour")} onPress={onExit} />
     </View>
   );
 }

@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { GameMotion, RoundProgress } from '../components/GameMotion';
 import { useReportRoundScore } from '../contexts/RoundScoreContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -102,7 +103,7 @@ export function GuessWordGame({ difficulty, onFinish, onExit }: { difficulty: Di
         {showHint && current.hint ? <Text style={s.hint}><Icon name="bulb" size={14} color={colors.goldBright} /> {current.hint}</Text> : null}
       </View>
       <View style={s.actions}>
-        {!showHint && current.hint ? <Button title="Indice" variant="ghost" onPress={() => setShowHint(true)} style={{ flex: 1 }} /> : null}
+        {!showHint && current.hint ? <Button title={trUI("Indice")} variant="ghost" onPress={() => setShowHint(true)} style={{ flex: 1 }} /> : null}
         {user ? <Button title={`Révéler une lettre (${user.hearts} ♥)`} variant="ghost" onPress={useHeart} disabled={user.hearts <= 0 || !!over} loading={usingHeart} style={{ flex: 1 }} /> : null}
       </View>
       {over && <GameMotion effect={over === "won" ? "success" : "error"}><Text style={[s.result, { color: over === 'won' ? colors.green : colors.red }]}>{over === 'won' ? 'Bravo !' : `Perdu… c'était « ${current.word} »`}</Text></GameMotion>}

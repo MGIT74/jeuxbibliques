@@ -1,3 +1,4 @@
+import { trUI } from '../lib/i18n';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Loader2, Check, X, Timer, BookOpen } from 'lucide-react';
 import { GameWrapper } from '../components/shared/GameWrapper';
@@ -98,12 +99,12 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
   }
 
   if (!mode) {
-    return <GameWrapper title="Quiz Biblique" score={0} maxScore={10} difficulty={difficulty}
+    return <GameWrapper title={trUI("Quiz Biblique")} score={0} maxScore={10} difficulty={difficulty}
       onDifficultyChange={(d) => { setMode(null); setDifficulty(d); }} onBack={onBack} onRestart={() => setMode(null)} darkMode={darkMode}>
       <section className="jb-quiz-modes">
-        <h2>Choisis ton mode de jeu</h2>
-        <button onClick={() => { initGame(); setMode('discovery'); }} disabled={loading}><BookOpen size={28}/><strong>Découverte</strong><span>Apprends à ton rythme, sans limite de temps.</span></button>
-        <button onClick={() => { initGame(); setMode('timed'); }} disabled={loading}><Timer size={28}/><strong>Chrono</strong><span>{duration} secondes par question.</span></button>
+        <h2>{trUI("Choisis ton mode de jeu")}</h2>
+        <button onClick={() => { initGame(); setMode('discovery'); }} disabled={loading}><BookOpen size={28}/><strong>{trUI("Découverte")}</strong><span>{trUI("Apprends à ton rythme, sans limite de temps.")}</span></button>
+        <button onClick={() => { initGame(); setMode('timed'); }} disabled={loading}><Timer size={28}/><strong>{trUI("Chrono")}</strong><span>{duration} secondes par question.</span></button>
       </section>
     </GameWrapper>;
   }
@@ -119,7 +120,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
   if (isComplete) {
     return (
       <GameWrapper
-        title="Quiz Biblique"
+        title={trUI("Quiz Biblique")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -143,7 +144,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
   if (!currentQuestion) {
     return (
       <GameWrapper
-        title="Quiz Biblique"
+        title={trUI("Quiz Biblique")}
         score={score}
         maxScore={maxScore}
         difficulty={difficulty}
@@ -153,7 +154,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
         darkMode={darkMode}
       >
         <div className={`text-center py-12 ${darkMode ? 'text-parchment/60' : 'text-ink/70'}`}>
-          Aucune question disponible pour ce niveau.
+          {trUI("Aucune question disponible pour ce niveau.")}
         </div>
       </GameWrapper>
     );
@@ -161,7 +162,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
 
   return (
     <GameWrapper
-      title="Quiz Biblique"
+      title={trUI("Quiz Biblique")}
       score={score}
       maxScore={maxScore}
       difficulty={difficulty}
@@ -190,7 +191,7 @@ export function QuizGame({ onBack, darkMode }: QuizGameProps) {
 
         {mode === 'timed' && <div className="jb-quiz-timer" style={{color: remaining <= 5 ? '#ef7777' : remaining <= 10 ? '#e5a749' : 'var(--jb-focus)'}} role="timer" aria-label={remaining + ' secondes restantes'}>
           <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--jb-line)" strokeWidth="6"/><circle className="jb-timer-ring" cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeDasharray={2 * Math.PI * 44} strokeDashoffset={2 * Math.PI * 44 * (1 - remaining / duration)} transform="rotate(-90 50 50)"/></svg>
-          <div><strong>{remaining}</strong><span>SEC</span></div>
+          <div><strong>{remaining}</strong><span>{trUI("SEC")}</span></div>
         </div>}
         <h3 className={`text-xl font-semibold mb-6 ${darkMode ? 'text-parchment' : 'text-ink'}`}>
           {currentQuestion.question}

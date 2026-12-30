@@ -1,3 +1,4 @@
+import { trUI } from '../../lib/i18n';
 import { useState, useEffect, useId } from 'react';
 import { X, Mail, Lock, User, Loader2, Church, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
@@ -92,10 +93,10 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
 
   return (
     <div className={inline ? 'jb-auth-inline' : 'fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4'}>
-      <div className={`jb-auth bg-parchment rounded-tile shadow-tile max-w-md w-full p-7 sm:p-8 relative border border-gold/20 ${inline ? 'jb-auth-card' : ''}`} role={inline ? undefined : 'dialog'} aria-modal={inline ? undefined : true} aria-label={inline ? undefined : mode === 'signin' ? 'Connexion' : mode === 'signup' ? 'Créer un compte' : 'Mot de passe oublié'}>
+      <div className={`jb-auth bg-parchment rounded-tile shadow-tile max-w-md w-full p-7 sm:p-8 relative border border-gold/20 ${inline ? 'jb-auth-card' : ''}`} role={inline ? undefined : 'dialog'} aria-modal={inline ? undefined : true} aria-label={inline ? undefined : mode === 'signin' ? trUI("Connexion") : mode === 'signup' ? trUI("Créer un compte") : trUI("Mot de passe oublié")}>
         {!inline && <button
           onClick={onClose}
-          aria-label="Fermer"
+          aria-label={trUI("Fermer")}
           className="absolute top-4 right-4 text-ink/40 hover:text-ink transition-colors"
         >
           <X size={24} />
@@ -106,10 +107,10 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
         </div>
 
         <h2 className="font-display text-2xl font-semibold text-ink mb-6 text-center">
-          {mode === 'signin' ? (inline ? 'Bon retour !' : 'Connexion') : mode === 'signup' ? 'Créer un compte' : 'Mot de passe oublié'}
+          {mode === 'signin' ? (inline ? trUI("Bon retour !") : trUI("Connexion")) : mode === 'signup' ? trUI("Créer un compte") : trUI("Mot de passe oublié")}
         </h2>
         {inline && mode !== 'forgot' && (
-          <p className="jb-auth-intro text-center text-sm mb-6">{mode === 'signin' ? 'Retrouve tes jeux, tes points et ta progression.' : 'Crée ton compte pour commencer à jouer.'}</p>
+          <p className="jb-auth-intro text-center text-sm mb-6">{mode === 'signin' ? trUI("Retrouve tes jeux, tes points et ta progression.") : trUI("Crée ton compte pour commencer à jouer.")}</p>
         )}
 
         {mode === 'forgot' ? (
@@ -124,7 +125,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
                   Entre l'adresse email de ton compte, on t'enverra un lien pour choisir un nouveau mot de passe.
                 </p>
                 <div>
-                  <label htmlFor={formId + "-email"} className="block text-sm font-medium text-ink/70 mb-1">Email</label>
+                  <label htmlFor={formId + "-email"} className="block text-sm font-medium text-ink/70 mb-1">{trUI("Email")}</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
                     <input
@@ -145,7 +146,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
                 )}
 
                 <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50 flex items-center justify-center gap-2">
-                  {loading ? <Loader2 className="animate-spin" size={20} /> : 'Envoyer le lien'}
+                  {loading ? <Loader2 className="animate-spin" size={20} /> : trUI("Envoyer le lien")}
                 </button>
               </form>
             )}
@@ -155,7 +156,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
               className="mt-6 flex items-center gap-2 text-lapis hover:text-lapis-bright font-semibold mx-auto"
             >
               <ArrowLeft size={16} />
-              Retour à la connexion
+              {trUI("Retour à la connexion")}
             </button>
           </div>
         ) : (
@@ -165,7 +166,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
             <>
               <div>
                 <label htmlFor={formId + "-username"} className="block text-sm font-medium text-ink/70 mb-1">
-                  Nom d'utilisateur
+                  {trUI("Nom d'utilisateur")}
                 </label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
@@ -176,7 +177,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     className="w-full pl-10 pr-4 py-3 border border-gold-dim/30 bg-white rounded-full focus:ring-2 focus:ring-gold/50 focus:border-transparent transition-all text-ink"
-                    placeholder="Ton pseudo"
+                    placeholder={trUI("Ton pseudo")}
                     required
                   />
                 </div>
@@ -203,7 +204,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
 
           <div>
             <label htmlFor={formId + "-email"} className="block text-sm font-medium text-ink/70 mb-1">
-              Email
+              {trUI("Email")}
             </label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
@@ -222,7 +223,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
 
           <div>
             <label htmlFor={formId + "-password"} className="block text-sm font-medium text-ink/70 mb-1">
-              Mot de passe
+              {trUI("Mot de passe")}
             </label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gold-dim" size={20} />
@@ -246,7 +247,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
                 onClick={() => { setMode('forgot'); setError(null); }}
                 className="mt-2 text-sm text-lapis hover:text-lapis-bright"
               >
-                Mot de passe oublié ?
+                {trUI("Mot de passe oublié ?")}
               </button>
             )}
           </div>
@@ -284,7 +285,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
                   onClick={() => setMode('signup')}
                   className="text-lapis hover:text-lapis-bright font-semibold underline decoration-gold/40"
                 >
-                  S'inscrire
+                  {trUI("S'inscrire")}
                 </button>
               </>
             ) : (
@@ -294,7 +295,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'signin', 
                   onClick={() => setMode('signin')}
                   className="text-lapis hover:text-lapis-bright font-semibold underline decoration-gold/40"
                 >
-                  Se connecter
+                  {trUI("Se connecter")}
                 </button>
               </>
             )}
