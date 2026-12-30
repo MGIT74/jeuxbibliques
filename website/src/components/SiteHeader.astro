@@ -1,30 +1,39 @@
 ---
+import { locales, languageNames, translate, homePath, partnerPath, type Locale } from '../lib/i18n';
+const { locale = 'fr' } = Astro.props as {locale?: Locale};
+const t = (key: string) => translate(locale, key);
 const { partners = false } = Astro.props;
 const app = 'https://app.jeuxbibliques.org';
 const links = [
-  { href: '/#jeux', label: 'Les jeux' },
-  { href: '/#decouvrir', label: 'Notre univers' },
-  { href: '/partenaires/', label: 'Nos partenaires' },
+  { href: homePath(locale)+'#jeux', label: 'Les jeux' },
+  { href: homePath(locale)+'#decouvrir', label: 'Notre univers' },
+  { href: partnerPath(locale), label: 'Nos partenaires' },
 ];
 ---
 <header class="header">
-  <a class="brand" href="/" aria-label="Jeux Bibliques, accueil"><img src="/logo-centered.png" alt="" width="42" height="42" /><span>jeux<span class="brand-sub">bibliques.</span></span></a>
-  <nav class="desktop-nav" aria-label="Navigation principale">
-    {links.map(link => <a href={link.href} aria-current={partners && link.href === '/partenaires/' ? 'page' : undefined}>{link.label}</a>)}
+  <a class="brand" href={homePath(locale)} aria-label={t("Jeux Bibliques, accueil")}><img src="/logo-centered.png" alt="" width="42" height="42" /><span>jeux<span class="brand-sub">bibliques.</span></span></a>
+  <nav class="desktop-nav" aria-label={t("Navigation principale")}>
+    {links.map(link => <a href={link.href} aria-current={partners && link.href === partnerPath(locale) ? 'page' : undefined}>{t(link.label)}</a>)}
   </nav>
   <div class="header-actions">
-    <a class="login" href={app + '/?source=website&auth=signin'}>Jouer <span aria-hidden="true">↗</span></a>
-    <button type="button" class="mobile-menu" aria-label="Ouvrir le menu" aria-controls="mobile-drawer" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <label class="locale-selector"><span aria-hidden="true">🌐</span><select aria-label={t("Langue")} data-locale-switch>{locales.map(lang=><option value={partners?partnerPath(lang):homePath(lang)} selected={lang===locale}>{languageNames[lang]}</option>)}</select></label>
+    <a class="login" href={app + '/?source=website&auth=signin&lang='+locale}>{t("Jouer")} <span aria-hidden="true">↗</span></a>
+    <button type="button" class="mobile-menu" aria-label={t("Ouvrir le menu")} aria-controls="mobile-drawer" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
   <dialog id="mobile-drawer" class="mobile-drawer" aria-labelledby="mobile-menu-title">
-    <div class="drawer-heading"><strong id="mobile-menu-title">Menu</strong><button type="button" class="drawer-close" aria-label="Fermer le menu" autofocus>×</button></div>
-    <nav aria-label="Navigation mobile">
-      {links.map(link => <a href={link.href} aria-current={partners && link.href === '/partenaires/' ? 'page' : undefined}>{link.label}<span aria-hidden="true">↗</span></a>)}
+    <div class="drawer-heading"><strong id="mobile-menu-title">{t("Menu")}</strong><button type="button" class="drawer-close" aria-label={t("Fermer le menu")} autofocus>×</button></div>
+    <nav aria-label={t("Navigation mobile")}>
+      {links.map(link => <a href={link.href} aria-current={partners && link.href === partnerPath(locale) ? 'page' : undefined}>{t(link.label)}<span aria-hidden="true">↗</span></a>)}
     </nav>
-    <a class="login drawer-play" href={app + '/?source=website&auth=signin'}>Jouer <span aria-hidden="true">↗</span></a>
+    <a class="login drawer-play" href={app + '/?source=website&auth=signin&lang='+locale}>{t("Jouer")} <span aria-hidden="true">↗</span></a>
   </dialog>
 </header>
+<style>
+.locale-selector{display:flex;align-items:center;gap:4px}.locale-selector select{max-width:110px;padding:5px;border:1px solid currentColor;border-radius:8px;color:inherit;background:var(--bg,#111);font:inherit;font-size:.8rem} .locale-selector select option{background:#171717;color:#fff}
+@media(max-width:480px){.locale-selector select{max-width:80px;padding:3px;font-size:.72rem}.locale-selector span{display:none}}
+</style>
 <script>
+  document.querySelector<HTMLSelectElement>('[data-locale-switch]')?.addEventListener('change',event=>{const el=event.currentTarget as HTMLSelectElement;location.href=el.value;});
   const trigger = document.querySelector<HTMLButtonElement>('.mobile-menu');
   const drawer = document.querySelector<HTMLDialogElement>('#mobile-drawer');
   if (trigger && drawer) {

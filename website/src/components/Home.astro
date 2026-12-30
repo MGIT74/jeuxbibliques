@@ -1,0 +1,120 @@
+---
+import { locales, languageNames, translate, homePath, partnerPath, type Locale } from '../lib/i18n';
+const { locale = 'fr' } = Astro.props as {locale?: Locale};
+const t = (key: string) => translate(locale, key);
+import gamesData from '../../../api/data/games.json';
+import '../styles/global.css';
+import StoreBadges from './StoreBadges.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+
+const app = 'https://app.jeuxbibliques.org';
+const gameOrder = ['word-search','memory','quiz','guess-word','pectoral','who-said','true-false','verse-order','character-match','complete-verse'];
+const colors = ['#76edb7','#a8a2ff','#ffce70','#73baff','#c79bff','#ff94c2','#78dfdc','#ffac72','#89d8fa','#d3ef83'];
+const games = gameOrder.map((slug, index) => ({...gamesData.find(g => g.slug === slug)!, name: t(gamesData.find(g => g.slug === slug)!.name), description: t(gamesData.find(g => g.slug === slug)!.description), accent: colors[index]}));
+const play = (slug: string) => app + '/jeux/' + slug + '?source=website&auth=signin&lang='+locale;
+
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+<meta name="google-site-verification" content="EfkHUDKb_Ih5Ae_yqVGV1lHNMFUNfCm0vZe0AdphkWE" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={t("Découvre la Bible autrement avec 10 jeux bibliques interactifs et gratuits. Quiz, memory, mots mêlés et bien plus.")} />
+  <meta name="theme-color" content="#09090b" />
+  <meta property="og:title" content={t("Jeux Bibliques — Joue. Découvre. Grandis.")} />
+  <meta property="og:description" content={t("10 jeux pour explorer la Bible, seul ou en famille.")} />
+  <link rel="icon" href="/logo.png" />
+  <link rel="canonical" href={'https://jeuxbibliques.org'+homePath(locale)} />
+{locales.map(lang => <link rel="alternate" hreflang={lang} href={'https://jeuxbibliques.org'+homePath(lang)} />)}
+<link rel="alternate" hreflang="x-default" href={'https://jeuxbibliques.org'+homePath('fr')} />
+  <title>{t("Jeux Bibliques — Joue. Découvre. Grandis.")}</title>
+</head>
+<body>
+  <SiteHeader locale={locale} />
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="grid-plane grid-left" aria-hidden="true"></div><div class="grid-plane grid-right" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> {t("LA BIBLE, AUTREMENT.")}</p>
+        <h1 id="hero-title">{t("Joue. Découvre.")}<br/><span>{t("Grandis dans la foi.")}</span></h1>
+        <p class="intro">{t("Explore la Bible à travers des jeux interactifs. Des défis, des découvertes et des moments à partager, à tout âge.")}</p>
+        <a class="button button-main" href="#jeux">{t("Découvrir les jeux")} <span aria-hidden="true">↓</span></a>
+        <div class="app-download" aria-label={t("Application mobile")}>
+          <p>{t("Retrouve aussi Jeux Bibliques sur mobile")}</p>
+          <StoreBadges locale={locale} />
+        </div>
+      </div>
+      <div class="showcase" id="jeux" aria-label={t("Carrousel des jeux bibliques")} aria-roledescription={t("carrousel")}>
+        <div class="showcase-glow" aria-hidden="true"></div>
+        <div class="stage" data-stage>
+          {games.map((game, i) => <a class="slide" data-slide={i} href={play(game.slug)} aria-label={t('Jouer à')+' '+game.name} style={`--position:${i-2};--offset:${Math.abs(i-2)};--rotation:${(i-2)*9}deg;--accent:${game.accent}`} tabindex={i===2?0:-1}><img src={'/games/'+game.slug+'.svg'} width="360" height="480" alt={game.name}/><span class="slide-action">{t("Jouer")} <span aria-hidden="true">↗</span></span></a>)}
+        </div>
+        <div class="showcase-bar">
+          <div class="carousel-controls"><button type="button" class="arrow" data-prev aria-label={t("Jeu précédent")}>←</button><button type="button" class="arrow" data-next aria-label={t("Jeu suivant")}>→</button></div>
+          <div class="featured" aria-live="polite"><span data-counter>03 / 10</span><strong data-title>{games[2].name}</strong></div>
+          <button type="button" class="pause" data-pause data-resume-label={t("Relancer le défilement")} data-pause-label={t("Mettre en pause le défilement")} aria-label={t("Mettre en pause le défilement")}>Ⅱ</button>
+        </div>
+        <div class="dots" aria-label={t("Choisir un jeu")}>{games.map((game, i)=><button type="button" data-dot={i} aria-label={game.name} aria-current={i===2?'true':undefined}></button>)}</div>
+      </div>
+    </section>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><p class="eyebrow"><span class="live-dot"></span> {t("CHOISIS TON DÉFI")}</p><h2 id="catalog-title">{t("Un jeu pour chaque")}<br/> {t("envie de découvrir.")}</h2></div><p>{t("10 expériences pour faire travailler ta mémoire, tester tes connaissances et redécouvrir les histoires de la Bible.")}</p></div>
+      <div class="catalog-grid">{games.map(game=><a href={play(game.slug)} class="game-tile"><div class="tile-art"><img src={'/games/'+game.slug+'.svg'} width="360" height="480" alt="" loading="lazy"/><span class="age">{t('Dès {age} ans').replace('{age}', String(game.min_age))}</span></div><div class="tile-info"><div><h3>{game.name}</h3><p>{game.description}</p></div><span class="tile-arrow" aria-hidden="true">↗</span></div></a>)}</div>
+    </section>
+    <section class="why" id="decouvrir">
+      <div><p class="eyebrow"><span class="live-dot"></span> {t("UN UNIVERS À PARTAGER")}</p><h2>{t("Plus qu'un jeu.")}<br/>{t("Une aventure de foi.")}</h2><p>{t("Apprends à ton rythme, découvre les personnages et les versets, et retrouve ta progression dans ton espace personnel.")}</p><a class="button button-main" href={app+'/?source=website&auth=signup&lang='+locale}>{t("Créer mon compte gratuit")} <span aria-hidden="true">↗</span></a></div>
+      <div class="benefits"><article><span>01</span><h3>{t("Apprendre en jouant")}</h3><p>{t("Des défis bibliques adaptés à plusieurs niveaux.")}</p></article><article><span>02</span><h3>{t("Grandir ensemble")}</h3><p>{t("À découvrir en famille, entre amis ou seul.")}</p></article><article><span>03</span><h3>{t("Progresser à son rythme")}</h3><p>{t("Retrouve tes points et ta progression avec ton compte.")}</p></article></div>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+  <script>
+    const slides = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-slide]'));
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+    const pause = document.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const counter = document.querySelector<HTMLElement>('[data-counter]')!;
+    const title = document.querySelector<HTMLElement>('[data-title]')!;
+    const carousel = stage.closest<HTMLElement>('.showcase')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 2, paused = reduce.matches, hovering = false, focusInside = false, timer: number | undefined;
+    function display(next: number) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        let pos = (i-index+slides.length)%slides.length;
+        if(pos > slides.length/2) pos -= slides.length;
+        slide.style.setProperty('--position', String(pos));
+        slide.style.setProperty('--offset', String(Math.abs(pos)));
+        slide.style.setProperty('--rotation', pos*9+'deg');
+        slide.classList.toggle('active', pos === 0);
+        slide.tabIndex = pos === 0 ? 0 : -1;
+        slide.setAttribute('aria-hidden', Math.abs(pos)>2 ? 'true':'false');
+      });
+      dots.forEach((dot,i)=>{ if(i===index) dot.setAttribute('aria-current','true'); else dot.removeAttribute('aria-current'); });
+      title.textContent = slides[index].querySelector('img')!.alt;
+      counter.textContent = String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    }
+    function schedule(){ window.clearInterval(timer); if(!paused && !hovering && !focusInside && !document.hidden) timer=window.setInterval(()=>display(index+1),4200); }
+    function move(n:number){display(n);schedule();}
+    function updatePause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?pause.dataset.resumeLabel!:pause.dataset.pauseLabel!);}
+    document.querySelector('[data-prev]')!.addEventListener('click',()=>move(index-1));
+    document.querySelector('[data-next]')!.addEventListener('click',()=>move(index+1));
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>move(i)));
+    slides.forEach((slide,i)=>slide.addEventListener('click',e=>{if(i!==index){e.preventDefault();move(i);}}));
+    pause.addEventListener('click',()=>{paused=!paused;updatePause();schedule();});
+    carousel.addEventListener('mouseenter',()=>{hovering=true;schedule();});
+    carousel.addEventListener('mouseleave',()=>{hovering=false;schedule();});
+    carousel.addEventListener('focusin',()=>{focusInside=true;schedule();});
+    carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget as Node)){focusInside=false;schedule();}});
+    carousel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(index+(e.key==='ArrowLeft'?-1:1));slides[index].focus();}});
+    let x=0, y=0, swipe=false;
+    stage.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;swipe=false;},{passive:true});
+    stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipe=true;move(index+(dx<0?1:-1));}},{passive:true});
+    stage.addEventListener('click',e=>{if(swipe){e.preventDefault();e.stopPropagation();swipe=false;}},true);
+    document.addEventListener('visibilitychange',schedule);
+    reduce.addEventListener('change',()=>{paused=reduce.matches;updatePause();schedule();});
+    display(index);updatePause();schedule();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+---
+import Page from '../../components/Partners.astro';
+import { locales } from '../../lib/i18n';
+export function getStaticPaths(){ return locales.filter(locale=>locale!=='fr').map(locale=>({params:{lang:locale},props:{locale}})); }
+const {locale}=Astro.props;
+---
+<Page locale={locale} />
