@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Modal, Pressable, Text, View, Easing, Styl
 import { useTheme } from '../contexts/ThemeContext';
 import { locales, languageNames, setLocale, trUI, useLocale, type Locale } from '../lib/i18n';
 import { Icon } from './Icon';
-const flags: Record<Locale,string>={fr:'🇫🇷',en:'🇬🇧',es:'🇪🇸',pt:'🇧🇷'};
+const flags: Record<Locale,string>={fr:'🇫🇷',en:'🇬🇧',es:'🇪🇸',pt:'🇧🇷',de:'🇩🇪'};
 export function LanguagePicker(){
   const {colors}=useTheme();const locale=useLocale();const [visible,setVisible]=useState(false);
   const reduce=useRef(false);const motion=useRef(new Animated.Value(0)).current;

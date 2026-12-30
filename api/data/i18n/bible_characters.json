@@ -31,6 +31,12 @@
         "story_title": "A arca e o dilúvio",
         "story_description": "Construiu uma arca para salvar sua família e os animais do dilúvio.",
         "book": "Gênesis"
+      },
+      "de": {
+        "name": "Noah",
+        "story_title": "Die Arche und die Sintflut",
+        "story_description": "Er baute eine Arche, um seine Familie und die Tiere vor der Flut zu retten.",
+        "book": "1. Mose"
       }
     }
   },
@@ -66,6 +72,12 @@
         "story_title": "O êxodo do Egito",
         "story_description": "Guiou Israel para fora do Egito e recebeu os Dez Mandamentos.",
         "book": "Êxodo"
+      },
+      "de": {
+        "name": "Mose",
+        "story_title": "Der Auszug aus Ägypten",
+        "story_description": "Er führte Israel aus Ägypten und erhielt die Zehn Gebote.",
+        "book": "2. Mose"
       }
     }
   },
@@ -101,6 +113,12 @@
         "story_title": "Davi e Golias",
         "story_description": "Jovem pastor que venceu o gigante Golias e se tornou rei.",
         "book": "1 Samuel"
+      },
+      "de": {
+        "name": "David",
+        "story_title": "David und Goliat",
+        "story_description": "Ein junger Hirte, der Goliat besiegte und König wurde.",
+        "book": "1. Samuel"
       }
     }
   },
@@ -135,6 +153,12 @@
         "name": "Daniel",
         "story_title": "A cova dos leões",
         "story_description": "Sobreviveu na cova dos leões graças à sua fé.",
+        "book": "Daniel"
+      },
+      "de": {
+        "name": "Daniel",
+        "story_title": "Die Löwengrube",
+        "story_description": "Durch seinen Glauben überlebte er in der Löwengrube.",
         "book": "Daniel"
       }
     }
@@ -171,6 +195,12 @@
         "story_title": "Jonas e o grande peixe",
         "story_description": "Um grande peixe o engoliu depois de fugir de Deus.",
         "book": "Jonas"
+      },
+      "de": {
+        "name": "Jona",
+        "story_title": "Jona und der große Fisch",
+        "story_description": "Ein großer Fisch verschluckte ihn, nachdem er vor Gott geflohen war.",
+        "book": "Jona"
       }
     }
   },
@@ -206,6 +236,12 @@
         "story_title": "O pai dos crentes",
         "story_description": "Pai da fé que deixou sua terra por ordem de Deus.",
         "book": "Gênesis"
+      },
+      "de": {
+        "name": "Abraham",
+        "story_title": "Vater der Glaubenden",
+        "story_description": "Er verließ sein Land auf Gottes Geheiß und wurde zum Vorbild des Glaubens.",
+        "book": "1. Mose"
       }
     }
   },
@@ -241,6 +277,12 @@
         "story_title": "Os sonhos no Egito",
         "story_description": "Vendido pelos irmãos, tornou-se o segundo no comando do Egito.",
         "book": "Gênesis"
+      },
+      "de": {
+        "name": "Josef",
+        "story_title": "Träume in Ägypten",
+        "story_description": "Seine Brüder verkauften ihn, doch er wurde zum zweitmächtigsten Mann in Ägypten.",
+        "book": "1. Mose"
       }
     }
   },
@@ -276,6 +318,12 @@
         "story_title": "A força divina",
         "story_description": "Juiz de Israel dotado de força extraordinária.",
         "book": "Juízes"
+      },
+      "de": {
+        "name": "Simson",
+        "story_title": "Göttliche Kraft",
+        "story_description": "Ein Richter Israels mit außergewöhnlicher Stärke.",
+        "book": "Richter"
       }
     }
   },
@@ -311,6 +359,12 @@
         "story_title": "A moabita fiel",
         "story_description": "Seguiu sua sogra Noemi e tornou-se antepassada de Davi.",
         "book": "Rute"
+      },
+      "de": {
+        "name": "Rut",
+        "story_title": "Die treue Moabiterin",
+        "story_description": "Sie folgte ihrer Schwiegermutter Noomi und wurde Davids Vorfahrin.",
+        "book": "Rut"
       }
     }
   },
@@ -345,6 +399,12 @@
         "name": "Ester",
         "story_title": "A rainha corajosa",
         "story_description": "Salvou seu povo da destruição.",
+        "book": "Ester"
+      },
+      "de": {
+        "name": "Ester",
+        "story_title": "Die mutige Königin",
+        "story_description": "Sie rettete ihr Volk vor der Vernichtung.",
         "book": "Ester"
       }
     }
@@ -381,6 +441,12 @@
         "story_title": "A rocha da Igreja",
         "story_description": "Pescador que se tornou apóstolo e líder da Igreja primitiva.",
         "book": "Evangelhos"
+      },
+      "de": {
+        "name": "Petrus",
+        "story_title": "Der Fels der Kirche",
+        "story_description": "Ein Fischer, der Apostel und Leiter der frühen Kirche wurde.",
+        "book": "Evangelien"
       }
     }
   },
@@ -416,6 +482,12 @@
         "story_title": "O apóstolo das nações",
         "story_description": "Perseguidor convertido que se tornou um grande missionário.",
         "book": "Atos"
+      },
+      "de": {
+        "name": "Paulus",
+        "story_title": "Apostel der Völker",
+        "story_description": "Ein Verfolger, der sich bekehrte und ein bedeutender Missionar wurde.",
+        "book": "Apostelgeschichte"
       }
     }
   },
@@ -451,6 +523,12 @@
         "story_title": "A mãe de Jesus",
         "story_description": "Virgem escolhida para dar à luz o Filho de Deus.",
         "book": "Evangelhos"
+      },
+      "de": {
+        "name": "Maria",
+        "story_title": "Die Mutter Jesu",
+        "story_description": "Die Jungfrau, die erwählt wurde, den Sohn Gottes zur Welt zu bringen.",
+        "book": "Evangelien"
       }
     }
   },
@@ -486,6 +564,12 @@
         "story_title": "O precursor",
         "story_description": "Preparou o caminho de Jesus e o batizou.",
         "book": "Evangelhos"
+      },
+      "de": {
+        "name": "Johannes der Täufer",
+        "story_title": "Der Wegbereiter",
+        "story_description": "Er bereitete Jesus den Weg und taufte ihn.",
+        "book": "Evangelien"
       }
     }
   },
@@ -521,6 +605,12 @@
         "story_title": "O profeta de fogo",
         "story_description": "Profeta que enfrentou os profetas de Baal no monte Carmelo.",
         "book": "1 Reis"
+      },
+      "de": {
+        "name": "Elia",
+        "story_title": "Der Prophet des Feuers",
+        "story_description": "Er trat auf dem Berg Karmel den Propheten Baals entgegen.",
+        "book": "1. Könige"
       }
     }
   },
@@ -556,6 +646,12 @@
         "story_title": "O rei sábio",
         "story_description": "Filho de Davi conhecido por sua grande sabedoria.",
         "book": "1 Reis"
+      },
+      "de": {
+        "name": "Salomo",
+        "story_title": "Der weise König",
+        "story_description": "Davids Sohn, bekannt für seine große Weisheit.",
+        "book": "1. Könige"
       }
     }
   },
@@ -591,6 +687,12 @@
         "story_title": "O pai das doze tribos",
         "story_description": "Lutou com o anjo e recebeu o nome de Israel.",
         "book": "Gênesis"
+      },
+      "de": {
+        "name": "Jakob",
+        "story_title": "Vater der zwölf Stämme",
+        "story_description": "Er rang mit dem Engel und erhielt den Namen Israel.",
+        "book": "1. Mose"
       }
     }
   },
@@ -626,6 +728,12 @@
         "story_title": "O juiz vitorioso",
         "story_description": "Venceu os midianitas com apenas 300 homens.",
         "book": "Juízes"
+      },
+      "de": {
+        "name": "Gideon",
+        "story_title": "Der siegreiche Richter",
+        "story_description": "Er besiegte die Midianiter mit nur 300 Männern.",
+        "book": "Richter"
       }
     }
   },
@@ -661,6 +769,12 @@
         "story_title": "O filho da promessa",
         "story_description": "Filho de Abraão que quase foi sacrificado, mas Deus providenciou um carneiro.",
         "book": "Gênesis"
+      },
+      "de": {
+        "name": "Isaak",
+        "story_title": "Sohn der Verheißung",
+        "story_description": "Abrahams Sohn sollte geopfert werden, bis Gott einen Widder bereitstellte.",
+        "book": "1. Mose"
       }
     }
   },
@@ -696,6 +810,12 @@
         "story_title": "A esposa escolhida",
         "story_description": "O servo de Abraão a escolheu para ser esposa de Isaque.",
         "book": "Gênesis"
+      },
+      "de": {
+        "name": "Rebekka",
+        "story_title": "Die erwählte Braut",
+        "story_description": "Abrahams Diener wählte sie zur Frau Isaaks.",
+        "book": "1. Mose"
       }
     }
   },
@@ -731,6 +851,12 @@
         "story_title": "A primeira esposa",
         "story_description": "Primeira esposa de Jacó e mãe de seis filhos de Israel.",
         "book": "Gênesis"
+      },
+      "de": {
+        "name": "Lea",
+        "story_title": "Die erste Frau",
+        "story_description": "Jakobs erste Frau und Mutter von sechs Söhnen Israels.",
+        "book": "1. Mose"
       }
     }
   },
@@ -766,6 +892,12 @@
         "story_title": "A amada",
         "story_description": "Esposa favorita de Jacó e mãe de José e Benjamim.",
         "book": "Gênesis"
+      },
+      "de": {
+        "name": "Rahel",
+        "story_title": "Die Geliebte",
+        "story_description": "Jakobs geliebte Frau und Mutter von Josef und Benjamin.",
+        "book": "1. Mose"
       }
     }
   },
@@ -801,6 +933,12 @@
         "story_title": "O conquistador de Canaã",
         "story_description": "Sucedeu Moisés e derrubou as muralhas de Jericó.",
         "book": "Josué"
+      },
+      "de": {
+        "name": "Josua",
+        "story_title": "Eroberer Kanaans",
+        "story_description": "Er wurde Moses Nachfolger und brachte die Mauern Jerichos zu Fall.",
+        "book": "Josua"
       }
     }
   },
@@ -836,6 +974,12 @@
         "story_title": "A juíza profetisa",
         "story_description": "Juíza de Israel que guiou Baraque à vitória.",
         "book": "Juízes"
+      },
+      "de": {
+        "name": "Debora",
+        "story_title": "Die Prophetin und Richterin",
+        "story_description": "Sie war Richterin Israels und führte Barak zum Sieg.",
+        "book": "Richter"
       }
     }
   },
@@ -871,6 +1015,12 @@
         "story_title": "O último juiz",
         "story_description": "Profeta que ungiu os primeiros reis de Israel, Saul e Davi.",
         "book": "1 Samuel"
+      },
+      "de": {
+        "name": "Samuel",
+        "story_title": "Der letzte Richter",
+        "story_description": "Der Prophet salbte Israels erste Könige, Saul und David.",
+        "book": "1. Samuel"
       }
     }
   },
@@ -906,6 +1056,12 @@
         "story_title": "O primeiro rei",
         "story_description": "Primeiro rei de Israel, desobedeceu a Deus e perdeu o reino.",
         "book": "1 Samuel"
+      },
+      "de": {
+        "name": "Saul",
+        "story_title": "Der erste König",
+        "story_description": "Israels erster König gehorchte Gott nicht und verlor das Königreich.",
+        "book": "1. Samuel"
       }
     }
   },
@@ -941,6 +1097,12 @@
         "story_title": "O amigo fiel",
         "story_description": "Filho de Saul e melhor amigo de Davi.",
         "book": "1 Samuel"
+      },
+      "de": {
+        "name": "Jonatan",
+        "story_title": "Der treue Freund",
+        "story_description": "Sauls Sohn und Davids bester Freund.",
+        "book": "1. Samuel"
       }
     }
   },
@@ -976,6 +1138,12 @@
         "story_title": "O profeta corajoso",
         "story_description": "Confrontou Davi após seu pecado com Bate-Seba.",
         "book": "2 Samuel"
+      },
+      "de": {
+        "name": "Nathan",
+        "story_title": "Der mutige Prophet",
+        "story_description": "Er stellte David nach dessen Sünde mit Batseba zur Rede.",
+        "book": "2. Samuel"
       }
     }
   },
@@ -1011,6 +1179,12 @@
         "story_title": "O filho rebelde",
         "story_description": "Filho de Davi que se rebelou contra seu pai.",
         "book": "2 Samuel"
+      },
+      "de": {
+        "name": "Absalom",
+        "story_title": "Der rebellische Sohn",
+        "story_description": "Davids Sohn lehnte sich gegen seinen Vater auf.",
+        "book": "2. Samuel"
       }
     }
   },
@@ -1046,6 +1220,12 @@
         "story_title": "O sucessor de Elias",
         "story_description": "Profeta que recebeu porção dobrada do espírito de Elias.",
         "book": "2 Reis"
+      },
+      "de": {
+        "name": "Elisa",
+        "story_title": "Elias Nachfolger",
+        "story_description": "Ein Prophet, der um einen doppelten Anteil an Elias Geist bat.",
+        "book": "2. Könige"
       }
     }
   },
@@ -1081,6 +1261,12 @@
         "story_title": "O construtor dos muros",
         "story_description": "Reconstruiu os muros de Jerusalém.",
         "book": "Neemias"
+      },
+      "de": {
+        "name": "Nehemia",
+        "story_title": "Der Mauerbauer",
+        "story_description": "Er baute die Mauern Jerusalems wieder auf.",
+        "book": "Nehemia"
       }
     }
   },
@@ -1116,6 +1302,12 @@
         "story_title": "O escriba da lei",
         "story_description": "Restaurou o culto e ensinou a lei ao povo.",
         "book": "Esdras"
+      },
+      "de": {
+        "name": "Esra",
+        "story_title": "Der Schriftgelehrte",
+        "story_description": "Er stellte den Gottesdienst wieder her und lehrte das Volk das Gesetz.",
+        "book": "Esra"
       }
     }
   },
@@ -1151,6 +1343,12 @@
         "story_title": "O homem paciente",
         "story_description": "Sofreu muito, mas permaneceu fiel a Deus.",
         "book": "Jó"
+      },
+      "de": {
+        "name": "Hiob",
+        "story_title": "Der geduldige Mann",
+        "story_description": "Er litt schwer, blieb Gott jedoch treu.",
+        "book": "Hiob"
       }
     }
   },
@@ -1186,6 +1384,12 @@
         "story_title": "O cobrador arrependido",
         "story_description": "De baixa estatura, subiu numa árvore para ver Jesus.",
         "book": "Lucas"
+      },
+      "de": {
+        "name": "Zachäus",
+        "story_title": "Der reumütige Zöllner",
+        "story_description": "Weil er klein war, stieg er auf einen Baum, um Jesus zu sehen.",
+        "book": "Lukas"
       }
     }
   },
@@ -1221,6 +1425,12 @@
         "story_title": "O fariseu curioso",
         "story_description": "Foi conversar com Jesus à noite.",
         "book": "João"
+      },
+      "de": {
+        "name": "Nikodemus",
+        "story_title": "Der neugierige Pharisäer",
+        "story_description": "Er kam nachts zu Jesus, um ihm Fragen zu stellen.",
+        "book": "Johannes"
       }
     }
   },
@@ -1256,6 +1466,12 @@
         "story_title": "O ressuscitado",
         "story_description": "Jesus devolveu a vida ao amigo depois de quatro dias.",
         "book": "João"
+      },
+      "de": {
+        "name": "Lazarus",
+        "story_title": "Von den Toten auferweckt",
+        "story_description": "Jesus erweckte seinen Freund nach vier Tagen wieder zum Leben.",
+        "book": "Johannes"
       }
     }
   },
@@ -1291,6 +1507,12 @@
         "story_title": "A serva ativa",
         "story_description": "Irmã de Maria e Lázaro, ocupava-se em servir.",
         "book": "Lucas"
+      },
+      "de": {
+        "name": "Marta",
+        "story_title": "Die fleißige Dienerin",
+        "story_description": "Die Schwester von Maria und Lazarus war damit beschäftigt, zu dienen.",
+        "book": "Lukas"
       }
     }
   },
@@ -1326,6 +1548,12 @@
         "story_title": "O filho da consolação",
         "story_description": "Companheiro de Paulo em suas primeiras viagens missionárias.",
         "book": "Atos"
+      },
+      "de": {
+        "name": "Barnabas",
+        "story_title": "Sohn des Trostes",
+        "story_description": "Er begleitete Paulus auf seinen ersten Missionsreisen.",
+        "book": "Apostelgeschichte"
       }
     }
   },
@@ -1361,6 +1589,12 @@
         "story_title": "O jovem discípulo",
         "story_description": "Colaborador fiel de Paulo, a quem enviou duas cartas.",
         "book": "Atos"
+      },
+      "de": {
+        "name": "Timotheus",
+        "story_title": "Der junge Jünger",
+        "story_description": "Ein treuer Mitarbeiter des Paulus, an den er zwei Briefe schrieb.",
+        "book": "Apostelgeschichte"
       }
     }
   },
@@ -1396,6 +1630,12 @@
         "story_title": "A comerciante de púrpura",
         "story_description": "Foi uma das primeiras convertidas em Filipos, na Europa.",
         "book": "Atos"
+      },
+      "de": {
+        "name": "Lydia",
+        "story_title": "Die Purpurhändlerin",
+        "story_description": "Sie gehörte zu den ersten Bekehrten in Philippi in Europa.",
+        "book": "Apostelgeschichte"
       }
     }
   }

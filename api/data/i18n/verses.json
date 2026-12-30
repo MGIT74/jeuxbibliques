@@ -33,6 +33,12 @@
         "text": "Deus amou tanto o mundo que deu seu único Filho, para que todo aquele que nele crê não pereça, mas tenha vida eterna.",
         "book": "João",
         "speaker": null
+      },
+      "de": {
+        "reference": "Johannes 3,16",
+        "text": "Gott liebte die Welt so sehr, dass er seinen einzigen Sohn gab, damit alle, die an ihn glauben, nicht verloren gehen, sondern ewiges Leben haben.",
+        "book": "Johannes",
+        "speaker": null
       }
     }
   },
@@ -70,6 +76,12 @@
         "text": "O Senhor é meu pastor; nada me faltará.",
         "book": "Salmos",
         "speaker": "Davi"
+      },
+      "de": {
+        "reference": "Psalm 23,1",
+        "text": "Der Herr ist mein Hirte; mir wird nichts fehlen.",
+        "book": "Psalmen",
+        "speaker": "David"
       }
     }
   },
@@ -107,6 +119,12 @@
         "text": "Confie no Senhor de todo o coração e não se apoie na própria sabedoria.",
         "book": "Provérbios",
         "speaker": "Salomão"
+      },
+      "de": {
+        "reference": "Sprüche 3,5",
+        "text": "Vertraue dem Herrn von ganzem Herzen und verlasse dich nicht auf deinen eigenen Verstand.",
+        "book": "Sprüche",
+        "speaker": "Salomo"
       }
     }
   },
@@ -143,6 +161,12 @@
         "reference": "Mateus 28:19",
         "text": "Vão e façam discípulos de todas as nações, batizando-os em nome do Pai, do Filho e do Espírito Santo.",
         "book": "Mateus",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Matthäus 28,19",
+        "text": "Geht und macht Menschen aller Völker zu Jüngern. Tauft sie im Namen des Vaters, des Sohnes und des Heiligen Geistes.",
+        "book": "Matthäus",
         "speaker": "Jesus"
       }
     }
@@ -181,6 +205,12 @@
         "text": "Sabemos que todas as coisas cooperam para o bem dos que amam a Deus.",
         "book": "Romanos",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Römer 8,28",
+        "text": "Wir wissen, dass alles zum Guten derer zusammenwirkt, die Gott lieben.",
+        "book": "Römer",
+        "speaker": "Paulus"
       }
     }
   },
@@ -218,6 +248,12 @@
         "text": "Posso fazer todas as coisas por meio de quem me fortalece.",
         "book": "Filipenses",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Philipper 4,13",
+        "text": "Alles vermag ich durch den, der mir Kraft gibt.",
+        "book": "Philipper",
+        "speaker": "Paulus"
       }
     }
   },
@@ -254,6 +290,12 @@
         "reference": "Gênesis 1:1",
         "text": "No princípio, Deus criou os céus e a terra.",
         "book": "Gênesis",
+        "speaker": null
+      },
+      "de": {
+        "reference": "1. Mose 1,1",
+        "text": "Am Anfang schuf Gott den Himmel und die Erde.",
+        "book": "1. Mose",
         "speaker": null
       }
     }
@@ -292,6 +334,12 @@
         "text": "Não lhe ordenei que fosse forte e corajoso? Não tenha medo nem desanime, pois o Senhor seu Deus está com você aonde quer que vá.",
         "book": "Josué",
         "speaker": "Deus"
+      },
+      "de": {
+        "reference": "Josua 1,9",
+        "text": "Habe ich dir nicht geboten, stark und mutig zu sein? Hab keine Angst und verzage nicht, denn der Herr, dein Gott, begleitet dich überallhin.",
+        "book": "Josua",
+        "speaker": "Gott"
       }
     }
   },
@@ -329,6 +377,12 @@
         "text": "Não tenha medo, pois estou com você; não olhe ao redor com ansiedade, pois sou seu Deus.",
         "book": "Isaías",
         "speaker": "Deus"
+      },
+      "de": {
+        "reference": "Jesaja 41,10",
+        "text": "Fürchte dich nicht, denn ich bin bei dir. Schau nicht ängstlich umher, denn ich bin dein Gott.",
+        "book": "Jesaja",
+        "speaker": "Gott"
       }
     }
   },
@@ -366,6 +420,12 @@
         "text": "Conheço os planos que fiz para vocês, diz o Senhor, planos de paz e não de calamidade, para dar-lhes um futuro e esperança.",
         "book": "Jeremias",
         "speaker": "Deus"
+      },
+      "de": {
+        "reference": "Jeremia 29,11",
+        "text": "Ich kenne meine Pläne für euch, spricht der Herr: Pläne des Friedens und nicht des Unglücks, um euch Zukunft und Hoffnung zu schenken.",
+        "book": "Jeremia",
+        "speaker": "Gott"
       }
     }
   },
@@ -403,6 +463,12 @@
         "text": "O amor é paciente e bondoso; o amor não tem inveja nem se vangloria.",
         "book": "1 Coríntios",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "1. Korinther 13,4",
+        "text": "Liebe ist geduldig und freundlich. Sie beneidet nicht und prahlt nicht.",
+        "book": "1. Korinther",
+        "speaker": "Paulus"
       }
     }
   },
@@ -439,6 +505,12 @@
         "reference": "Hebreus 11:1",
         "text": "A fé é a firme certeza do que esperamos e a prova do que não vemos.",
         "book": "Hebreus",
+        "speaker": null
+      },
+      "de": {
+        "reference": "Hebräer 11,1",
+        "text": "Der Glaube ist die feste Zuversicht auf das Erhoffte und die Gewissheit über das Unsichtbare.",
+        "book": "Hebräer",
         "speaker": null
       }
     }
@@ -477,6 +549,12 @@
         "text": "Meus irmãos, considerem motivo de plena alegria as diversas provações que possam enfrentar.",
         "book": "Tiago",
         "speaker": "Tiago"
+      },
+      "de": {
+        "reference": "Jakobus 1,2",
+        "text": "Meine Geschwister, betrachtet die verschiedenen Prüfungen, denen ihr begegnet, als Anlass zu großer Freude.",
+        "book": "Jakobus",
+        "speaker": "Jakobus"
       }
     }
   },
@@ -513,6 +591,12 @@
         "reference": "Apocalipse 21:4",
         "text": "Ele enxugará toda lágrima dos seus olhos; não haverá mais morte, luto, choro ou dor.",
         "book": "Apocalipse",
+        "speaker": null
+      },
+      "de": {
+        "reference": "Offenbarung 21,4",
+        "text": "Er wird jede Träne von ihren Augen abwischen. Es wird keinen Tod mehr geben, keine Trauer, kein Weinen und keinen Schmerz.",
+        "book": "Offenbarung",
         "speaker": null
       }
     }
@@ -551,6 +635,12 @@
         "text": "Honre seu pai e sua mãe, para que seus dias se prolonguem na terra que o Senhor seu Deus lhe dá.",
         "book": "Êxodo",
         "speaker": "Deus"
+      },
+      "de": {
+        "reference": "2. Mose 20,12",
+        "text": "Ehre deinen Vater und deine Mutter, damit du lange in dem Land lebst, das der Herr, dein Gott, dir gibt.",
+        "book": "2. Mose",
+        "speaker": "Gott"
       }
     }
   },
@@ -587,6 +677,12 @@
         "reference": "Mateus 5:44",
         "text": "Mas eu lhes digo: amem os seus inimigos e abençoem os que os amaldiçoam.",
         "book": "Mateus",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Matthäus 5,44",
+        "text": "Ich aber sage euch: Liebt eure Feinde und segnet diejenigen, die euch verfluchen.",
+        "book": "Matthäus",
         "speaker": "Jesus"
       }
     }
@@ -625,6 +721,12 @@
         "text": "Jesus lhe disse: Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai a não ser por mim.",
         "book": "João",
         "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Johannes 14,6",
+        "text": "Jesus sagte ihm: Ich bin der Weg, die Wahrheit und das Leben. Niemand kommt zum Vater außer durch mich.",
+        "book": "Johannes",
+        "speaker": "Jesus"
       }
     }
   },
@@ -662,6 +764,12 @@
         "text": "O fruto do Espírito é amor, alegria, paz, paciência, amabilidade, bondade e fidelidade.",
         "book": "Gálatas",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Galater 5,22",
+        "text": "Die Frucht des Geistes ist Liebe, Freude, Frieden, Geduld, Freundlichkeit, Güte und Treue.",
+        "book": "Galater",
+        "speaker": "Paulus"
       }
     }
   },
@@ -699,6 +807,12 @@
         "text": "Quem não ama não conheceu a Deus, porque Deus é amor.",
         "book": "1 João",
         "speaker": "João"
+      },
+      "de": {
+        "reference": "1. Johannes 4,8",
+        "text": "Wer nicht liebt, hat Gott nicht erkannt, denn Gott ist Liebe.",
+        "book": "1. Johannes",
+        "speaker": "Johannes"
       }
     }
   },
@@ -735,6 +849,12 @@
         "reference": "Mateus 6:33",
         "text": "Busquem primeiro o reino e a justiça de Deus, e todas essas coisas também lhes serão dadas.",
         "book": "Mateus",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Matthäus 6,33",
+        "text": "Sucht zuerst Gottes Reich und seine Gerechtigkeit, dann wird euch dies alles ebenfalls gegeben.",
+        "book": "Matthäus",
         "speaker": "Jesus"
       }
     }
@@ -773,6 +893,12 @@
         "text": "Tua palavra é lâmpada para os meus pés e luz para o meu caminho.",
         "book": "Salmos",
         "speaker": "Davi"
+      },
+      "de": {
+        "reference": "Psalm 119,105",
+        "text": "Dein Wort ist eine Leuchte für meine Füße und ein Licht auf meinem Weg.",
+        "book": "Psalmen",
+        "speaker": "David"
       }
     }
   },
@@ -810,6 +936,12 @@
         "text": "Ensine à criança o caminho que deve seguir, e quando envelhecer não se afastará dele.",
         "book": "Provérbios",
         "speaker": "Salomão"
+      },
+      "de": {
+        "reference": "Sprüche 22,6",
+        "text": "Zeige einem Kind den richtigen Weg, dann wird es auch im Alter nicht davon abweichen.",
+        "book": "Sprüche",
+        "speaker": "Salomo"
       }
     }
   },
@@ -846,6 +978,12 @@
         "reference": "Mateus 7:7",
         "text": "Peçam e receberão; busquem e encontrarão; batam e a porta lhes será aberta.",
         "book": "Mateus",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Matthäus 7,7",
+        "text": "Bittet, und ihr werdet empfangen. Sucht, und ihr werdet finden. Klopft an, und euch wird geöffnet.",
+        "book": "Matthäus",
         "speaker": "Jesus"
       }
     }
@@ -884,6 +1022,12 @@
         "text": "O Senhor é bom; sua bondade dura para sempre, e sua fidelidade de geração em geração.",
         "book": "Salmos",
         "speaker": null
+      },
+      "de": {
+        "reference": "Psalm 100,5",
+        "text": "Der Herr ist gut. Seine Güte bleibt für immer und seine Treue von Generation zu Generation.",
+        "book": "Psalmen",
+        "speaker": null
       }
     }
   },
@@ -921,6 +1065,12 @@
         "text": "No princípio existia a Palavra, e a Palavra estava com Deus, e a Palavra era Deus.",
         "book": "João",
         "speaker": "João"
+      },
+      "de": {
+        "reference": "Johannes 1,1",
+        "text": "Am Anfang war das Wort. Das Wort war bei Gott und das Wort war Gott.",
+        "book": "Johannes",
+        "speaker": "Johannes"
       }
     }
   },
@@ -957,6 +1107,12 @@
         "reference": "Mateus 11:28",
         "text": "Venham a mim todos os cansados e sobrecarregados, e eu lhes darei descanso.",
         "book": "Mateus",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Matthäus 11,28",
+        "text": "Kommt zu mir, alle, die ihr müde und belastet seid. Ich werde euch Ruhe schenken.",
+        "book": "Matthäus",
         "speaker": "Jesus"
       }
     }
@@ -995,6 +1151,12 @@
         "text": "O Senhor é minha luz e minha salvação; a quem temerei?",
         "book": "Salmos",
         "speaker": "Davi"
+      },
+      "de": {
+        "reference": "Psalm 27,1",
+        "text": "Der Herr ist mein Licht und meine Rettung. Vor wem sollte ich mich fürchten?",
+        "book": "Psalmen",
+        "speaker": "David"
       }
     }
   },
@@ -1031,6 +1193,12 @@
         "reference": "João 11:35",
         "text": "Jesus chorou.",
         "book": "João",
+        "speaker": null
+      },
+      "de": {
+        "reference": "Johannes 11,35",
+        "text": "Jesus weinte.",
+        "book": "Johannes",
         "speaker": null
       }
     }
@@ -1069,6 +1237,12 @@
         "text": "Deus é nosso refúgio e força, auxílio que nunca falta na angústia.",
         "book": "Salmos",
         "speaker": null
+      },
+      "de": {
+        "reference": "Psalm 46,1",
+        "text": "Gott ist unsere Zuflucht und Kraft, eine Hilfe, die in der Not niemals versagt.",
+        "book": "Psalmen",
+        "speaker": null
       }
     }
   },
@@ -1105,6 +1279,12 @@
         "reference": "Marcos 10:14",
         "text": "Deixem as crianças vir a mim e não as impeçam, pois o reino de Deus pertence aos que são como elas.",
         "book": "Marcos",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Markus 10,14",
+        "text": "Lasst die Kinder zu mir kommen und hindert sie nicht, denn Menschen wie ihnen gehört Gottes Reich.",
+        "book": "Markus",
         "speaker": "Jesus"
       }
     }
@@ -1143,6 +1323,12 @@
         "text": "Este é o dia que o Senhor fez; seja para nós motivo de alegria e júbilo.",
         "book": "Salmos",
         "speaker": null
+      },
+      "de": {
+        "reference": "Psalm 118,24",
+        "text": "Dies ist der Tag, den der Herr gemacht hat. Lasst uns fröhlich sein und uns freuen.",
+        "book": "Psalmen",
+        "speaker": null
       }
     }
   },
@@ -1180,6 +1366,12 @@
         "text": "Um coração alegre é bom remédio, mas um espírito abatido seca os ossos.",
         "book": "Provérbios",
         "speaker": "Salomão"
+      },
+      "de": {
+        "reference": "Sprüche 17,22",
+        "text": "Ein frohes Herz ist gute Medizin, aber ein mutloser Geist lässt die Gebeine verdorren.",
+        "book": "Sprüche",
+        "speaker": "Salomo"
       }
     }
   },
@@ -1217,6 +1409,12 @@
         "text": "Nós o amamos porque ele nos amou primeiro.",
         "book": "1 João",
         "speaker": "João"
+      },
+      "de": {
+        "reference": "1. Johannes 4,19",
+        "text": "Wir lieben ihn, weil er uns zuerst geliebt hat.",
+        "book": "1. Johannes",
+        "speaker": "Johannes"
       }
     }
   },
@@ -1254,6 +1452,12 @@
         "text": "Tudo o que fizerem, façam de coração, como para o Senhor e não para pessoas.",
         "book": "Colossenses",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Kolosser 3,23",
+        "text": "Was immer ihr tut, tut es von Herzen, als würdet ihr für den Herrn und nicht für Menschen arbeiten.",
+        "book": "Kolosser",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1291,6 +1495,12 @@
         "text": "Provem e vejam como o Senhor é bom! Feliz quem nele se refugia!",
         "book": "Salmos",
         "speaker": "Davi"
+      },
+      "de": {
+        "reference": "Psalm 34,8",
+        "text": "Schmeckt und erkennt, wie gut der Herr ist! Glücklich ist, wer bei ihm Zuflucht sucht!",
+        "book": "Psalmen",
+        "speaker": "David"
       }
     }
   },
@@ -1327,6 +1537,12 @@
         "reference": "Isaías 40:31",
         "text": "Os que confiam no Senhor renovam suas forças e voam como águias.",
         "book": "Isaías",
+        "speaker": null
+      },
+      "de": {
+        "reference": "Jesaja 40,31",
+        "text": "Wer auf den Herrn vertraut, gewinnt neue Kraft und schwingt sich empor wie Adler.",
+        "book": "Jesaja",
         "speaker": null
       }
     }
@@ -1365,6 +1581,12 @@
         "text": "Deus não nos deu espírito de medo, mas de poder, amor e sabedoria.",
         "book": "2 Timóteo",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "2. Timotheus 1,7",
+        "text": "Gott hat uns keinen Geist der Angst gegeben, sondern einen Geist der Kraft, der Liebe und der Besonnenheit.",
+        "book": "2. Timotheus",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1402,6 +1624,12 @@
         "text": "Não se conformem com este mundo, mas sejam transformados pela renovação da mente.",
         "book": "Romanos",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Römer 12,2",
+        "text": "Passt euch nicht dieser Welt an, sondern lasst euch durch die Erneuerung eures Denkens verwandeln.",
+        "book": "Römer",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1439,6 +1667,12 @@
         "text": "Entreguem a ele todas as suas preocupações, porque ele cuida de vocês.",
         "book": "1 Pedro",
         "speaker": "Pedro"
+      },
+      "de": {
+        "reference": "1. Petrus 5,7",
+        "text": "Legt alle eure Sorgen auf ihn, denn er sorgt für euch.",
+        "book": "1. Petrus",
+        "speaker": "Petrus"
       }
     }
   },
@@ -1476,6 +1710,12 @@
         "text": "Pela graça vocês foram salvos mediante a fé; isso não vem de vocês, é dom de Deus.",
         "book": "Efésios",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Epheser 2,8",
+        "text": "Durch Gnade seid ihr durch den Glauben gerettet. Das kommt nicht aus euch selbst, es ist Gottes Geschenk.",
+        "book": "Epheser",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1513,6 +1753,12 @@
         "text": "Se alguém tem falta de sabedoria, peça a Deus, que dá a todos generosamente e sem repreensão.",
         "book": "Tiago",
         "speaker": "Tiago"
+      },
+      "de": {
+        "reference": "Jakobus 1,5",
+        "text": "Fehlt jemandem von euch Weisheit, dann bitte er Gott, der allen großzügig und ohne Vorwurf gibt.",
+        "book": "Jakobus",
+        "speaker": "Jakobus"
       }
     }
   },
@@ -1550,6 +1796,12 @@
         "text": "Deus demonstra seu amor por nós: quando ainda éramos pecadores, Cristo morreu por nós.",
         "book": "Romanos",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Römer 5,8",
+        "text": "Gott zeigt uns seine Liebe dadurch, dass Christus für uns starb, als wir noch Sünder waren.",
+        "book": "Römer",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1587,6 +1839,12 @@
         "text": "Quem está em Cristo é nova criatura; as coisas antigas passaram e tudo se tornou novo.",
         "book": "2 Coríntios",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "2. Korinther 5,17",
+        "text": "Wer in Christus ist, ist eine neue Schöpfung. Das Alte ist vergangen; alles ist neu geworden.",
+        "book": "2. Korinther",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1624,6 +1882,12 @@
         "text": "Alegre-se no Senhor, e ele lhe dará os desejos do seu coração.",
         "book": "Salmos",
         "speaker": "Davi"
+      },
+      "de": {
+        "reference": "Psalm 37,4",
+        "text": "Finde deine Freude am Herrn, dann wird er dir erfüllen, was dein Herz begehrt.",
+        "book": "Psalmen",
+        "speaker": "David"
       }
     }
   },
@@ -1661,6 +1925,12 @@
         "text": "Entregue suas obras ao Senhor, e seus planos prosperarão.",
         "book": "Provérbios",
         "speaker": "Salomão"
+      },
+      "de": {
+        "reference": "Sprüche 16,3",
+        "text": "Vertraue dem Herrn deine Werke an, dann werden deine Pläne gelingen.",
+        "book": "Sprüche",
+        "speaker": "Salomo"
       }
     }
   },
@@ -1697,6 +1967,12 @@
         "reference": "Mateus 5:16",
         "text": "Que a luz de vocês brilhe diante das pessoas, para que vejam suas boas obras e glorifiquem seu Pai celestial.",
         "book": "Mateus",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Matthäus 5,16",
+        "text": "Lasst euer Licht vor den Menschen leuchten, damit sie eure guten Werke sehen und euren Vater im Himmel ehren.",
+        "book": "Matthäus",
         "speaker": "Jesus"
       }
     }
@@ -1735,6 +2011,12 @@
         "text": "Alegrem-se sempre. Orem sem cessar. Deem graças em tudo.",
         "book": "1 Tessalonicenses",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "1. Thessalonicher 5,16-18",
+        "text": "Freut euch immer. Betet ohne Unterlass. Dankt in jeder Lage.",
+        "book": "1. Thessalonicher",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1771,6 +2053,12 @@
         "reference": "Lucas 6:31",
         "text": "Façam aos outros o que desejam que eles façam a vocês.",
         "book": "Lucas",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Lukas 6,31",
+        "text": "Behandelt andere so, wie ihr selbst von ihnen behandelt werden möchtet.",
+        "book": "Lukas",
         "speaker": "Jesus"
       }
     }
@@ -1809,6 +2097,12 @@
         "text": "Não nos cansemos de fazer o bem, pois no tempo certo colheremos se não desistirmos.",
         "book": "Gálatas",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Galater 6,9",
+        "text": "Lasst uns nicht müde werden, Gutes zu tun. Zur rechten Zeit werden wir ernten, wenn wir nicht aufgeben.",
+        "book": "Galater",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1846,6 +2140,12 @@
         "text": "Guarde seu coração acima de tudo, pois dele brotam as fontes da vida.",
         "book": "Provérbios",
         "speaker": "Salomão"
+      },
+      "de": {
+        "reference": "Sprüche 4,23",
+        "text": "Behüte dein Herz mehr als alles andere, denn aus ihm entspringt das Leben.",
+        "book": "Sprüche",
+        "speaker": "Salomo"
       }
     }
   },
@@ -1882,6 +2182,12 @@
         "reference": "Mateus 6:34",
         "text": "Não se preocupem com o amanhã, pois o amanhã cuidará de si mesmo. Basta a cada dia o seu próprio problema.",
         "book": "Mateus",
+        "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Matthäus 6,34",
+        "text": "Macht euch keine Sorgen um morgen, denn der morgige Tag wird für sich selbst sorgen. Jeder Tag hat genug eigene Mühe.",
+        "book": "Matthäus",
         "speaker": "Jesus"
       }
     }
@@ -1920,6 +2226,12 @@
         "text": "Conhecerão a verdade, e a verdade os libertará.",
         "book": "João",
         "speaker": "Jesus"
+      },
+      "de": {
+        "reference": "Johannes 8,32",
+        "text": "Ihr werdet die Wahrheit erkennen, und die Wahrheit wird euch frei machen.",
+        "book": "Johannes",
+        "speaker": "Jesus"
       }
     }
   },
@@ -1957,6 +2269,12 @@
         "text": "Que o Deus da esperança os encha de toda alegria e paz na fé.",
         "book": "Romanos",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Römer 15,13",
+        "text": "Der Gott der Hoffnung erfülle euch im Glauben mit aller Freude und allem Frieden.",
+        "book": "Römer",
+        "speaker": "Paulus"
       }
     }
   },
@@ -1994,6 +2312,12 @@
         "text": "Eu te louvo porque fui criado de modo maravilhoso; tuas obras são admiráveis.",
         "book": "Salmos",
         "speaker": "Davi"
+      },
+      "de": {
+        "reference": "Psalm 139,14",
+        "text": "Ich lobe dich, weil ich so wunderbar geschaffen bin. Deine Werke sind wunderbar.",
+        "book": "Psalmen",
+        "speaker": "David"
       }
     }
   },
@@ -2030,6 +2354,12 @@
         "reference": "Hebreus 12:2",
         "text": "Olhando para Jesus, autor e aperfeiçoador da fé, que suportou a cruz pela alegria que lhe estava reservada.",
         "book": "Hebreus",
+        "speaker": null
+      },
+      "de": {
+        "reference": "Hebräer 12,2",
+        "text": "Lasst uns auf Jesus schauen, den Begründer und Vollender des Glaubens. Für die Freude, die vor ihm lag, ertrug er das Kreuz.",
+        "book": "Hebräer",
         "speaker": null
       }
     }
@@ -2068,6 +2398,12 @@
         "text": "Estou certo de que nem a morte nem a vida, nem anjos nem poderes poderão nos separar do amor de Deus.",
         "book": "Romanos",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Römer 8,38-39",
+        "text": "Ich bin gewiss, dass weder Tod noch Leben, weder Engel noch Mächte uns von Gottes Liebe trennen können.",
+        "book": "Römer",
+        "speaker": "Paulus"
       }
     }
   },
@@ -2105,6 +2441,12 @@
         "text": "Vistam toda a armadura de Deus para poderem permanecer firmes contra as ciladas do diabo.",
         "book": "Efésios",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Epheser 6,11",
+        "text": "Zieht Gottes ganze Rüstung an, damit ihr den Machenschaften des Teufels standhalten könnt.",
+        "book": "Epheser",
+        "speaker": "Paulus"
       }
     }
   },
@@ -2142,6 +2484,12 @@
         "text": "Minha graça lhe basta, pois meu poder se aperfeiçoa na fraqueza.",
         "book": "2 Coríntios",
         "speaker": "Deus"
+      },
+      "de": {
+        "reference": "2. Korinther 12,9",
+        "text": "Meine Gnade genügt dir, denn meine Kraft kommt in der Schwachheit zur Vollendung.",
+        "book": "2. Korinther",
+        "speaker": "Gott"
       }
     }
   },
@@ -2179,6 +2527,12 @@
         "text": "Pensem nas coisas do alto e não nas que estão na terra.",
         "book": "Colossenses",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "Kolosser 3,2",
+        "text": "Richtet euer Denken auf das, was oben ist, und nicht auf das Irdische.",
+        "book": "Kolosser",
+        "speaker": "Paulus"
       }
     }
   },
@@ -2216,6 +2570,12 @@
         "text": "Nenhuma tentação lhes sobreveio que não seja humana; Deus é fiel e não permitirá que sejam tentados além de suas forças.",
         "book": "1 Coríntios",
         "speaker": "Paulo"
+      },
+      "de": {
+        "reference": "1. Korinther 10,13",
+        "text": "Keine Versuchung ist euch begegnet, die über das Menschliche hinausgeht. Gott ist treu und wird nicht zulassen, dass ihr über eure Kraft hinaus versucht werdet.",
+        "book": "1. Korinther",
+        "speaker": "Paulus"
       }
     }
   },
@@ -2252,6 +2612,12 @@
         "reference": "Miqueias 6:8",
         "text": "Foi mostrado a você o que é bom: o Senhor lhe pede que pratique a justiça e ame a misericórdia.",
         "book": "Miqueias",
+        "speaker": null
+      },
+      "de": {
+        "reference": "Micha 6,8",
+        "text": "Dir wurde gezeigt, was gut ist: Der Herr verlangt von dir, gerecht zu handeln und Barmherzigkeit zu lieben.",
+        "book": "Micha",
         "speaker": null
       }
     }
@@ -2290,6 +2656,12 @@
         "text": "Foi ferido por nossos pecados e esmagado por nossas iniquidades; o castigo que nos dá paz caiu sobre ele.",
         "book": "Isaías",
         "speaker": null
+      },
+      "de": {
+        "reference": "Jesaja 53,5",
+        "text": "Er wurde wegen unserer Sünden verwundet und wegen unserer Schuld zerschlagen. Die Strafe, die uns Frieden bringt, lag auf ihm.",
+        "book": "Jesaja",
+        "speaker": null
       }
     }
   },
@@ -2326,6 +2698,12 @@
         "reference": "Provérbios 31:30",
         "text": "O encanto é enganoso e a beleza passageira; a mulher que teme ao Senhor será louvada.",
         "book": "Provérbios",
+        "speaker": null
+      },
+      "de": {
+        "reference": "Sprüche 31,30",
+        "text": "Anmut kann täuschen und Schönheit vergeht. Eine Frau, die den Herrn achtet, wird gelobt werden.",
+        "book": "Sprüche",
         "speaker": null
       }
     }
@@ -2364,6 +2742,12 @@
         "text": "Ame o Senhor seu Deus de todo o coração, de toda a alma e de toda a força.",
         "book": "Deuteronômio",
         "speaker": "Moisés"
+      },
+      "de": {
+        "reference": "5. Mose 6,5",
+        "text": "Liebe den Herrn, deinen Gott, mit deinem ganzen Herzen, deiner ganzen Seele und deiner ganzen Kraft.",
+        "book": "5. Mose",
+        "speaker": "Mose"
       }
     }
   },
@@ -2401,6 +2785,12 @@
         "text": "Desejo devoção e não sacrifícios, e conhecimento de Deus mais que ofertas queimadas.",
         "book": "Oseias",
         "speaker": "Deus"
+      },
+      "de": {
+        "reference": "Hosea 6,6",
+        "text": "Ich wünsche mir treue Liebe statt Opfer und Gotteserkenntnis statt Brandopfer.",
+        "book": "Hosea",
+        "speaker": "Gott"
       }
     }
   },
@@ -2437,6 +2827,12 @@
         "reference": "Habacuque 2:4",
         "text": "Veja, sua alma é arrogante e não é reta nele; mas o justo viverá pela sua fé.",
         "book": "Habacuque",
+        "speaker": null
+      },
+      "de": {
+        "reference": "Habakuk 2,4",
+        "text": "Sieh, seine Seele ist stolz und nicht aufrichtig; der Gerechte aber wird durch seinen Glauben leben.",
+        "book": "Habakuk",
         "speaker": null
       }
     }
@@ -2475,6 +2871,12 @@
         "text": "O Senhor seu Deus está no meio de você como um guerreiro que salva; ele se alegrará muito por você.",
         "book": "Sofonias",
         "speaker": null
+      },
+      "de": {
+        "reference": "Zefanja 3,17",
+        "text": "Der Herr, dein Gott, ist in deiner Mitte als mächtiger Retter. Er wird sich sehr über dich freuen.",
+        "book": "Zefanja",
+        "speaker": null
       }
     }
   },
@@ -2512,6 +2914,12 @@
         "text": "Não por poder nem por força, mas pelo meu Espírito, diz o Senhor dos Exércitos.",
         "book": "Zacarias",
         "speaker": "Deus"
+      },
+      "de": {
+        "reference": "Sacharja 4,6",
+        "text": "Nicht durch Macht und nicht durch Kraft, sondern durch meinen Geist, spricht der Herr der Heerscharen.",
+        "book": "Sacharja",
+        "speaker": "Gott"
       }
     }
   },
@@ -2549,6 +2957,12 @@
         "text": "Tragam todos os dízimos ao depósito, para que haja alimento na minha casa.",
         "book": "Malaquias",
         "speaker": "Deus"
+      },
+      "de": {
+        "reference": "Maleachi 3,10",
+        "text": "Bringt den ganzen Zehnten in das Vorratshaus, damit in meinem Haus Nahrung vorhanden ist.",
+        "book": "Maleachi",
+        "speaker": "Gott"
       }
     }
   }

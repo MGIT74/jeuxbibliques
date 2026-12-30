@@ -62,6 +62,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 6:14"
+      },
+      "de": {
+        "question": "Wer baute laut der Bibel die Arche?",
+        "explanation": "Gott bat Noah, eine Arche zu bauen, um die Sintflut zu überleben.",
+        "correct_answer": "Noah",
+        "wrong_answers": [
+          "Abraham",
+          "Mose",
+          "David"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 6,14"
       }
     }
   },
@@ -128,6 +140,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 4:2"
+      },
+      "de": {
+        "question": "Wie viele Tage verbrachte Jesus in der Wüste?",
+        "explanation": "Jesus fastete 40 Tage und Nächte in der Wüste.",
+        "correct_answer": "40 Tage",
+        "wrong_answers": [
+          "7 Tage",
+          "30 Tage",
+          "12 Tage"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 4,2"
       }
     }
   },
@@ -194,6 +218,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 2:7"
+      },
+      "de": {
+        "question": "Wer war der erste Mensch, den Gott erschuf?",
+        "explanation": "Adam war der erste Mensch, den Gott aus Erde formte.",
+        "correct_answer": "Adam",
+        "wrong_answers": [
+          "Noah",
+          "Abraham",
+          "Mose"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 2,7"
       }
     }
   },
@@ -260,6 +296,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 10:1"
+      },
+      "de": {
+        "question": "Wie viele Apostel hatte Jesus?",
+        "explanation": "Jesus wählte zwölf Apostel aus, die ihm folgten.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "7",
+          "10",
+          "14"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 10,1"
       }
     }
   },
@@ -326,6 +374,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 26:14-16"
+      },
+      "de": {
+        "question": "Wer verriet Jesus?",
+        "explanation": "Judas Iskariot verriet Jesus für 30 Silbermünzen.",
+        "correct_answer": "Judas",
+        "wrong_answers": [
+          "Petrus",
+          "Johannes",
+          "Thomas"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 26,14-16"
       }
     }
   },
@@ -392,6 +452,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 2:1"
+      },
+      "de": {
+        "question": "In welcher Stadt wurde Jesus geboren?",
+        "explanation": "Jesus wurde in Bethlehem in Judäa geboren.",
+        "correct_answer": "Bethlehem",
+        "wrong_answers": [
+          "Jerusalem",
+          "Nazareth",
+          "Kapernaum"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 2,1"
       }
     }
   },
@@ -458,6 +530,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "1 Samuel 17:50"
+      },
+      "de": {
+        "question": "Wer besiegte den Riesen Goliat?",
+        "explanation": "David besiegte Goliat mit einem Stein und einer Schleuder.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Saul",
+          "Simson",
+          "Josua"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Samuel 17,50"
       }
     }
   },
@@ -523,6 +607,18 @@
           "80"
         ],
         "category": "Geral",
+        "verse_reference": null
+      },
+      "de": {
+        "question": "Wie viele Bücher hat die protestantische Bibel?",
+        "explanation": "Sie enthält 66 Bücher: 39 im Alten Testament und 27 im Neuen Testament.",
+        "correct_answer": "66",
+        "wrong_answers": [
+          "72",
+          "50",
+          "80"
+        ],
+        "category": "Allgemein",
         "verse_reference": null
       }
     }
@@ -590,6 +686,18 @@
         ],
         "category": "Geral",
         "verse_reference": null
+      },
+      "de": {
+        "question": "Welches Buch der Bibel hat die meisten Kapitel?",
+        "explanation": "Die Psalmen umfassen 150 Kapitel.",
+        "correct_answer": "Psalmen",
+        "wrong_answers": [
+          "1. Mose",
+          "Jesaja",
+          "Jeremia"
+        ],
+        "category": "Allgemein",
+        "verse_reference": null
       }
     }
   },
@@ -656,6 +764,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "2 Samuel 12:24"
+      },
+      "de": {
+        "question": "Wer war Salomos Vater?",
+        "explanation": "Salomo war der Sohn König Davids.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Abraham",
+          "Jakob",
+          "Saul"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "2. Samuel 12,24"
       }
     }
   },
@@ -702,6 +822,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Jonas 1:17"
+      },
+      "de": {
+        "question": "Jona wurde von einem Hai verschluckt.",
+        "explanation": "Jona wurde von einem großen Fisch verschluckt. Die Art wird nicht genannt.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "Jona 1,17"
       }
     }
   },
@@ -748,6 +876,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "João 2:1-11"
+      },
+      "de": {
+        "question": "Jesus verwandelte Wasser in Wein.",
+        "explanation": "Es war Jesu erstes Wunder bei der Hochzeit in Kana.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 2,1-11"
       }
     }
   },
@@ -794,6 +930,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Êxodo 20"
+      },
+      "de": {
+        "question": "Mose erhielt die Zehn Gebote auf dem Berg Sinai.",
+        "explanation": "Gott gab Mose die Zehn Gebote auf dem Berg Sinai.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "2. Mose 20"
       }
     }
   },
@@ -840,6 +984,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 14:29"
+      },
+      "de": {
+        "question": "Petrus ging mit Jesus auf dem Wasser.",
+        "explanation": "Petrus ging Jesus auf dem Wasser entgegen, bevor er zu sinken begann.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 14,29"
       }
     }
   },
@@ -886,6 +1038,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 16-21"
+      },
+      "de": {
+        "question": "Abraham hatte insgesamt drei Söhne.",
+        "explanation": "Das erste Buch Mose nennt mehr als drei Söhne Abrahams.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 16-21"
       }
     }
   },
@@ -932,6 +1092,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 3:6"
+      },
+      "de": {
+        "question": "Die Schlange verführte Eva mit einem Apfel.",
+        "explanation": "Die Bibel erwähnt eine Frucht, ohne sie als Apfel zu bestimmen.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 3,6"
       }
     }
   },
@@ -978,6 +1146,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Atos 13:9"
+      },
+      "de": {
+        "question": "Paulus war vor seiner Bekehrung als Saulus bekannt.",
+        "explanation": "Paulus trug auch den hebräischen Namen Saulus.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Apostelgeschichte 13,9"
       }
     }
   },
@@ -1024,6 +1200,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "João 11:39"
+      },
+      "de": {
+        "question": "Jesus erweckte Lazarus nach vier Tagen zum Leben.",
+        "explanation": "Jesus erweckte Lazarus, der seit vier Tagen tot war.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 11,39"
       }
     }
   },
@@ -1090,6 +1274,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "João 14:6"
+      },
+      "de": {
+        "question": "Ich bin der Weg, die Wahrheit und das Leben.",
+        "explanation": "Jesus sagte dies zu Thomas in Johannes 14,6.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Paulus",
+          "Petrus",
+          "Johannes"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 14,6"
       }
     }
   },
@@ -1156,6 +1352,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Salmo 23:1"
+      },
+      "de": {
+        "question": "Der Herr ist mein Hirte; mir wird nichts fehlen.",
+        "explanation": "Psalm 23 wird traditionell David zugeschrieben.",
+        "correct_answer": "David",
+        "wrong_answers": [
+          "Salomo",
+          "Mose",
+          "Abraham"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "Psalm 23,1"
       }
     }
   },
@@ -1222,6 +1430,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 1:3"
+      },
+      "de": {
+        "question": "Es werde Licht!",
+        "explanation": "Gott sprach diese Worte bei der Schöpfung.",
+        "correct_answer": "Gott",
+        "wrong_answers": [
+          "Mose",
+          "Jesus",
+          "Gabriel"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 1,3"
       }
     }
   },
@@ -1288,6 +1508,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Filipenses 4:13"
+      },
+      "de": {
+        "question": "Alles vermag ich durch den, der mir Kraft gibt.",
+        "explanation": "Paulus schrieb diese Worte an die Philipper.",
+        "correct_answer": "Paulus",
+        "wrong_answers": [
+          "Petrus",
+          "Jakobus",
+          "Johannes"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Philipper 4,13"
       }
     }
   },
@@ -1354,6 +1586,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 4:9"
+      },
+      "de": {
+        "question": "Bin ich der Hüter meines Bruders?",
+        "explanation": "Kain sagte dies zu Gott, nachdem er Abel getötet hatte.",
+        "correct_answer": "Kain",
+        "wrong_answers": [
+          "Abel",
+          "Set",
+          "Adam"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 4,9"
       }
     }
   },
@@ -1420,6 +1664,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Números 22:28"
+      },
+      "de": {
+        "question": "Welches Tier sprach zu Bileam?",
+        "explanation": "Bileams Eselin sprach, um ihn vor dem Engel zu warnen.",
+        "correct_answer": "Eine Eselin",
+        "wrong_answers": [
+          "Eine Schlange",
+          "Ein Löwe",
+          "Ein Rabe"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "4. Mose 22,28"
       }
     }
   },
@@ -1486,6 +1742,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 35:22"
+      },
+      "de": {
+        "question": "Wie viele Söhne hatte Jakob?",
+        "explanation": "Jakob hatte zwölf Söhne, aus denen die Stämme Israels hervorgingen.",
+        "correct_answer": "12",
+        "wrong_answers": [
+          "10",
+          "7",
+          "14"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 35,22"
       }
     }
   },
@@ -1552,6 +1820,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "João 20:25"
+      },
+      "de": {
+        "question": "Welcher Jünger zweifelte an Jesu Auferstehung?",
+        "explanation": "Thomas wollte die Wundmale sehen, bevor er glaubte.",
+        "correct_answer": "Thomas",
+        "wrong_answers": [
+          "Petrus",
+          "Johannes",
+          "Andreas"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 20,25"
       }
     }
   },
@@ -1618,6 +1898,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 3:6"
+      },
+      "de": {
+        "question": "Welche Frucht wird im Garten Eden erwähnt?",
+        "explanation": "Die Bibel nennt keine genaue Fruchtart.",
+        "correct_answer": "Frucht vom Baum der Erkenntnis",
+        "wrong_answers": [
+          "Ein roter Apfel",
+          "Eine Orange",
+          "Eine Weintraube"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 3,6"
       }
     }
   },
@@ -1684,6 +1976,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Êxodo 4:14"
+      },
+      "de": {
+        "question": "Wer war Moses Bruder?",
+        "explanation": "Aaron war Moses älterer Bruder und der erste Hohepriester.",
+        "correct_answer": "Aaron",
+        "wrong_answers": [
+          "Josua",
+          "Kaleb",
+          "Samuel"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "2. Mose 4,14"
       }
     }
   },
@@ -1750,6 +2054,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Êxodo 14:21"
+      },
+      "de": {
+        "question": "Welches Meer durchquerten die Israeliten auf trockenem Boden?",
+        "explanation": "Gott öffnete das Rote Meer, damit sein Volk hindurchgehen konnte.",
+        "correct_answer": "Das Rote Meer",
+        "wrong_answers": [
+          "Das Tote Meer",
+          "Das Mittelmeer",
+          "Der See Genezareth"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "2. Mose 14,21"
       }
     }
   },
@@ -1816,6 +2132,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Daniel 6:16"
+      },
+      "de": {
+        "question": "Wer wurde in die Löwengrube geworfen?",
+        "explanation": "Daniel wurde den Löwen vorgeworfen, doch Gott verschloss ihre Mäuler.",
+        "correct_answer": "Daniel",
+        "wrong_answers": [
+          "David",
+          "Elia",
+          "Jona"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "Daniel 6,16"
       }
     }
   },
@@ -1881,6 +2209,18 @@
           "Atos"
         ],
         "category": "Geral",
+        "verse_reference": null
+      },
+      "de": {
+        "question": "Welches ist das erste Buch des Neuen Testaments?",
+        "explanation": "Das Matthäusevangelium eröffnet das Neue Testament.",
+        "correct_answer": "Matthäus",
+        "wrong_answers": [
+          "Markus",
+          "Lukas",
+          "Apostelgeschichte"
+        ],
+        "category": "Allgemein",
         "verse_reference": null
       }
     }
@@ -1948,6 +2288,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 14:17"
+      },
+      "de": {
+        "question": "Wie viele Brote vermehrte Jesus, um 5.000 Menschen zu speisen?",
+        "explanation": "Jesus nutzte fünf Brote und zwei Fische für dieses Wunder.",
+        "correct_answer": "5",
+        "wrong_answers": [
+          "7",
+          "3",
+          "2"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 14,17"
       }
     }
   },
@@ -2014,6 +2366,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 3:13"
+      },
+      "de": {
+        "question": "Wer taufte Jesus?",
+        "explanation": "Johannes der Täufer taufte Jesus im Jordan.",
+        "correct_answer": "Johannes der Täufer",
+        "wrong_answers": [
+          "Petrus",
+          "Paulus",
+          "Andreas"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 3,13"
       }
     }
   },
@@ -2080,6 +2444,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "1 Reis 3:9"
+      },
+      "de": {
+        "question": "Welcher König bat Gott um Weisheit?",
+        "explanation": "Salomo bat um Weisheit, und Gott schenkte ihm auch Reichtum und Ehre.",
+        "correct_answer": "Salomo",
+        "wrong_answers": [
+          "David",
+          "Saul",
+          "Hiskia"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Könige 3,9"
       }
     }
   },
@@ -2146,6 +2522,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 26:34"
+      },
+      "de": {
+        "question": "Wie oft verleugnete Petrus Jesus?",
+        "explanation": "Petrus verleugnete Jesus dreimal, bevor der Hahn krähte.",
+        "correct_answer": "3-mal",
+        "wrong_answers": [
+          "2-mal",
+          "4-mal",
+          "1-mal"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 26,34"
       }
     }
   },
@@ -2212,6 +2600,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "2 Reis 2:11"
+      },
+      "de": {
+        "question": "Welcher Prophet fuhr in einem Wirbelsturm in den Himmel auf, begleitet von einem Feuerwagen?",
+        "explanation": "Elia fuhr im Wirbelsturm in den Himmel auf, als ein Feuerwagen erschien.",
+        "correct_answer": "Elia",
+        "wrong_answers": [
+          "Elisa",
+          "Henoch",
+          "Mose"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "2. Könige 2,11"
       }
     }
   },
@@ -2278,6 +2678,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Josué 2:4"
+      },
+      "de": {
+        "question": "Welche Frau versteckte die israelitischen Kundschafter in Jericho?",
+        "explanation": "Rahab versteckte die Kundschafter und wurde bei Jerichos Fall verschont.",
+        "correct_answer": "Rahab",
+        "wrong_answers": [
+          "Rut",
+          "Debora",
+          "Ester"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "Josua 2,4"
       }
     }
   },
@@ -2344,6 +2756,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "João 11:39"
+      },
+      "de": {
+        "question": "Wie viele Tage war Lazarus tot, bevor Jesus ihn auferweckte?",
+        "explanation": "Lazarus lag seit vier Tagen im Grab.",
+        "correct_answer": "4 Tage",
+        "wrong_answers": [
+          "3 Tage",
+          "2 Tage",
+          "7 Tage"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 11,39"
       }
     }
   },
@@ -2409,6 +2833,18 @@
           "Tiago"
         ],
         "category": "Novo Testamento",
+        "verse_reference": null
+      },
+      "de": {
+        "question": "Welchem Apostel werden die meisten Briefe des Neuen Testaments zugeschrieben?",
+        "explanation": "Dreizehn neutestamentliche Briefe werden traditionell Paulus zugeschrieben.",
+        "correct_answer": "Paulus",
+        "wrong_answers": [
+          "Petrus",
+          "Johannes",
+          "Jakobus"
+        ],
+        "category": "Neues Testament",
         "verse_reference": null
       }
     }
@@ -2476,6 +2912,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "1 Reis 16:24"
+      },
+      "de": {
+        "question": "Welche Stadt war die Hauptstadt des Nordreichs Israel?",
+        "explanation": "Samaria wurde unter Omri Israels Hauptstadt.",
+        "correct_answer": "Samaria",
+        "wrong_answers": [
+          "Jerusalem",
+          "Bethel",
+          "Dan"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Könige 16,24"
       }
     }
   },
@@ -2542,6 +2990,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Lucas 1:13"
+      },
+      "de": {
+        "question": "Wer war der Vater von Johannes dem Täufer?",
+        "explanation": "Zacharias war Priester und Vater von Johannes dem Täufer.",
+        "correct_answer": "Zacharias",
+        "wrong_answers": [
+          "Josef",
+          "Simeon",
+          "Eli"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Lukas 1,13"
       }
     }
   },
@@ -2608,6 +3068,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Números 14:33"
+      },
+      "de": {
+        "question": "Wie viele Jahre wanderten die Israeliten durch die Wüste?",
+        "explanation": "Wegen ihres Unglaubens wanderten sie 40 Jahre umher.",
+        "correct_answer": "40 Jahre",
+        "wrong_answers": [
+          "20 Jahre",
+          "30 Jahre",
+          "50 Jahre"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "4. Mose 14,33"
       }
     }
   },
@@ -2674,6 +3146,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 4:18"
+      },
+      "de": {
+        "question": "Was war Petrus' Beruf, bevor er Jesus folgte?",
+        "explanation": "Petrus und Andreas waren Fischer am See Genezareth.",
+        "correct_answer": "Fischer",
+        "wrong_answers": [
+          "Zimmermann",
+          "Hirte",
+          "Zöllner"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 4,18"
       }
     }
   },
@@ -2740,6 +3224,18 @@
         ],
         "category": "Geral",
         "verse_reference": "João 11:35"
+      },
+      "de": {
+        "question": "Welcher Vers gilt in der französischen Bibel traditionell als der kürzeste?",
+        "explanation": "Johannes 11,35 besteht auf Französisch aus zwei Wörtern.",
+        "correct_answer": "Jesus weinte (Johannes 11,35)",
+        "wrong_answers": [
+          "Betet ohne Unterlass",
+          "Gott ist Liebe",
+          "Freut euch"
+        ],
+        "category": "Allgemein",
+        "verse_reference": "Johannes 11,35"
       }
     }
   },
@@ -2806,6 +3302,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 14:18"
+      },
+      "de": {
+        "question": "Wer war Melchisedek?",
+        "explanation": "Melchisedek segnete Abraham und erhielt dessen Zehnten.",
+        "correct_answer": "König von Salem und Priester des höchsten Gottes",
+        "wrong_answers": [
+          "Ein Prophet",
+          "Ein Richter Israels",
+          "Ein König von Ägypten"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 14,18"
       }
     }
   },
@@ -2872,6 +3380,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "1 Pedro 3:20"
+      },
+      "de": {
+        "question": "Wie viele Menschen befanden sich auf Noahs Arche?",
+        "explanation": "Noah, seine Frau, ihre drei Söhne und deren Frauen.",
+        "correct_answer": "8",
+        "wrong_answers": [
+          "6",
+          "10",
+          "12"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Petrus 3,20"
       }
     }
   },
@@ -2938,6 +3458,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "1 Reis 6:1"
+      },
+      "de": {
+        "question": "Welcher König baute den ersten Tempel in Jerusalem?",
+        "explanation": "David bereitete das Material vor, doch Salomo baute den Tempel.",
+        "correct_answer": "Salomo",
+        "wrong_answers": [
+          "David",
+          "Hiskia",
+          "Josia"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Könige 6,1"
       }
     }
   },
@@ -3004,6 +3536,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Ezequiel 3:3"
+      },
+      "de": {
+        "question": "Welcher Prophet aß eine Schriftrolle?",
+        "explanation": "Gott befahl Hesekiel, die Schriftrolle zu essen, die süß schmeckte.",
+        "correct_answer": "Hesekiel",
+        "wrong_answers": [
+          "Jeremia",
+          "Jesaja",
+          "Daniel"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "Hesekiel 3,3"
       }
     }
   },
@@ -3070,6 +3614,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Êxodo 7-12"
+      },
+      "de": {
+        "question": "Wie viele Plagen sandte Gott über Ägypten?",
+        "explanation": "Gott sandte zehn Plagen, um den Pharao zu überzeugen.",
+        "correct_answer": "10",
+        "wrong_answers": [
+          "7",
+          "9",
+          "12"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "2. Mose 7-12"
       }
     }
   },
@@ -3136,6 +3692,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Deuteronômio 31:7"
+      },
+      "de": {
+        "question": "Wer wurde Moses Nachfolger als Führer Israels?",
+        "explanation": "Josua wurde auserwählt, das Volk nach Kanaan zu führen.",
+        "correct_answer": "Josua",
+        "wrong_answers": [
+          "Aaron",
+          "Kaleb",
+          "Eleasar"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "5. Mose 31,7"
       }
     }
   },
@@ -3202,6 +3770,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Colossenses 4:14"
+      },
+      "de": {
+        "question": "Welchen Beruf hatte Lukas?",
+        "explanation": "Paulus nannte Lukas den geliebten Arzt.",
+        "correct_answer": "Arzt",
+        "wrong_answers": [
+          "Fischer",
+          "Zöllner",
+          "Zeltmacher"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Kolosser 4,14"
       }
     }
   },
@@ -3268,6 +3848,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Lucas 1:26"
+      },
+      "de": {
+        "question": "Welcher Engel kündigte Maria die Geburt Jesu an?",
+        "explanation": "Gabriel wurde zu Maria nach Nazareth gesandt.",
+        "correct_answer": "Gabriel",
+        "wrong_answers": [
+          "Michael",
+          "Rafael",
+          "Uriel"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Lukas 1,26"
       }
     }
   },
@@ -3334,6 +3926,18 @@
         ],
         "category": "Geral",
         "verse_reference": null
+      },
+      "de": {
+        "question": "Wie viele Bücher hat das protestantische Alte Testament?",
+        "explanation": "Das protestantische Alte Testament enthält 39 Bücher.",
+        "correct_answer": "39",
+        "wrong_answers": [
+          "36",
+          "42",
+          "46"
+        ],
+        "category": "Allgemein",
+        "verse_reference": null
       }
     }
   },
@@ -3380,6 +3984,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "1 Samuel 17:50"
+      },
+      "de": {
+        "question": "David besiegte Goliat mit einem Schwert.",
+        "explanation": "David besiegte Goliat mit einer Schleuder und einem Stein.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Samuel 17,50"
       }
     }
   },
@@ -3426,6 +4038,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 2:1"
+      },
+      "de": {
+        "question": "Jesus wurde in Nazareth geboren.",
+        "explanation": "Jesus wurde in Bethlehem geboren, wuchs aber in Nazareth auf.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 2,1"
       }
     }
   },
@@ -3471,6 +4091,14 @@
         "correct_answer": "Vrai",
         "wrong_answers": [],
         "category": "Antigo Testamento",
+        "verse_reference": null
+      },
+      "de": {
+        "question": "Die ersten fünf Bücher der Bibel werden traditionell Mose zugeschrieben.",
+        "explanation": "Mose gilt traditionell als Verfasser des Pentateuchs.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
         "verse_reference": null
       }
     }
@@ -3518,6 +4146,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 10:1"
+      },
+      "de": {
+        "question": "Jesus hatte zehn Apostel.",
+        "explanation": "Jesus wählte zwölf Apostel.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 10,1"
       }
     }
   },
@@ -3564,6 +4200,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "João 2:11"
+      },
+      "de": {
+        "question": "Jesu erstes Wunder war die Vermehrung von Brot.",
+        "explanation": "Das erste Wunder war die Verwandlung von Wasser in Wein in Kana.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 2,11"
       }
     }
   },
@@ -3610,6 +4254,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 6:10"
+      },
+      "de": {
+        "question": "Noah hatte drei Söhne.",
+        "explanation": "Noah hatte Sem, Ham und Jafet.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 6,10"
       }
     }
   },
@@ -3656,6 +4308,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Lucas 1:36"
+      },
+      "de": {
+        "question": "Johannes der Täufer war mit Jesus verwandt.",
+        "explanation": "Maria und Elisabet waren Verwandte.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Lukas 1,36"
       }
     }
   },
@@ -3702,6 +4362,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Êxodo 19:20"
+      },
+      "de": {
+        "question": "Die Zehn Gebote wurden auf dem Berg Zion gegeben.",
+        "explanation": "Sie wurden auf dem Berg Sinai gegeben.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "2. Mose 19,20"
       }
     }
   },
@@ -3748,6 +4416,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "1 Coríntios 15:4"
+      },
+      "de": {
+        "question": "Jesus ist am dritten Tag auferstanden.",
+        "explanation": "Jesus ist laut der Schrift am dritten Tag auferstanden.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "1. Korinther 15,4"
       }
     }
   },
@@ -3794,6 +4470,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 21:3"
+      },
+      "de": {
+        "question": "Abraham war Isaaks Vater.",
+        "explanation": "Isaak wurde Abraham und Sara geboren.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 21,3"
       }
     }
   },
@@ -3840,6 +4524,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 27:5"
+      },
+      "de": {
+        "question": "Judas starb, nachdem er Jesus verraten hatte.",
+        "explanation": "Matthäus beschreibt Judas' Tod nach seinem Verrat und seiner Reue.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 27,5"
       }
     }
   },
@@ -3886,6 +4578,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 37:28"
+      },
+      "de": {
+        "question": "Josef wurde von seinen Brüdern für 30 Silbermünzen verkauft.",
+        "explanation": "Josef wurde für 20 Silbermünzen verkauft.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 37,28"
       }
     }
   },
@@ -3932,6 +4632,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Rute 1:4"
+      },
+      "de": {
+        "question": "Rut war eine Moabiterin.",
+        "explanation": "Rut stammte aus Moab.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "Rut 1,4"
       }
     }
   },
@@ -3977,6 +4685,14 @@
         "correct_answer": "Faux",
         "wrong_answers": [],
         "category": "Geral",
+        "verse_reference": null
+      },
+      "de": {
+        "question": "Das Buch der Psalmen enthält 100 Psalmen.",
+        "explanation": "Das Buch enthält 150 Psalmen.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Allgemein",
         "verse_reference": null
       }
     }
@@ -4024,6 +4740,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": null
+      },
+      "de": {
+        "question": "Paulus ist zweifelsfrei als Verfasser des Hebräerbriefs bekannt.",
+        "explanation": "Der Verfasser des Hebräerbriefs ist unbekannt.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": null
       }
     }
   },
@@ -4070,6 +4794,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "1 Reis 11:3"
+      },
+      "de": {
+        "question": "Salomo hatte 700 Frauen.",
+        "explanation": "Salomo hatte 700 königliche Frauen und 300 Nebenfrauen.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Könige 11,3"
       }
     }
   },
@@ -4116,6 +4848,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Marcos 16:9"
+      },
+      "de": {
+        "question": "Maria Magdalena sah den auferstandenen Jesus als Erste.",
+        "explanation": "In Markus 16,9 erschien Jesus zuerst Maria Magdalena.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Markus 16,9"
       }
     }
   },
@@ -4162,6 +4902,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Josué 6:20"
+      },
+      "de": {
+        "question": "Josua brachte die Mauern Jerusalems zu Fall.",
+        "explanation": "Josua brachte die Mauern Jerichos zu Fall.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "Josua 6,20"
       }
     }
   },
@@ -4208,6 +4956,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 3:13"
+      },
+      "de": {
+        "question": "Der Jordan ist der Fluss, in dem Jesus getauft wurde.",
+        "explanation": "Johannes taufte im Jordan.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 3,13"
       }
     }
   },
@@ -4254,6 +5010,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Juízes 16:19"
+      },
+      "de": {
+        "question": "Simson verlor seine Kraft, als seine Haare abgeschnitten wurden.",
+        "explanation": "Delila ließ Simsons sieben Haarsträhnen abschneiden.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "Richter 16,19"
       }
     }
   },
@@ -4300,6 +5064,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 5:27"
+      },
+      "de": {
+        "question": "Metuschelach lebte laut der Bibel am längsten.",
+        "explanation": "Metuschelach wurde 969 Jahre alt.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 5,27"
       }
     }
   },
@@ -4345,6 +5117,14 @@
         "correct_answer": "Faux",
         "wrong_answers": [],
         "category": "Geral",
+        "verse_reference": null
+      },
+      "de": {
+        "question": "Das Wort Bibel steht als Titel in den ursprünglichen biblischen Texten.",
+        "explanation": "Der Name Bibel kommt vom griechischen Wort für Bücher und ist nicht der Titel innerhalb dieser Texte.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Allgemein",
         "verse_reference": null
       }
     }
@@ -4392,6 +5172,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Marcos 15:42"
+      },
+      "de": {
+        "question": "Jesus wurde nach traditioneller Zeitrechnung an einem Freitag gekreuzigt.",
+        "explanation": "Jesus wurde am Rüsttag vor dem Sabbat gekreuzigt.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Markus 15,42"
       }
     }
   },
@@ -4438,6 +5226,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Hebreus 9:4"
+      },
+      "de": {
+        "question": "Die Bundeslade enthielt laut dem Hebräerbrief drei Gegenstände.",
+        "explanation": "Die Gesetzestafeln, Manna und Aarons Stab werden genannt.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "Hebräer 9,4"
       }
     }
   },
@@ -4484,6 +5280,14 @@
         "wrong_answers": [],
         "category": "Antigo Testamento",
         "verse_reference": "Gênesis 5:24"
+      },
+      "de": {
+        "question": "Henoch starb nicht, sondern wurde von Gott hinweggenommen.",
+        "explanation": "Henoch ging mit Gott und verschwand, weil Gott ihn zu sich nahm.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Altes Testament",
+        "verse_reference": "1. Mose 5,24"
       }
     }
   },
@@ -4530,6 +5334,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Atos 2:1"
+      },
+      "de": {
+        "question": "Pfingsten fand 40 Tage nach Ostern statt.",
+        "explanation": "Pfingsten wird am fünfzigsten Tag gefeiert.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Apostelgeschichte 2,1"
       }
     }
   },
@@ -4575,6 +5387,14 @@
         "correct_answer": "Faux",
         "wrong_answers": [],
         "category": "Geral",
+        "verse_reference": null
+      },
+      "de": {
+        "question": "Der dritte Johannesbrief hat weniger Verse als der zweite.",
+        "explanation": "Der zweite Johannesbrief hat 13 Verse, der dritte je nach Zählung mehr.",
+        "correct_answer": "Faux",
+        "wrong_answers": [],
+        "category": "Allgemein",
         "verse_reference": null
       }
     }
@@ -4622,6 +5442,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "João 2:15"
+      },
+      "de": {
+        "question": "Die Evangelien schildern, wie Jesus Händler zu zwei verschiedenen Zeitpunkten seines Wirkens aus dem Tempel vertreibt.",
+        "explanation": "Johannes beschreibt dies zu Beginn seines Wirkens, die synoptischen Evangelien gegen Ende.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 2,15"
       }
     }
   },
@@ -4667,6 +5495,14 @@
         "correct_answer": "Vrai",
         "wrong_answers": [],
         "category": "Geral",
+        "verse_reference": null
+      },
+      "de": {
+        "question": "Maleachi ist das letzte Buch des protestantischen Alten Testaments.",
+        "explanation": "Maleachi schließt das protestantische Alte Testament ab.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Allgemein",
         "verse_reference": null
       }
     }
@@ -4714,6 +5550,14 @@
         "wrong_answers": [],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 4:1-11"
+      },
+      "de": {
+        "question": "Satan versuchte Jesus dreimal in der Wüste.",
+        "explanation": "Matthäus schildert drei Versuchungen.",
+        "correct_answer": "Vrai",
+        "wrong_answers": [],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 4,1-11"
       }
     }
   },
@@ -4780,6 +5624,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Lucas 1:38"
+      },
+      "de": {
+        "question": "Siehe, ich bin die Dienerin des Herrn; mir geschehe nach deinem Wort.",
+        "explanation": "Maria antwortete dem Engel Gabriel auf diese Weise.",
+        "correct_answer": "Maria",
+        "wrong_answers": [
+          "Elisabet",
+          "Hanna",
+          "Rut"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Lukas 1,38"
       }
     }
   },
@@ -4846,6 +5702,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Isaías 43:1"
+      },
+      "de": {
+        "question": "Fürchte dich nicht, denn ich habe dich erlöst; ich habe dich bei deinem Namen gerufen: Du gehörst mir!",
+        "explanation": "Gott sprach durch den Propheten Jesaja zu seinem Volk.",
+        "correct_answer": "Gott",
+        "wrong_answers": [
+          "Jesus",
+          "Mose",
+          "David"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "Jesaja 43,1"
       }
     }
   },
@@ -4912,6 +5780,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "João 18:38"
+      },
+      "de": {
+        "question": "Was ist Wahrheit?",
+        "explanation": "Pilatus fragte Jesus dies bei seinem Prozess.",
+        "correct_answer": "Pilatus",
+        "wrong_answers": [
+          "Herodes",
+          "Kajaphas",
+          "Thomas"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 18,38"
       }
     }
   },
@@ -4978,6 +5858,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "João 8:10"
+      },
+      "de": {
+        "question": "Frau, wo sind deine Ankläger? Hat dich niemand verurteilt?",
+        "explanation": "Jesus sagte dies zu der Frau, die des Ehebruchs beschuldigt wurde.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Petrus",
+          "Johannes",
+          "Paulus"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 8,10"
       }
     }
   },
@@ -5044,6 +5936,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 27:46"
+      },
+      "de": {
+        "question": "Mein Gott, mein Gott, warum hast du mich verlassen?",
+        "explanation": "Jesus rief diese Worte am Kreuz.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "David",
+          "Hiob",
+          "Jeremia"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 27,46"
       }
     }
   },
@@ -5110,6 +6014,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 26:15"
+      },
+      "de": {
+        "question": "Was wollt ihr mir geben, wenn ich ihn euch ausliefere?",
+        "explanation": "Judas stellte den Hohenpriestern diese Frage.",
+        "correct_answer": "Judas",
+        "wrong_answers": [
+          "Petrus",
+          "Kajaphas",
+          "Herodes"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 26,15"
       }
     }
   },
@@ -5176,6 +6092,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "João 8:11"
+      },
+      "de": {
+        "question": "Geh und sündige nicht mehr.",
+        "explanation": "Jesus sagte diese Worte, als er der Frau vergab.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Johannes der Täufer",
+          "Petrus",
+          "Paulus"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 8,11"
       }
     }
   },
@@ -5242,6 +6170,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Marcos 14:29"
+      },
+      "de": {
+        "question": "Auch wenn alle sich abwenden, ich nicht!",
+        "explanation": "Petrus erklärte seine Treue, bevor er Jesus verleugnete.",
+        "correct_answer": "Petrus",
+        "wrong_answers": [
+          "Johannes",
+          "Jakobus",
+          "Thomas"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Markus 14,29"
       }
     }
   },
@@ -5308,6 +6248,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "Rute 1:16"
+      },
+      "de": {
+        "question": "Wohin du gehst, dahin gehe auch ich, und wo du bleibst, da bleibe auch ich.",
+        "explanation": "Rut versicherte ihrer Schwiegermutter Noomi ihre Treue.",
+        "correct_answer": "Rut",
+        "wrong_answers": [
+          "Noomi",
+          "Orpa",
+          "Ester"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "Rut 1,16"
       }
     }
   },
@@ -5374,6 +6326,18 @@
         ],
         "category": "Antigo Testamento",
         "verse_reference": "1 Samuel 3:10"
+      },
+      "de": {
+        "question": "Rede, denn dein Diener hört.",
+        "explanation": "Der junge Samuel antwortete auf Gottes Ruf auf diese Weise.",
+        "correct_answer": "Samuel",
+        "wrong_answers": [
+          "David",
+          "Mose",
+          "Elia"
+        ],
+        "category": "Altes Testament",
+        "verse_reference": "1. Samuel 3,10"
       }
     }
   },
@@ -5440,6 +6404,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Mateus 5:13"
+      },
+      "de": {
+        "question": "Ihr seid das Salz der Erde.",
+        "explanation": "Jesus lehrte dies in der Bergpredigt.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Paulus",
+          "Petrus",
+          "Jakobus"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Matthäus 5,13"
       }
     }
   },
@@ -5506,6 +6482,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Marcos 9:24"
+      },
+      "de": {
+        "question": "Ich glaube! Hilf meinem Unglauben!",
+        "explanation": "Der Vater bat Jesus, seinen Sohn zu heilen.",
+        "correct_answer": "Der Vater eines besessenen Kindes",
+        "wrong_answers": [
+          "Thomas",
+          "Petrus",
+          "Zacharias"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Markus 9,24"
       }
     }
   },
@@ -5572,6 +6560,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "João 8:7"
+      },
+      "de": {
+        "question": "Wer ohne Sünde ist, darf den ersten Stein auf sie werfen.",
+        "explanation": "Jesus sagte dies zu denen, die die Frau anklagten.",
+        "correct_answer": "Jesus",
+        "wrong_answers": [
+          "Johannes der Täufer",
+          "Paulus",
+          "Mose"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 8,7"
       }
     }
   },
@@ -5638,6 +6638,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "Lucas 11:1"
+      },
+      "de": {
+        "question": "Herr, lehre uns beten.",
+        "explanation": "Ein Jünger bat Jesus darum, und er lehrte sie das Vaterunser.",
+        "correct_answer": "Einer der Jünger",
+        "wrong_answers": [
+          "Petrus",
+          "Johannes",
+          "Thomas"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Lukas 11,1"
       }
     }
   },
@@ -5704,6 +6716,18 @@
         ],
         "category": "Novo Testamento",
         "verse_reference": "João 3:30"
+      },
+      "de": {
+        "question": "Er muss wachsen, ich aber muss abnehmen.",
+        "explanation": "Johannes der Täufer sprach von Jesus.",
+        "correct_answer": "Johannes der Täufer",
+        "wrong_answers": [
+          "Petrus",
+          "Paulus",
+          "Mose"
+        ],
+        "category": "Neues Testament",
+        "verse_reference": "Johannes 3,30"
       }
     }
   }

@@ -26,6 +26,11 @@
         "word": "AMOR",
         "hint": "O maior mandamento",
         "category": "Virtudes"
+      },
+      "de": {
+        "word": "LIEBE",
+        "hint": "Das größte Gebot",
+        "category": "Tugenden"
       }
     }
   },
@@ -56,6 +61,11 @@
         "word": "FÉ",
         "hint": "Crer sem ver",
         "category": "Virtudes"
+      },
+      "de": {
+        "word": "GLAUBE",
+        "hint": "Vertrauen, ohne zu sehen",
+        "category": "Tugenden"
       }
     }
   },
@@ -86,6 +96,11 @@
         "word": "PAZ",
         "hint": "Fruto do Espírito",
         "category": "Virtudes"
+      },
+      "de": {
+        "word": "FRIEDEN",
+        "hint": "Frucht des Geistes",
+        "category": "Tugenden"
       }
     }
   },
@@ -116,6 +131,11 @@
         "word": "JESUS",
         "hint": "O Filho de Deus",
         "category": "Personagens"
+      },
+      "de": {
+        "word": "JESUS",
+        "hint": "Der Sohn Gottes",
+        "category": "Personen"
       }
     }
   },
@@ -146,6 +166,11 @@
         "word": "DAVI",
         "hint": "Rei pastor",
         "category": "Personagens"
+      },
+      "de": {
+        "word": "DAVID",
+        "hint": "Der Hirtenkönig",
+        "category": "Personen"
       }
     }
   },
@@ -176,6 +201,11 @@
         "word": "ANJO",
         "hint": "Mensageiro celestial",
         "category": "Seres"
+      },
+      "de": {
+        "word": "ENGEL",
+        "hint": "Himmlischer Bote",
+        "category": "Wesen"
       }
     }
   },
@@ -206,6 +236,11 @@
         "word": "CRUZ",
         "hint": "Símbolo do sacrifício",
         "category": "Objetos"
+      },
+      "de": {
+        "word": "KREUZ",
+        "hint": "Zeichen des Opfers",
+        "category": "Gegenstände"
       }
     }
   },
@@ -236,6 +271,11 @@
         "word": "ARCA",
         "hint": "Barco de Noé",
         "category": "Objetos"
+      },
+      "de": {
+        "word": "ARCHE",
+        "hint": "Noahs Schiff",
+        "category": "Gegenstände"
       }
     }
   },
@@ -266,6 +306,11 @@
         "word": "ORAÇÃO",
         "hint": "Comunicação com Deus",
         "category": "Ações"
+      },
+      "de": {
+        "word": "GEBET",
+        "hint": "Mit Gott sprechen",
+        "category": "Handlungen"
       }
     }
   },
@@ -296,6 +341,11 @@
         "word": "GRAÇA",
         "hint": "Dom imerecido de Deus",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "GNADE",
+        "hint": "Gottes unverdientes Geschenk",
+        "category": "Begriffe"
       }
     }
   },
@@ -326,6 +376,11 @@
         "word": "ESPERANÇA",
         "hint": "Espera confiante",
         "category": "Virtudes"
+      },
+      "de": {
+        "word": "HOFFNUNG",
+        "hint": "Zuversichtliche Erwartung",
+        "category": "Tugenden"
       }
     }
   },
@@ -356,6 +411,11 @@
         "word": "RESSURREIÇÃO",
         "hint": "Retorno à vida",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "AUFERSTEHUNG",
+        "hint": "Rückkehr ins Leben",
+        "category": "Begriffe"
       }
     }
   },
@@ -386,6 +446,11 @@
         "word": "BATISMO",
         "hint": "Rito de iniciação",
         "category": "Sacramentos"
+      },
+      "de": {
+        "word": "TAUFE",
+        "hint": "Zeichen der Aufnahme in die christliche Gemeinschaft",
+        "category": "Sakramente"
       }
     }
   },
@@ -416,6 +481,11 @@
         "word": "EVANGELHO",
         "hint": "Boa notícia",
         "category": "Livros"
+      },
+      "de": {
+        "word": "EVANGELIUM",
+        "hint": "Gute Nachricht",
+        "category": "Bücher"
       }
     }
   },
@@ -446,6 +516,11 @@
         "word": "JERUSALÉM",
         "hint": "Cidade santa",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "JERUSALEM",
+        "hint": "Die heilige Stadt",
+        "category": "Orte"
       }
     }
   },
@@ -476,6 +551,11 @@
         "word": "BELÉM",
         "hint": "Local de nascimento de Jesus",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "BETHLEHEM",
+        "hint": "Geburtsort Jesu",
+        "category": "Orte"
       }
     }
   },
@@ -506,6 +586,11 @@
         "word": "APOCALIPSE",
         "hint": "Último livro da Bíblia",
         "category": "Livros"
+      },
+      "de": {
+        "word": "OFFENBARUNG",
+        "hint": "Das letzte Buch der Bibel",
+        "category": "Bücher"
       }
     }
   },
@@ -536,6 +621,11 @@
         "word": "REDENÇÃO",
         "hint": "Resgate dos pecados",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "ERLÖSUNG",
+        "hint": "Befreiung von Sünden",
+        "category": "Begriffe"
       }
     }
   },
@@ -566,6 +656,11 @@
         "word": "SANTIFICAÇÃO",
         "hint": "Processo de se tornar santo",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "HEILIGUNG",
+        "hint": "Der Weg zur Heiligkeit",
+        "category": "Begriffe"
       }
     }
   },
@@ -596,6 +691,11 @@
         "word": "TRANSFIGURAÇÃO",
         "hint": "Transformação de Jesus no monte",
         "category": "Eventos"
+      },
+      "de": {
+        "word": "VERKLÄRUNG",
+        "hint": "Die Verwandlung Jesu auf dem Berg",
+        "category": "Ereignisse"
       }
     }
   },
@@ -626,6 +726,11 @@
         "word": "BÍBLIA",
         "hint": "O livro sagrado",
         "category": "Livros"
+      },
+      "de": {
+        "word": "BIBEL",
+        "hint": "Das heilige Buch",
+        "category": "Bücher"
       }
     }
   },
@@ -656,6 +761,11 @@
         "word": "DEUS",
         "hint": "O Criador",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "GOTT",
+        "hint": "Der Schöpfer",
+        "category": "Begriffe"
       }
     }
   },
@@ -686,6 +796,11 @@
         "word": "CÉU",
         "hint": "O reino eterno",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "HIMMEL",
+        "hint": "Das ewige Reich",
+        "category": "Orte"
       }
     }
   },
@@ -716,6 +831,11 @@
         "word": "PÃO",
         "hint": "Alimento multiplicado",
         "category": "Objetos"
+      },
+      "de": {
+        "word": "BROT",
+        "hint": "Speise, die Jesus vermehrte",
+        "category": "Gegenstände"
       }
     }
   },
@@ -746,6 +866,11 @@
         "word": "MÃE",
         "hint": "Maria para Jesus",
         "category": "Família"
+      },
+      "de": {
+        "word": "MUTTER",
+        "hint": "Maria für Jesus",
+        "category": "Familie"
       }
     }
   },
@@ -776,6 +901,11 @@
         "word": "PAI",
         "hint": "Deus para nós",
         "category": "Família"
+      },
+      "de": {
+        "word": "VATER",
+        "hint": "Gott für uns",
+        "category": "Familie"
       }
     }
   },
@@ -806,6 +936,11 @@
         "word": "FILHO",
         "hint": "Jesus para Deus",
         "category": "Família"
+      },
+      "de": {
+        "word": "SOHN",
+        "hint": "Jesus für Gott",
+        "category": "Familie"
       }
     }
   },
@@ -836,6 +971,11 @@
         "word": "SANGUE",
         "hint": "Nova aliança",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "BLUT",
+        "hint": "Zeichen des neuen Bundes",
+        "category": "Begriffe"
       }
     }
   },
@@ -866,6 +1006,11 @@
         "word": "MEL",
         "hint": "Doçura prometida",
         "category": "Alimentos"
+      },
+      "de": {
+        "word": "HONIG",
+        "hint": "Verheißene Süße",
+        "category": "Lebensmittel"
       }
     }
   },
@@ -896,6 +1041,11 @@
         "word": "LEITE",
         "hint": "Terra que mana mel e este alimento",
         "category": "Alimentos"
+      },
+      "de": {
+        "word": "MILCH",
+        "hint": "Das Land, in dem diese und Honig fließen",
+        "category": "Lebensmittel"
       }
     }
   },
@@ -926,6 +1076,11 @@
         "word": "BEM",
         "hint": "Oposto do mal",
         "category": "Virtudes"
+      },
+      "de": {
+        "word": "GUTES",
+        "hint": "Gegenteil des Bösen",
+        "category": "Tugenden"
       }
     }
   },
@@ -956,6 +1111,11 @@
         "word": "ALEGRIA",
         "hint": "Fruto do Espírito",
         "category": "Virtudes"
+      },
+      "de": {
+        "word": "FREUDE",
+        "hint": "Frucht des Geistes",
+        "category": "Tugenden"
       }
     }
   },
@@ -986,6 +1146,11 @@
         "word": "NATAL",
         "hint": "Festa do nascimento",
         "category": "Festas"
+      },
+      "de": {
+        "word": "WEIHNACHTEN",
+        "hint": "Fest der Geburt Jesu",
+        "category": "Feste"
       }
     }
   },
@@ -1016,6 +1181,11 @@
         "word": "PÁSCOA",
         "hint": "Festa da libertação",
         "category": "Festas"
+      },
+      "de": {
+        "word": "PASSAH",
+        "hint": "Fest der Befreiung",
+        "category": "Feste"
       }
     }
   },
@@ -1046,6 +1216,11 @@
         "word": "ALIANÇA",
         "hint": "Promessa divina",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "BUND",
+        "hint": "Göttliches Versprechen",
+        "category": "Begriffe"
       }
     }
   },
@@ -1076,6 +1251,11 @@
         "word": "PROFECIA",
         "hint": "Mensagem divina",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "WEISSAGUNG",
+        "hint": "Göttliche Botschaft",
+        "category": "Begriffe"
       }
     }
   },
@@ -1106,6 +1286,11 @@
         "word": "MILAGRE",
         "hint": "Ato sobrenatural",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "WUNDER",
+        "hint": "Übernatürliches Ereignis",
+        "category": "Begriffe"
       }
     }
   },
@@ -1136,6 +1321,11 @@
         "word": "DISCÍPULO",
         "hint": "Seguidor de Jesus",
         "category": "Pessoas"
+      },
+      "de": {
+        "word": "JÜNGER",
+        "hint": "Nachfolger Jesu",
+        "category": "Menschen"
       }
     }
   },
@@ -1166,6 +1356,11 @@
         "word": "APÓSTOLO",
         "hint": "Enviado de Cristo",
         "category": "Pessoas"
+      },
+      "de": {
+        "word": "APOSTEL",
+        "hint": "Gesandter Christi",
+        "category": "Menschen"
       }
     }
   },
@@ -1196,6 +1391,11 @@
         "word": "FARISEU",
         "hint": "Membro de um grupo religioso",
         "category": "Pessoas"
+      },
+      "de": {
+        "word": "PHARISÄER",
+        "hint": "Mitglied einer religiösen Gruppe",
+        "category": "Menschen"
       }
     }
   },
@@ -1226,6 +1426,11 @@
         "word": "TABERNÁCULO",
         "hint": "Tenda sagrada",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "STIFTSHÜTTE",
+        "hint": "Heiliges Zelt",
+        "category": "Orte"
       }
     }
   },
@@ -1256,6 +1461,11 @@
         "word": "GALILEIA",
         "hint": "Região de Jesus",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "GALILÄA",
+        "hint": "Region, in der Jesus wirkte",
+        "category": "Orte"
       }
     }
   },
@@ -1286,6 +1496,11 @@
         "word": "NAZARÉ",
         "hint": "Cidade de sua infância",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "NAZARETH",
+        "hint": "Stadt seiner Kindheit",
+        "category": "Orte"
       }
     }
   },
@@ -1316,6 +1531,11 @@
         "word": "SAMARITANO",
         "hint": "Próximo compassivo",
         "category": "Pessoas"
+      },
+      "de": {
+        "word": "SAMARITER",
+        "hint": "Barmherziger Nachbar",
+        "category": "Menschen"
       }
     }
   },
@@ -1346,6 +1566,11 @@
         "word": "CENTURIÃO",
         "hint": "Oficial romano",
         "category": "Pessoas"
+      },
+      "de": {
+        "word": "HAUPTMANN",
+        "hint": "Römischer Offizier",
+        "category": "Menschen"
       }
     }
   },
@@ -1376,6 +1601,11 @@
         "word": "LEPROSO",
         "hint": "Doente curado de lepra",
         "category": "Pessoas"
+      },
+      "de": {
+        "word": "AUSSÄTZIGER",
+        "hint": "Von Aussatz geheilter Mensch",
+        "category": "Menschen"
       }
     }
   },
@@ -1406,6 +1636,11 @@
         "word": "CEGO",
         "hint": "Pessoa curada milagrosamente",
         "category": "Pessoas"
+      },
+      "de": {
+        "word": "BLINDER",
+        "hint": "Wunderbar geheilter Mensch ohne Sehvermögen",
+        "category": "Menschen"
       }
     }
   },
@@ -1436,6 +1671,11 @@
         "word": "PARALÍTICO",
         "hint": "Descido pelo telhado",
         "category": "Pessoas"
+      },
+      "de": {
+        "word": "GELÄHMTER",
+        "hint": "Durch das Dach hinabgelassen",
+        "category": "Menschen"
       }
     }
   },
@@ -1466,6 +1706,11 @@
         "word": "SINAGOGA",
         "hint": "Lugar de culto judaico",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "SYNAGOGE",
+        "hint": "Jüdischer Gottesdienstort",
+        "category": "Orte"
       }
     }
   },
@@ -1496,6 +1741,11 @@
         "word": "SACRIFICAR",
         "hint": "Oferecer a Deus",
         "category": "Ações"
+      },
+      "de": {
+        "word": "OPFERN",
+        "hint": "Gott etwas darbringen",
+        "category": "Handlungen"
       }
     }
   },
@@ -1526,6 +1776,11 @@
         "word": "RESSURREIÇÃO",
         "hint": "Retorno à vida",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "AUFERSTEHUNG",
+        "hint": "Rückkehr ins Leben",
+        "category": "Begriffe"
       }
     }
   },
@@ -1556,6 +1811,11 @@
         "word": "CRUCIFICAÇÃO",
         "hint": "Morte na cruz",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "KREUZIGUNG",
+        "hint": "Tod am Kreuz",
+        "category": "Begriffe"
       }
     }
   },
@@ -1586,6 +1846,11 @@
         "word": "BÊNÇÃO",
         "hint": "Palavra de bem",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "SEGEN",
+        "hint": "Worte des Guten",
+        "category": "Begriffe"
       }
     }
   },
@@ -1616,6 +1881,11 @@
         "word": "MALDIÇÃO",
         "hint": "Palavra de mal",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "FLUCH",
+        "hint": "Worte des Bösen",
+        "category": "Begriffe"
       }
     }
   },
@@ -1646,6 +1916,11 @@
         "word": "PERSEGUIÇÃO",
         "hint": "Sofrimento pela fé",
         "category": "Conceitos"
+      },
+      "de": {
+        "word": "VERFOLGUNG",
+        "hint": "Leiden für den Glauben",
+        "category": "Begriffe"
       }
     }
   },
@@ -1676,6 +1951,11 @@
         "word": "SANTUÁRIO",
         "hint": "Lugar muito santo",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "HEILIGTUM",
+        "hint": "Sehr heiliger Ort",
+        "category": "Orte"
       }
     }
   },
@@ -1706,6 +1986,11 @@
         "word": "ARMAGEDOM",
         "hint": "Batalha final",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "HARMAGEDON",
+        "hint": "Letzte Schlacht",
+        "category": "Orte"
       }
     }
   },
@@ -1736,6 +2021,11 @@
         "word": "GETSÊMANI",
         "hint": "Jardim de oração",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "GETHSEMANE",
+        "hint": "Garten des Gebets",
+        "category": "Orte"
       }
     }
   },
@@ -1766,6 +2056,11 @@
         "word": "GÓLGOTA",
         "hint": "Lugar da caveira",
         "category": "Lugares"
+      },
+      "de": {
+        "word": "GOLGATHA",
+        "hint": "Schädelstätte",
+        "category": "Orte"
       }
     }
   },
@@ -1796,6 +2091,11 @@
         "word": "QUERUBINS",
         "hint": "Anjos guardiões",
         "category": "Seres"
+      },
+      "de": {
+        "word": "CHERUBIM",
+        "hint": "Wächterengel",
+        "category": "Wesen"
       }
     }
   },
@@ -1826,6 +2126,11 @@
         "word": "SERAFINS",
         "hint": "Anjos de louvor",
         "category": "Seres"
+      },
+      "de": {
+        "word": "SERAPHIM",
+        "hint": "Engel des Lobpreises",
+        "category": "Wesen"
       }
     }
   },
@@ -1856,6 +2161,11 @@
         "word": "PENTECOSTES",
         "hint": "Vinda do Espírito",
         "category": "Festas"
+      },
+      "de": {
+        "word": "PFINGSTEN",
+        "hint": "Kommen des Heiligen Geistes",
+        "category": "Feste"
       }
     }
   },
@@ -1886,6 +2196,11 @@
         "word": "ASCENSÃO",
         "hint": "Subida ao céu",
         "category": "Eventos"
+      },
+      "de": {
+        "word": "HIMMELFAHRT",
+        "hint": "Aufstieg in den Himmel",
+        "category": "Ereignisse"
       }
     }
   },
@@ -1916,6 +2231,11 @@
         "word": "EUCARISTIA",
         "hint": "Ceia do Senhor",
         "category": "Sacramentos"
+      },
+      "de": {
+        "word": "EUCHARISTIE",
+        "hint": "Mahl des Herrn",
+        "category": "Sakramente"
       }
     }
   }
